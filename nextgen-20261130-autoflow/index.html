@@ -103,7 +103,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 <img class="coverimg" src="assets/hub_diffuse.webp" alt="AIエージェントが道具を呼び出すハブのイラスト">
 <h1>どこまで<span class="ac">自動化</span>できるか</h1>
 <p class="sub">音のフロー2本（BGM＋SE）を、その場でつなぐ</p>
-<p class="meta">2026.11.30（月）2限　3D・624教室　担当：千野正登（ゲームクリエイター科）</p>
+<p class="meta">2026.11.30（月）2限　3Dクラス・624教室　担当：千野正登（ゲームクリエイター科）</p>
 <aside class="notes">今日のテーマは「どこまでゲームフローを自動化できるか」。前回は道具をつなぐ技術をやった。今日は一歩進めて、制作工程のどこまでをAIエージェントに任せられるのかを、実際に音のフロー2本をつないで確かめる。対象は自分のゲーム。音が入っていない作品が多いので、今日の成果はそのまま自分の作品の底上げになる。</aside>
 </section>
 
@@ -145,12 +145,12 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 
 <!-- 05 今日つなぐ2本 -->
 <section id="today"><div class="kicker"><span class="no">04</span>今日の演習 ─ 2本立て</div>
-<h2>対象は、自分のゲーム。音を2本つなぐ。</h2>
+<h2>対象は、自分のゲーム（無ければ、お題のゲーム）。</h2>
 <div class="grid2">
 <div class="glass-card mint"><h3>🎵 フロー1：BGM</h3><p>発注 → Geminiで生成 → ダウンロード → 自分のゲームに組み込み → 再生確認。タイトルかプレイ中、どちらかで鳴れば前半クリア。</p></div>
 <div class="glass-card"><h3>🔔 フロー2：効果音（SE）</h3><p>必要な音のリスト化 → ElevenLabs等で生成 → 組み込み → 発音確認。最低3点（決定・キャンセル・成功など）をつなぐ。</p></div>
 </div>
-<div class="banner mint">進め方は前回と同じ型：<span class="hl">工程をエージェントに発注し、止まる条件と完成条件を先に決める</span>。今日は発注文テンプレートを2本用意した。</div>
+<div class="banner mint">対象は開発中の自分のゲーム。無い人は、こちらが出したお題のゲーム（前回のデモ）でよい。進め方は前回と同じ型：<span class="hl">工程をエージェントに発注し、止まる条件と完成条件を先に決める</span>。今日は発注文テンプレートを2本用意した。</div>
 <aside class="notes">対象タイトルは開発中の自分の作品を推奨。無い人は11/23のデモでよい。2本立ての狙いは、BGM（面の音）とSE（点の音）で生成サービスの使い方も組み込み方も違うことを体験させること。</aside>
 </section>
 
@@ -168,7 +168,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 <!-- 07 BGM実例 -->
 <section id="bgm-proof"><div class="kicker"><span class="no">06</span>実例 ─ 『スターホース牧場』のBGM</div>
 <h2>このフローは、実物で通したことがある。</h2>
-<img class="heroimg" style="height:30vh" src="assets/horse_race.jpg" alt="スターホース牧場のレース画面">
+<img class="heroimg" style="height:30vh" src="assets/horse_race3d.jpg" alt="スターホース牧場の最新レース画面（生成モデルを組み込んだ実3Dレース）">
 <div class="grid3">
 <div class="glass-card mint"><h3>🎵 生成</h3><p>Gemini「音楽を作成」でレース用BGM「BEYOND THE FIRST RIDGE」（2分59秒）を生成し、再生まで確認した。</p></div>
 <div class="glass-card"><h3>🔀 経路の現実</h3><p>生成した曲はまず手元のPCに保存され、ゲームへの組み込みにはSuno版も併用した。「1つのサービスで全部」は実務ではこう崩れる、という実例。</p></div>
