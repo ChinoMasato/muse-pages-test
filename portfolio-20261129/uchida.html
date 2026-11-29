@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 内田浩明</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 内田浩明</h1>
+<h2>作品: SimpleTowerDefense</h2>
+<ul>
+<li>ジャンル: タワーディフェンス</li>
+<li>プラットフォーム／使用技術: Unity、C#、自作エディタツールキット（Unity Editor拡張）</li>
+<li>開発: 9日間で13回の小さなコミットを積み重ねて開発</li>
+</ul>
+<h2>作品概要</h2>
+<p>Unityで制作したタワーディフェンスです。タワー・敵・進行管理といったゲーム本体の仕組みを自作スクリプトで実装しました。あわせて、開発を効率化するためのエディタ拡張「Toolkit」を自作し、ScriptableObjectの管理やスクリプト生成・チェックなど、制作支援の道具も同じプロジェクト内で開発しています。本番用シーンと実験用のSandBoxシーンを使い分けながら開発しました。</p>
+<h2>工夫した点・アピールポイント</h2>
+<ul>
+<li>タワーディフェンス本体の仕組み（タワー／敵／進行管理）を自作スクリプトで実装しました</li>
+<li>エディタ拡張Toolkitを自作し、ScriptableObjectの管理（ToolkitSOManager）、列挙型の編集支援、スクリプトの自動生成やチェックなど、制作を助ける機能をまとめました</li>
+<li>実験用シーン（SandBox）を分けて用意し、新しい仕組みを試してから本番シーンへ入れる進め方をしました</li>
+<li>小さなコミットを積み重ねる形で、動作を確認しながら少しずつ完成度を上げました</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>タワーディフェンスのタワー・敵・進行管理</li>
+<li>ScriptableObject管理などのエディタ支援ツール群</li>
+<li>アセット起動やメモなどの制作補助機能（Toolkit内）</li>
+<li>実験用シーンと本番シーンの分離</li>
+</ul>
+<h2>開発で学んだこと</h2>
+<p>ゲーム本体だけでなく制作支援ツールを作ることで、データ管理や繰り返し作業の負担が減り、本体の開発に集中できることを学びました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：タワーディフェンス本体と、制作を支援するエディタ拡張を同じプロジェクトで開発すること</p>
+<ul>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：タワー・敵・進行管理を自作スクリプトで実装し、あわせてScriptableObjectの管理やスクリプト生成・チェックを行うエディタ拡張「Toolkit」を自作しました。本番用シーンと実験用のSandBoxシーンを使い分けて開発しています</li>
+<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
+</ul>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/utida7497-bit/SimpleTowerDefense</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>

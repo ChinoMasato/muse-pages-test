@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 比連﨑光希</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 比連﨑光希</h1>
+<h2>作品: THERMAL DIVERGENCE: OVERDRIVE FX</h2>
+<ul>
+<li>ジャンル: ブラウザゲーム</li>
+<li>プラットフォーム／使用技術: HTML／JavaScript（単一HTMLファイルで動作）</li>
+<li>開発: 単一HTMLファイル（約1,500行）でゲーム全体を構成。READMEに遊び方とファイル構成を明記</li>
+</ul>
+<figure><img src="images/thermal-divergence_screenshot.png" alt="タイトル画面"><figcaption>タイトル画面</figcaption></figure>
+<figure><img src="images/thermal-divergence_gameplay.png" alt="ゲームプレイ画面（温度を保ちながら生き残る）"><figcaption>ゲームプレイ画面（温度を保ちながら生き残る）</figcaption></figure>
+<h2>作品概要</h2>
+<p>ブラウザで遊べるゲーム『THERMAL DIVERGENCE: OVERDRIVE FX』です。単一HTMLファイルで完結する構成で制作し、READMEに遊び方とファイル構成をまとめました。制作にあたっては「単一責任の原則を守ったコーディング」をテーマに掲げ、1ファイルの中でも処理の役割を分けて書くことを意識しました。</p>
+<h2>工夫した点・アピールポイント</h2>
+<ul>
+<li>単一HTMLファイルで完結させ、ブラウザで開けばすぐ遊べる形にしました</li>
+<li>単一責任の原則をテーマに、処理ごとに役割を分けて記述する書き方を試しました</li>
+<li>READMEに遊び方と構成を明記し、開いた人がすぐ内容を把握できるようにしました</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>ブラウザで動作するゲーム本体（単一HTML）</li>
+<li>READMEによる遊び方・構成の説明</li>
+</ul>
+<h2>開発で学んだこと・検証したこと</h2>
+<p>検証テーマ「単一責任の原則を守ったコーディング」に取り組み、1つの処理が1つの役割を持つように分けて書くことで、後から読み返したときの分かりやすさが変わることを学びました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：「単一責任の原則を守ったコーディング」を、単一HTMLファイルの中でも実践すること</p>
+<ul>
+<li>課題：1ファイル構成でも処理が混ざり合わないよう、役割を分けて書けるかが課題でした（本人が掲げた制作テーマ）</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：単一HTMLファイルで完結する構成の中で、処理ごとに役割を分けて記述する書き方を試しました</li>
+<li>検証結果：ブラウザで実際に起動し、タイトル画面からゲームプレイまで一通り動作することを確認しました（証拠：本ページ掲載のスクリーンショット）。制作テーマとして掲げた単一責任の原則に沿って役割を分けた構成になっていることを、コード上で確認しました</li>
+</ul>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/hirenzaki/thermal-divergence</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>

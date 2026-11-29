@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 髙品裕紀</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 髙品裕紀</h1>
+<h2>作品: グラビリンス -Gravirinth-</h2>
+<ul>
+<li>ジャンル: 重力×迷宮（3Dゲーム）</li>
+<li>プラットフォーム／使用技術: Unity、C#</li>
+<li>開発: 12日間で17回のコミットを重ねて継続開発。自作スクリプト4ファイルが中核</li>
+</ul>
+<h2>作品概要</h2>
+<p>Unityで制作した『グラビリンス -Gravirinth-』です。「重力」と「迷宮」を組み合わせた題材で、地形の自動生成と重力の制御を核となる仕組みとして実装しました。プレイヤーの操作とカメラ制御までを自作スクリプトで構成しています。</p>
+<h2>工夫した点・アピールポイント</h2>
+<ul>
+<li>地形生成（WorldGenerator）を自作し、迷宮の舞台をプログラムで生み出す仕組みを作りました</li>
+<li>重力制御（gravityController）を専用スクリプトとして実装し、作品の核である重力の仕組みを独立して扱えるようにしました</li>
+<li>プレイヤー制御とカメラ制御を分け、それぞれの役割を明確にしました</li>
+<li>重力切り替えのあと壁に張り付いてしまう問題に対し、「入力が壁から離れる向きなら補正を解除する案」と「壁の法線で速度を補正する案」の2案を作って比較検証し、法線補正では詰まってしまう箇所が出たため、前者の方式を採用しました</li>
+<li>12日間・17コミットにわたり、継続的に手を入れて育てました</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>地形（迷宮）の自動生成</li>
+<li>重力制御</li>
+<li>プレイヤー操作</li>
+<li>カメラ制御</li>
+</ul>
+<h2>開発で学んだこと</h2>
+<p>地形生成と重力制御という2つの核を別々の仕組みとして作ることで、舞台の生成方法と物理の振る舞いを独立して調整できることを学びました。また、壁への張り付き問題では、AIから提案された「法線を使った移動補正」そのものが不具合の原因になっていたため、提案をそのまま採用せず、原因を切り分けて別の方式に作り替える判断をしました。案を複数用意し、実際に動かして比べてから採用を決める、という検証の進め方を身につけました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：重力切り替えのある3D迷路で、壁際の移動を破綻させないこと</p>
+<ul>
+<li>課題：重力切り替えのあと、壁に張り付いて滑ってしまう問題が発生しました</li>
+<li>選択肢：案A：入力が壁から離れる向きなら補正を解除する／案B：壁の法線で速度を補正する</li>
+<li>採用理由：実際に両方を動かして比べ、案Bでは詰まってしまう箇所が出たため、案Aを採用しました</li>
+<li>仕組み：地形生成（WorldGenerator）と重力制御（gravityController）を専用スクリプトとして独立させ、プレイヤー制御とカメラ制御も分けて実装しました</li>
+<li>検証結果：2案を作って実際に動かし、案Aでは正常に動作すること、案Bでは詰まる箇所があることを確認して採用を決めました</li>
+<li>AIの提案を変えた／捨てた事例：AIから提案された「法線を使った移動補正」そのものが張り付きの原因になっていたため、提案をそのまま採用せず、原因を切り分けて別の方式に作り替えました</li>
+</ul>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/takashina0501/Gravity-test2</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>

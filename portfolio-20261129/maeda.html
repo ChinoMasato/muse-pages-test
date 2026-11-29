@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 前田清斗</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 前田清斗</h1>
+<h2>作品: Monochrome</h2>
+<ul>
+<li>ジャンル: Unity製ゲーム（会話システムを中核に、ミニゲームを含む個人制作）</li>
+<li>プラットフォーム／使用技術: Unity、C#、自作エディタ拡張（Unity Editor拡張）</li>
+<li>開発: 約25日間にわたり89回のコミットを重ねて継続開発。プロジェクトはファイル数794点、シーン10点、Prefab 13点で構成</li>
+</ul>
+<figure><img src="images/monochrome_characters.png" alt="作中で使用しているドット絵キャラクター"><figcaption>作中で使用しているドット絵キャラクター</figcaption></figure>
+<h2>作品概要</h2>
+<p>会話システムを自作し、それを中核に据えたUnity製の個人制作です。会話データはノードベースのエディタで編集でき、再生側のランタイムとフラグ管理を組み合わせて、会話の分岐や状態変化を扱えるようにしました。あわせて釣りを題材にしたミニゲームなど、複数のミニゲームやテストシーンを同じプロジェクト内で開発しています。BGM・SEの音源も導入し、音のある作品として構成しました。</p>
+<h2>工夫した点・アピールポイント</h2>
+<ul>
+<li>会話システムをエディタ拡張ごと自作しました。ノード編集エディタ（DialogueContainerWindow／DialogueEditorWindow）で会話の流れを視覚的に編集できるようにしています</li>
+<li>再生ランタイム（DialogueManager）とフラグ管理（FlagManager）を分離し、「会話を表示する処理」と「ゲームの状態管理」を分けて設計しました</li>
+<li>会話の起動と表示を担うDialogueLauncherUI／DialogueViewWindowなど、UI側の実装も含めて一貫して自作しました</li>
+<li>釣りミニゲームをはじめ、複数のミニゲームと検証用シーンを同一プロジェクトで開発し、仕組みごとに試せる構成にしました</li>
+<li>BGM・SEの音源ファイルを導入し、サウンドまで含めた作品づくりを行いました</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>ノードベースの会話編集エディタ（Unityエディタ拡張）</li>
+<li>会話再生ランタイムとフラグ管理による分岐・状態管理</li>
+<li>会話UI（起動・表示ウィンドウ）</li>
+<li>釣りミニゲームを含むミニゲーム群とテストシーン</li>
+<li>セーブ／ロード、ポーズに関する処理</li>
+<li>BGM・SEの再生</li>
+</ul>
+<h2>開発で学んだこと</h2>
+<p>会話システムを「編集する道具」と「再生する仕組み」に分けて作ることで、コンテンツを作る側の作業効率と、ゲーム側の処理の見通しが両方良くなることを学びました。また、約25日間コミットを積み重ねる形で開発を継続し、小さな単位で動作を確認しながら仕組みを育てる進め方を身につけました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：会話システムを、ノード編集できるエディタ拡張ごと自作すること</p>
+<ul>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：会話データをノードベースのエディタ（DialogueContainerWindow／DialogueEditorWindow）で編集し、再生ランタイム（DialogueManager）とフラグ管理（FlagManager）を分離して、分岐や状態変化を扱えるようにしました</li>
+<li>検証結果：ゲーム画面の撮影や動作記録は未整備で、検証結果は未確認です（掲載画像は作中のドット絵です）。今後、実際のプレイ画面と比較記録を残すことが課題です</li>
+</ul>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/purkinako-spec/Monochrome</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>

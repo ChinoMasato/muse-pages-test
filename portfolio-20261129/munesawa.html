@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 棕澤蒼太</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 棕澤蒼太</h1>
+<h2>作品: ロボティクス・オペレーター</h2>
+<ul>
+<li>ジャンル: ロボット操作ゲーム（プログラムでロボットを動かすタイプの作品）</li>
+<li>プラットフォーム／使用技術: Unity、C#、自作ステージエディタ（Unity Editor拡張）</li>
+<li>開発: 9日間で25回のコミット。機能拡張用のブランチを切って開発を進めた</li>
+</ul>
+<figure><img src="images/robotcontrol_screenshot.png" alt="ゲーム画面（ロボットと障害物の配置されたステージ）"><figcaption>ゲーム画面（ロボットと障害物の配置されたステージ）</figcaption></figure>
+<h2>作品概要</h2>
+<p>Unityで制作したロボット操作ゲーム『ロボティクス・オペレーター』です。プログラムを組んでロボットを動かすことを核にした作品で、プログラム入力用のUI、ロボットの制御、ステージのデータ管理とシミュレーションを自作スクリプトで実装しました。ステージ制作のためのエディタ拡張も自作し、遊ぶ側と作る側の両方の仕組みを開発しています。</p>
+<h2>工夫した点・アピールポイント</h2>
+<ul>
+<li>プログラム入力UI（ProgramUI）と、プログラムを受けてロボットを動かす処理（RobotProgram／RobotController）を分け、入力と実行の仕組みを分離しました</li>
+<li>ステージのデータ（StageData）、ステージ本体（Stage）、シミュレーション（StageSim）を分けて構成し、ステージを差し替えて試せるようにしました</li>
+<li>ステージ制作支援のエディタ拡張（StageEditorWindow）を自作しました</li>
+<li>画面遷移の管理（ScreenFlow）を専用スクリプトにまとめました</li>
+<li>機能追加の際はブランチを切って開発し、本線と試行中の変更を分けて進めました</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>プログラム入力UIとロボットの実行制御</li>
+<li>ステージのデータ管理とシミュレーション</li>
+<li>ステージ制作用エディタ拡張</li>
+<li>画面遷移管理</li>
+<li>ゴール判定に関する処理</li>
+</ul>
+<h2>開発で学んだこと</h2>
+<p>「プログラムを組む」という遊びの中核では、入力UIと実行エンジンを分けておくことで、新しい命令を追加するような拡張がしやすくなることを学びました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：プログラム入力UIとロボットの実行処理を分離し、ステージを差し替えて試せる構成にすること</p>
+<ul>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：プログラム入力UI（ProgramUI）と、プログラムを受けてロボットを動かす処理（RobotProgram／RobotController）を分け、ステージのデータ（StageData）、ステージ本体（Stage）、シミュレーション（StageSim）を分けて構成しました。ステージ制作のためのエディタ拡張も自作しています</li>
+<li>検証結果：実際のゲーム画面のスクリーンショットを証拠として掲載しています。同条件での比較検証の記録は確認できませんでした（未計測）</li>
+</ul>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/tarachan0828/RobotControl</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>

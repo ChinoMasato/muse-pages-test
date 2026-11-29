@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — ラモス ソアレス ジャイロ</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — ラモス ソアレス ジャイロ</h1>
+<p>ゲームそのものだけでなく、「ゲームを作るための道具」を作ることをテーマに、制作ツールを2作開発しました。どちらもブラウザで動作し、GitHub Pagesで公開しています。</p>
+<h2>作品1: texture-painter（テクスチャ描画ツール）</h2>
+<ul>
+<li>ジャンル: 3Dモデル用テクスチャペイントエディタ（Webツール）</li>
+<li>プラットフォーム／使用技術: three.js、JavaScript（ブラウザ動作、GitHub Pages公開）</li>
+<li>公開ページ: https://jairogd.github.io/texture-painter/</li>
+<li>開発: 11日間で83回のコミット。ファイル数211点</li>
+</ul>
+<figure><img src="images/texture-painter_editor.png" alt="Texture Painter のエディタ画面（3Dモデルにテクスチャを描画）"><figcaption>Texture Painter のエディタ画面（3Dモデルにテクスチャを描画）</figcaption></figure>
+<h3>作品概要</h3>
+<p>GLB／FBX形式の3Dモデルを読み込み、モデルの表面に直接テクスチャを描けるペイントエディタです。レイヤー管理やノードベースのテクスチャグラフなど、画像編集ソフトの機能を備えています。README（英語）を整備し、テストコードも含めて開発しました。</p>
+<h3>工夫した点・アピールポイント</h3>
+<ul>
+<li>3Dモデルの表面へ直接描画するペイント処理を実装しました（texture-painter）</li>
+<li>シーングラフやエディタ本体、レイヤーパネルやノードエディタなどのUIパネルまで、一貫して自作しました</li>
+<li>レイヤー管理とテクスチャグラフ（ノード編集）により、描画結果を組み合わせて編集できるようにしました</li>
+<li>テストコードを用意し、機能追加の際に動作を確認しながら開発しました</li>
+<li>GitHub Pagesで公開し、ブラウザからそのまま使える形にしました</li>
+</ul>
+<h3>実装した要素・機能</h3>
+<ul>
+<li>GLB／FBXモデルの読み込み</li>
+<li>3D表面への直接ペイント</li>
+<li>レイヤー管理</li>
+<li>ノードベースのテクスチャグラフ編集</li>
+<li>プロジェクトの保存／読み込み</li>
+</ul>
+<h2>作品2: 2D-animation-software（2Dアニメーション制作ソフト）</h2>
+<ul>
+<li>ジャンル: 2D描画・アニメーション制作ツール（Webツール）</li>
+<li>プラットフォーム／使用技術: JavaScript（ブラウザ動作、GitHub Pages公開）</li>
+<li>公開ページ: https://jairogd.github.io/2D-animation-software/</li>
+<li>開発: 9日間で25回のコミット</li>
+</ul>
+<figure><img src="images/animation-software_screenshot.png" alt="2Dアニメーション制作ソフトのエディタ画面"><figcaption>2Dアニメーション制作ソフトのエディタ画面</figcaption></figure>
+<h3>作品概要</h3>
+<p>ブラウザで動く軽量な2Dアニメーション制作ソフトです。フレーム単位で絵を描いてアニメーションを作ることができ、タイムライン、FPS調整、オニオンスキン、レイヤー機能を備えています。プロジェクト管理と、GIFや動画形式での書き出しにも対応しました。</p>
+<h3>工夫した点・アピールポイント</h3>
+<ul>
+<li>フレーム編集・タイムライン・オニオンスキンなど、アニメーション制作に必要な基本機能を一通り自作しました</li>
+<li>書き出し機能（GIF／動画）を実装し、作ったアニメーションを作品として持ち出せるようにしました</li>
+<li>texture-painterとあわせ、「作るための道具を作る」という一貫したテーマで2作を開発・公開しました</li>
+</ul>
+<h3>実装した要素・機能</h3>
+<ul>
+<li>フレーム単位の描画とアニメーション再生</li>
+<li>タイムライン編集、FPS調整</li>
+<li>オニオンスキン表示</li>
+<li>レイヤー機能</li>
+<li>プロジェクト管理、GIF／動画書き出し</li>
+</ul>
+<h2>開発で学んだこと</h2>
+<p>エディタ系のツールでは、描画処理そのものに加えて、レイヤーや履歴のような「編集の状態管理」の設計が重要だと学びました。また、公開してブラウザで使える形にまで仕上げることで、作って終わりではなく「使ってもらえる道具」として成立させる経験ができました。アニメーション制作では、物理演算（髪や服の揺れ）の結果をキーフレームに焼き込むとループの継ぎ目で動きが飛んでしまう問題に取り組み、記録の前にアニメーションを内部で数回再生して物理を安定させる「ウォームアップ」方式（Seamless Bake）を考案し、チェック1つで継ぎ目のないループを作れるようにしました。機能のアイデアや仕組み、操作方法は自分で考え、プログラムの実装にAIを活用する、という分担で開発を進めています。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：「作るための道具」を自作し、編集の状態管理まで含めてブラウザで使える形に仕上げること</p>
+<ul>
+<li>課題：アニメーション制作では、物理演算（髪や服の揺れ）の結果をキーフレームに焼き込むと、ループの継ぎ目で動きが飛んでしまう問題がありました（本人の制作メモより）</li>
+<li>選択肢：記録の前にアニメーションを内部で数回再生して物理を安定させる「ウォームアップ」方式（Seamless Bake）を考案しました</li>
+<li>採用理由：チェック1つで継ぎ目のないループを作れるようにするためです</li>
+<li>仕組み：texture-painterでは3Dモデルの表面への直接描画、レイヤー管理、ノードベースのテクスチャグラフを実装し、2Dアニメーション制作ソフトではフレーム編集・タイムライン・オニオンスキン・書き出し機能を実装しました。どちらもシーングラフやUIパネルまで一貫して自作しています</li>
+<li>検証結果：2作品ともGitHub Pagesで公開し、ブラウザで実際に起動して編集画面が動作することを確認しました（証拠：本ページ掲載のスクリーンショット）</li>
+<li>AIの提案を変えた／捨てた事例：機能のアイデアや仕組み、操作方法は自分で考え、プログラムの実装にAIを活用するという分担で開発を進めています</li>
+</ul>
+<h2>リポジトリ</h2>
+<ul>
+<li>texture-painter: https://github.com/jairoGD/texture-painter</li>
+<li>2D-animation-software: https://github.com/jairoGD/2D-animation-software</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>

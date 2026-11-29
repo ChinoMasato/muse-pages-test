@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 星野大洋</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 星野大洋</h1>
+<h2>作品: KanziSniper（漢字×スナイパー）</h2>
+<ul>
+<li>ジャンル: スナイパーゲーム（「漢字」を題材にした作品）</li>
+<li>プラットフォーム／使用技術: Unity、C#、自作エディタツール</li>
+<li>開発: 自作スクリプト5ファイルで核となる仕組みを実装</li>
+</ul>
+<h2>作品概要</h2>
+<p>「漢字×スナイパー」を題材にしたUnity製ゲーム『KanziSniper』です。狙撃の操作と漢字のターゲットを組み合わせた作品で、文字を四角形に沿って変形させて表示する処理や、制作を助けるエディタツールなど、核になる仕組みを自作スクリプトで実装しました。</p>
+<figure><img src="images/hoshino_screenshot.png" alt="ゲーム画面（ネオン看板の並ぶ夜の路地ステージ）"><figcaption>ゲーム画面（ネオン看板の並ぶ夜の路地ステージ）</figcaption></figure>
+<h2>工夫した点・アピールポイント</h2>
+<ul>
+<li>文字を四辺形に合わせて変形表示する処理（WarpQuadText）を自作し、漢字を画面上で扱うための土台を作りました</li>
+<li>4点を指定するエディタツール（FourPointTool）を自作し、文字表示の位置合わせを制作しやすくしました</li>
+<li>射撃処理（PlayerShooter）とターゲット（KanjiTarget）、ゲーム管理（GameManager）を分けて構成しました</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>射撃処理と漢字ターゲット</li>
+<li>四角形に沿った文字の変形表示</li>
+<li>位置合わせ用のエディタツール</li>
+<li>ゲーム管理処理</li>
+</ul>
+<h2>開発で学んだこと</h2>
+<p>題材の核である「漢字をどう見せるか」を先に仕組みとして作ることで、作品の個性が技術面からも伝わる形になることを学びました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：漢字を四辺形に沿って変形表示する処理と、その位置合わせを助けるエディタツールを自作すること</p>
+<ul>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：文字を四辺形に合わせて変形表示する処理（WarpQuadText）を自作し、4点を指定するエディタツール（FourPointTool）で文字表示の位置合わせを制作しやすくしました</li>
+<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
+</ul>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/hoshinotaiyo0520-spec/KanziSniper</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>

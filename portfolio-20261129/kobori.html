@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 小堀旬</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 小堀旬</h1>
+<h2>作品: AirGlimmer</h2>
+<ul>
+<li>ジャンル: TPS空中バトル（空を飛び回って戦う3Dアクション）</li>
+<li>プラットフォーム／使用技術: Unity、C#、Joy-Con入力</li>
+<li>開発: 「Joy-Conを使った空中機動アクション」を検証テーマに、入力の接続・テスト・ログ記録まで含めて開発。Prefab 51点で構成</li>
+</ul>
+<h2>作品概要</h2>
+<p>Unityで制作したTPS空中バトル『AirGlimmer』です。空を飛び回る機動アクションを、Nintendo SwitchのJoy-Conを入力デバイスに使って操作することをテーマに開発しました。Joy-Conの接続管理や入力の取得を自作スクリプトで実装し、入力ログをCSVに記録する仕組みや、入力・センサー・ゲームシステムを個別に確認するテストシーン群も用意しています。</p>
+<h2>工夫した点・アピールポイント</h2>
+<ul>
+<li>Joy-Con入力の管理（JoyconInputManeger）を自作し、接続から入力取得までを扱えるようにしました</li>
+<li>入力ログをCSVに記録する仕組みを用意し、操作の挙動を後から検証できる形にしました</li>
+<li>Joy-Conテスト、センサーテスト、ゲームシステムテストと、確認したい対象ごとにテストシーンを分けました</li>
+<li>空中機動のキャラクター制御（GlimmerController／CharactorMoveSys）と、チャージ攻撃（ChargeLightPow）などの要素も実装しました</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>Joy-Conの接続管理と入力取得</li>
+<li>入力ログのCSV記録</li>
+<li>空中機動のキャラクター制御</li>
+<li>用途別のテストシーン群（入力／センサー／ゲームシステム）</li>
+</ul>
+<h2>開発で学んだこと・検証したこと</h2>
+<p>検証テーマ「Joy-Conを使った空中機動アクション」に取り組み、特殊な入力デバイスでは、接続や入力の取得そのものを安定させる工程と、ログを残して挙動を確かめる工程が重要だと学びました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：「Joy-Conを使った空中機動アクション」で、特殊な入力デバイスの接続と取得を安定させること</p>
+<ul>
+<li>課題：Nintendo SwitchのJoy-Conを入力デバイスとして使い、接続や入力の取得そのものを安定させることが課題でした（本人が掲げた検証テーマ）</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：Joy-Con入力の管理（JoyconInputManeger）を自作して接続から入力取得までを扱い、入力ログをCSVに記録する仕組みと、入力・センサー・ゲームシステムを個別に確認するテストシーン群を用意しました</li>
+<li>検証結果：入力ログをCSVに記録し、操作の挙動を後から検証できる形にしたことが確認できます。ログの数値比較による検証結果の記録は確認できませんでした</li>
+</ul>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/Lter2020/AirGlimmer</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>

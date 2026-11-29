@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 伊藤彰宣</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 伊藤彰宣</h1>
+<h2>作品: セトギワディフェンス（仮）</h2>
+<ul>
+<li>ジャンル: タワーディフェンス系ゲーム</li>
+<li>プラットフォーム／使用技術: Unity、C#</li>
+<li>開発: 検証テーマ「単一責任の原則を守ったコーディング」に沿って設計した個人制作</li>
+</ul>
+<h2>作品概要</h2>
+<p>Unityで制作したタワーディフェンス系ゲーム『セトギワディフェンス（仮）』です。制作にあたって「単一責任の原則を守ったコーディング」を検証テーマに掲げ、キャラクターやスキルのデータ、バトルの管理、画面表示をそれぞれ独立したスクリプトに分ける設計で開発しました。</p>
+<h2>工夫した点・アピールポイント</h2>
+<ul>
+<li>データ（CharacterData／SkillData）、管理（BattleManager）、UI（BattleCharacterUI）と、役割ごとにスクリプトを分離しました</li>
+<li>スキルの実行を専用スクリプト（ExecuteSkill）に切り出し、データと処理の責任を分けました</li>
+<li>カーソルやカスタムボタンなど、操作まわりの部品も独立したスクリプトとして用意しました</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>キャラクターデータ／スキルデータの定義</li>
+<li>バトル管理の枠組み</li>
+<li>バトル用キャラクターUI</li>
+<li>スキル実行処理</li>
+<li>カーソル／ボタンなどの操作部品</li>
+</ul>
+<h2>開発で学んだこと・検証したこと</h2>
+<p>検証テーマ「単一責任の原則を守ったコーディング」に取り組み、データ・管理・UIを分けて書くことで、各スクリプトの役割が明確になり、変更箇所を特定しやすくなることを学びました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：「単一責任の原則を守ったコーディング」をタワーディフェンスの設計で検証すること</p>
+<ul>
+<li>課題：データ・管理・表示が混ざると変更箇所が特定しにくくなるため、1つのスクリプトが1つの責任を持つ構成にできるかが課題でした（本人が掲げた検証テーマ）</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：データ（CharacterData／SkillData）、管理（BattleManager）、UI（BattleCharacterUI）と役割ごとにスクリプトを分離し、スキルの実行は専用スクリプト（ExecuteSkill）に切り出しました</li>
+<li>検証結果：検証テーマに沿って役割分担した構成になっていることをコード上で確認し、各スクリプトの役割が明確で変更箇所を特定しやすくなることを学びました。数値での比較計測の記録はありません（未計測）</li>
+</ul>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/paruponi/SetogiwaDefence</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>
