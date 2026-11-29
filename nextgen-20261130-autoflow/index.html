@@ -95,7 +95,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </head>
 <body>
 <button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
-<nav class="quicknav"><a href="#/map">🗺 自動化マップ</a><a href="#/today">🎧 今日の2本</a><a href="#/bgm-flow">🎵 BGM</a><a href="#/se-flow">🔔 SE</a><a href="#/voice">🎙 ボイス</a><a href="#/order-bgm">📋 発注文</a><a href="#/steps">⏱ 進め方</a><a href="#/submit">✅ 提出</a></nav>
+<nav class="quicknav"><a href="#/map">🗺 自動化マップ</a><a href="#/today">🎧 今日の2本</a><a href="#/odai">💬 お題</a><a href="#/bgm-flow">🎵 BGM</a><a href="#/se-flow">🔔 SE</a><a href="#/voice">🎙 ボイス</a><a href="#/jitsubutsu">🎮 実物</a><a href="#/order-bgm">📋 発注文</a><a href="#/steps">⏱ 進め方</a><a href="#/submit">✅ 提出</a></nav>
 <div class="reveal">
 <div class="slides">
 <!-- 01 表紙 -->
@@ -150,12 +150,25 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 <div class="glass-card mint"><h3>🎵 フロー1：BGM</h3><p>発注 → Geminiで生成 → ダウンロード → 自分のゲームに組み込み → 再生確認。タイトルかプレイ中、どちらかで鳴れば前半クリア。</p></div>
 <div class="glass-card"><h3>🔔 フロー2：効果音（SE）</h3><p>必要な音のリスト化 → ElevenLabs等で生成 → 組み込み → 発音確認。最低3点（決定・キャンセル・成功など）をつなぐ。</p></div>
 </div>
-<div class="banner mint">対象は開発中の自分のゲーム。無い人は、こちらが出したお題のゲーム（前回のデモ）でよい。進め方は前回と同じ型：<span class="hl">工程をエージェントに発注し、止まる条件と完成条件を先に決める</span>。今日は発注文テンプレートを2本用意した。</div>
+<div class="banner mint">対象は開発中の自分のゲーム。無い人は、お題（アドベンチャー形式：会話シーン1つ）で作る。進め方は前回と同じ型：<span class="hl">工程をエージェントに発注し、止まる条件と完成条件を先に決める</span>。今日は発注文テンプレートを2本用意した。</div>
 <aside class="notes">対象タイトルは開発中の自分の作品を推奨。無い人は11/23のデモでよい。2本立ての狙いは、BGM（面の音）とSE（点の音）で生成サービスの使い方も組み込み方も違うことを体験させること。</aside>
 </section>
 
+<!-- お題 アドベンチャーパート -->
+<section id="odai"><div class="kicker"><span class="no">05</span>お題 ─ アドベンチャーパートで音を考える</div>
+<h2>例はSRPGの「拠点・支援会話」。</h2>
+<p class="lead">アドベンチャー形式（会話が中心の場面）は、音の役割が分かれて見えるので今日のお題に最適だ。例にするSRPG『EMBER TACTICS』では、拠点パートの支援会話や待機ボイスが「物語の温度を作る場所」と定義されている。その音響仕様は<span class="hl">3層＋無音</span>で設計されている。</p>
+<div class="grid3">
+<div class="glass-card mint"><h3>🎵 BGM＝感情の流れ</h3><p>場面を支配する土台。曲数は少なく、ループで長く使う。会話が始まったら音量を下げて（ダッキング）、セリフを前に出す。</p></div>
+<div class="glass-card"><h3>🎙 ボイス＝人物の記憶</h3><p>全台詞には付けない。要所だけフルボイス、通常の会話は冒頭の一文だけ声が付く「パートボイス」。だからキャラクターが残る。</p></div>
+<div class="glass-card yel"><h3>🔔 SE＝手触りと合図</h3><p>決定・キャンセル、ページ送り、感情の合図。操作と場面転換を耳で確認させる、短く鋭い音。そして大事な場面では<span class="yl">無音も演出</span>として設計する。</p></div>
+</div>
+<div class="banner mint">今日の演習の進め方：まず自分の場面について<span class="hl">「場面×3層の対応表」</span>を作る。そこからBGMとSEの2本をつなぎ、ボイスは発展とする。</div>
+<aside class="notes">出典は『EMBER TACTICS』音響仕様書：音の3層（音楽＝感情の流れ／SE＝戦術の手触り／ボイス＝人物の記憶）＋無音も演出の一部。ボイスの線引きは「フルボイスは要所のみ、会話は頭出し（パートボイス）、戦闘は掛け声」で、本編の台詞総量は約3,200行という前提。音量基準もあり、ボイスが鳴る間はBGMを-6dBにダッキングする。アドベンチャーパートは拠点シナリオ（支援会話・待機ボイス・サブエピソード）を指す。</aside>
+</section>
+
 <!-- 06 BGMフロー -->
-<section id="bgm-flow"><div class="kicker"><span class="no">05</span>フロー1 ─ BGMをつなぐ</div>
+<section id="bgm-flow"><div class="kicker"><span class="no">06</span>フロー1 ─ BGMをつなぐ</div>
 <h2>BGMフロー：発注→生成→組み込み→耳で確認。</h2>
 <div class="steps"><span>① 曲の指示を決める（人）</span><i>→</i><span>② Gemini「音楽を作成」で生成</span><i>→</i><span>③ MP3をダウンロード</span><i>→</i><span>④ ゲームへ配置・再生実装</span><i>→</i><span>⑤ 起動して耳で確認（人）</span></div>
 <div class="grid2">
@@ -166,7 +179,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 07 BGM実例 -->
-<section id="bgm-proof"><div class="kicker"><span class="no">06</span>実例 ─ 『スターホース牧場』のBGM</div>
+<section id="bgm-proof"><div class="kicker"><span class="no">07</span>実例 ─ 『スターホース牧場』のBGM</div>
 <h2>このフローは、実物で通したことがある。</h2>
 <img class="heroimg" style="height:30vh" src="assets/horse_race3d.jpg" alt="スターホース牧場の最新レース画面（生成モデルを組み込んだ実3Dレース）">
 <div class="grid3">
@@ -178,7 +191,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 08 SEフロー -->
-<section id="se-flow"><div class="kicker"><span class="no">07</span>フロー2 ─ 効果音をつなぐ</div>
+<section id="se-flow"><div class="kicker"><span class="no">08</span>フロー2 ─ 効果音をつなぐ</div>
 <h2>SEフロー：リスト化→生成→組み込み→発音確認。</h2>
 <div class="steps"><span>① 必要な音をリスト化（人）</span><i>→</i><span>② ElevenLabs等で生成</span><i>→</i><span>③ 長さ・音量を確認</span><i>→</i><span>④ イベントに割り当て</span><i>→</i><span>⑤ 操作して発音確認（人）</span></div>
 <div class="grid2">
@@ -189,7 +202,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 09 SE実例 -->
-<section id="se-proof"><div class="kicker"><span class="no">08</span>実例 ─ 効果音15点と実況73本</div>
+<section id="se-proof"><div class="kicker"><span class="no">09</span>実例 ─ 効果音15点と実況73本</div>
 <h2>点の音は「まとめて作って、まとめてつなぐ」。</h2>
 <div class="grid3">
 <div class="glass-card mint"><h3>🔔 SE 15点（競馬）</h3><p>UI音8点＋競馬の音7点（ゲート開放5秒／蹄音ループ10秒／大歓声10秒／拍手12秒／いななき／鞭／パドック蹄音）。全点の長さを実測してから組み込んだ。</p></div>
@@ -200,7 +213,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 09 発展例 ボイス -->
-<section id="voice"><div class="kicker"><span class="no">09</span>発展例 ─ ボイス（実況・掛け声）</div>
+<section id="voice"><div class="kicker"><span class="no">10</span>発展例 ─ ボイス（実況・掛け声）</div>
 <h2>ボイスは「一括生成 → 切り分け」が型。</h2>
 <div class="steps"><span>① 台本を全部書く（人）</span><i>→</i><span>② 声と指示を固定して一括生成</span><i>→</i><span>③ 無音区間で自動分割</span><i>→</i><span>④ 1行＝1ファイル</span><i>→</i><span>⑤ 状態に割り当て</span><i>→</i><span>⑥ 再生確認（人）</span></div>
 <div class="grid2">
@@ -211,8 +224,21 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 <aside class="notes">ボイス生成はAI Studioの読み上げ（TTS）。競馬29本は千野の提案で「一括生成→無音区間で分割」が型になった（声色を揃えるため）。格闘アクション（先生バトル）の73本は同じ型の再利用で、1行＝1ファイル（clash_01.wav等）で納品し、ゲーム側は状態分岐で再生する。今日の演習の必須はBGMとSEの2本で、ボイスは発展として紹介する。</aside>
 </section>
 
+<!-- 10 実物 -->
+<section id="jitsubutsu"><div class="kicker"><span class="no">11</span>実物 ─ 生成素材だけでできたゲーム</div>
+<h2>『プログラミング指令室_先生バトル』</h2>
+<img class="heroimg" style="height:26vh" src="assets/mob_40.jpg" alt="ChatGPTで生成した観客キャラクターのスプライト（3ポーズ）">
+<div class="grid3">
+<div class="glass-card mint"><h3>🎙 ボイス</h3><p>実況73本をAI Studioで一括生成→無音分割。選手の名前コールまで音声ファイルで持っている。</p></div>
+<div class="glass-card"><h3>🎵 音楽と絵</h3><p>BGMはSunoで8曲×2版＋勝敗ジングル。観客スプライトはChatGPT生成で正面40枚＋斜め40枚。</p></div>
+<div class="glass-card yel"><h3>📦 1ファイルに全部入り</h3><p>素材もプログラムも1つのHTMLファイル（約43MB）に収まっていて、ブラウザで開けばそのまま遊べる。</p></div>
+</div>
+<p class="backline"><a class="jump" href="https://chinomasato.github.io/muse-pages-test/sensei-battle/" target="_blank" rel="noopener">▶ ゲームを開く（先生バトル）</a></p>
+<aside class="notes">実物提示用。生成素材の内訳：実況73本（AI Studio、声Mako、1行1ファイル）、BGM 8曲×2版＋ジングル2本（Suno）、観客スプライト80枚（ChatGPT、正面40＋斜め40、上の画像はその1枚で3ポーズ入り）。ゲーム本体はDrive「Muse共有_ゲーム開発／04_個別ゲーム／プログラミング指令室_先生バトル」のオフライン版HTMLを、授業用にPagesへ置いたもの。開くのに少し読み込みがかかる（43MB）。</aside>
+</section>
+
 <!-- 10 発注文BGM -->
-<section id="order-bgm"><div class="kicker"><span class="no">10</span>発注文テンプレート ─ BGM</div>
+<section id="order-bgm"><div class="kicker"><span class="no">12</span>発注文テンプレート ─ BGM</div>
 <h2>BGM用の発注文（全文のまま渡す）。</h2>
 <p class="lead">自分のAIエージェントに貼る。曲の指示と対象ゲームは自分の作品に書き換えること。<span class="hl">要約せず全文のまま</span>渡す（条件が抜けるのを防ぐ）。</p>
 <div class="glass-card mint"><div class="prompt" style="white-space:pre-wrap">私のゲームにBGMを1曲つないでください。工程ごとに進め、成果物をファイルで残してください。
@@ -225,7 +251,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 11 発注文SE -->
-<section id="order-se"><div class="kicker"><span class="no">11</span>発注文テンプレート ─ SE</div>
+<section id="order-se"><div class="kicker"><span class="no">13</span>発注文テンプレート ─ SE</div>
 <h2>SE用の発注文（全文のまま渡す）。</h2>
 <p class="lead">まず自分のゲームに必要な音を3点以上リストにしてから、この発注文のに書き入れる。</p>
 <div class="glass-card mint"><div class="prompt" style="white-space:pre-wrap">私のゲームに効果音をつないでください。工程ごとに進め、成果物をファイルで残してください。
@@ -238,7 +264,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 12 進め方 -->
-<section id="steps"><div class="kicker"><span class="no">12</span>演習の進め方</div>
+<section id="steps"><div class="kicker"><span class="no">14</span>演習の進め方</div>
 <h2>2本で約75分。順番は固定。</h2>
 <table class="gt"><tr><th>時間</th><th>やること</th><th>詰まったら</th></tr>
 <tr><td>〜35分</td><td class="wrap">フロー1（BGM）：発注→生成→組み込み→再生確認</td><td class="wrap">生成経路をSunoへ切替。それでも無理なら曲ファイルの提出までで前半クリア</td></tr>
@@ -250,7 +276,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 13 分担ルール -->
-<section id="rules"><div class="kicker"><span class="no">13</span>分担ルール ─ 人が残る場所</div>
+<section id="rules"><div class="kicker"><span class="no">15</span>分担ルール ─ 人が残る場所</div>
 <h2>任せる範囲が広がっても、人の場所は3つ残る。</h2>
 <div class="grid3">
 <div class="glass-card mint"><h3>🔑 ログイン・課金・公開</h3><p>本人確認が要る画面と、お金と公開の判断は人がやる。止まったらエージェントは報告して待つ、が正しい動き。</p></div>
@@ -261,7 +287,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 14 境界 -->
-<section id="border"><div class="kicker"><span class="no">14</span>境界 ─ 自動化できないもの</div>
+<section id="border"><div class="kicker"><span class="no">16</span>境界 ─ 自動化できないもの</div>
 <h2>チェックは自動化できる。面白さはできない。</h2>
 <div class="grid2">
 <div class="glass-card mint"><h3>🤖 数値で判定できるもの</h3><p>足が滑っていないか、画面がチラついていないか、音量が適正か、カメラが壁にめり込んでいないか、構図が崩れていないか。道具群が数値で返すので、直す作業までエージェントに任せられる。</p></div>
@@ -271,7 +297,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 15 提出 -->
-<section id="submit"><div class="kicker"><span class="no">15</span>提出</div>
+<section id="submit"><div class="kicker"><span class="no">17</span>提出</div>
 <h2>提出は #3dチャンネル のスレッドへ。</h2>
 <div class="glass-card mint"><h3>📮 提出物（3点セット）</h3><p>① BGMが鳴っている動画またはスクショ　② SEが鳴る場面の動画またはスクショ＋音の一覧　③ つないだフローのメモ（工程と使ったサービス名、詰まった場所と切り替えた経路）。前半クリアの人は、できた所までの素材＋メモでよい。</p></div>
 <div class="banner yel">次回は、今日の2本を<span class="yl">自分の開発中タイトルへ本格適用</span>する。あわせて、自分の作品の他の工程（絵・チェック・公開）で「つなぎたいフロー」を1つ考えてくること。</div>
