@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>次世代ゲーム制作手法 ─ ゲームフローの自動化｜BGMを1本つなぐ 2026.11.30</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main-color:#00ffcc;--accent-color:#ff00ff;--yellow:#ffea00;--bg-color:#05050a;--card-bg:rgba(15,15,30,.7);--border-color:#22223b}
+.reveal{background-color:var(--bg-color);background-image:radial-gradient(at 0% 0%,rgba(255,0,255,.08) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.08) 0px,transparent 50%);color:#f0f0f5;font-family:'Inter',"Yu Gothic","Meiryo",sans-serif}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'DotGothic16',sans-serif;text-transform:none;letter-spacing:.05em}
+.reveal h1{color:var(--accent-color);text-shadow:0 0 20px rgba(255,0,255,.6);font-size:2.3em!important;line-height:1.25}
+.reveal h2{color:var(--main-color);text-shadow:0 0 15px rgba(0,255,204,.5);font-size:1.45em!important;margin:0 0 .35em!important;line-height:1.3}
+.reveal h3{font-size:1.02em!important;margin:0 0 .35em!important}
+.reveal p,.reveal li{line-height:1.55}
+.glass-card{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.7em .9em!important;box-shadow:0 8px 32px 0 rgba(0,0,0,.37);margin:.25em 0;text-align:left;width:100%;box-sizing:border-box}
+.glass-card.mint{border-color:var(--main-color);background:rgba(0,255,204,.03)}
+.glass-card.pink{border-color:var(--accent-color);background:rgba(255,0,85,.03)}
+.glass-card.yel{border-color:var(--yellow);background:rgba(255,234,0,.03)}
+.glass-card .t{font-weight:bold;font-size:1.05em;display:block;margin-bottom:.2em}
+.mint .t,.hl{color:var(--main-color);font-weight:bold}
+.pink .t,.ac{color:var(--accent-color);font-weight:bold}
+.yel .t,.yl{color:var(--yellow);font-weight:bold}
+.glass-card p{margin:.2em 0 0;color:#ddd}
+.glass-card ul,.glass-card ol{margin:.2em 0 0 1.1em;color:#ddd}
+.glass-card li{margin:.12em 0}
+.kicker{font-family:'DotGothic16',sans-serif;font-size:.78em;color:var(--accent-color);letter-spacing:.12em;margin-bottom:.3em;align-self:flex-start}
+.kicker .no{display:inline-block;background:var(--accent-color);color:#05050a;padding:0 .45em;border-radius:4px;margin-right:.5em;font-weight:bold}
+.lead{font-size:1.02em;color:#ddd;margin:0 0 .55em!important;align-self:flex-start;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;width:100%}
+.banner{width:100%;box-sizing:border-box;border-radius:8px;padding:.55em .9em;font-weight:bold;color:#fff;margin-top:.55em;text-align:center;line-height:1.55}
+.banner.mint{background:rgba(0,255,204,.08);border:1px solid rgba(0,255,204,.35)}
+.banner.pink{background:rgba(255,0,85,.08);border:1px solid rgba(255,0,85,.35)}
+.banner.yel{background:rgba(255,234,0,.07);border:1px solid rgba(255,234,0,.35)}
+.small{font-size:.88em;color:#aab}
+.reveal table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:.92em;margin:.2em 0;background:rgba(0,0,0,.35);border:1px solid var(--border-color);border-radius:10px;overflow:hidden}
+.reveal table.gt th,.reveal table.gt td{border:none;border-bottom:1px solid var(--border-color);padding:.42em .7em;text-align:left;vertical-align:top;line-height:1.5}
+.reveal table.gt th{background:rgba(0,255,204,.1);color:var(--main-color);font-family:'DotGothic16',sans-serif;font-weight:normal}
+.reveal table.gt tr:last-child td{border-bottom:none}
+.reveal table.gt td:first-child{white-space:nowrap;color:var(--yellow);font-weight:bold}
+.reveal table.gt td.wrap{white-space:normal}
+.tag{display:inline-block;font-family:'DotGothic16',sans-serif;background:rgba(255,234,0,.15);border:1px solid var(--yellow);color:var(--yellow);border-radius:4px;padding:0 .35em;margin-right:.35em;font-size:.95em}
+.timeline-bar{display:flex;justify-content:space-between;align-items:stretch;margin:.3em 0 .5em;background:rgba(255,255,255,.02);padding:.45em;border-radius:10px;border:1px solid var(--border-color);width:100%;box-sizing:border-box}
+.timeline-step{text-align:center;padding:.35em;border-radius:6px;background:rgba(0,0,0,.5);border:1px solid var(--border-color);flex:1;display:flex;flex-direction:column;justify-content:center}
+.step-time{font-size:.85em;color:var(--accent-color);font-weight:bold;margin-bottom:2px;font-family:'DotGothic16',sans-serif}
+.step-name{font-size:.82em;font-weight:bold;line-height:1.35}
+.timeline-arrow{color:var(--main-color);font-weight:bold;font-size:1.2em;display:flex;align-items:center;justify-content:center;padding:0 .2em}
+.prompt{font-family:'Inter',"Yu Gothic",sans-serif;background:rgba(0,0,0,.55);border:1px dashed var(--main-color);border-radius:8px;padding:.5em .8em;color:#e8fffa;margin:.25em 0 0;line-height:1.6;font-size:.92em}
+.prompt::before{content:'▶ COPY';display:block;font-family:'DotGothic16',sans-serif;font-size:.72em;color:var(--main-color);letter-spacing:.15em;margin-bottom:.15em}
+.checks{list-style:none!important;margin:.2em 0 0!important;padding:0}
+.checks li{position:relative;padding-left:1.4em!important}
+.checks li::before{content:'□';position:absolute;left:0;color:var(--main-color)}
+.checks.ng li::before{content:none}
+.steps li::marker{color:var(--main-color);font-weight:bold}
+.jump{display:inline-block;font-family:'DotGothic16',sans-serif;font-size:.72em;font-weight:normal;color:#05050a!important;background:var(--main-color);border-radius:999px;padding:.05em .7em;margin:.1em .15em;text-decoration:none!important;white-space:nowrap;box-shadow:0 0 8px rgba(0,255,204,.45);vertical-align:middle;letter-spacing:.03em}
+.jump:hover{background:#fff;box-shadow:0 0 14px rgba(0,255,204,.9)}
+.backline{margin-top:.5em!important;text-align:center}.backline .jump{background:var(--accent-color);box-shadow:0 0 8px rgba(255,0,255,.45);font-size:.85em}
+.quicknav{position:fixed;top:10px;right:14px;z-index:50;display:flex;gap:8px}
+.quicknav a{font-family:'DotGothic16',sans-serif;font-size:clamp(12px,1vw,18px);color:#fff!important;text-decoration:none;background:rgba(15,15,30,.85);border:1px solid var(--accent-color);border-radius:6px;padding:4px 10px;box-shadow:0 0 8px rgba(255,0,255,.35)}
+.quicknav a:hover{background:var(--accent-color);color:#05050a!important}
+.backbtn{position:fixed;left:14px;bottom:14px;z-index:60;font-family:'DotGothic16',sans-serif;font-size:clamp(14px,1.25vw,24px);color:#05050a;background:var(--yellow);border:none;border-radius:8px;padding:.35em .9em;cursor:pointer;box-shadow:0 0 14px rgba(255,234,0,.6);max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:backPulse 1.6s ease-in-out 2}
+.backbtn:hover{background:#fff}
+.backbtn[hidden]{display:none}
+@keyframes backPulse{50%{box-shadow:0 0 26px rgba(255,234,0,1)}}
+.slack{background:#1a1d21;border:1px solid #3a3f45;border-radius:10px;text-align:left;overflow:hidden;font-family:"Yu Gothic","Meiryo",sans-serif;width:100%;box-sizing:border-box}
+.slack-h{background:#2c2f33;color:#d1d2d3;font-weight:bold;padding:.3em .7em;font-size:.82em}
+.slack-m{padding:.4em .8em;font-size:.8em;color:#d1d2d3;line-height:1.55;border-top:1px solid #2c2f33}
+.slack-name{display:block;font-weight:bold;color:#fff;margin-bottom:.1em}
+.slack .lnk{color:#1d9bd1;text-decoration:underline}
+.reveal-viewport{max-width:100%!important;max-height:100%!important}
+.reveal .slides{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;inset:0!important;margin:0!important;transform:none!important}
+.reveal .slides section{width:100%!important;height:100%!important;max-width:100%!important;max-height:96vh!important;box-sizing:border-box!important;padding:2.2vh 3.2vw!important;min-height:100%!important;top:0!important;left:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:clamp(16px,min(2.15vw,3.9vh),46px)}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.timeline-bar{flex-wrap:wrap}.timeline-arrow{display:none}.reveal .slides section{justify-content:flex-start!important;font-size:15px}.reveal table.gt td:first-child{white-space:normal}.quicknav{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}.reveal .slides section#title{padding-top:64px!important;justify-content:flex-start!important}}
+
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;width:100%;margin:.3em 0}
+.shots figure{margin:0}.shots img{width:100%;height:19vh;object-fit:cover;border-radius:10px;border:2px solid var(--border-color);display:block}
+.shots figcaption{font-size:.72em;color:#aab;margin-top:.25em;text-align:left}
+.shots.two{grid-template-columns:1fr 1fr}.shots.two img{height:24vh}
+.heroimg{width:100%;height:34vh;object-fit:cover;border-radius:12px;border:2px solid var(--main-color);display:block;box-shadow:0 0 18px rgba(0,255,204,.35)}
+.sideimg{width:100%;height:100%;max-height:52vh;object-fit:cover;border-radius:12px;border:2px solid var(--border-color);display:block}
+.charimg{height:30vh;border-radius:12px;border:2px solid var(--yellow);background:rgba(255,234,0,.05);display:block;margin:0 auto;padding:.3em}
+.flowimg{width:100%;height:30vh;object-fit:cover;border-radius:12px;border:2px solid var(--accent-color);display:block;box-shadow:0 0 18px rgba(255,0,255,.3)}
+.layer-view{position:relative;width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2px solid var(--border-color);overflow:hidden;background:#0a0f1e}
+canvas.relief-view{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2px solid var(--border-color);display:block;background:#0a0f1e}
+img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2px solid var(--border-color);display:block;object-fit:cover}
+.layer-hero{width:64%;margin:0 auto;border-color:var(--main-color);box-shadow:0 0 18px rgba(0,255,204,.35)}
+@media (max-width:760px){.shots{grid-template-columns:1fr}.shots img,.shots.two img{height:auto}}
+</style>
+</head>
+<body>
+<button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
+<nav class="quicknav"><a href="#/map">🗺 自動化マップ</a><a href="#/flow">🎮 演習フロー</a><a href="#/order">📋 発注文</a><a href="#/check">✅ 検証</a><a href="#/submit">📮 提出</a></nav>
+<div class="reveal">
+<div class="slides">
+<!-- 00 表紙 -->
+<section id="title">
+<p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:.85em;letter-spacing:.12em;margin:0 0.4em;width:100%;text-align:center">2026.11.30（月）2限　3D・624教室　担当：千野正登（ゲームクリエイター科）</p>
+<div>
+<p style="color:#aab;margin:0 0.2em">授業タイトル</p>
+<h1 style="margin-bottom:.2em!important;font-size:2.6em!important">次世代ゲーム<br>制作手法</h1>
+<p style="font-size:1.2em;font-family:'DotGothic16',sans-serif;color:var(--yellow);margin:.2em 0.45em">今日のテーマ：ゲームフローの自動化<br>どこまで自動で、どこから人の仕事か。</p>
+<div class="glass-card mint"><span class="t">🎯 今日の到達点</span><p>企画から公開までのフローで<span class="hl">「自動化できる所」と「人が残る所」</span>を分け、<span class="yl">BGMのフローを授業時間内に1本つなぐ</span>。</p></div>
+</div>
+<aside class="notes">表紙。前回はツール連携（つなぎ方）、今日は自動化（どこまで任せるか）。最後は座学ではなく、その場で1本のフローを実際に通す。</aside>
+</section>
+
+<!-- 01 前回 -->
+<section id="recap"><div class="kicker"><span class="no">01</span>前回の復習</div>
+<h2>前回：ChatGPT → AutoSprite → ゲーム化。</h2>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">📝 11/23の課題</span><p>ドット絵キャラを生成し、アニメ化してゲームにする。提出は<span class="hl">5本</span>集まった。</p></div>
+<div class="glass-card pink"><span class="t">🎮 3Dの進捗</span><p>ゲーム開発の全編動画は <span class="ac">11チーム中9チーム</span>が提出済み。残りは3D-01と3D-11。</p></div>
+<div class="glass-card yel"><span class="t">🔊 弱点は「音」</span><p>音が入っているのは <span class="yl">11チーム中2チームだけ</span>（3D-02・3D-04）。今日はここを直す。</p></div>
+</div>
+<div class="banner mint">前回つないだのは「素材のフロー」。今日つなぐのは<span class="hl">「BGMのフロー」</span>。弱点に直撃する1本にする。 <a class="jump" href="#/flow">▶ 07 演習フロー</a></div>
+<aside class="notes">数字は11/29時点の確認値。音の弱さは3D全体の課題で、今日の演習がそのまま開発中のタイトルに使えることを伝える。</aside>
+</section>
+
+<!-- 02 論点 -->
+<section id="thesis"><div class="kicker"><span class="no">02</span>今日の問い</div>
+<h2>ゲーム作りのどこまでを、自動化できるか。</h2>
+<p class="lead">企画・絵・音・実装・検証・公開・運用 ─ 全部AIに任せれば楽になる。でも<span class="hl">「面白いか」を決めるのは誰か</span>。自動化の地図を描く前に、まず全体像を押さえる。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><span class="step-time">企画</span><span class="step-name">仕様書・企画書<br>AIが下書き</span></div><div class="timeline-arrow">➡</div>
+<div class="timeline-step"><span class="step-time">素材</span><span class="step-name">絵・音・3D<br>生成AI</span></div><div class="timeline-arrow">➡</div>
+<div class="timeline-step"><span class="step-time">実装</span><span class="step-name">コード・ビルド<br>エージェント</span></div><div class="timeline-arrow">➡</div>
+<div class="timeline-step"><span class="step-time">検証</span><span class="step-name">チェック・試遊<br>数値＋人の目</span></div><div class="timeline-arrow">➡</div>
+<div class="timeline-step"><span class="step-time">公開・運用</span><span class="step-name">公開・感想・修正<br>人が決める</span></div>
+</div>
+<div class="banner yel">自動化の問いは「AIが何でもできるか」ではない。<span class="yl">「どこまで任せて、どこを人が握るか」</span>だ。</div>
+<aside class="notes">U.ZU Engineの評価軸「作る→公開→遊ばれる→感想が戻る→直す」と同じ流れ。自動化はこの循環を速く回すためのもの。</aside>
+</section>
+
+<!-- 03 マップ -->
+<section id="map"><div class="kicker"><span class="no">03</span>自動化マップ</div>
+<h2>工程ごとに、自動化の度合いが違う。</h2>
+<table class="gt"><tr><th>工程</th><th>自動化できる所</th><th>人が残る所</th></tr>
+<tr><td>企画・仕様</td><td class="wrap">下書き・選択肢出し・仕様書の整形</td><td class="wrap">何を作るかの決定、「面白い」の判断</td></tr>
+<tr><td>素材生成</td><td class="wrap">絵・BGM・効果音の生成、バリエーション量産</td><td class="wrap">採用の判断、世界観の統一、権利の確認</td></tr>
+<tr><td>実装・ビルド</td><td class="wrap">コード生成、組み込み、ビルド、exe化</td><td class="wrap">仕様の切り分け、バグの切り分け、最終確認</td></tr>
+<tr><td>検証</td><td class="wrap">数値チェック（音量・滑り・構図など）</td><td class="wrap">遊んだ感覚の判定、「気持ちいいか」</td></tr>
+<tr><td>公開・運用</td><td class="wrap">公開作業の下準備、感想の集計</td><td class="wrap">公開の最終判断、感想への対応</td></tr></table>
+<div class="banner mint">同じ「AIに任せる」でも、工程によって意味が違う。<span class="hl">任せる＝丸投げ、ではない</span>。</div>
+<aside class="notes">Phase 18の品質チェック道具群は「検証」の自動化の実例。数値で測れる所は道具に、感覚の所は人に、という分担の話につなげる。</aside>
+</section>
+
+<!-- 04 実績 -->
+<section id="proof"><div class="kicker"><span class="no">04</span>実績 ─ 先生が先に回した1本</div>
+<h2>競馬ゲームのBGMは、こうして通った。</h2>
+<div class="timeline-bar">
+<div class="timeline-step"><span class="step-time">発注</span><span class="step-name">場面・雰囲気・<br>テンポ・長さを指定</span></div><div class="timeline-arrow">➡</div>
+<div class="timeline-step"><span class="step-time">生成</span><span class="step-name">Gemini「音楽を作成」<br>でBGM生成</span></div><div class="timeline-arrow">➡</div>
+<div class="timeline-step"><span class="step-time">組み込み</span><span class="step-name">MP3をゲームに配置<br>再生・切替を実装</span></div><div class="timeline-arrow">➡</div>
+<div class="timeline-step"><span class="step-time">検証</span><span class="step-name">実際に起動して<br>耳で確認</span></div>
+</div>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">✅ 通った理由</span><ul><li>発注文に「場面・雰囲気・テンポ・長さ・ループ可否」まで書いた</li><li>生成→組み込み→検証を、<span class="hl">人の確認を挟みながら</span>進めた</li><li>「組み込みました」の報告で終わらせず、起動して鳴るのを確認した</li></ul></div>
+<div class="glass-card pink"><span class="t">⚠ 実話：代替経路も使った</span><p>生成が詰まった所では <span class="ac">Sunoの無料枠</span>に切り替えた。1本のフローに<span class="ac">逃げ道を1つ</span>用意するのが、自動化の設計。</p></div>
+</div>
+<aside class="notes">競馬ゲーム『スターホース牧場』のBGMフローが実例。Sunoは先生バトルBGMでも8曲×2版を生成した実績がある。代替経路の存在自体が設計の一部。</aside>
+</section>
+
+<!-- 05 境界 -->
+<section id="boundary"><div class="kicker"><span class="no">05</span>境界 ─ 人が残る仕事</div>
+<h2>自動化できない所、してはいけない所。</h2>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">🙋 人が握る</span><ul><li><span class="hl">「面白いか」の判断</span> ─ 遊んだ感覚はAIに外注できない</li><li>ログイン・課金・公開の<span class="hl">最終判断</span></li><li>発注文の設計 ─ 何を・どう頼むか</li><li>つなぎ目の検証 ─ 鳴るか、動くか、壊れていないか</li></ul></div>
+<div class="glass-card yel"><span class="t">⛔ 鵜呑みにしない</span><ul><li>AIの「できました」報告は<span class="yl">画面で確認するまで信じない</span></li><li>実例：AI Studioで「APKができた」と言われたが、画面には<span class="yl">ダウンロードできる実物が無かった</span></li><li>無料枠・クレジットには上限がある。無制限ではない</li></ul></div>
+</div>
+<div class="banner pink">合言葉：「操作は任せる、ログインと課金と公開は自分」─ 前回と同じ分担が、ここでも効く。</div>
+<aside class="notes">APKの件は11/29の実測。AIの成功報告は実ファイル・実画面で確認するまで鵜呑みにしない、という千野の教訓をそのまま伝える。</aside>
+</section>
+
+<!-- 06 サービス探し -->
+<section id="search"><div class="kicker"><span class="no">06</span>演習の前に ─ サービスを探す目</div>
+<h2>フローは、道具選びから始まる。</h2>
+<p class="lead">今日はBGMの1本を先生が指定する。でも本当の力は、<span class="hl">自分のフローに合うサービスを自分で探せること</span>。探すときの目安は3つ。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">① 無料枠を確認</span><p>何回まで無料か、<span class="hl">再生成の余裕はあるか</span>。今日のBGMは生成し直し1回まで。</p></div>
+<div class="glass-card pink"><span class="t">② 出口を確認</span><p>MP3で落とせるか、<span class="ac">自分のゲームに入る形式か</span>。落とせないサービスはフローに入れない。</p></div>
+<div class="glass-card yel"><span class="t">③ 止まる条件を決める</span><p>ログインで止まる、生成が崩れる ─ <span class="yl">そのとき何に切り替えるか</span>を先に決める。</p></div>
+</div>
+<div class="banner mint">宿題の種：自分のゲームの別の工程（効果音・背景・UIなど）で、<span class="hl">使えそうなサービスを1つ探してくる</span>こと。次回、フロー図に足す。</div>
+<aside class="notes">演習はBGMの1本だが、探す目は全工程に共通。宿題は軽く、次回のフロー図づくりにつなげる。</aside>
+</section>
+
+<!-- 07 演習フロー -->
+<section id="flow"><div class="kicker"><span class="no">07</span>今日の演習 ─ BGMフローを1本つなぐ</div>
+<h2>座学で終わらせない。60分で1本、通す。</h2>
+<div class="timeline-bar">
+<div class="timeline-step"><span class="step-time">発注 5分</span><span class="step-name">自分のClaudeに<br>発注する</span></div><div class="timeline-arrow">➡</div>
+<div class="timeline-step"><span class="step-time">生成 10分</span><span class="step-name">Geminiで<br>BGM生成</span></div><div class="timeline-arrow">➡</div>
+<div class="timeline-step"><span class="step-time">組み込み 25分</span><span class="step-name">MP3をゲームに<br>配置・実装</span></div><div class="timeline-arrow">➡</div>
+<div class="timeline-step"><span class="step-time">検証 10分</span><span class="step-name">起動して<br>耳で確認</span></div><div class="timeline-arrow">➡</div>
+<div class="timeline-step"><span class="step-time">提出 5分</span><span class="step-name">#3dへ<br>動画＋フロー</span></div>
+</div>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">題材</span><p>自分のゲーム（開発中タイトルか11/23のデモ）に合うBGM。場面は<span class="hl">タイトル画面か、プレイ中の1曲</span>を選ぶ。</p></div>
+<div class="glass-card yel"><span class="t">完成条件（2段階）</span><p><b>① 生成まで：</b>MP3が手元にある。フローの前半がつながった。<br><b>② 組み込みまで：</b>ゲームで鳴る。今日のゴールは②。</p></div>
+</div>
+<aside class="notes">時間配分は60分想定。組み込みまで行かない学生も、生成までの①で受理する。完成条件を2段階にして、全員が何かを持ち帰れる設計。</aside>
+</section>
+
+<!-- 08 発注 -->
+<section id="order"><div class="kicker"><span class="no">08</span>STEP 1 ─ 発注（5分）</div>
+<h2>発注文は、人の仕事。</h2>
+<p class="lead">曲の指示は「場面・雰囲気・テンポ・長さ・ループ可否」まで<span class="hl">言葉で決める</span>のが人の仕事。ここが曖昧だと、生成は何度やっても合わない。</p>
+<div class="glass-card mint"><div class="prompt" style="white-space:pre-wrap">
+自分のゲーム（タイトル名：____）に合うBGMを1曲、つないでください。
+1. ブラウザでGeminiを開き、「音楽を作成」でBGMを生成してください。曲の指定は次のとおりです。
+　場面：____（例：タイトル画面／フィールド／ボス戦）
+　雰囲気：____（例：明るい／緊張感のある／穏やかな）
+　テンポ：____（例：ゆっくり／普通／速い）
+　長さ：____秒程度、ループできること。
+2. 生成したMP3をダウンロードして、私のゲームのプロジェクトに配置してください。
+3. タイトル画面（またはプレイ中）で再生され、場面が変わったら止まる／切り替わるように実装してください。
+4. 最後に実際にゲームを起動して、音が鳴ること・場面で切り替わること・止まることを確認して報告してください。
+ログインや課金が必要な画面で止まったら、自分で判断せず私に回してください。生成がうまくいかない場合は、Sunoの無料枠に切り替えてください。</div></div>
+<div class="banner mint">ポイントは4つ：<span class="hl">工程・順序・止める条件・完成条件</span>。細部はAIエージェントに任せてよい。</div>
+<aside class="notes">発注文はそのままコピー可。空欄は自分のゲームに書き換える。Geminiの「音楽を作成」はブラウザ操作で、ログイン画面が出たら自分で処理してClaudeに戻す（前回の分担ルール通り）。</aside>
+</section>
+
+<!-- 09 生成 -->
+<section id="generate"><div class="kicker"><span class="no">09</span>STEP 2 ─ 生成（10分）</div>
+<h2>生成はAIに。でも、聴くのは自分。</h2>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">進め方</span><ul><li>ClaudeがブラウザでGeminiの「音楽を作成」を操作して生成</li><li>ログイン画面が出たら<span class="hl">そこだけ自分で処理</span>して、済んだらClaudeに戻す</li><li>生成された曲を<span class="hl">聴いて</span>、場面に合うか自分で判断する</li></ul></div>
+<div class="glass-card pink"><span class="t">⚠ ルール</span><ul><li>生成し直しは<span class="ac">1回まで</span>（クレジット無制限ではない、という制約の体験）</li><li>Geminiに繋がらない／生成が詰まる → <span class="ac">Sunoの無料枠</span>に切り替える</li><li>曲がイメージと違う → プロンプトのどこを直すか、言葉で言い直す</li></ul></div>
+</div>
+<div class="banner yel">生成物の良し悪しを決めるのは、<span class="yl">聴いた自分の耳</span>。ここが自動化できない人の仕事。</div>
+<aside class="notes">生成し直し1回までの制限は、無料枠の現実を体験させるため。Sunoへの切替は競馬ゲームの実績と同じ代替経路。</aside>
+</section>
+
+<!-- 10 組み込み -->
+<section id="build"><div class="kicker"><span class="no">10</span>STEP 3 ─ 組み込み（25分）</div>
+<h2>MP3を、ゲームの中に入れる。</h2>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">📦 Claudeに渡すもの</span><ul class="checks"><li>ダウンロードしたMP3（ファイル名と置き場所を伝える）</li><li>ゲームのプロジェクト（開発中タイトルか11/23のデモ）</li><li>再生してほしい場面（タイトル／プレイ中）と、止まる条件</li></ul></div>
+<div class="glass-card yel"><span class="t">🔧 実装してもらうこと</span><ul class="checks"><li>タイトル画面／プレイ中でBGMが再生される</li><li>場面が変わったら継続する／止まる／切り替わる</li><li>音量が大きすぎない（耳で確認できる範囲に）</li></ul></div>
+</div>
+<div class="banner mint">一番時間がかかる工程。詰まったら<span class="hl">「素材・変換・取り込み・コード」のどこで壊れたか</span>を切り分けてから直させる。</div>
+<aside class="notes">切り分けは前回の教訓と同じ。WebでもGodotでもよい。完成条件を満たす方を選ぶ。</aside>
+</section>
+
+<!-- 11 検証 -->
+<section id="check"><div class="kicker"><span class="no">11</span>STEP 4 ─ 検証（10分）</div>
+<h2>「組み込みました」では、終わらせない。</h2>
+<p class="lead">AIの報告を信じるのではなく、<span class="hl">実際に起動して耳で確認する</span>。これが今日の演習の核心。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">✅ 確認する3点</span><ul class="checks"><li>鳴る ─ タイトル／プレイ中でBGMが流れる</li><li>切り替わる ─ 場面が変わったら音が変わる／止まる</li><li>止まる ─ 終了・遷移で音が残らない</li></ul></div>
+<div class="glass-card pink"><span class="t">📹 証拠を残す</span><p>再生が分かる<span class="ac">動画かスクショ</span>を撮る。音は動画でしか伝わらない。動画が撮れなければ、再生中の画面＋使ったMP3のファイル名でもよい。</p></div>
+</div>
+<aside class="notes">BGMが鳴り続ける問題は、イケベロスでも起きた実例。visibilitychange／pagehideでの停止など、再発防止の話は余裕があれば。</aside>
+</section>
+
+<!-- 12 つまずき -->
+<section id="trouble"><div class="kicker"><span class="no">12</span>つまずき対処</div>
+<h2>つまずいたら、まず切り分ける。</h2>
+<table class="gt"><tr><th>症状</th><th>よくある原因</th><th>対処</th></tr>
+<tr><td>ログインで止まる</td><td class="wrap">MFA・本人確認は本人しかできない</td><td class="wrap">その画面だけ自分で操作して引き継ぐ</td></tr>
+<tr><td>生成が始まらない</td><td class="wrap">Gemini側の制限・混雑</td><td class="wrap">Sunoの無料枠に切り替える</td></tr>
+<tr><td>曲がイメージと違う</td><td class="wrap">発注文の指定が曖昧</td><td class="wrap">場面・雰囲気・テンポを言葉で直し、1回だけ生成し直す</td></tr>
+<tr><td>音が鳴らない</td><td class="wrap">ファイルの置き場所／再生の実装</td><td class="wrap">MP3のパスと、再生を呼ぶ場所を確認する</td></tr>
+<tr><td>音が止まらない</td><td class="wrap">場面遷移で停止処理がない</td><td class="wrap">遷移時に止める処理を入れる。耳で確認する</td></tr></table>
+<div class="banner yel">「全部AIのせい」にしない。<span class="yl">素材・生成・取り込み・コード</span>のどこで壊れたかを言えることが、次世代の制作スキルの本体。</div>
+<aside class="notes">前回のつまずき表と同じ型。生成が追加された分だけ行が増えている。</aside>
+</section>
+
+<!-- 13 提出 -->
+<section id="submit"><div class="kicker"><span class="no">13</span>提出と今日のゴール</div>
+<h2>提出物（#3dチャンネルへ）</h2>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">📮 提出するもの</span><ul class="checks"><li>BGMが鳴っているのが分かる動画かスクショ</li><li>つないだフロー（工程と使ったサービス）</li><li>一言レポート：どこが自動で、どこが人の仕事だったか。止まった所と切り分け</li><li>生成までしか行かなかった場合：MP3と、どこで止まったか</li></ul></div>
+<div class="glass-card pink"><span class="t">🏁 今日のゴール</span><ul class="checks"><li>ゲームフローの自動化マップを自分の言葉で説明できる</li><li>BGMのフローを1本、生成から組み込みまで通した（または生成まで通した）</li><li>「任せる所」と「人が握る所」を分けて設計できる</li></ul></div>
+</div>
+<p style="font-size:1.25em;font-family:'DotGothic16',sans-serif;color:var(--yellow);margin:.45em 0 0;text-align:center">道具は、つないで初めて力になる。<br>あなたの仕事は、工程を設計し、道具を選び、つなぎ目を検証すること。</p>
+<p class="small" style="text-align:center">次回：今日のBGMフローを、自分の開発中タイトルに移植する。宿題：別の工程で使えそうなサービスを1つ探してくること。／ 参考：前回資料「ツール連携」（2026-11-23）、検証手順「AutoSprite無料枠・1キャラ検証手順」（2026-11-20）</p>
+<p class="backline"><a class="jump" href="#/flow">▶ 07 演習フロー</a>　<a class="jump" href="#/order">▶ 08 発注文</a></p>
+<aside class="notes">提出は #3dチャンネルのスレッドへ。評価は完成度だけでなく、自動化の設計と切り分けの報告を見る。次回は今日のフローを自分のタイトルへ移植する。</aside>
+</section>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>14&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+const backStack=[];const backBtn=document.getElementById('backbtn');
+function slideName(sec){const k=sec&&sec.querySelector('.kicker');if(!k)return 'タイトル';const no=k.querySelector('.no');return (no?no.textContent+' ':'')+k.textContent.replace(no?no.textContent:'','').trim().split(' ─ ')[0].slice(0,18)}
+function updateBack(){if(!backStack.length){backBtn.hidden=true;return}const t=backStack[backStack.length-1];backBtn.hidden=false;backBtn.textContent='◀ 戻る（'+t.name+'）'+(backStack.length>1?' ×'+backStack.length:'')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a)return;const cur=Reveal.getCurrentSlide();if('#/'+cur.id===a.getAttribute('href'))return;backStack.push({idx:Reveal.getIndices(),name:slideName(cur)});if(backStack.length>20)backStack.shift();updateBack()},true);
+function goBack(){const t=backStack.pop();if(!t)return;Reveal.slide(t.idx.h,t.idx.v);updateBack()}
+backBtn.addEventListener('click',goBack);
+addEventListener('keydown',e=>{if(e.key==='Backspace'&&backStack.length){e.preventDefault();goBack()}});
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
+</body>
+</html>
