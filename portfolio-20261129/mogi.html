@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,20 +36,29 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 茂木泰靖</h1>
+<div class="appeal"><strong>走り続けるランゲームの体験を大切にし、演出を進行管理から切り分ける工夫を磨いています。見てほしいのは、ピンボールやShift2Dなど複数のサブシステムを1つのプロジェクトに組み合わせた構成です。</strong></div>
+<h2>アピールポイント</h2>
+<ul>
+<li>ファイル総数655点、スクリプト267ファイルからなる大規模な個人プロジェクトを構築しました</li>
+<li>カットイン演出を専用スクリプト（RunCutin／S2DCutin）として分離し、ゲーム全体の進行管理（GameManager）・UI（GameUI）・演出を役割ごとに分けて扱える構成にしました</li>
+<li>ピンボール系のサブシステムと、2D表現に切り替えるShift2D系のサブシステムを、ランゲーム本体と同じプロジェクト内に持たせました</li>
+</ul>
+<h2>代表作品</h2>
 <h2>作品: 個人制作（kojin-saisaku）— ランゲーム『NeonFlip』を中心とする複合プロジェクト</h2>
 <ul>
 <li>ジャンル: ランゲーム（ピンボール／2Dアクションのサブシステムを含む）</li>
 <li>プラットフォーム／使用技術: Unity、C#</li>
 <li>開発: ファイル総数655点、スクリプト267ファイルからなる大規模な個人プロジェクト</li>
 </ul>
-<h2>作品概要</h2>
 <p>Unityで制作したランゲーム系の個人制作です。メインシーン『NeonFlip』のランゲーム本体に加え、ピンボール系のサブシステムと、2D表現に切り替えるShift2D系のサブシステムを同じプロジェクト内に持ち、複数の遊びを組み合わせた構成になっています。ゲーム全体の管理、UI、カットイン演出などを担う大きめのスクリプト群で構成されています。</p>
-<h2>工夫した点・アピールポイント</h2>
+<p>一番見てほしい工夫は、演出を独立させた構成です。カットイン演出（RunCutin／S2DCutin）や背景演出（RunBackdrop）を専用スクリプトに分けることで、ゲームの進行と見た目の演出を並行して開発できるようにしました。ピンボールのサブシステムでも、ディレクター（PinballDirector）やボスダイヤル表示など、イベントと演出表示を分けた構成にしています。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：ランゲーム本体に複数のサブシステムを組み合わせ、演出を分離して扱うこと</p>
 <ul>
-<li>ゲーム全体の進行管理（GameManager）とUI（GameUI）を中心に、ランゲームの核となる仕組みを実装しました</li>
-<li>カットイン演出を専用スクリプト（RunCutin／S2DCutin）として実装し、場面転換や見せ場の演出を分離して扱えるようにしました</li>
-<li>ピンボールのサブシステムでは、ディレクター（PinballDirector）やボスダイヤル表示など、イベントと演出表示を分けた構成にしました</li>
-<li>背景演出（RunBackdrop）を独立させ、ゲームの進行と見た目の演出を並行して開発できる構成にしました</li>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：ゲーム全体の進行管理（GameManager）とUI（GameUI）を中心にランゲームを構成し、カットイン演出を専用スクリプト（RunCutin／S2DCutin）として分離しました。ピンボール系とShift2D系のサブシステムも同じプロジェクト内に持っています</li>
+<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -59,14 +70,6 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 </ul>
 <h2>開発で学んだこと</h2>
 <p>複数のサブシステムを持つ大きな構成では、進行管理・UI・演出を役割ごとに分けておくことで、それぞれを独立して調整できることを学びました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：ランゲーム本体に複数のサブシステムを組み合わせ、演出を分離して扱うこと</p>
-<ul>
-<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>仕組み：ゲーム全体の進行管理（GameManager）とUI（GameUI）を中心にランゲームを構成し、カットイン演出を専用スクリプト（RunCutin／S2DCutin）として分離しました。ピンボール系とShift2D系のサブシステムも同じプロジェクト内に持っています</li>
-<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
-</ul>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/sampensam/kojin-saisaku</li>

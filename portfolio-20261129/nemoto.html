@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,28 +36,23 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 根本己太朗</h1>
-<h2>作品: RE:LIFE 〜人生、はじめます。〜</h2>
+<div class="appeal"><strong>「一人の人生を、生まれてから死ぬまで体験する」ライフシミュレーションを、単一HTMLファイル約6,700行で制作し、ブラウザで開けばそのまま遊べる形にしました。</strong></div>
+<figure><img src="images/re-life_screenshot.png" alt="タイトル画面"><figcaption>タイトル画面</figcaption></figure>
+<h2>アピールポイント</h2>
+<ul>
+<li>単一HTMLファイル（約6,700行）でゲーム全体を構成し、環境構築なしで誰でも開いて遊べる形にしました</li>
+<li>人生全体を扱うという大きな題材を、イベントの積み重ねで体験する形に落とし込みました</li>
+<li>作品の狙いが一目で伝わるよう、README冒頭に企画の核（「人生を丸ごと体験する」）を明記しました</li>
+</ul>
+<h2>代表作品</h2>
+<p>作品: RE:LIFE 〜人生、はじめます。〜</p>
 <ul>
 <li>ジャンル: ライフシミュレーション</li>
 <li>プラットフォーム／使用技術: HTML／JavaScript（単一HTMLファイルで動作）</li>
 <li>開発: 単一HTMLファイル（約6,700行）でゲーム全体を構成</li>
 </ul>
-<figure><img src="images/re-life_screenshot.png" alt="タイトル画面"><figcaption>タイトル画面</figcaption></figure>
-<h2>作品概要</h2>
 <p>「一人の人生を、生まれてから死ぬまで体験する」ライフシミュレーションの試作です。ブラウザで開けばそのまま遊べる単一HTMLファイルで制作し、人生のイベントやステータスの変化といったゲームの処理を1ファイルの中に実装しました。企画の核である「人生を丸ごと体験する」という題材設定をREADMEの冒頭で明示しています。</p>
-<h2>工夫した点・アピールポイント</h2>
-<ul>
-<li>人生全体を扱うという大きな題材を、イベントの積み重ねで体験する形に落とし込みました</li>
-<li>単一HTMLファイルで完結する構成にし、環境構築なしで誰でも開いて遊べる形にしました</li>
-<li>作品の狙いが一目で伝わるよう、README冒頭に企画の核を明記しました</li>
-</ul>
-<h2>実装した要素・機能</h2>
-<ul>
-<li>ブラウザで動作するライフシミュレーション本体（単一HTML）</li>
-<li>人生イベントの進行とステータス変化の処理</li>
-</ul>
-<h2>開発で学んだこと</h2>
-<p>大きな題材でも、イベント単位に分解することで実装可能な形にできることを学びました。</p>
+<p>一番見てほしい工夫は、大きな題材の落とし込み方です。人生全体をイベント単位に分解し、その積み重ねで一生を体験する構成にしました。</p>
 <h2>技術の掘り下げ</h2>
 <p>技術テーマ：大きな題材「一人の人生」を、イベントの積み重ねで体験できる形に落とし込むこと</p>
 <ul>
@@ -64,6 +61,13 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <li>仕組み：人生のイベントとステータスの変化を、単一HTMLファイル内の処理として実装し、イベントの積み重ねで一生を体験する構成にしました</li>
 <li>検証結果：ブラウザで実際に起動し、タイトル画面からゲームプレイまで一通り動作することを確認しました（証拠：本ページ掲載のスクリーンショット）</li>
 </ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>ブラウザで動作するライフシミュレーション本体（単一HTML）</li>
+<li>人生イベントの進行とステータス変化の処理</li>
+</ul>
+<h2>開発で学んだこと</h2>
+<p>大きな題材でも、イベント単位に分解することで実装可能な形にできることを学びました。</p>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/nemotokotaro25/RE-LIFE</li>

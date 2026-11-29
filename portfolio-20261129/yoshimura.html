@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,22 +36,33 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 芳村錬躍</h1>
-<h2>作品: 弾幕シューティング『東弾幕信』（2d-kojin-seisaku）</h2>
+<div class="appeal"><strong>企画書を作成してから実装に入り、弾幕シューティング『東弾幕信』を単一HTMLファイル約1,500行で制作しました。</strong></div>
+<figure><img src="images/yoshimura_screenshot.png" alt="タイトル画面"><figcaption>タイトル画面</figcaption></figure>
+<figure><img src="images/yoshimura_gameplay.png" alt="ゲームプレイ画面"><figcaption>ゲームプレイ画面</figcaption></figure>
+<h2>アピールポイント</h2>
+<ul>
+<li>扇状ショットや半追尾弾など、性質の異なる弾を使い分けることで、弾幕に戦略性を持たせました</li>
+<li>敵の生成を管理する仕組み（EnemySpawner）を用意し、スクリプトごとに役割を分けて、拡張しやすい設計にしました。スコアランキング表示も備えています</li>
+<li>企画書（PDF）を作成して作品の方向性をまとめてから実装に入り、企画と実装をセットで進めました。ゲーム本体は単一HTMLファイル（約1,500行）で完結し、ブラウザで開けばすぐ遊べる形です</li>
+</ul>
+<h2>代表作品</h2>
+<p>作品: 弾幕シューティング『東弾幕信』（2d-kojin-seisaku）</p>
 <ul>
 <li>ジャンル: 弾幕シューティング（縦スクロールSTG）</li>
 <li>プラットフォーム／使用技術: HTML／JavaScript（単一HTMLファイルで動作）</li>
 <li>開発: 企画書（PDF）を作成し、それに沿ってゲーム本体を実装</li>
 </ul>
-<figure><img src="images/yoshimura_screenshot.png" alt="タイトル画面"><figcaption>タイトル画面</figcaption></figure>
-<figure><img src="images/yoshimura_gameplay.png" alt="ゲームプレイ画面"><figcaption>ゲームプレイ画面</figcaption></figure>
-<h2>作品概要</h2>
 <p>弾幕シューティング『東弾幕信 〜Fantastic Danmaku Chronicle〜』の個人制作です。企画書を作成して作品の方向性をまとめ、それに沿ってブラウザ上で遊べる単一HTMLファイル（約1,500行）のゲーム本体を実装しました。スコアランキング表示も備えています。企画と実装をセットで進めた作品です。</p>
-<h2>工夫した点・アピールポイント</h2>
+<p>一番見てほしい工夫は、弾の使い分けです。扇状ショットや半追尾弾など性質の異なる弾を組み合わせ、弾幕そのものに戦略性を持たせました。</p>
+<h2>試行錯誤と失敗</h2>
+<p>開発中、ゲームオーバー時のシーン遷移が動作しない問題が発生しました。オブジェクトの削除と処理の順序を見直すことで解決し、処理の実行順序が画面遷移に影響することを、実際に詰まって直す経験を通して学びました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：性質の異なる弾の使い分けで、弾幕に戦略性を持たせること</p>
 <ul>
-<li>扇状ショットや半追尾弾など、性質の異なる弾を使い分けることで、弾幕に戦略性を持たせました</li>
-<li>敵の生成を管理する仕組み（EnemySpawner）を用意し、スクリプトごとに役割を分けて、拡張しやすい設計にしました</li>
-<li>企画書を作成してから実装に入り、企画の核と実装の対応を意識して進めました</li>
-<li>単一HTMLファイルで完結する構成にし、ブラウザで開けばすぐ遊べる形にしました</li>
+<li>課題：開発中、ゲームオーバー時のシーン遷移が動作しない問題が発生しました（本人の制作メモより）</li>
+<li>選択肢：オブジェクトの削除と処理の順序を見直すことで解決しました</li>
+<li>仕組み：扇状ショットや半追尾弾など性質の異なる弾を使い分け、敵の生成を管理する仕組み（EnemySpawner）を分けて拡張しやすい設計にしました。単一HTMLファイル（約1,500行）で実装しています</li>
+<li>検証結果：ブラウザで実際に起動し、タイトル画面からゲームプレイまで一通り動作することを確認しました（証拠：本ページ掲載のスクリーンショット）</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -59,15 +72,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <li>企画書ドキュメント（PDF）</li>
 </ul>
 <h2>開発で学んだこと</h2>
-<p>開発中、ゲームオーバー時のシーン遷移が動作しない問題が発生し、オブジェクトの削除と処理の順序を見直すことで解決しました。処理の実行順序が画面遷移に影響することを、実際に詰まって直す経験を通して学びました。また、企画書で作品の形を先に決めておくことで、実装の迷いが減ることも学びました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：性質の異なる弾の使い分けで、弾幕に戦略性を持たせること</p>
-<ul>
-<li>課題：開発中、ゲームオーバー時のシーン遷移が動作しない問題が発生しました（本人の制作メモより）</li>
-<li>選択肢：オブジェクトの削除と処理の順序を見直すことで解決しました</li>
-<li>仕組み：扇状ショットや半追尾弾など性質の異なる弾を使い分け、敵の生成を管理する仕組み（EnemySpawner）を分けて拡張しやすい設計にしました。単一HTMLファイル（約1,500行）で実装しています</li>
-<li>検証結果：ブラウザで実際に起動し、タイトル画面からゲームプレイまで一通り動作することを確認しました（証拠：本ページ掲載のスクリーンショット）</li>
-</ul>
+<p>企画書で作品の形を先に決めておくことで、実装の迷いが減ることを学びました。</p>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/yoshimuraneo-netizen/2d-kojin-seisaku</li>

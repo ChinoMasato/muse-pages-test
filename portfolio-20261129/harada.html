@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,22 +36,30 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 原田深月</h1>
-<h2>作品: 10個10色</h2>
+<div class="appeal"><strong>対象を「塗る」仕組みを核にした『10個10色』を、設計メモを残しながら開発し、ステージ制作を支援するエディタ拡張まで自作しました。</strong></div>
+<figure><img src="images/harada_screenshot.png" alt="ゲーム画面（渓谷状の3Dステージ）"><figcaption>ゲーム画面（渓谷状の3Dステージ）</figcaption></figure>
+<h2>アピールポイント</h2>
+<ul>
+<li>塗りの処理（Paintable）を専用スクリプトとして実装し、作品の核となる仕組みを独立させました。演出を担うJuice（画面の気持ちよさを出す処理）とは分けて、手触りを調整しやすい構成にしています</li>
+<li>設計メモ（JIKKO_TOIRO_DESIGN.md）をリポジトリに残し、仕様を言語化しながら実装を進めました</li>
+<li>ステージ制作やダンジョンの装飾を支援するエディタ拡張（DungeonDresser／StageBaker）を自作し、レベル制作の効率化にも取り組みました。本体はPrefab 29点で構成しています</li>
+</ul>
+<h2>代表作品</h2>
+<p>作品: 10個10色</p>
 <ul>
 <li>ジャンル: Unity製ゲーム（塗る仕組みを核にした作品）</li>
 <li>プラットフォーム／使用技術: Unity、C#、Shader、自作エディタ拡張</li>
 <li>開発: 設計メモ（JIKKO_TOIRO_DESIGN.md）を残しながら開発。Prefab 29点で構成</li>
 </ul>
-<h2>作品概要</h2>
 <p>Unityで制作した『10個10色』です。対象を「塗る」仕組みを核にした作品で、設計メモを作成しながら開発を進めました。ゲーム本体の管理やステージ構成、塗りの処理、演出まわりを自作スクリプトで実装し、ステージ制作やダンジョンの装飾を支援するエディタ拡張も自作しています。</p>
-<figure><img src="images/harada_screenshot.png" alt="ゲーム画面（渓谷状の3Dステージ）"><figcaption>ゲーム画面（渓谷状の3Dステージ）</figcaption></figure>
-<h2>工夫した点・アピールポイント</h2>
+<p>一番見てほしい工夫は、核となる「塗る」仕組みと演出（手触り）を分けた構成です。ゲーム全体の管理（GameManager）とステージ定義（Stages）も分け、ステージ追加に対応しやすい形にしました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：対象を「塗る」仕組みを核に据え、演出（手触り）と分けて調整できる構成にすること</p>
 <ul>
-<li>塗りの処理（Paintable）を専用スクリプトとして実装し、作品の核となる仕組みを独立させました</li>
-<li>演出を担うJuice（画面の気持ちよさを出す処理）を分け、ゲームの手触りを調整しやすい構成にしました</li>
-<li>設計メモをリポジトリに残し、仕様を言語化しながら実装を進めました</li>
-<li>ステージ制作支援のエディタ拡張（DungeonDresser／StageBaker）を自作し、レベル制作の効率化にも取り組みました</li>
-<li>ゲーム全体の管理（GameManager）とステージ定義（Stages）を分け、ステージ追加に対応しやすい構成にしました</li>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：塗りの処理（Paintable）を専用スクリプトとして独立させ、演出を担うJuiceを分けることで、ゲームの手触りを調整しやすい構成にしました。ステージ制作やダンジョン装飾を支援するエディタ拡張も自作しています</li>
+<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -61,14 +71,6 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 </ul>
 <h2>開発で学んだこと</h2>
 <p>設計メモに仕様を書いてから実装することで、作るものの輪郭がはっきりし、手戻りが減ることを学びました。また、演出専用の仕組みを持つことで、ゲームの手触りを後から調整しやすくなることを実感しました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：対象を「塗る」仕組みを核に据え、演出（手触り）と分けて調整できる構成にすること</p>
-<ul>
-<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>仕組み：塗りの処理（Paintable）を専用スクリプトとして独立させ、演出を担うJuiceを分けることで、ゲームの手触りを調整しやすい構成にしました。ステージ制作やダンジョン装飾を支援するエディタ拡張も自作しています</li>
-<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
-</ul>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/haradee2103-web/10ko10iro</li>

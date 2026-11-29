@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,22 +36,28 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 鷲見隆斗</h1>
-<h2>作品: Hatoyoke</h2>
+<div class="appeal"><strong>作って終わりにせず、実行ファイルと紹介動画まで揃えて、開いた人がそのまま遊んで確認できる形に仕上げました。</strong></div>
+<figure><img src="images/hatoyoke_screenshot.png" alt="ゲームプレイ画面（紹介動画より切り出し）"><figcaption>ゲームプレイ画面（紹介動画より切り出し）</figcaption></figure>
+<h2>アピールポイント</h2>
+<ul>
+<li>実行ファイル（exe）と紹介動画（約55秒）を同梱し、ビルド環境がなくても作品を確認できる形にしました</li>
+<li>READMEに作品概要表・収録内容・確認の順序まで整理して記載し、提出物としての見せ方まで整えました</li>
+<li>敵（鳥）・弾（スキル）・プレイヤーをそれぞれクラスに分けて実装しました</li>
+</ul>
+<h2>代表作品: Hatoyoke</h2>
 <ul>
 <li>ジャンル: 2D回避ゲーム</li>
 <li>プラットフォーム／使用技術: C++、OpenSiv3D</li>
-<li>開発: 実行ファイル（exe）と紹介動画（約55秒）を同梱し、遊べる形で公開できる構成にした</li>
+<li>担当範囲: ゲーム本体の実装に加え、実行ファイル・紹介動画・READMEの用意まで</li>
 </ul>
-<figure><img src="images/hatoyoke_screenshot.png" alt="ゲームプレイ画面（紹介動画より切り出し）"><figcaption>ゲームプレイ画面（紹介動画より切り出し）</figcaption></figure>
-<h2>作品概要</h2>
-<p>C++とOpenSiv3Dで制作した2D回避ゲーム『Hatoyoke』です。迫る鳥を避けて30秒間生き残ることが目的で、前方スキルを使って小さい鳥を消し、進路を確保しながら逃げ切ります。ソースコード一式に加えて実行ファイルと紹介動画までリポジトリに揃え、開いた人がそのまま遊んで、見て、確認できる形に仕上げました。READMEには作品概要や収録内容、確認の順序まで整理して記載しています。</p>
-<h2>工夫した点・アピールポイント</h2>
+<p>C++とOpenSiv3Dで制作した2D回避ゲーム『Hatoyoke』です。迫る鳥を避けて30秒間生き残ることが目的で、前方スキルを使って小さい鳥を消し、進路を確保しながら逃げ切ります。「30秒生き残る」という目的を明確にし、タイマーと回避の緊張感を核にしました。前方スキルで小さい鳥を消す要素を入れ、ただ避けるだけではない進路確保の判断を生んだ点が、一番見てほしい工夫です。ソースコード一式に加えて実行ファイルと紹介動画までリポジトリに揃え、開いた人がそのまま遊んで、見て、確認できる形に仕上げました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：「30秒生き残る」目的と前方スキルによる進路確保で、回避の判断を生むこと</p>
 <ul>
-<li>「30秒生き残る」という目的を明確にし、タイマーと回避の緊張感を核にしました</li>
-<li>前方スキルで小さい鳥を消す要素を入れ、ただ避けるだけではない進路確保の判断を生みました</li>
-<li>敵（鳥）・弾（スキル）・プレイヤーをそれぞれクラスに分けて実装しました</li>
-<li>実行ファイルと紹介動画を同梱し、ビルド環境がなくても作品を確認できる形にしました</li>
-<li>READMEに作品概要表・収録内容・確認順を整備し、提出物としての見せ方まで整えました</li>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：迫る鳥を避けて30秒間生き残ることを目的に、前方スキルで小さい鳥を消して進路を確保する仕組みをC++／OpenSiv3Dで実装しました</li>
+<li>検証結果：実行ファイルと紹介動画がリポジトリに揃っており、動画で実際のゲームプレイを確認できます（証拠：本ページ掲載の画像は紹介動画から切り出したゲームプレイ画面です）</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -60,14 +68,6 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 </ul>
 <h2>開発で学んだこと</h2>
 <p>作品は作るだけでなく、実行ファイルや動画を用意して「相手がすぐ確認できる形」にすることで初めて伝わることを学びました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：「30秒生き残る」目的と前方スキルによる進路確保で、回避の判断を生むこと</p>
-<ul>
-<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>仕組み：迫る鳥を避けて30秒間生き残ることを目的に、前方スキルで小さい鳥を消して進路を確保する仕組みをC++／OpenSiv3Dで実装しました</li>
-<li>検証結果：実行ファイルと紹介動画がリポジトリに揃っており、動画で実際のゲームプレイを確認できます（証拠：本ページ掲載の画像は紹介動画から切り出したゲームプレイ画面です）</li>
-</ul>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/wasimi0/2DWasimi</li>

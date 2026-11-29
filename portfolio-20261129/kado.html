@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,19 +36,29 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 角啓史</h1>
+<div class="appeal"><strong>3Dキャラクターの見た目の体験を大切にし、シェーダで質感を作る工夫を磨いています。見てほしいのは、VRMモデルとMToonシェーダによるトゥーン調のキャラクター表現です。</strong></div>
+<h2>アピールポイント</h2>
+<ul>
+<li>VRM形式の3DキャラクターモデルをUnityプロジェクトへ組み込み、キャラクター表示を中心とする複数のシーンを構築しました</li>
+<li>MToonシェーダによるトゥーン調の質感表現を取り入れ、キャラクターの見た目を調整しました</li>
+<li>キャラクターやシェーダなど表現に必要なアセット群を、ファイル総数597点、自作スクリプト104ファイルのプロジェクトとして統合しました</li>
+</ul>
+<h2>代表作品</h2>
 <h2>作品: Joint-Panic</h2>
 <ul>
 <li>ジャンル: Unity製ゲーム（3Dキャラクター表現を取り入れた作品）</li>
 <li>プラットフォーム／使用技術: Unity、C#、Shader、VRMキャラクターモデル／MToonシェーダ</li>
 <li>開発: ファイル総数597点、自作スクリプト104ファイルで構成</li>
 </ul>
-<h2>作品概要</h2>
 <p>Unityで制作した『Joint-Panic』です。VRM形式の3Dキャラクターモデルと、トゥーン調の表現を行うMToonシェーダを取り入れ、キャラクターの見た目を中心に据えた作品づくりに取り組みました。キャラクター表示を中心とする複数のシーンで構成されています。</p>
-<h2>工夫した点・アピールポイント</h2>
+<p>一番見てほしい工夫は、モデルそのものに加えてシェーダの選び方と設定でキャラクターの印象を作った点です。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：VRMモデルとMToonシェーダによるトゥーン調のキャラクター表現を作品の中心に据えること</p>
 <ul>
-<li>VRMキャラクターモデルをUnityプロジェクトへ組み込み、キャラクター表示のシーンを構築しました</li>
-<li>MToonシェーダによるトゥーン調の質感表現を取り入れ、キャラクターの見た目を調整しました</li>
-<li>キャラクターやシェーダなど、表現に必要なアセット群をプロジェクトとして統合しました</li>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：VRM形式の3DキャラクターモデルをUnityプロジェクトへ組み込み、MToonシェーダによるトゥーン調の質感表現でキャラクター表示のシーンを構築しました</li>
+<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -56,14 +68,6 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 </ul>
 <h2>開発で学んだこと</h2>
 <p>3Dキャラクターの表現では、モデルそのものに加えてシェーダの選び方や設定が印象を大きく左右することを学びました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：VRMモデルとMToonシェーダによるトゥーン調のキャラクター表現を作品の中心に据えること</p>
-<ul>
-<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>仕組み：VRM形式の3DキャラクターモデルをUnityプロジェクトへ組み込み、MToonシェーダによるトゥーン調の質感表現でキャラクター表示のシーンを構築しました</li>
-<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
-</ul>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/kadohiromi0306-stack/Joint-Panic</li>

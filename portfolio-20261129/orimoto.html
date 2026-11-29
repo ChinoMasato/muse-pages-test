@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,23 +36,30 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 織本花音</h1>
-<h2>作品: mentalapp</h2>
+<div class="appeal"><strong>キャラクターとの会話アプリ『mentalapp』を、自作スクリプト112ファイルで構成し、表示と描画の層設計から自作トゥーンシェーダ、EditModeテストまで実装しました。</strong></div>
+<figure><img src="images/orimoto_screenshot.png" alt="ゲーム画面（キャラクターの部屋シーン）"><figcaption>ゲーム画面（キャラクターの部屋シーン）</figcaption></figure>
+<h2>アピールポイント</h2>
+<ul>
+<li>表示（Presentation）と描画（Rendering）を層として分ける設計を採用し、会話UI（DialogueView）に加えてメッセージアプリ風のUI（LineView／LineTimeline）を実装。2種類のコミュニケーション表現を持たせました</li>
+<li>キャラクターの表情制御（FaceController）と視線制御（GazeController）を実装し、トゥーンシェーダ（CelToon.shader）も自作して、キャラクターの見た目と動きを描画側で制御できるようにしました</li>
+<li>EditModeテストを用意し、動作を自動で確認できる形にしました</li>
+</ul>
+<h2>代表作品</h2>
+<p>作品: mentalapp</p>
 <ul>
 <li>ジャンル: Unity製アプリケーション（キャラクターとの会話・コミュニケーションアプリ）</li>
 <li>プラットフォーム／使用技術: Unity、C#、Shader（自作トゥーンシェーダ）、EditModeテスト</li>
 <li>開発: 自作スクリプト112ファイルで構成。Presentation／Renderingの層構成を採用</li>
 </ul>
-<h2>作品概要</h2>
 <p>Unityで制作した、キャラクターとの会話を楽しむアプリケーションです。会話UIに加えて、スマートフォンのメッセージアプリのようなLINE風UI、キャラクターの表情や視線の制御、トゥーン調の見た目を作る自作シェーダまでを実装しました。表示まわり（Presentation）と描画まわり（Rendering）を層として分ける設計を採用し、EditModeテストも用意しています。</p>
-<figure><img src="images/orimoto_screenshot.png" alt="ゲーム画面（キャラクターの部屋シーン）"><figcaption>ゲーム画面（キャラクターの部屋シーン）</figcaption></figure>
-<h2>工夫した点・アピールポイント</h2>
+<p>一番見てほしい工夫は、キャラクターの表情制御（FaceController）と視線制御（GazeController）です。表情や視線のような小さな動きの積み重ねで、キャラクターの「生きている感じ」を出すことを狙いました。設定画面（SettingsView）など、アプリとして必要な画面群も含めて構成しています。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：表示（Presentation）と描画（Rendering）を層として分け、会話表現を2種類持たせること</p>
 <ul>
-<li>Presentation／Renderingの層構成を採用し、画面表示と描画の責任を分けて設計しました</li>
-<li>会話UI（DialogueView）に加え、メッセージアプリ風のUI（LineView／LineTimeline）を実装し、2種類のコミュニケーション表現を持たせました</li>
-<li>キャラクターの表情制御（FaceController）と視線制御（GazeController）を実装し、キャラクターの「生きている感じ」を出す工夫をしました</li>
-<li>トゥーンシェーダ（CelToon.shader）を自作し、見た目のスタイルを描画側で制御できるようにしました</li>
-<li>設定画面（SettingsView）など、アプリとして必要な画面群も含めて構成しました</li>
-<li>EditModeテストを用意し、動作を自動で確認できる形にしました</li>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：Presentation／Renderingの層構成で画面表示と描画の責任を分け、会話UI（DialogueView）に加えてメッセージアプリ風のUI（LineView／LineTimeline）を実装しました。キャラクターの表情・視線の制御とトゥーン調の自作シェーダも含みます</li>
+<li>検証結果：EditModeテストを用意していることは確認しました。同条件での比較検証の記録は確認できませんでした（未計測）</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -63,14 +72,6 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 </ul>
 <h2>開発で学んだこと</h2>
 <p>表示と描画を層として分けることで、見た目の変更と画面の振る舞いの変更が互いに影響しにくくなることを学びました。また、表情や視線のような小さな動きの積み重ねが、キャラクターの印象を大きく変えることを実感しました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：表示（Presentation）と描画（Rendering）を層として分け、会話表現を2種類持たせること</p>
-<ul>
-<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>仕組み：Presentation／Renderingの層構成で画面表示と描画の責任を分け、会話UI（DialogueView）に加えてメッセージアプリ風のUI（LineView／LineTimeline）を実装しました。キャラクターの表情・視線の制御とトゥーン調の自作シェーダも含みます</li>
-<li>検証結果：EditModeテストを用意していることは確認しました。同条件での比較検証の記録は確認できませんでした（未計測）</li>
-</ul>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/hero0105/mentalapp</li>

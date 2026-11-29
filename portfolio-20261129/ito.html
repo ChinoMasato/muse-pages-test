@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,19 +36,27 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 伊藤彰宣</h1>
-<h2>作品: セトギワディフェンス（仮）</h2>
+<div class="appeal"><strong>「単一責任の原則を守ったコーディング」を検証テーマに掲げ、データ・管理・UIを分けた設計でタワーディフェンスを制作しました。</strong></div>
+<h2>アピールポイント</h2>
+<ul>
+<li>データ（CharacterData／SkillData）、管理（BattleManager）、UI（BattleCharacterUI）と、役割ごとにスクリプトを分離しました</li>
+<li>スキルの実行を専用スクリプト（ExecuteSkill）に切り出し、データと処理の責任を分けました</li>
+<li>カーソルやカスタムボタンなど、操作まわりの部品も独立したスクリプトとして用意しました</li>
+</ul>
+<h2>代表作品: セトギワディフェンス（仮）</h2>
 <ul>
 <li>ジャンル: タワーディフェンス系ゲーム</li>
 <li>プラットフォーム／使用技術: Unity、C#</li>
 <li>開発: 検証テーマ「単一責任の原則を守ったコーディング」に沿って設計した個人制作</li>
 </ul>
-<h2>作品概要</h2>
-<p>Unityで制作したタワーディフェンス系ゲーム『セトギワディフェンス（仮）』です。制作にあたって「単一責任の原則を守ったコーディング」を検証テーマに掲げ、キャラクターやスキルのデータ、バトルの管理、画面表示をそれぞれ独立したスクリプトに分ける設計で開発しました。</p>
-<h2>工夫した点・アピールポイント</h2>
+<p>Unityで制作したタワーディフェンス系ゲーム『セトギワディフェンス（仮）』です。制作にあたって「単一責任の原則を守ったコーディング」を検証テーマに掲げ、キャラクターやスキルのデータ、バトルの管理、画面表示をそれぞれ独立したスクリプトに分ける設計で開発しました。一番見てほしい工夫は、データ・管理・UIを分けて書くことで、各スクリプトの役割が明確になり、変更箇所を特定しやすくした設計です。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：「単一責任の原則を守ったコーディング」をタワーディフェンスの設計で検証すること</p>
 <ul>
-<li>データ（CharacterData／SkillData）、管理（BattleManager）、UI（BattleCharacterUI）と、役割ごとにスクリプトを分離しました</li>
-<li>スキルの実行を専用スクリプト（ExecuteSkill）に切り出し、データと処理の責任を分けました</li>
-<li>カーソルやカスタムボタンなど、操作まわりの部品も独立したスクリプトとして用意しました</li>
+<li>課題：データ・管理・表示が混ざると変更箇所が特定しにくくなるため、1つのスクリプトが1つの責任を持つ構成にできるかが課題でした（本人が掲げた検証テーマ）</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：データ（CharacterData／SkillData）、管理（BattleManager）、UI（BattleCharacterUI）と役割ごとにスクリプトを分離し、スキルの実行は専用スクリプト（ExecuteSkill）に切り出しました</li>
+<li>検証結果：検証テーマに沿って役割分担した構成になっていることをコード上で確認し、各スクリプトの役割が明確で変更箇所を特定しやすくなることを学びました。数値での比較計測の記録はありません（未計測）</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -58,14 +68,6 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 </ul>
 <h2>開発で学んだこと・検証したこと</h2>
 <p>検証テーマ「単一責任の原則を守ったコーディング」に取り組み、データ・管理・UIを分けて書くことで、各スクリプトの役割が明確になり、変更箇所を特定しやすくなることを学びました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：「単一責任の原則を守ったコーディング」をタワーディフェンスの設計で検証すること</p>
-<ul>
-<li>課題：データ・管理・表示が混ざると変更箇所が特定しにくくなるため、1つのスクリプトが1つの責任を持つ構成にできるかが課題でした（本人が掲げた検証テーマ）</li>
-<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>仕組み：データ（CharacterData／SkillData）、管理（BattleManager）、UI（BattleCharacterUI）と役割ごとにスクリプトを分離し、スキルの実行は専用スクリプト（ExecuteSkill）に切り出しました</li>
-<li>検証結果：検証テーマに沿って役割分担した構成になっていることをコード上で確認し、各スクリプトの役割が明確で変更箇所を特定しやすくなることを学びました。数値での比較計測の記録はありません（未計測）</li>
-</ul>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/paruponi/SetogiwaDefence</li>

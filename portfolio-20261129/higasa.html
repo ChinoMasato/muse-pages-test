@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,20 +36,29 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 日笠瑛翔</h1>
-<h2>作品: サイバー攻撃（cyber-strike）</h2>
+<div class="appeal"><strong>企画書で作品の形を先に決め、ブラウザで開けばすぐ遊べる単一HTMLファイルのゲームとして完成させました。</strong></div>
+<figure><img src="images/cyber-strike_screenshot.png" alt="タイトル画面"><figcaption>タイトル画面</figcaption></figure>
+<figure><img src="images/cyber-strike_gameplay.png" alt="ゲームプレイ画面"><figcaption>ゲームプレイ画面</figcaption></figure>
+<h2>アピールポイント</h2>
+<ul>
+<li>企画書を作成してから実装に入り、企画と実装をセットで進めました</li>
+<li>外部ファイルに頼らない単一HTMLファイル構成にし、ブラウザで開けばすぐ遊べる形にしました</li>
+<li>ブラウザで実際に起動し、タイトル画面からゲームプレイまで一通り動作することを確認しました（証拠：本ページ掲載のスクリーンショット）</li>
+</ul>
+<h2>代表作品: サイバー攻撃（cyber-strike）</h2>
 <ul>
 <li>ジャンル: ブラウザゲーム</li>
 <li>プラットフォーム／使用技術: HTML／JavaScript（単一HTMLファイルで動作）</li>
-<li>開発: 企画書を作成し、それに沿って動く試作を実装</li>
+<li>担当範囲: 企画書の作成と、それに沿ったゲーム本体の実装</li>
 </ul>
-<figure><img src="images/cyber-strike_screenshot.png" alt="タイトル画面"><figcaption>タイトル画面</figcaption></figure>
-<figure><img src="images/cyber-strike_gameplay.png" alt="ゲームプレイ画面"><figcaption>ゲームプレイ画面</figcaption></figure>
-<h2>作品概要</h2>
-<p>『サイバー攻撃』と題したブラウザゲームの試作です。まず企画書を作成して作品の方向性をまとめ、それに沿ってブラウザ上でそのまま遊べる単一HTMLファイルのゲーム本体を実装しました。スコアやタイマーを含むゲームの基本処理を、外部ファイルに頼らない1ファイル構成でまとめています。</p>
-<h2>工夫した点・アピールポイント</h2>
+<p>『サイバー攻撃』と題したブラウザゲームの試作です。まず企画書を作成して作品の方向性をまとめ、それに沿ってブラウザ上でそのまま遊べる単一HTMLファイルのゲーム本体を実装しました。スコアやタイマーを含むゲームの基本処理を、外部ファイルに頼らない1ファイル構成でまとめています。一番見てほしい工夫は、企画書で作品の形を先に言語化しておくことで、実装時に迷わず手を動かせる進め方にした点です。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：企画書に沿ったブラウザゲームを、単一HTMLファイルで完結させること</p>
 <ul>
-<li>企画書を作成してから実装に入り、企画と実装をセットで進めました</li>
-<li>単一HTMLファイルで完結する構成にし、ブラウザで開けばすぐ遊べる形にしました</li>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：スコアやタイマーを含むゲームの基本処理を、外部ファイルに頼らない1ファイル構成で実装しました</li>
+<li>検証結果：ブラウザで実際に起動し、タイトル画面からゲームプレイまで一通り動作することを確認しました（証拠：本ページ掲載のスクリーンショット）</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -57,14 +68,6 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 </ul>
 <h2>開発で学んだこと</h2>
 <p>企画書で作品の形を先に言語化しておくことで、実装時に迷わず手を動かせることを学びました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：企画書に沿ったブラウザゲームを、単一HTMLファイルで完結させること</p>
-<ul>
-<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>仕組み：スコアやタイマーを含むゲームの基本処理を、外部ファイルに頼らない1ファイル構成で実装しました</li>
-<li>検証結果：ブラウザで実際に起動し、タイトル画面からゲームプレイまで一通り動作することを確認しました（証拠：本ページ掲載のスクリーンショット）</li>
-</ul>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/hikasa-eight/cyber-strike</li>

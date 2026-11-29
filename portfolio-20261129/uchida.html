@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,20 +36,29 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 内田浩明</h1>
+<div class="appeal"><strong>タワーディフェンスを遊ぶ体験を大切にし、ゲーム本体だけでなく制作を助ける道具づくりの工夫も磨いています。見てほしいのは、ScriptableObjectの管理などを担う自作エディタ拡張「Toolkit」です。</strong></div>
+<h2>アピールポイント</h2>
+<ul>
+<li>タワーディフェンス本体（タワー・敵・進行管理）を自作スクリプトで実装し、あわせて制作支援のエディタ拡張「Toolkit」を自作しました。ToolkitにはScriptableObjectの管理（ToolkitSOManager）、列挙型の編集支援、スクリプトの自動生成やチェックなどの機能をまとめています</li>
+<li>実験用のSandBoxシーンと本番用シーンを使い分け、新しい仕組みを試してから本番シーンへ入れる進め方をしました</li>
+<li>9日間で13回の小さなコミットを積み重ね、動作を確認しながら少しずつ完成度を上げました</li>
+</ul>
+<h2>代表作品</h2>
 <h2>作品: SimpleTowerDefense</h2>
 <ul>
 <li>ジャンル: タワーディフェンス</li>
 <li>プラットフォーム／使用技術: Unity、C#、自作エディタツールキット（Unity Editor拡張）</li>
 <li>開発: 9日間で13回の小さなコミットを積み重ねて開発</li>
 </ul>
-<h2>作品概要</h2>
 <p>Unityで制作したタワーディフェンスです。タワー・敵・進行管理といったゲーム本体の仕組みを自作スクリプトで実装しました。あわせて、開発を効率化するためのエディタ拡張「Toolkit」を自作し、ScriptableObjectの管理やスクリプト生成・チェックなど、制作支援の道具も同じプロジェクト内で開発しています。本番用シーンと実験用のSandBoxシーンを使い分けながら開発しました。</p>
-<h2>工夫した点・アピールポイント</h2>
+<p>一番見てほしい工夫は、ゲーム本体と並行して制作支援ツールを作った点です。データ管理や繰り返し作業をToolkitに任せることで、本体の開発に集中できる構成にしました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：タワーディフェンス本体と、制作を支援するエディタ拡張を同じプロジェクトで開発すること</p>
 <ul>
-<li>タワーディフェンス本体の仕組み（タワー／敵／進行管理）を自作スクリプトで実装しました</li>
-<li>エディタ拡張Toolkitを自作し、ScriptableObjectの管理（ToolkitSOManager）、列挙型の編集支援、スクリプトの自動生成やチェックなど、制作を助ける機能をまとめました</li>
-<li>実験用シーン（SandBox）を分けて用意し、新しい仕組みを試してから本番シーンへ入れる進め方をしました</li>
-<li>小さなコミットを積み重ねる形で、動作を確認しながら少しずつ完成度を上げました</li>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：タワー・敵・進行管理を自作スクリプトで実装し、あわせてScriptableObjectの管理やスクリプト生成・チェックを行うエディタ拡張「Toolkit」を自作しました。本番用シーンと実験用のSandBoxシーンを使い分けて開発しています</li>
+<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -58,14 +69,6 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 </ul>
 <h2>開発で学んだこと</h2>
 <p>ゲーム本体だけでなく制作支援ツールを作ることで、データ管理や繰り返し作業の負担が減り、本体の開発に集中できることを学びました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：タワーディフェンス本体と、制作を支援するエディタ拡張を同じプロジェクトで開発すること</p>
-<ul>
-<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>仕組み：タワー・敵・進行管理を自作スクリプトで実装し、あわせてScriptableObjectの管理やスクリプト生成・チェックを行うエディタ拡張「Toolkit」を自作しました。本番用シーンと実験用のSandBoxシーンを使い分けて開発しています</li>
-<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
-</ul>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/utida7497-bit/SimpleTowerDefense</li>

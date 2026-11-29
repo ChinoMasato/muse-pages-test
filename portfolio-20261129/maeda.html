@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,22 +36,30 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 前田清斗</h1>
+<div class="appeal"><strong>会話を読み進める体験を大切にし、会話データをノードで編集できる道具づくりの工夫を磨いています。見てほしいのは、エディタ拡張ごと自作した会話システムです。</strong></div>
+<figure><img src="images/monochrome_characters.png" alt="作中で使用しているドット絵キャラクター"><figcaption>作中で使用しているドット絵キャラクター</figcaption></figure>
+<h2>アピールポイント</h2>
+<ul>
+<li>会話システムを、ノード編集エディタ（DialogueContainerWindow／DialogueEditorWindow）を含むエディタ拡張ごと自作しました。再生ランタイム（DialogueManager）とフラグ管理（FlagManager）を分離し、会話の分岐や状態変化を扱える設計にしています</li>
+<li>約25日間にわたり89回のコミットを重ねて継続開発しました。プロジェクトはファイル数794点、シーン10点、Prefab 13点で構成されています</li>
+<li>釣りを題材にしたミニゲームなど複数のミニゲームとテストシーンを同一プロジェクトで開発し、BGM・SEの音源も導入して音のある作品として構成しました</li>
+</ul>
+<h2>代表作品</h2>
 <h2>作品: Monochrome</h2>
 <ul>
 <li>ジャンル: Unity製ゲーム（会話システムを中核に、ミニゲームを含む個人制作）</li>
 <li>プラットフォーム／使用技術: Unity、C#、自作エディタ拡張（Unity Editor拡張）</li>
 <li>開発: 約25日間にわたり89回のコミットを重ねて継続開発。プロジェクトはファイル数794点、シーン10点、Prefab 13点で構成</li>
 </ul>
-<figure><img src="images/monochrome_characters.png" alt="作中で使用しているドット絵キャラクター"><figcaption>作中で使用しているドット絵キャラクター</figcaption></figure>
-<h2>作品概要</h2>
 <p>会話システムを自作し、それを中核に据えたUnity製の個人制作です。会話データはノードベースのエディタで編集でき、再生側のランタイムとフラグ管理を組み合わせて、会話の分岐や状態変化を扱えるようにしました。あわせて釣りを題材にしたミニゲームなど、複数のミニゲームやテストシーンを同じプロジェクト内で開発しています。BGM・SEの音源も導入し、音のある作品として構成しました。</p>
-<h2>工夫した点・アピールポイント</h2>
+<p>一番見てほしい工夫は、会話システムを「編集する道具」と「再生する仕組み」に分けて作った点です。会話の起動と表示を担うDialogueLauncherUI／DialogueViewWindowなど、UI側の実装も含めて一貫して自作しました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：会話システムを、ノード編集できるエディタ拡張ごと自作すること</p>
 <ul>
-<li>会話システムをエディタ拡張ごと自作しました。ノード編集エディタ（DialogueContainerWindow／DialogueEditorWindow）で会話の流れを視覚的に編集できるようにしています</li>
-<li>再生ランタイム（DialogueManager）とフラグ管理（FlagManager）を分離し、「会話を表示する処理」と「ゲームの状態管理」を分けて設計しました</li>
-<li>会話の起動と表示を担うDialogueLauncherUI／DialogueViewWindowなど、UI側の実装も含めて一貫して自作しました</li>
-<li>釣りミニゲームをはじめ、複数のミニゲームと検証用シーンを同一プロジェクトで開発し、仕組みごとに試せる構成にしました</li>
-<li>BGM・SEの音源ファイルを導入し、サウンドまで含めた作品づくりを行いました</li>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：会話データをノードベースのエディタ（DialogueContainerWindow／DialogueEditorWindow）で編集し、再生ランタイム（DialogueManager）とフラグ管理（FlagManager）を分離して、分岐や状態変化を扱えるようにしました</li>
+<li>検証結果：ゲーム画面の撮影や動作記録は未整備で、検証結果は未確認です（掲載画像は作中のドット絵です）。今後、実際のプレイ画面と比較記録を残すことが課題です</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -62,14 +72,6 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 </ul>
 <h2>開発で学んだこと</h2>
 <p>会話システムを「編集する道具」と「再生する仕組み」に分けて作ることで、コンテンツを作る側の作業効率と、ゲーム側の処理の見通しが両方良くなることを学びました。また、約25日間コミットを積み重ねる形で開発を継続し、小さな単位で動作を確認しながら仕組みを育てる進め方を身につけました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：会話システムを、ノード編集できるエディタ拡張ごと自作すること</p>
-<ul>
-<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>仕組み：会話データをノードベースのエディタ（DialogueContainerWindow／DialogueEditorWindow）で編集し、再生ランタイム（DialogueManager）とフラグ管理（FlagManager）を分離して、分岐や状態変化を扱えるようにしました</li>
-<li>検証結果：ゲーム画面の撮影や動作記録は未整備で、検証結果は未確認です（掲載画像は作中のドット絵です）。今後、実際のプレイ画面と比較記録を残すことが課題です</li>
-</ul>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/purkinako-spec/Monochrome</li>

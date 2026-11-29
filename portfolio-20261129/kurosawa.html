@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,21 +36,30 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 黒澤大輝</h1>
-<h2>作品: FPS×戦略（ブラウザ試作）</h2>
+<div class="appeal"><strong>Unityで用意した3DモデルをGLB形式でブラウザへ組み込み、FPS操作とユニット召喚を組み合わせた『FPS×戦略』をThree.jsで試作しました。</strong></div>
+<figure><img src="images/kurosawa-d_game.png" alt="ゲーム開始画面（FPS×戦略 試作版）"><figcaption>ゲーム開始画面（FPS×戦略 試作版）</figcaption></figure>
+<h2>アピールポイント</h2>
+<ul>
+<li>Unity側で用意した3Dモデル（スライム／ワイバーン／ゴーレム）をGLB形式でブラウザ版へ組み込み、異なる制作環境で作った素材を別の環境で動かす移植に取り組みました</li>
+<li>召喚（1／2／3キー）とFPS操作を組み合わせた、戦略とアクションの複合ジャンルに挑戦しました</li>
+<li>ゲームロジック（game-logic.js）とテスト（test-logic.js）を分け、ロジック単体で確認できる構成にしました。開発の経緯はREADMEに記録し、試行錯誤の過程を追える形にしています</li>
+</ul>
+<h2>代表作品</h2>
+<p>作品: FPS×戦略（ブラウザ試作）</p>
 <ul>
 <li>ジャンル: FPS×戦略（ブラウザゲーム試作）</li>
 <li>プラットフォーム／使用技術: Three.js、JavaScript、GLBモデル（Unityで用意した3DモデルをWebへ組み込み）</li>
 <li>開発: 開発経緯をREADMEに記録しながら制作</li>
 </ul>
-<figure><img src="images/kurosawa-d_game.png" alt="ゲーム開始画面（FPS×戦略 試作版）"><figcaption>ゲーム開始画面（FPS×戦略 試作版）</figcaption></figure>
-<h2>作品概要</h2>
 <p>ブラウザで遊べる『FPS×戦略』の試作です。キー操作でユニットを召喚しながらFPSとして戦う仕様を、Three.jsを使ってブラウザ上に実装しました。もともとUnity側で用意した3Dモデル（スライム／ワイバーン／ゴーレム）をGLB形式でブラウザ版へ組み込んでおり、異なる制作環境で作った素材を別の環境で動かす移植に取り組んだ作品です。ゲームロジックとテスト用コードを分けて構成しています。</p>
-<h2>工夫した点・アピールポイント</h2>
+<p>一番見てほしい工夫は、制作環境をまたいだ素材活用です。Unityで用意した実モデルを、そのままブラウザ版のゲームに組み込んで動かしました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：FPS操作とユニット召喚を組み合わせ、Unity製の3Dモデルをブラウザ環境へ移植すること</p>
 <ul>
-<li>召喚（1／2／3キー）とFPS操作を組み合わせた、戦略とアクションの複合ジャンルに挑戦しました</li>
-<li>Unityで用意した実モデルをブラウザ版へ組み込み、環境をまたいだ素材活用を行いました</li>
-<li>ゲームロジック（game-logic.js）とテスト（test-logic.js）を分け、ロジック単体で確認できる構成にしました</li>
-<li>開発の経緯をREADMEに詳しく記録し、試行錯誤の過程を追える形にしました</li>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：Three.jsでブラウザ上にFPS×戦略の試作を実装し、Unity側で用意した3Dモデル（GLB形式）を読み込んで動作させました。ゲームロジックとテスト用コードは分けて構成しています</li>
+<li>検証結果：ブラウザで実際に起動し、タイトル画面からゲームプレイまで一通り動作することを確認しました（証拠：本ページ掲載のスクリーンショット）</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -59,14 +70,6 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 </ul>
 <h2>開発で学んだこと</h2>
 <p>制作環境が変わると素材の形式や読み込み方が変わるため、環境をまたぐ際はデータ形式の変換が鍵になることを学びました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：FPS操作とユニット召喚を組み合わせ、Unity製の3Dモデルをブラウザ環境へ移植すること</p>
-<ul>
-<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>仕組み：Three.jsでブラウザ上にFPS×戦略の試作を実装し、Unity側で用意した3Dモデル（GLB形式）を読み込んで動作させました。ゲームロジックとテスト用コードは分けて構成しています</li>
-<li>検証結果：ブラウザで実際に起動し、タイトル画面からゲームプレイまで一通り動作することを確認しました（証拠：本ページ掲載のスクリーンショット）</li>
-</ul>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/Dai0516-18/-D-</li>

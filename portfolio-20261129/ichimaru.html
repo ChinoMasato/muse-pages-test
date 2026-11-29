@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,20 +36,29 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 一丸春翔</h1>
+<div class="appeal"><strong>カードバトルの対戦の流れの体験を大切にし、データ・進行管理・表示を分けて作る工夫を磨いています。見てほしいのは、スクリプト6ファイルでバトルの流れ全体を構成した点です。</strong></div>
+<h2>アピールポイント</h2>
+<ul>
+<li>スクリプト6ファイルで、カードバトルの進行管理・手札操作・画面表示・報酬表示まで、対戦の流れ全体を構成しました</li>
+<li>バトルの進行管理（BattleManager）と画面表示（BattleUI）を分離し、ゲームの状態と見た目の責任を分けました。手札の操作は専用のHandControllerにまとめています</li>
+<li>カードの表示（CardView）とカードのデータ（CardData）を分け、データ側を変更すれば表示に反映される構成にしました。バトル後の報酬表示にはモーダルUI（RewardModal）を実装しています</li>
+</ul>
+<h2>代表作品</h2>
 <h2>作品: Cardrush</h2>
 <ul>
 <li>ジャンル: カードバトルゲーム</li>
 <li>プラットフォーム／使用技術: Unity、C#</li>
 <li>開発: スクリプト6ファイルでバトル全体を構成する個人制作</li>
 </ul>
-<h2>作品概要</h2>
 <p>Unityで制作したカードゲーム『Cardrush』です。手札を管理してカードを使い、バトルを進行させる一連の流れを自作スクリプトで実装しました。バトルの進行管理、画面表示、手札操作、報酬表示といった役割ごとにスクリプトを分け、カードゲームの基本的な対戦の流れを形にしています。</p>
-<h2>工夫した点・アピールポイント</h2>
+<p>一番見てほしい工夫は、「データ」「進行管理」「表示」を分けた構成です。カードの種類を増やすような変更にも対応しやすい形にしました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：カードゲームの対戦の流れを、役割分担したスクリプト構成で実装すること</p>
 <ul>
-<li>バトルの進行管理（BattleManager）と画面表示（BattleUI）を分離し、ゲームの状態と見た目の責任を分けました</li>
-<li>手札の操作を専用のHandControllerにまとめ、カードを出す操作まわりを独立して扱えるようにしました</li>
-<li>カードの表示（CardView）とカードのデータ（CardData）を分け、データ側を変更すれば表示に反映される構成にしました</li>
-<li>バトル後の報酬表示にモーダルUI（RewardModal）を実装しました</li>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：バトルの進行管理（BattleManager）と画面表示（BattleUI）を分離し、手札の操作は専用のHandControllerにまとめました</li>
+<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -59,14 +70,6 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 </ul>
 <h2>開発で学んだこと</h2>
 <p>「データ」「進行管理」「表示」を分けて実装することで、カードの種類を増やすような変更にも対応しやすい構成になることを学びました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：カードゲームの対戦の流れを、役割分担したスクリプト構成で実装すること</p>
-<ul>
-<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>仕組み：バトルの進行管理（BattleManager）と画面表示（BattleUI）を分離し、手札の操作は専用のHandControllerにまとめました</li>
-<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
-</ul>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/1maru0315/kaihatu</li>

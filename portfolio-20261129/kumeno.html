@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,19 +36,27 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 粂内僚太</h1>
-<h2>作品: Map</h2>
+<div class="appeal"><strong>迷路のランダム生成に生成結果の検証を組み合わせ、ランダムに作っても「必ずゴールできる」品質を保てることを確かめました。</strong></div>
+<h2>アピールポイント</h2>
+<ul>
+<li>迷路の生成（MazeGenerator）、生成結果の検証（MazeValidator）、描画（MazeRenderer）、データ（MazeData）と、処理の段階ごとに役割を分けて実装しました（自作スクリプト7ファイルで構成）</li>
+<li>生成した迷路が実際に通れるかを検証する仕組み（到達可能性のチェック）を入れ、ランダム生成の品質を担保しました</li>
+<li>プレイヤーの移動（PlayerMovement）とゴール判定（GoalChecker）を組み合わせ、生成したマップで実際に遊べる形にしました</li>
+</ul>
+<h2>代表作品: Map</h2>
 <ul>
 <li>ジャンル: 迷路ゲーム（マップのランダム生成）</li>
 <li>プラットフォーム／使用技術: Unity、C#</li>
 <li>開発: 検証テーマ「Mapのランダム生成」に取り組んだ個人制作。自作スクリプト7ファイルで構成</li>
 </ul>
-<h2>作品概要</h2>
-<p>Unityで制作した、迷路のランダム生成を核とする作品です。「Mapのランダム生成」を検証テーマに掲げ、迷路を自動で生成し、正しく通れる迷路になっているかを検証して、画面に描画するまでの一連の仕組みを実装しました。生成した迷路の中をプレイヤーが移動し、ゴールを判定するところまで含んでいます。</p>
-<h2>工夫した点・アピールポイント</h2>
+<p>Unityで制作した、迷路のランダム生成を核とする作品です。「Mapのランダム生成」を検証テーマに掲げ、迷路を自動で生成し、正しく通れる迷路になっているかを検証して、画面に描画するまでの一連の仕組みを実装しました。生成した迷路の中をプレイヤーが移動し、ゴールを判定するところまで含んでいます。一番見てほしい工夫は、生成→検証→描画と段階を分けることで、ランダムに作ったマップでも「必ずゴールできる」品質を保てるようにした点です。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：「Mapのランダム生成」で、ランダムに作っても必ずゴールできる品質を保つこと</p>
 <ul>
-<li>迷路の生成（MazeGenerator）、生成結果の検証（MazeValidator）、描画（MazeRenderer）、データ（MazeData）と、処理の段階ごとに役割を分けて実装しました</li>
-<li>生成した迷路が実際に通れるかを検証する仕組みを入れることで、ランダム生成の品質を担保しました</li>
-<li>プレイヤーの移動（PlayerMovement）とゴール判定（GoalChecker）を組み合わせ、生成したマップで実際に遊べる形にしました</li>
+<li>課題：迷路をランダムに生成すると、通れない迷路が混ざる可能性があることが課題でした（本人が掲げた検証テーマ）</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：迷路の生成（MazeGenerator）、生成結果の検証（MazeValidator）、描画（MazeRenderer）、データ（MazeData）と、処理の段階ごとに役割を分けて実装しました</li>
+<li>検証結果：生成した迷路が実際に通れるかを検証する仕組み（到達可能性のチェック）を入れ、生成→検証→描画と段階を分けることで「必ずゴールできる」品質を保てることを確認しました</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -58,14 +68,6 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 </ul>
 <h2>開発で学んだこと・検証したこと</h2>
 <p>検証テーマ「Mapのランダム生成」に取り組み、生成→検証→描画と段階を分けることで、ランダムに作ったマップでも「必ずゴールできる」品質を保てることを確認しました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：「Mapのランダム生成」で、ランダムに作っても必ずゴールできる品質を保つこと</p>
-<ul>
-<li>課題：迷路をランダムに生成すると、通れない迷路が混ざる可能性があることが課題でした（本人が掲げた検証テーマ）</li>
-<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>仕組み：迷路の生成（MazeGenerator）、生成結果の検証（MazeValidator）、描画（MazeRenderer）、データ（MazeData）と、処理の段階ごとに役割を分けて実装しました</li>
-<li>検証結果：生成した迷路が実際に通れるかを検証する仕組み（到達可能性のチェック）を入れ、生成→検証→描画と段階を分けることで「必ずゴールできる」品質を保てることを確認しました</li>
-</ul>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/airis0906/3D_kojin_seisaku</li>

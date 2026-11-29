@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,22 +36,33 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 早川優碧</h1>
-<h2>作品: HideGame（仮）</h2>
+<div class="appeal"><strong>ステルスゲームの核である「敵の視界」を動的メッシュで見える形にする視界可視化を検証テーマに掲げ、自作スクリプト12ファイルで試作しました。</strong></div>
+<figure><img src="images/hayakawa_screenshot.png" alt="ゲーム画面（室内ステージとプレイヤー）"><figcaption>ゲーム画面（室内ステージとプレイヤー）</figcaption></figure>
+<h2>アピールポイント</h2>
+<ul>
+<li>敵の視界を動的メッシュで描く視界可視化（ViewRenderer）を実装し、「どこまで見えているか」が一目で分かる表現にしました。検証テーマとして取り組み、プレイヤーが敵の警戒範囲を直感的に理解できることを確認しました</li>
+<li>プログラムを「入力・計算・出力」の3要素に分解して設計し、敵の行動処理（Enemy）と視界の描画を分けて、検知のロジックと見た目を分離しました</li>
+<li>足音を可視化する処理（FootstepRenderer）で音の要素もステルスの判断材料として表現し、投擲物の管理（ThrowManager）や障害物を透かす処理（ObstacleFader）など、ステルスを成立させる周辺の仕組みも実装しました</li>
+</ul>
+<h2>代表作品</h2>
+<p>作品: HideGame（仮）</p>
 <ul>
 <li>ジャンル: ステルスゲーム（プロトタイプ）</li>
 <li>プラットフォーム／使用技術: Unity、C#</li>
 <li>開発: 自作スクリプト12ファイルでステルスの核となる仕組みを検証</li>
 </ul>
-<h2>作品概要</h2>
 <p>Unityで制作したステルスゲームのプロトタイプです。「敵の視界検知」と「動的メッシュによる視界の可視化」を検証テーマに掲げ、敵の視界を画面上に見える形で表現する仕組みを中心に実装しました。足音の可視化や、物を投げるギミック、落下する天井などの仕掛けも組み合わせ、ステルスゲームの核となる要素を試作しています。</p>
-<figure><img src="images/hayakawa_screenshot.png" alt="ゲーム画面（室内ステージとプレイヤー）"><figcaption>ゲーム画面（室内ステージとプレイヤー）</figcaption></figure>
-<h2>工夫した点・アピールポイント</h2>
+<p>一番見てほしい工夫は、敵の視界を動的メッシュで描く視界可視化（ViewRenderer）です。Raycastによる遮蔽判定と組み合わせ、敵の警戒範囲が直感的に分かる表現を目指しました。</p>
+<h2>試行錯誤と失敗</h2>
+<p>開発中、処理順のズレによって視界メッシュがガタつく問題に直面しました。検知と描画の処理順をそろえることの重要性を、実際に問題にぶつかる中で実感しました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：「敵の視界検知」と「動的メッシュによる視界の可視化」で、警戒範囲を直感的に理解できる表現を作ること</p>
 <ul>
-<li>敵の視界を動的メッシュで描く視界可視化（ViewRenderer）を実装し、「どこまで見えているか」が一目で分かるようにしました</li>
-<li>プログラムを「入力・計算・出力」の3要素に分解して設計し、視界の検知と描画が破綻しない堅牢な構成にしました</li>
-<li>敵の行動処理（Enemy）と視界の描画を分け、検知のロジックと見た目を分離しました</li>
-<li>足音を可視化する処理（FootstepRenderer）で、音の要素もステルスの判断材料として表現しました</li>
-<li>投擲物の管理（ThrowManager）や障害物を透かす処理（ObstacleFader）など、ステルスを成立させる周辺の仕組みも実装しました</li>
+<li>課題：処理順のズレによって、視界メッシュがガタつく問題が発生しました（本人の制作メモより）</li>
+<li>選択肢：プログラムを「入力・計算・出力」の3要素に分解して設計し、検知と描画が破綻しない構成にする方法を取りました</li>
+<li>採用理由：視界の検知ロジックと描画を分けることで、視界の形を調整しやすくするためです</li>
+<li>仕組み：敵の視界を動的メッシュで描く視界可視化（ViewRenderer）と、Raycastによる遮蔽判定を組み合わせ、敵の行動処理（Enemy）と視界の描画を分けて実装しました。足音の可視化（FootstepRenderer）や障害物を透かす処理（ObstacleFader）も含みます</li>
+<li>検証結果：視界をメッシュとして描くことで、プレイヤーが敵の警戒範囲を直感的に理解できることを確認しました。数値での比較記録は残っていません（未計測）</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -60,16 +73,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <li>ステージ管理とゲーム管理</li>
 </ul>
 <h2>開発で学んだこと・検証したこと</h2>
-<p>検証テーマ「敵の視界検知、動的メッシュによる視界の可視化」に取り組み、視界をメッシュとして描くことで、プレイヤーが敵の警戒範囲を直感的に理解できることを確認しました。検知ロジックと描画を分けることで、視界の形を調整しやすくなることも学びました。開発中は、処理順のズレによって視界メッシュがガタつく問題に直面し、検知と描画の処理順をそろえることの重要性を実感しました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：「敵の視界検知」と「動的メッシュによる視界の可視化」で、警戒範囲を直感的に理解できる表現を作ること</p>
-<ul>
-<li>課題：処理順のズレによって、視界メッシュがガタつく問題が発生しました（本人の制作メモより）</li>
-<li>選択肢：プログラムを「入力・計算・出力」の3要素に分解して設計し、検知と描画が破綻しない構成にする方法を取りました</li>
-<li>採用理由：視界の検知ロジックと描画を分けることで、視界の形を調整しやすくするためです</li>
-<li>仕組み：敵の視界を動的メッシュで描く視界可視化（ViewRenderer）と、Raycastによる遮蔽判定を組み合わせ、敵の行動処理（Enemy）と視界の描画を分けて実装しました。足音の可視化（FootstepRenderer）や障害物を透かす処理（ObstacleFader）も含みます</li>
-<li>検証結果：視界をメッシュとして描くことで、プレイヤーが敵の警戒範囲を直感的に理解できることを確認しました。ガタつき問題については処理順をそろえる必要性を実感しましたが、数値での比較記録は残っていません（未計測）</li>
-</ul>
+<p>検証テーマ「敵の視界検知、動的メッシュによる視界の可視化」に取り組み、視界をメッシュとして描くことで、プレイヤーが敵の警戒範囲を直感的に理解できることを確認しました。検知ロジックと描画を分けることで、視界の形を調整しやすくなることも学びました。</p>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/yuuki0094/HideGame</li>

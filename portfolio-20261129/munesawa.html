@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,22 +36,30 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 棕澤蒼太</h1>
-<h2>作品: ロボティクス・オペレーター</h2>
+<div class="appeal"><strong>プログラムを組んでロボットを動かすゲームを9日間で25回のコミットを重ねて制作し、ステージ制作用のエディタ拡張まで自作しました。</strong></div>
+<figure><img src="images/robotcontrol_screenshot.png" alt="ゲーム画面（ロボットと障害物の配置されたステージ）"><figcaption>ゲーム画面（ロボットと障害物の配置されたステージ）</figcaption></figure>
+<h2>アピールポイント</h2>
+<ul>
+<li>9日間で25回のコミットを重ねて開発し、機能拡張用のブランチを切って、本線と試行中の変更を分けて進めました</li>
+<li>プログラム入力UI（ProgramUI）と、プログラムを受けてロボットを動かす処理（RobotProgram／RobotController）を分け、入力と実行の仕組みを分離しました</li>
+<li>ステージ制作支援のエディタ拡張（StageEditorWindow）を自作し、遊ぶ側と作る側の両方の仕組みを開発しました。ステージのデータ（StageData）、ステージ本体（Stage）、シミュレーション（StageSim）も分けて構成しています</li>
+</ul>
+<h2>代表作品</h2>
+<p>作品: ロボティクス・オペレーター</p>
 <ul>
 <li>ジャンル: ロボット操作ゲーム（プログラムでロボットを動かすタイプの作品）</li>
 <li>プラットフォーム／使用技術: Unity、C#、自作ステージエディタ（Unity Editor拡張）</li>
 <li>開発: 9日間で25回のコミット。機能拡張用のブランチを切って開発を進めた</li>
 </ul>
-<figure><img src="images/robotcontrol_screenshot.png" alt="ゲーム画面（ロボットと障害物の配置されたステージ）"><figcaption>ゲーム画面（ロボットと障害物の配置されたステージ）</figcaption></figure>
-<h2>作品概要</h2>
 <p>Unityで制作したロボット操作ゲーム『ロボティクス・オペレーター』です。プログラムを組んでロボットを動かすことを核にした作品で、プログラム入力用のUI、ロボットの制御、ステージのデータ管理とシミュレーションを自作スクリプトで実装しました。ステージ制作のためのエディタ拡張も自作し、遊ぶ側と作る側の両方の仕組みを開発しています。</p>
-<h2>工夫した点・アピールポイント</h2>
+<p>一番見てほしい工夫は、プログラム入力UIとロボットの実行処理を分離した構成です。入力UIと実行エンジンを分けておくことで、新しい命令を追加するような拡張がしやすくなります。画面遷移の管理（ScreenFlow）も専用スクリプトにまとめました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：プログラム入力UIとロボットの実行処理を分離し、ステージを差し替えて試せる構成にすること</p>
 <ul>
-<li>プログラム入力UI（ProgramUI）と、プログラムを受けてロボットを動かす処理（RobotProgram／RobotController）を分け、入力と実行の仕組みを分離しました</li>
-<li>ステージのデータ（StageData）、ステージ本体（Stage）、シミュレーション（StageSim）を分けて構成し、ステージを差し替えて試せるようにしました</li>
-<li>ステージ制作支援のエディタ拡張（StageEditorWindow）を自作しました</li>
-<li>画面遷移の管理（ScreenFlow）を専用スクリプトにまとめました</li>
-<li>機能追加の際はブランチを切って開発し、本線と試行中の変更を分けて進めました</li>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：プログラム入力UI（ProgramUI）と、プログラムを受けてロボットを動かす処理（RobotProgram／RobotController）を分け、ステージのデータ（StageData）、ステージ本体（Stage）、シミュレーション（StageSim）を分けて構成しました。ステージ制作のためのエディタ拡張も自作しています</li>
+<li>検証結果：実際のゲーム画面のスクリーンショットを証拠として掲載しています。同条件での比較検証の記録は確認できませんでした（未計測）</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -61,14 +71,6 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 </ul>
 <h2>開発で学んだこと</h2>
 <p>「プログラムを組む」という遊びの中核では、入力UIと実行エンジンを分けておくことで、新しい命令を追加するような拡張がしやすくなることを学びました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：プログラム入力UIとロボットの実行処理を分離し、ステージを差し替えて試せる構成にすること</p>
-<ul>
-<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>仕組み：プログラム入力UI（ProgramUI）と、プログラムを受けてロボットを動かす処理（RobotProgram／RobotController）を分け、ステージのデータ（StageData）、ステージ本体（Stage）、シミュレーション（StageSim）を分けて構成しました。ステージ制作のためのエディタ拡張も自作しています</li>
-<li>検証結果：実際のゲーム画面のスクリーンショットを証拠として掲載しています。同条件での比較検証の記録は確認できませんでした（未計測）</li>
-</ul>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/tarachan0828/RobotControl</li>

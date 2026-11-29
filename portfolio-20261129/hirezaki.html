@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,29 +36,24 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 比連﨑光希</h1>
-<h2>作品: THERMAL DIVERGENCE: OVERDRIVE FX</h2>
+<div class="appeal"><strong>単一HTMLファイル約1,500行で完結するブラウザゲームを、「単一責任の原則を守ったコーディング」を制作テーマに掲げて制作しました。</strong></div>
+<figure><img src="images/thermal-divergence_screenshot.png" alt="タイトル画面"><figcaption>タイトル画面</figcaption></figure>
+<figure><img src="images/thermal-divergence_gameplay.png" alt="ゲームプレイ画面（温度を保ちながら生き残る）"><figcaption>ゲームプレイ画面（温度を保ちながら生き残る）</figcaption></figure>
+<h2>アピールポイント</h2>
+<ul>
+<li>単一HTMLファイル（約1,500行）でゲーム全体を構成し、ブラウザで開けばすぐ遊べる形にしました</li>
+<li>「単一責任の原則を守ったコーディング」を制作テーマ（検証テーマ）に掲げ、1ファイルの中でも1つの処理が1つの役割を持つように分けて書く書き方を試しました</li>
+<li>READMEに遊び方とファイル構成を明記し、開いた人がすぐ内容を把握できるようにしました</li>
+</ul>
+<h2>代表作品</h2>
+<p>作品: THERMAL DIVERGENCE: OVERDRIVE FX</p>
 <ul>
 <li>ジャンル: ブラウザゲーム</li>
 <li>プラットフォーム／使用技術: HTML／JavaScript（単一HTMLファイルで動作）</li>
 <li>開発: 単一HTMLファイル（約1,500行）でゲーム全体を構成。READMEに遊び方とファイル構成を明記</li>
 </ul>
-<figure><img src="images/thermal-divergence_screenshot.png" alt="タイトル画面"><figcaption>タイトル画面</figcaption></figure>
-<figure><img src="images/thermal-divergence_gameplay.png" alt="ゲームプレイ画面（温度を保ちながら生き残る）"><figcaption>ゲームプレイ画面（温度を保ちながら生き残る）</figcaption></figure>
-<h2>作品概要</h2>
 <p>ブラウザで遊べるゲーム『THERMAL DIVERGENCE: OVERDRIVE FX』です。単一HTMLファイルで完結する構成で制作し、READMEに遊び方とファイル構成をまとめました。制作にあたっては「単一責任の原則を守ったコーディング」をテーマに掲げ、1ファイルの中でも処理の役割を分けて書くことを意識しました。</p>
-<h2>工夫した点・アピールポイント</h2>
-<ul>
-<li>単一HTMLファイルで完結させ、ブラウザで開けばすぐ遊べる形にしました</li>
-<li>単一責任の原則をテーマに、処理ごとに役割を分けて記述する書き方を試しました</li>
-<li>READMEに遊び方と構成を明記し、開いた人がすぐ内容を把握できるようにしました</li>
-</ul>
-<h2>実装した要素・機能</h2>
-<ul>
-<li>ブラウザで動作するゲーム本体（単一HTML）</li>
-<li>READMEによる遊び方・構成の説明</li>
-</ul>
-<h2>開発で学んだこと・検証したこと</h2>
-<p>検証テーマ「単一責任の原則を守ったコーディング」に取り組み、1つの処理が1つの役割を持つように分けて書くことで、後から読み返したときの分かりやすさが変わることを学びました。</p>
+<p>一番見てほしい工夫は、1ファイル構成の中での役割分担です。処理ごとに役割を分けて記述し、後から読み返したときの分かりやすさを保つ書き方を実践しました。</p>
 <h2>技術の掘り下げ</h2>
 <p>技術テーマ：「単一責任の原則を守ったコーディング」を、単一HTMLファイルの中でも実践すること</p>
 <ul>
@@ -65,6 +62,13 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <li>仕組み：単一HTMLファイルで完結する構成の中で、処理ごとに役割を分けて記述する書き方を試しました</li>
 <li>検証結果：ブラウザで実際に起動し、タイトル画面からゲームプレイまで一通り動作することを確認しました（証拠：本ページ掲載のスクリーンショット）。制作テーマとして掲げた単一責任の原則に沿って役割を分けた構成になっていることを、コード上で確認しました</li>
 </ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>ブラウザで動作するゲーム本体（単一HTML）</li>
+<li>READMEによる遊び方・構成の説明</li>
+</ul>
+<h2>開発で学んだこと・検証したこと</h2>
+<p>検証テーマ「単一責任の原則を守ったコーディング」に取り組み、1つの処理が1つの役割を持つように分けて書くことで、後から読み返したときの分かりやすさが変わることを学びました。</p>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/hirenzaki/thermal-divergence</li>

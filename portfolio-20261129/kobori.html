@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,20 +36,27 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 小堀旬</h1>
-<h2>作品: AirGlimmer</h2>
+<div class="appeal"><strong>Joy-Conという特殊な入力デバイスを、接続管理の自作から入力ログのCSV記録による検証まで含めて扱えるようにしました。</strong></div>
+<h2>アピールポイント</h2>
+<ul>
+<li>Joy-Con入力の管理（JoyconInputManeger）を自作し、接続から入力取得までを扱えるようにしました</li>
+<li>入力ログをCSVに記録する仕組みを用意し、操作の挙動を後から検証できる形にしました</li>
+<li>Joy-Conテスト、センサーテスト、ゲームシステムテストと、確認したい対象ごとにテストシーンを分けました（プロジェクトはPrefab 51点で構成）</li>
+</ul>
+<h2>代表作品: AirGlimmer</h2>
 <ul>
 <li>ジャンル: TPS空中バトル（空を飛び回って戦う3Dアクション）</li>
 <li>プラットフォーム／使用技術: Unity、C#、Joy-Con入力</li>
 <li>開発: 「Joy-Conを使った空中機動アクション」を検証テーマに、入力の接続・テスト・ログ記録まで含めて開発。Prefab 51点で構成</li>
 </ul>
-<h2>作品概要</h2>
-<p>Unityで制作したTPS空中バトル『AirGlimmer』です。空を飛び回る機動アクションを、Nintendo SwitchのJoy-Conを入力デバイスに使って操作することをテーマに開発しました。Joy-Conの接続管理や入力の取得を自作スクリプトで実装し、入力ログをCSVに記録する仕組みや、入力・センサー・ゲームシステムを個別に確認するテストシーン群も用意しています。</p>
-<h2>工夫した点・アピールポイント</h2>
+<p>Unityで制作したTPS空中バトル『AirGlimmer』です。空を飛び回る機動アクションを、Nintendo SwitchのJoy-Conを入力デバイスに使って操作することをテーマに開発しました。Joy-Conの接続管理や入力の取得を自作スクリプトで実装し、入力ログをCSVに記録する仕組みや、入力・センサー・ゲームシステムを個別に確認するテストシーン群も用意しています。一番見てほしい工夫は、特殊な入力デバイスについて、接続や入力の取得そのものを安定させる工程と、ログを残して挙動を確かめる工程まで含めて作った点です。空中機動のキャラクター制御（GlimmerController／CharactorMoveSys）と、チャージ攻撃（ChargeLightPow）などの要素も実装しました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：「Joy-Conを使った空中機動アクション」で、特殊な入力デバイスの接続と取得を安定させること</p>
 <ul>
-<li>Joy-Con入力の管理（JoyconInputManeger）を自作し、接続から入力取得までを扱えるようにしました</li>
-<li>入力ログをCSVに記録する仕組みを用意し、操作の挙動を後から検証できる形にしました</li>
-<li>Joy-Conテスト、センサーテスト、ゲームシステムテストと、確認したい対象ごとにテストシーンを分けました</li>
-<li>空中機動のキャラクター制御（GlimmerController／CharactorMoveSys）と、チャージ攻撃（ChargeLightPow）などの要素も実装しました</li>
+<li>課題：Nintendo SwitchのJoy-Conを入力デバイスとして使い、接続や入力の取得そのものを安定させることが課題でした（本人が掲げた検証テーマ）</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：Joy-Con入力の管理（JoyconInputManeger）を自作して接続から入力取得までを扱い、入力ログをCSVに記録する仕組みと、入力・センサー・ゲームシステムを個別に確認するテストシーン群を用意しました</li>
+<li>検証結果：入力ログをCSVに記録し、操作の挙動を後から検証できる形にしたことが確認できます。ログの数値比較による検証結果の記録は確認できませんでした</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -58,14 +67,6 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 </ul>
 <h2>開発で学んだこと・検証したこと</h2>
 <p>検証テーマ「Joy-Conを使った空中機動アクション」に取り組み、特殊な入力デバイスでは、接続や入力の取得そのものを安定させる工程と、ログを残して挙動を確かめる工程が重要だと学びました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：「Joy-Conを使った空中機動アクション」で、特殊な入力デバイスの接続と取得を安定させること</p>
-<ul>
-<li>課題：Nintendo SwitchのJoy-Conを入力デバイスとして使い、接続や入力の取得そのものを安定させることが課題でした（本人が掲げた検証テーマ）</li>
-<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>仕組み：Joy-Con入力の管理（JoyconInputManeger）を自作して接続から入力取得までを扱い、入力ログをCSVに記録する仕組みと、入力・センサー・ゲームシステムを個別に確認するテストシーン群を用意しました</li>
-<li>検証結果：入力ログをCSVに記録し、操作の挙動を後から検証できる形にしたことが確認できます。ログの数値比較による検証結果の記録は確認できませんでした</li>
-</ul>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/Lter2020/AirGlimmer</li>

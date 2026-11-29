@@ -20,6 +20,8 @@ header.site p{margin:0;color:#bcd2e8;font-size:14px}
 .card h2{margin:0 0 4px;font-size:18px}
 .card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
 .card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
 main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
 main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
 main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
@@ -34,22 +36,30 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <body><main class="page">
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 染谷蓮音</h1>
+<div class="appeal"><strong>競馬のレースの体験を大切にし、シミュレーションと実況でレースの展開を伝える工夫を磨いています。見てほしいのは、実在6競馬場のコースと自作の実況システムです。</strong></div>
+<figure><img src="images/someya_screenshot.png" alt="Webプロトタイプ版のタイトル画面『大障害ジョッキー』"><figcaption>Webプロトタイプ版のタイトル画面『大障害ジョッキー』</figcaption></figure>
+<h2>アピールポイント</h2>
+<ul>
+<li>実在の競馬場6場（阪神・小倉・京都・中山・新潟・東京）のコースシーンを用意し、コースごとに異なる舞台でレースを行える構成にしました</li>
+<li>レースのシミュレーションと実況システムまでを自作コードで構成しました（スクリプト72ファイル、シーン9点）。シミュレーション（Race）と基盤データ（GameData）を分け、競走の計算と表示を分離しています</li>
+<li>Unity版と並行してWebブラウザで動くプロトタイプ版も開発し、コースの再構築メモや見直しメモ、Blenderからのモデル出力メモなど、制作過程のドキュメントもリポジトリに残しました</li>
+</ul>
+<h2>代表作品</h2>
 <h2>作品: syo-gai-kei-ba（障害競馬ゲーム）</h2>
 <ul>
 <li>ジャンル: 競馬シミュレーション（障害競馬）</li>
 <li>プラットフォーム／使用技術: Unity、C#（Webプロトタイプ版も同梱）</li>
 <li>開発: スクリプト72ファイル、シーン9点で構成。コース再構築や見直しの設計メモもリポジトリで管理</li>
 </ul>
-<figure><img src="images/someya_screenshot.png" alt="Webプロトタイプ版のタイトル画面『大障害ジョッキー』"><figcaption>Webプロトタイプ版のタイトル画面『大障害ジョッキー』</figcaption></figure>
-<h2>作品概要</h2>
 <p>Unityで制作した障害競馬のゲームです。阪神・小倉・京都・中山・新潟・東京など実在の競馬場のコースをシーンとして用意し、レースのシミュレーションと実況システムまでを自作コードで構成しました。キャリア系の進行を担う仕組みも持ち、Webブラウザで動くプロトタイプ版も同じリポジトリで開発しています。コースの再構築メモや見直しメモ、Blenderからのモデル出力メモなど、制作過程のドキュメントも残しています。</p>
-<h2>工夫した点・アピールポイント</h2>
+<p>一番見てほしい工夫は、シミュレーションの計算と表示を分けた構成です。馬やコースの表示（HorseView／TrackView）を専用スクリプトで担い、シミュレーション結果を見た目に反映するようにしました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：実在6競馬場のコースと、レースのシミュレーション・実況システムを自作コードで構成すること</p>
 <ul>
-<li>実在6競馬場のコースシーンを用意し、コースごとに異なる舞台でレースを行える構成にしました</li>
-<li>レースのシミュレーション（Race）と基盤データ（GameData）を分け、競走の計算と表示を分離しました</li>
-<li>実況システム（Commentary）を実装し、レースの展開を言葉で伝える仕組みを作りました</li>
-<li>馬やコースの表示（HorseView／TrackView）を専用スクリプトで担い、シミュレーション結果を見た目に反映する構成にしました</li>
-<li>Unity版と並行してWebプロトタイプ版も開発し、異なる環境での実装も試しました</li>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：レースのシミュレーション（Race）と基盤データ（GameData）を分けて競走の計算と表示を分離し、実在の競馬場のコースシーンと実況システム、キャリア系の進行を組み合わせました。コースの再構築メモなど制作過程のドキュメントも残しています</li>
+<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
@@ -62,14 +72,6 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 </ul>
 <h2>開発で学んだこと</h2>
 <p>シミュレーションの計算と表示を分けることで、レースのルール側の調整と見た目側の調整を独立して進められることを学びました。また、コース再構築や見直しのメモを残すことで、大きな題材でも改善の履歴を追える形にできました。</p>
-<h2>技術の掘り下げ</h2>
-<p>技術テーマ：実在6競馬場のコースと、レースのシミュレーション・実況システムを自作コードで構成すること</p>
-<ul>
-<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
-<li>仕組み：レースのシミュレーション（Race）と基盤データ（GameData）を分けて競走の計算と表示を分離し、実在の競馬場のコースシーンと実況システム、キャリア系の進行を組み合わせました。コースの再構築メモなど制作過程のドキュメントも残しています</li>
-<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
-</ul>
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/LennonRenon/syo-gai-kei-ba</li>
