@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+<text x="60" y="105" font-family="sans-serif" font-size="40" font-weight="bold" fill="#1a1a1a">モデルが賢くなると、明暗が分かれる</text>
+<text x="60" y="155" font-family="sans-serif" font-size="24" fill="#555">物差しは1つ — モデルが賢くなるほど、自分の側は良くなるか</text>
+<rect x="400" y="210" width="400" height="100" rx="14" fill="#1f6f5c" stroke="#1f6f5c" stroke-width="2"/>
+<text x="600" y="270" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="bold" fill="#ffffff">AIモデルが賢くなる</text>
+<path d="M 600 310 L 600 345 M 600 345 L 300 345 L 300 380" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<path d="M 600 345 L 900 345 L 900 380" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="60" y="385" width="480" height="130" rx="14" fill="#ffffff" stroke="#b3402e" stroke-width="2"/>
+<text x="300" y="440" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="bold" fill="#b3402e">機能だけの製品</text>
+<text x="300" y="480" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#1a1a1a">標準機能になり、値段が消える</text>
+<rect x="660" y="385" width="480" height="130" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="900" y="440" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="bold" fill="#1f6f5c">蓄積・検証・流通を持つ側</text>
+<text x="900" y="480" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#1a1a1a">出力が良くなり、価値が上がる</text>
+<text x="600" y="575" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#555">コードはアルミ箔になる。残るのは、何を作るかの判断と、確かめて直す循環</text>
+</svg>
