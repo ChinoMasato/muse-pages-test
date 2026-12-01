@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 湯田悠翔</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 湯田悠翔</h1>
+<div class="appeal"><strong>落ちていく緊張感のある体験を大切にし、足場と障害物を組み合わせて落下の流れを作る工夫を磨いています。見てほしいのは、回転ハンマーや動く足場を抜けてゴールを目指す構成です。</strong></div>
+<figure><img src="images/yuda_screenshot.png" alt="ゲーム画面（本人が提出したプレイ動画から切り出し。回転ハンマーのある足場とプレイヤー）"><figcaption>ゲーム画面（本人が提出したプレイ動画から切り出し。回転ハンマーのある足場とプレイヤー）</figcaption></figure>
+<h2>アピールポイント</h2>
+<ul>
+<li>落下アクションの核になる要素（プレイヤー操作、回転ハンマー、左右・上下に動く足場、落下判定、ゴール、結果表示、リスタート）を、自作スクリプト9ファイルで実装しました</li>
+<li>回転ハンマーは、回転の動き（RotatingHammer）と当たり判定（HammerHitbox）を別のスクリプトに分けました</li>
+<li>足場は、横に動くもの（MovingPlatform）と上下に動くもの（VerticalPlatform）の2種類を用意しました</li>
+<li>落ちきったら失敗、ゴールに届けば成功という結果表示と、キー入力ですぐ再挑戦できるリスタートまで、遊びの1周が閉じる形にしました</li>
+</ul>
+<h2>ここが強み</h2>
+<ul>
+<li>スクリプト9ファイル・約450行で、落下ゲームの開始から結果・再挑戦までを過不足なく構成しました</li>
+<li>ハンマーの「回転」と「当たり判定」、足場の「動き方」など、要素ごとにファイルを分け、組み合わせでコースを作れる構成にしました</li>
+<li>ゲーム全体の進行と結果表示はGameManagerにまとめ、プレイヤーや障害物は自分の役割だけを持つ形にしました</li>
+</ul>
+<h2>入社後に役立つこと</h2>
+<ul>
+<li>要素ごとにファイルを分け、組み合わせて画面を作る進め方を活かせます</li>
+<li>「遊んで、終わって、もう一度遊ぶ」というゲームの1周を閉じる実装の進め方を活かせます</li>
+<li>Unityの新しい入力システム（Input System）を使った実装経験を活かせます</li>
+</ul>
+<h2>他の学生との違い</h2>
+<p>「下へ落ちていく」ことを主役にした点が私の特徴です。ジャンプで登るのではなく、回転ハンマーを避け、動く足場に乗り継ぎながら落下していく流れを、障害物と足場の組み合わせで作りました。</p>
+<h2>代表作品: FallGame</h2>
+<ul>
+<li>ジャンル: 落下アクション</li>
+<li>プラットフォーム／使用技術: Unity、C#、Input System、TextMeshPro</li>
+<li>開発: 個人制作。自作スクリプト9ファイル</li>
+</ul>
+<p>Unityで制作した落下アクション『FallGame』です。高い場所からスタートし、足場から足場へ落ちていきながら、最下層のゴールを目指します。途中には回転するハンマーが行く手を阻み、横や上下に動く足場への乗り継ぎが必要です。足場を踏み外して落ちきると失敗、ゴールに届けば成功で、結果表示からすぐに再挑戦できます。本人が提出したプレイ動画でも、ハンマーのある足場を抜けてゴールへ向かう一連の流れが確認できます。</p>
+<p>一番見てほしい工夫は、障害物と足場の組み合わせ方です。ハンマーの回転と当たり判定を分け、足場の動きを2種類用意したことで、配置の組み合わせでコースの難しさを変えられる構成にしました。</p>
+<p>なお、このリポジトリはGitHubへの招待経由で提出されたもので、Slackの報告スレッドへの投稿は行っていません。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：落下ゲームの1周（開始→落下→ゴール／失敗→結果→再挑戦）を、要素ごとのスクリプトで構成すること</p>
+<ul>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：プレイヤーの移動とジャンプはPlayerController、落下の失敗判定はFallDetector、ゴール判定はGoalが担い、結果の表示と再挑戦はGameManagerがまとめます。カメラはCameraFollowでプレイヤーの落下に追従します</li>
+<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>プレイヤーの移動とジャンプ</li>
+<li>回転ハンマー（回転と当たり判定を分離）</li>
+<li>動く足場（横移動・上下移動の2種）</li>
+<li>落下の失敗判定とゴール判定</li>
+<li>結果表示とリスタート</li>
+<li>落下に追従するカメラ</li>
+</ul>
+<h2>開発で学んだこと</h2>
+<p>要素ごとにスクリプトを分けることで、障害物や足場の組み合わせを変えるだけでコースの作り替えができることを学びました。</p>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/Eban-bot/FallGame</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>

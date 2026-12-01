@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 福田恒稀</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 福田恒稀</h1>
+<div class="appeal"><strong>盤面ゲームの読み合いの面白さを大切にし、対戦AIの先読みを自作する工夫を磨いています。見てほしいのは、難易度ごとに読みの深さを変えたAI（ミニマックス法＋α-β剪定）です。</strong></div>
+<figure><img src="images/fukuda_screenshot.png" alt="『盤上聖杯戦争』のモード選択画面（作品を起動して撮影）"><figcaption>『盤上聖杯戦争』のモード選択画面（作品を起動して撮影）</figcaption></figure>
+<h2>アピールポイント</h2>
+<ul>
+<li>オリジナルの盤面ゲームを2作、それぞれ単一のHTMLファイル（HTML／JavaScript）で実装しました</li>
+<li>『境界の王』では、ミニマックス法にα-β剪定を組み合わせた対戦AIを実装し、難易度を4段階（1手読み・ランダム／2手先読み／3手先読み／4手先読み＋詰み探索）に分けました</li>
+<li>『盤上聖杯戦争』では、17×17の広い盤面に、進行で盤面が崩れていく仕掛けとMP（マジックポイント）の管理を入れました</li>
+<li>どちらの作品も、1人プレイ（VS AI）とローカル2人対戦の両方に対応し、対局ログ（棋譜・対局履歴）を表示します</li>
+</ul>
+<h2>ここが強み</h2>
+<ul>
+<li>盤面を複製して仮想的な手で試しながら最善手を探索するAIを、評価関数まで含めて自作しました。読みの深さを変えることで難易度を調整する設計です</li>
+<li>ルール・盤面・AI・ログ表示をそれぞれ仕組みとして分け、2つの異なるゲームで同じ考え方を再利用しました</li>
+<li>対局ステータス、境界線の進展度、取った駒、棋譜など、対局の状況が一目で分かる表示を整えました</li>
+</ul>
+<h2>入社後に役立つこと</h2>
+<ul>
+<li>探索アルゴリズム（ミニマックス法・α-β剪定）を実際に動く形で実装した経験を活かせます</li>
+<li>状態を複製して試行するような、副作用のない検証の進め方を活かせます</li>
+<li>ルールや進行状況を利用者に分かりやすく表示するUIの作り方を活かせます</li>
+</ul>
+<h2>他の学生との違い</h2>
+<p>オリジナルの盤面ゲームを2作作り、どちらにも先読みする対戦AIを載せた点が私の特徴です。アクションや演出ではなく、「読む・読み合う」という頭脳戦の面白さに絞って作りました。</p>
+<h2>代表作品: 境界の王（Border King）／盤上聖杯戦争</h2>
+<ul>
+<li>ジャンル: 盤面戦略ゲーム（ボードゲーム）</li>
+<li>プラットフォーム／使用技術: HTML、JavaScript（単一ファイル）</li>
+<li>開発: 個人制作。HTMLファイル2本＋README</li>
+</ul>
+<p>『境界の王』は7×7の盤面で戦う戦略ゲームです。自陣の駒を前進させ、境界線（ボーダー）を押し上げていくことを競います。自領土内にある自分の駒には前進のボーナス移動が付くなど、陣地の深さがそのまま戦況になる設計です。対戦AIは難易度ごとに読みの深さが変わり、最高難度では4手先読みに詰み探索が加わります。</p>
+<p>『盤上聖杯戦争』は17×17の盤面で戦うゲームで、使い魔の形態とMPの管理、進行に合わせて盤面の外周が崩れていく仕掛けを入れました。どちらの作品も、モード選択から対局、勝敗表示、棋譜の確認まで一通り遊べる形にしています。</p>
+<p>一番見てほしい工夫は、対戦AIの先読みです。盤面を複製して候補手をすべて試し、評価関数で局面を数値化して最善手を選ぶ仕組みを自作しました。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：ミニマックス法＋α-β剪定による対戦AIの先読みと、読みの深さによる難易度調整</p>
+<ul>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：盤面の複製に対して候補手を適用し、評価関数で局面を数値化します。ミニマックス法で相手の応手まで読んで最善手を選び、α-β剪定で不要な探索を省きます。難易度は探索の深さ（1〜4手）で切り替えます</li>
+<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>盤面ゲームのルール処理（合法手の判定、駒の取得、勝敗判定）</li>
+<li>対戦AI（ミニマックス法＋α-β剪定、難易度4段階）</li>
+<li>1人プレイ（VS AI）とローカル2人対戦</li>
+<li>棋譜・対局ログの表示</li>
+<li>盤面が崩れていく仕掛けとMP管理（『盤上聖杯戦争』）</li>
+</ul>
+<h2>開発で学んだこと</h2>
+<p>盤面を複製して試行する形にすることで、実際の対局を壊さずにAIの読みを実装できることを学びました。</p>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/fukudakouki/-</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>

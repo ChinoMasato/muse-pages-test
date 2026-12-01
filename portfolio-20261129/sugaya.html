@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 菅谷悠大</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 菅谷悠大</h1>
+<div class="appeal"><strong>部屋の中を歩き、家具に触れて動かす体験の土台づくりを大切にし、一人称の移動・視点・干渉を役割ごとに分けて実装する工夫を磨いています。見てほしいのは、視線のレイキャストで対象を判定し、家具を滑らかに動かす干渉の仕組みです。</strong></div>
+<h2>アピールポイント</h2>
+<ul>
+<li>一人称視点の移動とマウス視点を、CharacterControllerを使った自作スクリプト（SimplePlayerController）で実装しました。視点の上下回転には制限（±80度）を付けています</li>
+<li>カメラからのレイキャストで対象を判定し、キー入力で家具を動かす干渉の仕組み（PlayerInteraction）を実装しました</li>
+<li>家具の移動にはDOTweenを使い、イージング（InOutSine）で「ゆっくり動き出してゆっくり止まる」滑らかな動きにしました</li>
+<li>移動・干渉・家具の3スクリプトに役割を分け、部屋（壁・天井・椅子・照明）を配置したシーンで動作する形にしました</li>
+</ul>
+<h2>ここが強み</h2>
+<ul>
+<li>一人称の「歩く」「見る」「触る」という基本動作を、役割の分かれた3つのスクリプト（計101行）で過不足なく実装した構成の簡潔さが強みです</li>
+<li>干渉の対象側（MovableFurniture）が「呼ばれる関数」を持ち、プレイヤー側は対象の種類を知らなくてよい形にしたため、動かせる物を増やしやすい構成です</li>
+<li>アニメーションライブラリ（DOTween）を導入し、移動の気持ちよさをイージングで調整しました</li>
+</ul>
+<h2>入社後に役立つこと</h2>
+<ul>
+<li>移動・視点・干渉といった基本動作を、役割ごとに分けて実装する進め方を活かせます</li>
+<li>レイキャストによる対象判定など、3Dゲームの基本的な仕組みの実装経験を活かせます</li>
+<li>既存ライブラリ（DOTween）を導入して、演出の調整に使う進め方を活かせます</li>
+</ul>
+<h2>他の学生との違い</h2>
+<p>派手な機能ではなく、一人称体験の土台（移動・視点・干渉）を小さく正確に作ることに絞った点が私の特徴です。家具が滑らかに動く干渉の仕組みまで含め、「部屋の中で何かに触れて変化が起きる」体験の核を形にしました。</p>
+<h2>代表作品: Torikesenai Madori（制作中）</h2>
+<ul>
+<li>ジャンル: 一人称の部屋探索（プロトタイプ）</li>
+<li>プラットフォーム／使用技術: Unity（6000.0.59f2）、C#、URP、DOTween</li>
+<li>開発: 個人制作。自作スクリプト3ファイル</li>
+</ul>
+<p>Unityで制作している一人称視点の作品『Torikesenai Madori』です。現時点では、部屋の中を一人称で歩き回り、視線を向けた家具にキー入力で干渉すると、家具がイージングを伴って指定の位置へ滑らかに移動する、という体験の核になる部分を実装した段階です。シーンには壁・天井・椅子・照明を配置し、プレイヤーの移動と視点、干渉の動作を確認できる形にしています。</p>
+<p>一番見てほしい工夫は、干渉の仕組みです。プレイヤー側はレイキャストで「家具であるか」だけを判定し、実際の動きは家具側のスクリプトが担うため、対象を増やしてもプレイヤー側のコードを変えずに済む構成にしました。</p>
+<p>なお、このリポジトリはGitHubへの招待経由で提出されたもので、Slackの報告スレッドへの投稿は行っていません。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：一人称の干渉を、レイキャスト判定と対象側の振る舞いに分けて実装すること</p>
+<ul>
+<li>課題：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは、特定の課題に対する比較検討の記録は確認できませんでした</li>
+<li>仕組み：プレイヤーのカメラから前方へレイを飛ばし、届く距離（3.0m）に対象の家具があれば、キー入力でその家具のInteract関数を呼びます。家具側はDOTweenで目標座標へイージング付きで移動し、移動済みフラグで二重の実行を防ぎます</li>
+<li>検証結果：同条件での比較検証の記録は確認できませんでした（未計測）。今後、変更前後の比較や試行回数の記録を残すことが課題です</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>一人称の移動とマウス視点（上下の回転制限付き）</li>
+<li>レイキャストによる干渉対象の判定</li>
+<li>DOTweenによる家具の移動（イージング付き）</li>
+<li>部屋のシーン構築（壁・天井・椅子・照明）</li>
+</ul>
+<h2>開発で学んだこと</h2>
+<p>「判定する側」と「動く側」の責任を分けることで、干渉できる物を増やしやすい構成になることを学びました。</p>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/sugayuu/2d-personal-project</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>
