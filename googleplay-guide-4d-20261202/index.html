@@ -102,7 +102,7 @@ hr{border:none;border-top:1px solid var(--line);margin:30px 0}
 <header>
 <div class="badge">4D 卒業制作 ・ 全員向け</div>
 <h1>Google Play<br><span>リリース手順書</span></h1>
-<p class="lead">はじめてでも大丈夫。このページを上から順にやれば、自分のゲームを Google Play で公開できます。<br>むずかしい言葉は使いません。図とチェックリストで進めます。</p>
+<p class="lead">はじめてでも大丈夫。このページでは、新しく個人用デベロッパーアカウントを作る人向けに、Unity のゲームを Google Play で公開する手順を説明します。<br>むずかしい言葉は使いません。図とチェックリストで進めます。</p>
 <div class="meta"><span>💰 費用：25ドル（1回だけ）</span><span>⏰ テスト：12人 × 14日間</span><span>📱 対象：Unity で作ったゲーム</span></div>
 </header>
 
@@ -115,11 +115,11 @@ hr{border:none;border-top:1px solid var(--line);margin:30px 0}
 <li>全体の流れ（ゴールまでの地図）</li>
 <li>卒業制作のスケジュール（逆算）</li>
 <li>用意するもの チェックリスト</li>
-<li>STEP 1〜2 アカウントを作る</li>
-<li>STEP 3 Unity で書き出す（AAB）</li>
-<li>STEP 4〜6 Play Console でアプリを作る</li>
-<li>STEP 7〜8 クローズドテスト（いちばん大事）</li>
-<li>STEP 9〜10 本番公開</li>
+<li>アカウントを作る</li>
+<li>Unity で書き出す（AAB）</li>
+<li>Play Console でアプリを作る</li>
+<li>クローズドテスト（いちばん大事）</li>
+<li>本番公開</li>
 <li>困ったとき Q&A ／ 最終チェック</li>
 </ol>
 </div>
@@ -130,10 +130,10 @@ hr{border:none;border-top:1px solid var(--line);margin:30px 0}
 <div class="big3">
 <div><div class="emoji">💰</div><b>お金は 25ドル・1回だけ</b><p>アカウントを作るときに払います。毎月ではありません。クレジットカードが必要です。日本円で約 3,800〜4,000円くらい（レートで変わります）。</p></div>
 <div><div class="emoji">👥</div><b>テスト 14日間が必須</b><p>いきなり公開できません。<b>12人以上</b>にテスト版を遊んでもらい、<b>14日間ずっと</b>参加してもらう必要があります。これが終わらないと本番申請できません。</p></div>
-<div><div class="emoji">🔑</div><b>鍵（キーストア）は絶対なくさない</b><p>ゲームの「印鑑」です。なくすと、二度とアップデートできなくなります。作ったら USB と Googleドライブの両方にコピーを保存してください。</p></div>
+<div><div class="emoji">🔑</div><b>鍵（キーストア）は絶対なくさない</b><p>Unity で作る鍵は、AAB に署名して提出するための「アップロード鍵」です。安全な場所にバックアップしてください。Play App Signing を使っていれば、紛失してもリセットを申請できます。</p></div>
 </div>
 
-<div class="alert red"><div class="icon">🚨</div><div><b>いちばん多い失敗：「テストを始めるのが遅い」</b><br>14日間は短くできません。審査にも約7日かかります。<b>12月22日までにテストを始めないと、1月12日の申込に間に合いません。</b> ゲームが完成していなくても、テストは始められます。まずテストを開始してください。</div></div>
+<div class="alert red"><div class="icon">🚨</div><div><b>いちばん多い失敗：「テストを始めるのが遅い」</b><br><b>12月22日までに12人以上が参加登録（オプトイン）を完了</b>するのが授業の目標です。名簿登録やリンク送信だけでは14日間のカウントは始まりません。本番アクセス審査と製品版審査は別なので、早めにテストを始めてください。</div></div>
 
 <h2 class="sec"><span class="num">1</span> 全体の流れ</h2>
 <p>ゴールは「Google Play で誰でもダウンロードできる状態」です。道は 7つに分かれます。</p>
@@ -144,8 +144,8 @@ hr{border:none;border-top:1px solid var(--line);margin:30px 0}
 <div class="flow-step"><div class="n">3</div><b>アプリ登録</b><small>説明文・画像<br>質問に答える</small></div><div class="arrow">›</div>
 <div class="flow-step"><div class="n">4</div><b>クローズド<br>テスト開始</b><small>12人集める</small></div><div class="arrow">›</div>
 <div class="flow-step"><div class="n">5</div><b>14日間テスト</b><small>遊んでもらう<br>直す</small></div><div class="arrow">›</div>
-<div class="flow-step"><div class="n">6</div><b>本番申請</b><small>テストの<br>感想を書く</small></div><div class="arrow">›</div>
-<div class="flow-step"><div class="n">7</div><b>🎉 公開！</b><small>審査 約7日<br>→ 公開</small></div>
+<div class="flow-step"><div class="n">6</div><b>本番アクセス申請</b><small>テスト結果を提出<br>→ アクセス審査</small></div><div class="arrow">›</div>
+<div class="flow-step"><div class="n">7</div><b>製品版を提出</b><small>製品版の審査<br>→ 公開 🎉</small></div>
 </div>
 
 <div class="card">
@@ -162,11 +162,11 @@ hr{border:none;border-top:1px solid var(--line);margin:30px 0}
 <p>卒業制作の日程から逆算しました。<b>遅れるほど後が苦しくなります。</b></p>
 
 <div class="timeline">
-<div class="tl"><div class="tl-dot"><i></i></div><div class="tl-body"><b>12月8日（月）ベータ</b> <span>授業の締切</span><br><span class="small">ここまでに「遊べる形」にする。アカウント作成もここまでに終わらせるのが理想。</span></div></div>
-<div class="tl"><div class="tl-dot"><i></i></div><div class="tl-body"><b>12月22日（月）マスター候補 ＝ テスト開始の最終ライン</b> <span>超重要</span><br><span class="small">この日までにクローズドテストを開始する。テスター12人の名簿もこの日までに確定。</span></div></div>
-<div class="tl"><div class="tl-dot"><i></i></div><div class="tl-body"><b>12月22日 〜 1月5日　クローズドテスト 14日間</b><br><span class="small">テスターに毎日でなくてOK。インストールしたまま参加を続けて、数回遊んでもらう。途中で直した版を出してもOK（日数はリセットされません）。</span></div></div>
-<div class="tl"><div class="tl-dot"><i></i></div><div class="tl-body"><b>1月6日 〜 1月12日　本番申請</b> <span>1/12 申込期限</span><br><span class="small">テストで分かったことを書いて申請。審査は約7日かかることがあります。</span></div></div>
-<div class="tl"><div class="tl-dot"><i></i></div><div class="tl-body"><b>2月15日　制作終了・最終版</b><br><span class="small">公開された状態で最終版を提出。公開ページのURLを先生に報告します。</span></div></div>
+<div class="tl"><div class="tl-dot"><i></i></div><div class="tl-body"><b>12月8日（火）ベータ</b> <span>授業の締切</span><br><span class="small">ここまでに「遊べる形」にする。アカウント作成もここまでに終わらせるのが理想。</span></div></div>
+<div class="tl"><div class="tl-dot"><i></i></div><div class="tl-body"><b>12月22日（火）マスター候補・テスター参加登録の目標</b> <span>超重要</span><br><span class="small">この日までにテスト版を配信し、12人以上が実際にテストへ参加登録したことを Play Console で確認。</span></div></div>
+<div class="tl"><div class="tl-dot"><i></i></div><div class="tl-body"><b>12月22日 〜 1月5日　クローズドテスト 14日間</b><br><span class="small">12人以上が参加登録した状態を14日間続けます。毎日起動する必要はありませんが、実際に遊び、感想を送ってもらってください。12月22日に条件を満たした場合、最短で1月5日の同じ時刻に申請できます。</span></div></div>
+<div class="tl"><div class="tl-dot"><i></i></div><div class="tl-body"><b>1月12日（火）までに本番アクセスを申請</b> <span>申請の提出期限</span><br><span class="small">14日間の条件を満たしたら、テスト結果を書いて申請します。1月12日は承認や公開の期限ではありません。アクセス審査は通常7日以内ですが、長引く場合があります。</span></div></div>
+<div class="tl"><div class="tl-dot"><i></i></div><div class="tl-body"><b>2月15日（月）制作終了・公開URL提出</b><br><span class="small">本番アクセス承認後に製品版を提出し、別途審査を受けます。製品版の審査には少なくとも1週間の余裕を見て、公開できたらストアのURLを先生に報告します。</span></div></div>
 </div>
 
 <div class="alert yellow"><div class="icon">📅</div><div><b>冬休みがテスト期間に入ります</b><br>テスターが帰省・旅行で連絡が取れなくなることがあります。目標は <b>15〜20人</b> に頼むこと。12人ちょうどだと、1人辞めただけで条件を満たせなくなります。</div></div>
@@ -176,9 +176,9 @@ hr{border:none;border-top:1px solid var(--line);margin:30px 0}
 <li><b>Googleアカウント</b> ― 普段使っているものでOK。ただし卒業後も使うので、学校のアドレスではなく <b>個人の Gmail</b> がおすすめ。</li>
 <li><b>クレジットカード または デビットカード</b> ― 25ドルの支払い用。家族のカードを使う場合は必ず許可をもらう。</li>
 <li><b>本人確認の書類</b> ― 運転免許証、マイナンバーカード、パスポートのどれか。スマホで写真を撮って送ります。</li>
-<li><b>Androidスマホ</b> ― 自分のゲームをテスト用にインストールして確認するため。学校の端末でも可。</li>
-<li><b>プライバシーポリシーのURL</b> ― STEP 6で作り方を説明します。無料で作れます。</li>
-<li><b>テスター12人以上の Gmailアドレス</b> ― クラスメイト、友人、家族。Androidを持っている人。</li>
+<li><b>Android 10 以上の実機（root 化されていない端末）</b> ― 新規個人アカウントの端末確認に必要です。ゲームの実機テストにも使います。</li>
+<li><b>プライバシーポリシーのURL</b> ― 「Play Console でアプリを作る」で説明します。無料で作れます。</li>
+<li><b>テスター12人以上の Google アカウントのメールアドレス</b> ― Android 端末で実際にテストできる人に頼みます。</li>
 </ul>
 
 <h2 class="sec"><span class="num">4</span> アカウントを作る</h2>
@@ -190,13 +190,13 @@ hr{border:none;border-top:1px solid var(--line);margin:30px 0}
 
 <div class="step"><div class="step-head"><div class="step-no">3</div><div><b class="title">本人確認をする（数日かかることがある）</b><p>「本人確認」画面から身分証の写真をアップロードします。審査に <b>1〜3日</b> かかることがあります。ぼやけた写真はやり直しになるので、明るい場所で撮り直してください。</p><div class="warn">本人確認が終わるまで、アプリの公開手続きは進められません。ゲーム作りと並行して、<b>今週中に</b>終わらせてください。</div></div></div></div>
 
-<div class="step"><div class="step-head"><div class="step-no">4</div><div><b class="title">連絡先とアプリの情報を確認される場合</b><p>Googleから電話やメールで確認が来ることがあります。知らない番号でも、申し込み直後は出るようにしてください。</p></div></div></div>
+<div class="step"><div class="step-head"><div class="step-no">4</div><div><b class="title">Android 実機で端末確認をする</b><p>Android 10 以上の実機で Play Console モバイルアプリを開き、個人用デベロッパーアカウントの所有者と同じ Google アカウントでログインします。Play Console の案内に沿って端末を確認してください。アカウントに関する追加の確認も Play Console 上で進めます。</p></div></div></div>
 </div>
 
 <h2 class="sec"><span class="num">5</span> Unity で書き出す</h2>
 <p>ここがいちばんつまずく場所です。順番通りに設定してください。<b>設定は一度やれば、次からはボタンを押すだけです。</b></p>
 
-<div class="keyvisual"><div class="lock">🔑</div><b style="font-size:20px">キーストア = あなたのゲーム専用の印鑑</b><p>最初に1回作ります。ファイルとパスワードをなくすと更新できなくなります。<br><b>作ったらすぐ2か所にバックアップ！</b>（USBメモリ ＋ Googleドライブ）</p></div>
+<div class="keyvisual"><div class="lock">🔑</div><b style="font-size:20px">キーストア = あなたのゲーム専用の印鑑</b><p>このガイドでは AAB の提出に使うアップロード鍵を作ります。Google Play が配布するアプリの署名鍵とは別です。<br><b>鍵のファイルは安全な場所にバックアップし、パスワードは別に管理します。</b> 鍵やパスワードを公開リポジトリや共有フォルダに置かないでください。</p></div>
 
 <div class="steps">
 <div class="step"><div class="step-head"><div class="step-no">1</div><div><b class="title">パッケージ名を決める（あとで変えられない）</b><div class="where">File ＞ Build Settings ＞ Player Settings ＞ Other Settings</div><p>Package Name を入力します。例：</p><div class="code">com.yourname.yourgame
@@ -204,7 +204,7 @@ hr{border:none;border-top:1px solid var(--line);margin:30px 0}
 
 <div class="step"><div class="step-head"><div class="step-no">2</div><div><b class="title">バージョンを入れる</b><p>Version： <b>1.0</b> ／ Bundle Version Code： <b>1</b><br>アップデートするたびに Version Code を 2、3、4… と増やします（減らすとエラー）。</p></div></div></div>
 
-<div class="step"><div class="step-head"><div class="step-no">3</div><div><b class="title">キーストアを作る</b><div class="where">Player Settings ＞ Publishing Settings ＞ Keystore Manager ＞ Create New</div><p>パスワードを決めて作成します。<b>パスワードはメモ帳ではなく、パスワード管理メモに記録</b>してください。Alias（エイリアス）も同じパスワードでOKです。</p><div class="warn">このファイル（.keystore）とパスワードの両方が必要です。片方をなくしてもダメです。</div></div></div></div>
+<div class="step"><div class="step-head"><div class="step-no">3</div><div><b class="title">キーストアを作る</b><div class="where">Player Settings ＞ Publishing Settings ＞ Keystore Manager ＞ Create New</div><p>パスワードを決めて作成します。<b>パスワードはパスワードマネージャーなど安全な場所に記録</b>し、鍵のエイリアス名も控えてください。</p><div class="warn">このファイル（.keystore）とパスワードの両方が必要です。Play App Signing 利用中に紛失した場合は、Play Console でアップロード鍵のリセットを申請できます。</div></div></div></div>
 
 <div class="step"><div class="step-head"><div class="step-no">4</div><div><b class="title">AAB でビルドする</b><div class="where">Build Settings ＞ Android にチェック</div><p>☑ <b>Build App Bundle (Google Play)</b> にチェック → <b>Build</b> を押す。<br>出来上がった <b>.aab</b> ファイルが、Play Console に上げるファイルです。</p><table><tr><th>設定</th><th>選ぶもの</th></tr><tr><td>Scripting Backend</td><td>IL2CPP</td></tr><tr><td>Target Architectures</td><td>ARM64 にチェック（必須）</td></tr><tr><td>Build形式</td><td>App Bundle（.aab）</td></tr></table></div></div></div>
 </div>
@@ -215,7 +215,7 @@ hr{border:none;border-top:1px solid var(--line);margin:30px 0}
 
 <div class="steps">
 <div class="step"><div class="step-head"><div class="step-no">1</div><div><b class="title">「アプリを作成」を押す</b><p>アプリ名、言語（日本語）、「アプリ／ゲーム＝ゲーム」「無料」を選びます。宣言にチェックして作成。</p></div></div></div>
-<div class="step"><div class="step-head"><div class="step-no">2</div><div><b class="title">ダッシュボードの「やることリスト」を上から潰す</b><p>Play Console は、やるべきことをリストで教えてくれます。<b>このリストが全部終われば公開できます。</b> 迷ったらこのリストに戻ってください。</p></div></div></div>
+<div class="step"><div class="step-head"><div class="step-no">2</div><div><b class="title">ダッシュボードの「やることリスト」を上から潰す</b><p>Play Console は、やるべきことをリストで教えてくれます。<b>このリストで提出に必要な準備を確認できます。</b> 迷ったらこのリストに戻ってください。</p></div></div></div>
 </div>
 
 <h3>ストアページ（お店の看板）を作る</h3>
@@ -249,9 +249,9 @@ hr{border:none;border-top:1px solid var(--line);margin:30px 0}
 <table>
 <tr><th style="width:32%">項目</th><th>答え方</th></tr>
 <tr><td><b>プライバシーポリシー</b></td><td>URLが必要です。下の作り方を見てください。個人情報を集めないゲームでも、URLは必須です。</td></tr>
-<tr><td><b>データセーフティ</b></td><td>「データを集めていませんか？」という質問。広告やランキング機能がなければ、ほとんど「収集なし」で答えられます。使っている機能（広告SDK、Unity Analyticsなど）がある場合は正直に選ぶ。</td></tr>
+<tr><td><b>データセーフティ</b></td><td>ゲーム本体と組み込んだ SDK（広告・分析・クラッシュ報告など）が何を収集・共有するかを確認し、実態どおりに申告します。広告やランキングがないだけで「収集なし」とは判断しないでください。</td></tr>
 <tr><td><b>コンテンツのレーティング</b></td><td>アンケート形式。暴力・言葉づかいなどを正直に答えると、年齢表示が自動で決まります。</td></tr>
-<tr><td><b>ターゲット層</b></td><td>13歳以上を対象にするのが無難です。「子ども向け」にすると審査が厳しくなります。</td></tr>
+<tr><td><b>ターゲット層</b></td><td>ゲームの内容や実際に想定するプレイヤーに合った年齢層を選びます。子どもを対象に含める場合は、Google Play のファミリー ポリシーも確認してください。</td></tr>
 <tr><td><b>広告の有無</b></td><td>広告を入れていなければ「広告なし」。入れていれば「あり」。</td></tr>
 <tr><td><b>アプリのカテゴリ</b></td><td>ゲーム ＞（自分のジャンル：アクション、パズルなど）</td></tr>
 </table>
@@ -279,10 +279,10 @@ hr{border:none;border-top:1px solid var(--line);margin:30px 0}
 <div class="steps">
 <div class="step"><div class="step-head"><div class="step-no">1</div><div><b class="title">テスターのリストを作る</b><p>方法は2つ。おすすめは <b>Googleグループ</b> です。</p><table><tr><th>方法</th><th>向いている人</th></tr><tr><td><b>Googleグループ（推奨）</b></td><td>あとから人を追加しやすい。クラスでグループを1つ作ると管理が楽。</td></tr><tr><td>メールリスト</td><td>人数が少なく、固定メンバーのとき。Gmailアドレスを1人ずつ入力。</td></tr></table></div></div></div>
 
-<div class="step"><div class="step-head"><div class="step-no">2</div><div><b class="title">テスト版をアップロードする</b><div class="where">Play Console ＞ テスト ＞ クローズドテスト ＞ 新しいリリースを作成</div><p>STEP 5で作った <b>.aab</b> をアップロード。リリース名は「1.0 テスト版」などでOK。「保存 → リリースを公開」でテスト開始です。</p></div></div></div>
+<div class="step"><div class="step-head"><div class="step-no">2</div><div><b class="title">テスト版をアップロードする</b><div class="where">Play Console ＞ テスト ＞ クローズドテスト ＞ 新しいリリースを作成</div><p>Unity で作った <b>.aab</b> をアップロード。リリース名は「1.0 テスト版」などでOK。保存後、Play Console の案内に沿ってテスト版を配信します。審査が必要な場合があるので、参加リンクが使える状態かを早めに確認してください。</p></div></div></div>
 
 <div class="step"><div class="step-head"><div class="step-no">3</div><div><b class="title">テスターにリンクを送る（ここが大事！）</b><p>Play Console に表示される <b>「テストへの参加リンク」</b> をテスター全員に送ります。テスターは次の順でやります：</p><ol><li>リンクを開く</li><li>「テスターになる」を押す</li><li>Google Play からインストールする</li><li><b>14日間、テスターのままにしておく</b>（途中で辞めない）</li></ol>
-<div class="warn">リンクを送っただけではカウントされません。<b>実際にインストールして、参加したまま</b>でないと人数に入りません。送ったあと「入れた？」を必ず確認してください。</div></div></div></div>
+<div class="warn">人数と日数の条件は、<b>リンクから参加登録したままでいること</b>です。名簿への追加、リンク送信、インストールだけでは参加登録の代わりになりません。Play Console で人数を確認し、実際のプレイと感想もお願いしてください。</div></div></div></div>
 </div>
 
 <div class="card">
@@ -294,10 +294,10 @@ hr{border:none;border-top:1px solid var(--line);margin:30px 0}
 やること：
 1. 送るリンクから「テスターになる」を押す
 2. ゲームをインストールして、少し遊ぶ
-3. 14日間、インストールしたままにしておく
+3. 14日間、テスター登録を解除しない
 
 時間は合計10分くらいで大丈夫です。
-Androidスマホと Gmail があればできます。
+Android スマホと Google アカウントが必要です。
 終わったら感想を1〜2行もらえると嬉しいです！</div>
 <p class="small">クラスメイト同士で「お互いにテストし合う」のがいちばん確実です。4Dの中でグループを作りましょう。</p>
 </div>
@@ -305,7 +305,7 @@ Androidスマホと Gmail があればできます。
 <h3>テスト中の 14日間にやること</h3>
 <ul class="check">
 <li>テスターから感想を集める（面白かった点／分かりにくかった点／バグ）</li>
-<li>大きなバグは直して、新しい版を同じテストにアップする（日数はリセットされません）</li>
+<li>大きなバグは直し、新しい版を同じクローズドテストに上げる。テスターには参加登録を解除しないよう伝える。</li>
 <li>途中でテスターが減っていないか、時々確認する</li>
 <li>感想と直した内容をメモしておく ― 本番申請で書くときに必要です</li>
 </ul>
@@ -313,12 +313,12 @@ Androidスマホと Gmail があればできます。
 <h2 class="sec"><span class="num">8</span> 本番公開</h2>
 
 <div class="steps">
-<div class="step"><div class="step-head"><div class="step-no">1</div><div><b class="title">14日終わったら「本番アクセスを申請」</b><div class="where">ダッシュボード ＞ 本番アクセスを申請する</div><p>テストについての質問に答えます。難しい質問ではありません。「正直に、具体的に」がコツです。</p>
+<div class="step"><div class="step-head"><div class="step-no">1</div><div><b class="title">12人以上の参加登録が14日間続いたら「本番アクセスを申請」</b><div class="where">ダッシュボード ＞ 本番アクセスを申請する</div><p>テストについての質問に、実際の記録をもとに答えます。提出後は Google のアクセス審査を待ちます。</p>
 <table><tr><th>聞かれること（例）</th><th>書き方のコツ</th></tr><tr><td>テスターをどう集めたか</td><td>「クラスメイトと友人15人に頼み、Googleグループで管理した」など具体的に</td></tr><tr><td>どんな感想が来たか</td><td>良かった点と悪かった点、両方書く</td></tr><tr><td>感想を受けて何を直したか</td><td>「操作説明を追加した」「難易度を下げた」など、直した事実を書く</td></tr><tr><td>なぜ公開する準備ができたと思うか</td><td>バグが直り、最後まで遊べることを確認した、と書く</td></tr></table></div></div></div>
 
-<div class="step"><div class="step-head"><div class="step-no">2</div><div><b class="title">製品版リリースを作る</b><div class="where">製品版 ＞ 新しいリリースを作成</div><p>テストで使った AAB と同じものか、最終版の AAB をアップロードします。ストアページが完成していることを確認して「公開」を申請します。</p></div></div></div>
+<div class="step"><div class="step-head"><div class="step-no">2</div><div><b class="title">製品版リリースを作る</b><div class="where">製品版 ＞ 新しいリリースを作成</div><p>本番アクセスが承認されたら、テスト済みのビルドを製品版へ昇格するか、更新した最終版の AAB を提出します。ストアページを確認し、製品版を審査に送ります。</p></div></div></div>
 
-<div class="step"><div class="step-head"><div class="step-no">3</div><div><b class="title">審査を待つ（約7日）</b><p>Googleの審査が入ります。問題があればメールが来ます。メールは毎日確認してください。審査が通れば、自動で公開されます 🎉</p><div class="tip">公開されたら、ストアのURLをコピーして先生に報告！ 友達にもシェアしましょう。</div></div></div></div>
+<div class="step"><div class="step-head"><div class="step-no">3</div><div><b class="title">製品版の審査を待ち、公開を確認する</b><p>本番アクセスとは別の審査です。少なくとも1週間は余裕を見て、メールと Play Console のステータスを確認してください。審査通過後、ストアページが一般に開けることを確認します。</p><div class="tip">公開されたら、ストアのURLをコピーして先生に報告！ 友達にもシェアしましょう。</div></div></div></div>
 </div>
 
 <h2 class="sec"><span class="num">9</span> 困ったとき Q&A</h2>
@@ -328,13 +328,13 @@ Androidスマホと Gmail があればできます。
 <dt>Q. テスターが12人集まりません</dt>
 <dd>A. クラスメイト同士の相互テストが最速です。家族（Android）、他クラスの友人も対象です。先生に相談すればクラスで調整します。早めに相談してください。</dd>
 <dt>Q. テスト中にゲームを直してもいいですか？</dt>
-<dd>A. はい、大丈夫です。同じクローズドテストに新しい版を出せます。14日のカウントはリセットされません。</dd>
+<dd>A. 同じクローズドテストに新しい版を出せます。テスターが参加登録を解除せず、継続条件を満たしているか Play Console で確認してください。</dd>
 <dt>Q. キーストアをなくしました</dt>
-<dd>A. Play Console で「アップロード鍵のリセット」を申請できる場合がありますが、手間と時間がかかります。だから最初にバックアップが必須です。なくしたらすぐ先生に相談してください。</dd>
+<dd>A. Play App Signing を使っていれば、Play Console でアップロード鍵のリセットを申請できます。Google 側のアプリ署名鍵は変わりません。時間がかかることがあるので、なくしたら早めに先生に相談してください。</dd>
 <dt>Q. 審査で落ちました（リジェクト）</dt>
 <dd>A. メールに理由が書いてあります。理由の部分をコピーして先生に見せてください。多くは「説明不足」「画像の直し」で再申請できます。落ち込む必要はありません。</dd>
 <dt>Q. iPhoneしか持っていません</dt>
-<dd>A. テスト参加はAndroidが必要ですが、自分の確認は学校のAndroid端末やテスターの画面でできます。アカウント作成と手続きはPCだけでできます。</dd>
+<dd>A. PC で進められる手続きもありますが、新規個人アカウントの端末確認は iPhone や PC だけではできません。Android 10 以上の実機を使えるよう、早めに先生に相談してください。</dd>
 <dt>Q. パッケージ名を変えたくなりました</dt>
 <dd>A. 一度アップロードしたら変えられません。変える場合は新しいアプリとして作り直しになり、テストもやり直しです。最初の名前決めを慎重に。</dd>
 </dl>
@@ -344,15 +344,15 @@ Androidスマホと Gmail があればできます。
 <div class="print-check">
 <h3 style="margin-top:0">✅ 最終チェックリスト（提出前に全部 ☑）</h3>
 <ul class="check">
-<li>デベロッパーアカウント作成 ＋ 本人確認 完了</li>
+<li>デベロッパーアカウント作成 ＋ 本人確認・Android 実機確認 完了</li>
 <li>キーストアのファイルを 2か所にバックアップした</li>
 <li>AAB でビルドできた（ARM64 / IL2CPP）</li>
 <li>ストア画像3種（アイコン・看板・スクショ）を入れた</li>
 <li>プライバシーポリシーのURLを入れた</li>
 <li>データセーフティ／レーティング／ターゲット層に答えた</li>
-<li>クローズドテスト開始 ＋ テスター12人以上がインストール済み</li>
-<li>14日間テスト完了 ＋ 感想メモがある</li>
-<li>本番アクセス申請 ＋ 製品版リリース申請 完了</li>
+<li>クローズドテスト開始 ＋ 12人以上が参加登録済み</li>
+<li>12人以上が14日間連続で参加登録 ＋ 感想メモがある</li>
+<li>本番アクセス申請・承認 ＋ 製品版の提出・審査 完了</li>
 <li>公開URLを先生に報告した</li>
 </ul>
 </div>
@@ -362,7 +362,8 @@ Androidスマホと Gmail があればできます。
 <a class="btn" href="https://support.google.com/googleplay/android-developer" target="_blank" rel="noopener" style="background:var(--blue)">公式ヘルプを見る</a>
 </div>
 
-<p class="small" style="text-align:center">分からないところは、エラーのスクリーンショットを撮って Slack #4d で先生に聞いてください。<br>「どこで止まったか」が分かれば、すぐ解決できることが多いです。</p>
+<p class="small" style="text-align:center">Google 公式：<a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=ja">テストと本番アクセス</a> ／ <a href="https://support.google.com/googleplay/android-developer/answer/14316361?hl=ja">Android 実機確認</a> ／ <a href="https://support.google.com/googleplay/android-developer/answer/9842756?hl=ja">Play App Signing</a></p>
+<p class="small" style="text-align:center">分からないところは、個人情報や秘密の鍵・パスワードを隠してから、エラーのスクリーンショットを Slack #4d で先生に見せてください。<br>「どこで止まったか」が分かれば、すぐ解決できることが多いです。</p>
 
 </div>
 <footer>4D 卒業制作 ｜ Google Play リリース手順書 ｜ 専門学校国際理工カレッジ クリエイター学部<br>最終更新：2026年12月2日 ｜ 内容は Google Play の仕様変更で変わることがあります。最新の案内は Play Console の表示を優先してください。</footer>
