@@ -80,13 +80,27 @@
 </style>
 </head>
 <body>
-<button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
-<nav class="quicknav"><a href="#/why">💡 なぜ上げるか</a><a href="#/step1">🐙 手順1</a><a href="#/step2">👥 手順2</a><a href="#/check">✅ 完了チェック</a></nav>
+
+
 <body>
 <div class="reveal">
 <div class="slides">
 
 <style>
+.reveal .slides section{text-align:left}
+.reveal .slides section#title{text-align:center}
+.reveal .slides section#title .lead{text-align:center}
+.grid{display:grid;gap:14px;width:100%}
+.grid.g3{grid-template-columns:repeat(3,1fr)}
+.grid.g2{grid-template-columns:1fr 1fr}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(0,255,204,.35);border-radius:12px;padding:16px 18px;text-align:left;box-sizing:border-box}
+.card h4{color:#7dffce;margin:0 0 .45em;font-size:20px}
+.card p{font-size:16.5px;line-height:1.8;margin:0;line-break:strict}
+.reveal h3{line-break:strict}
+.reveal .lead{line-break:strict}
+.reveal table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.65}
+.reveal table th,.reveal table td{border:1px solid rgba(255,255,255,.16);padding:7px 9px;text-align:left;vertical-align:top;line-break:strict}
+.reveal table th{color:#7dffce;background:rgba(0,255,204,.07)}
 td small{color:#9a9ab0;font-size:11px}
 td .cnt{color:#ffd76a;font-size:19px}
 </style>
@@ -99,39 +113,39 @@ td .cnt{color:#ffd76a;font-size:19px}
 <p class="kick">01 ｜ ゴール</p>
 <h3>今日の成果は「終わったタスクの数」</h3>
 <div class="grid g3" style="margin-top:.6em">
-<div class="card"><h4>タスク化した</h4><p>昨日のダメ出し投稿を、チームごとに直すタスクの一覧にしました（全276件）。</p></div>
-<div class="card"><h4>上から直す</h4><p>迷ったら一覧の上のものから。優先の3つを書いたチームは、そこから。</p></div>
-<div class="card"><h4>終わったら消す</h4><p>直したらタスクページでチェック。今日何件終わったかが、そのまま今日の成果です。</p></div>
+<div class="card"><h4>タスク化した</h4><p>昨日のダメ出し投稿を、<br>チームごとに直すタスクの一覧にしました（全276件）。</p></div>
+<div class="card"><h4>上から直す</h4><p>迷ったら一覧の上のものから。<br>優先の3つを書いたチームは、そこから。</p></div>
+<div class="card"><h4>終わったら消す</h4><p>直したらタスクページでチェック。<br>今日何件終わったかが、<br>そのまま今日の成果です。</p></div>
 </div>
 </section>
 <section id="s2">
 <p class="kick">02 ｜ 実測（昨日のダメ出し）</p>
 <h3>投稿97件 → タスク276件</h3>
 <div class="grid g3" style="margin-top:.6em">
-<div class="card"><h4>投稿 97件</h4><p>2つのスレッドに、メンバー一人ひとりが投稿しました（63件＋34件）。</p></div>
-<div class="card"><h4>22チームが投稿</h4><p>一番多いチームはタスク28件（2D-06）。1件のチーム（3D-10）もあります。</p></div>
-<div class="card"><h4>投稿なし 4チーム</h4><p>2D-01・2D-08・3D-01・3D-11。この4チームは、今日はタスク作りからです。</p></div>
+<div class="card"><h4>投稿 97件</h4><p>2つのスレッドに、<br>メンバー一人ひとりが投稿しました<br>（63件＋34件）。</p></div>
+<div class="card"><h4>22チームが投稿</h4><p>一番多いチームはタスク28件（2D-06）。<br>1件のチーム（3D-10）もあります。</p></div>
+<div class="card"><h4>投稿なし 4チーム</h4><p>2D-01・2D-08・3D-01・3D-11。<br>この4チームは、今日はタスク作りからです。</p></div>
 </div>
 </section>
 <section id="s3">
 <p class="kick">03 ｜ 今日の進め方</p>
 <h3>タスクを見て、肉付けループで直す</h3>
 <div class="grid g3" style="margin-top:.6em">
-<div class="card"><h4>最初</h4><p>タスクページで自チームの一覧を開く。チームで「今日はどこまで終わらせるか」を決める。</p></div>
-<div class="card"><h4>中盤：肉付けループ</h4><p>直す（タスクを1つ）→ push → 遊ぶ（直ったか確認）。タイマーに合わせて回し続ける。</p></div>
-<div class="card"><h4>その都度</h4><p>1つ直したら、昨日のダメ出しスレッドに返信で「直しました」と報告する。チームの進み具合は、スレッドの報告でそろう。</p></div>
+<div class="card"><h4>最初</h4><p>タスクページで自チームの一覧を開く。<br>「今日はどこまで終わらせるか」を<br>チームで決める。</p></div>
+<div class="card"><h4>中盤：肉付けループ</h4><p>直す（タスクを1つ）→ push →<br>遊ぶ（直ったか確認）。<br>タイマーに合わせて回し続ける。</p></div>
+<div class="card"><h4>その都度</h4><p>1つ直したら、昨日のダメ出しスレッドに<br>返信で「直しました」と報告する。<br>チームの進み具合は、<br>スレッドの報告でそろう。</p></div>
 </div>
-<p style="margin-top:.9em;font-size:19px">直している最中に<span class="y">新しいダメ</span>を見つけたら、昨日のダメ出しスレッドに、昨日と同じ形（チーム名（ゲーム名）＋場所＋現象）で報告してください。直すかどうかはチームで決める。</p>
+<p style="margin-top:.9em;font-size:19px">直している最中に<span class="y">新しいダメ</span>を見つけたら、<br>昨日のダメ出しスレッドに、昨日と同じ形（チーム名（ゲーム名）＋場所＋現象）で報告してください。<br>直すかどうかはチームで決める。</p>
 <p style="margin-top:1em;font-size:17px">タスクページ：<span class="c">chinomasato.github.io/muse-pages-test/dame-tasks-20261203/</span><br>タイマー：<span class="c">chinomasato.github.io/muse-pages-test/dame-loop-timer/</span></p>
 </section>
 <section id="s4">
 <p class="kick">04 ｜ 直し方の型</p>
 <h3>直すときの4つの決めごと</h3>
 <div class="grid g2" style="margin-top:.6em">
-<div class="card"><h4>小さいものから片付ける</h4><p>文字・表示・数値の調整はすぐ終わります。先に件数を稼ぐと、残りの時間の使い方が見えてきます。</p></div>
-<div class="card"><h4>バグは最優先</h4><p>詰む・落ちる・操作できなくなるものは、見た目の改善より先。1周を止めるものから直す。</p></div>
-<div class="card"><h4>直したら、遊んで確認</h4><p>直したつもりで終わらせない。別のメンバーが遊んで、本当に直ったか確かめてからチェックを入れる。</p></div>
-<div class="card"><h4>pushは直した単位で</h4><p>タスク1つ直したら1回push。あとから「何を直したか」が追える形にしておく。</p></div>
+<div class="card"><h4>小さいものから片付ける</h4><p>文字・表示・数値の調整はすぐ終わります。<br>先に件数を稼ぐと、残りの時間の使い方が見えてきます。</p></div>
+<div class="card"><h4>バグは最優先</h4><p>詰む・落ちる・操作できなくなるものは、<br>見た目の改善より先。1周を止めるものから直す。</p></div>
+<div class="card"><h4>直したら、遊んで確認</h4><p>直したつもりで終わらせない。<br>別のメンバーが遊んで、本当に直ったか<br>確かめてからチェックを入れる。</p></div>
+<div class="card"><h4>pushは直した単位で</h4><p>タスク1つ直したら1回push。<br>あとから「何を直したか」が追える形にしておく。</p></div>
 </div>
 </section>
 <section id="s5">
@@ -158,17 +172,17 @@ td .cnt{color:#ffd76a;font-size:19px}
 <p class="kick">09 ｜ 声かけ</p>
 <h3>昨日の投稿がなかった4チームへ</h3>
 <div class="grid g2" style="margin-top:.6em">
-<div class="card"><h4>2D-01・2D-08・3D-01・3D-11</h4><p>今日はまず、自チームのゲームを遊んでダメ出しをするところから始めてください。出てきたものをタスクにして、直す順番を決める。そこまでが今日の最低ラインです。</p></div>
-<div class="card"><h4>動画もまだのチーム</h4><p>2D-01・3D-01・3D-11は通し動画も未提出のままです。直し始める前に、まず今の状態を1本撮ってドライブへ。それが直す前の記録になります。</p></div>
+<div class="card"><h4>2D-01・2D-08・3D-01・3D-11</h4><p>今日はまず、自チームのゲームを遊んで<br>ダメ出しをするところから始めてください。<br>出てきたものをタスクにして、直す順番を決める。<br>そこまでが今日の最低ラインです。</p></div>
+<div class="card"><h4>動画もまだのチーム</h4><p>2D-01・3D-01・3D-11は<br>通し動画も未提出のままです。<br>直し始める前に、まず今の状態を1本撮って<br>ドライブへ。それが直す前の記録になります。</p></div>
 </div>
 </section>
 <section id="s10">
 <p class="kick">10 ｜ タスクページの使い方</p>
 <h3>チェックで「終わった」が見える</h3>
 <div class="grid g3" style="margin-top:.6em">
-<div class="card"><h4>開く</h4><p>タスクページを開いて、自チームのカードを見る。各タスクに、投稿した人の名前が付いています。</p></div>
-<div class="card"><h4>チェックする</h4><p>直し終わって、遊んで確認できたらチェック。チェックは自分のPCに保存される、自分の作業メモです。</p></div>
-<div class="card"><h4>報告する</h4><p>直したら、昨日のダメ出しスレッドに返信で「直しました」と報告。チーム全員の進み具合は、スレッドを見れば分かります。</p></div>
+<div class="card"><h4>開く</h4><p>タスクページを開いて、<br>自チームのカードを見る。<br>各タスクに、投稿した人の名前が付いています。</p></div>
+<div class="card"><h4>チェックする</h4><p>直し終わって、遊んで確認できたらチェック。<br>チェックは自分のPCに保存される、<br>自分の作業メモです。</p></div>
+<div class="card"><h4>報告する</h4><p>直したら、昨日のダメ出しスレッドに<br>返信で「直しました」と報告。<br>チーム全員の進み具合は、<br>スレッドを見れば分かります。</p></div>
 <div class="card" style="display:none"><h4>数える</h4><p>ページの一番上に、全体の進み具合（終わった件数／全276件）が出ます。チームの進み具合はカードの右上です。</p></div>
 </div>
 </section>
@@ -176,9 +190,9 @@ td .cnt{color:#ffd76a;font-size:19px}
 <p class="kick">11 ｜ 日程</p>
 <h3>提出は2回、コンテスト応募は要件</h3>
 <div class="grid g3" style="margin-top:.6em">
-<div class="card"><h4>授業提出</h4><p>2月中旬（最終授業の週）。1周通って遊べる形で一度出す。</p></div>
+<div class="card"><h4>授業提出</h4><p>2月中旬（最終授業の週）。<br>1周通って遊べる形で一度出す。</p></div>
 <div class="card"><h4>コンテスト応募開始</h4><p>12月15日。応募の準備は、作品が1周通ってから。</p></div>
-<div class="card"><h4>最終版＋応募</h4><p>3月15日（月）23:59。最終版を再度提出して、あわせてコンテストへ応募する（要件）。</p></div>
+<div class="card"><h4>最終版＋応募</h4><p>3月15日（月）23:59。<br>最終版を再度提出して、<br>あわせてコンテストへ応募する（要件）。</p></div>
 </div>
 <p style="margin-top:1em;font-size:17px">チーム状況（動画つき）：<span class="c">chinomasato.github.io/muse-pages-test/game-dev-status-20261127/</span></p>
 </section>
