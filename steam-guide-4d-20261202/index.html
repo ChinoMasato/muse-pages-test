@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>4D 卒業制作｜Steam リリース手順書</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--steam:#1b2838;--steam2:#2a475e;--accent:#66c0f4;--accent2:#e8f4fd;--green:#00a86b;--green2:#e6f7ef;--orange:#f57c00;--orange2:#fff3e0;--red:#e53935;--red2:#ffebee;--yellow:#f9ab00;--yellow2:#fef7e0;--ink:#202124;--sub:#5f6368;--line:#dadce0;--bg:#f2f5f8;--card:#fff}
+body{margin:0;font-family:"Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:17px}
+a{color:#0b6fa4}
+header{background:linear-gradient(135deg,#171a21,#1b2838 55%,#2a475e);color:#fff;padding:30px 20px 26px;text-align:center;border-bottom:4px solid var(--accent)}
+.badge{display:inline-block;background:var(--accent);color:#171a21;font-weight:800;padding:4px 14px;border-radius:999px;font-size:14px;letter-spacing:.08em}
+h1{font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.25;margin:14px 0 8px}
+h1 span{color:var(--accent)}
+.lead{color:#c7d5e0;max-width:740px;margin:0 auto;font-size:18px}
+.meta{margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.meta span{background:rgba(102,192,244,.15);border:1px solid rgba(102,192,244,.6);color:#fff;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:20px 0}
+.toc h2{margin:0 0 10px;font-size:18px}
+.toc ol{margin:0;padding-left:22px}
+.toc li{margin:4px 0}
+.toc a{text-decoration:none}
+.alert{border-radius:16px;padding:18px 20px;margin:20px 0;display:flex;gap:14px}
+.alert.red{background:var(--red2);border:2px solid #f2b8b5}
+.alert.yellow{background:var(--yellow2);border:2px solid #f9d976}
+.alert.blue{background:var(--accent2);border:2px solid #a8d8f8}
+.alert.icon{font-size:32px;line-height:1}
+.alert b{font-size:18px}
+h2.sec{font-family:"M PLUS Rounded 1c",sans-serif;font-size:28px;margin:42px 0 6px;display:flex;align-items:center;gap:12px}
+h2.sec.num{background:var(--steam2);color:#fff;width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+h3{font-size:20px;margin:24px 0 8px;border-left:5px solid var(--accent);padding-left:10px}
+p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+.card h3:first-child{margin-top:0}
+.flow{display:flex;align-items:stretch;gap:0;margin:20px 0;overflow-x:auto;padding-bottom:6px}
+.flow-step{flex:1;min-width:112px;background:#fff;border:2px solid var(--steam2);border-radius:14px;padding:14px 10px;text-align:center}
+.flow-step.n{width:28px;height:28px;background:var(--steam2);color:#fff;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+.flow-step b{display:block;font-size:15px;line-height:1.4}
+.flow-step small{color:var(--sub);font-size:12px;line-height:1.4;display:block;margin-top:4px}
+.arrow{align-self:center;font-size:22px;color:var(--steam2);padding:0 4px;font-weight:900}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}.flow{flex-direction:column}.arrow{transform:rotate(90deg);margin:2px auto}}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+@media(max-width:700px){.big3{grid-template-columns:1fr}}
+.big3 div{background:#fff;border-radius:16px;padding:18px;text-align:center;border:1px solid var(--line)}
+.big3.emoji{font-size:36px}
+.big3 b{display:block;font-size:19px;margin:6px 0}
+.big3 p{font-size:14px;color:var(--sub);line-height:1.6}
+.check{list-style:none;padding:0;margin:10px 0}
+.check li{padding:10px 12px 10px 42px;position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+.check li:before{content:"☐";position:absolute;left:14px;top:8px;font-size:20px;color:var(--steam2)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;margin:12px 0}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--accent2)}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.step-head{display:flex;gap:12px;align-items:flex-start}
+.step-no{background:#0b6fa4;color:#fff;font-weight:900;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step b.title{font-size:18px}
+.where{background:#f1f3f4;border-radius:8px;padding:8px 12px;font-size:14px;margin:8px 0;color:#3c4043}
+.where:before{content:"📍 場所：";font-weight:700}
+.tip{background:var(--green2);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:15px}
+.tip:before{content:"💡 コツ　";font-weight:900;color:var(--green)}
+.warn{background:var(--red2);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:15px}
+.warn:before{content:"⚠️ 注意　";font-weight:900;color:var(--red)}
+.code{background:#171a21;color:#e8eaed;border-radius:10px;padding:14px 16px;font-family:monospace;font-size:15px;overflow-x:auto;line-height:1.6;white-space:pre-wrap}
+.timeline{margin:20px 0}
+.tl{display:flex;gap:14px}
+.tl-dot{display:flex;flex-direction:column;align-items:center}
+.tl-dot i{width:18px;height:18px;background:var(--steam2);border-radius:50%;display:block;border:3px solid #fff;box-shadow:0 0 0 2px var(--steam2)}
+.tl-dot:after{content:"";width:3px;background:#b3d9f2;flex:1;min-height:28px}
+.tl:last-child.tl-dot:after{display:none}
+.tl-body{padding-bottom:22px}
+.tl-body b{font-size:17px}
+.tl-body span{background:var(--orange);color:#fff;font-size:13px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:6px}
+.store-mock{background:#1b2838;border-radius:16px;overflow:hidden;color:#c7d5e0;margin:16px 0}
+.store-mock.capsule{height:180px;background:linear-gradient(135deg,#2a475e,#66c0f4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:900;text-align:center;padding:16px}
+.store-mock.body{padding:16px 18px}
+.store-mock.shots{display:flex;gap:8px;margin-top:10px}
+.store-mock.shots div{flex:1;height:72px;background:#2a475e;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.capsule-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media(max-width:700px){.capsule-grid{grid-template-columns:1fr}}
+.capsule-item{border:2px dashed #90caf9;border-radius:12px;padding:14px;text-align:center;background:#f8fbff}
+.capsule-item b{display:block}
+.capsule-item.size{color:#0b6fa4;font-weight:900;font-size:18px}
+.faq dt{font-weight:900;margin-top:16px}
+.faq dd{margin:4px 0 0 0;color:#3c4043}
+.btn{display:inline-block;background:var(--steam2);color:#fff!important;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:999px;margin:6px 4px}
+.btn.accent{background:#0b6fa4}
+.print-check{background:#fff;border:2px dashed var(--steam2);border-radius:16px;padding:20px}
+footer{text-align:center;color:var(--sub);font-size:14px;padding:30px 16px}
+.small{font-size:14px;color:var(--sub)}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+.compare{font-size:15px}
+.compare th:first-child{width:26%}
+</style>
+</head>
+<body>
+<header>
+<div class="badge">4D 卒業制作 ・ Steam組向け</div>
+<h1>Steam<br><span>リリース手順書</span></h1>
+<p class="lead">はじめてでも大丈夫。このページを上から順にやれば、自分のゲームを Steam で公開できます。<br>Steamは「待ち時間」が長いのが特徴です。ゲーム作りより先に、手続きを始めてください。</p>
+<div class="meta"><span>💰 費用：100ドル（1作品ごと）</span><span>⏰ 支払いから30日は公開不可</span><span>💻 対象：PCゲーム（Windows）</span></div>
+<p style="margin-top:12px"><a href="https://chinomasato.github.io/muse-pages-test/googleplay-guide-4d-20261202/" style="color:#66c0f4;font-weight:700">→ Google Play組の手順書はこちら</a></p>
+</header>
+
+<div class="wrap">
+
+<div class="toc">
+<h2>📖 もくじ</h2>
+<ol>
+<li>まず知ってほしい 3つのこと（Google Playとの違い）</li>
+<li>全体の流れ（ゴールまでの地図）</li>
+<li>卒業制作のスケジュール（逆算）</li>
+<li>用意するもの チェックリスト</li>
+<li>STEP 1〜3 Steamworks 登録・支払い・税務と銀行</li>
+<li>STEP 4 ストアページを作る（Coming Soon）</li>
+<li>STEP 5 ゲームをアップロードする</li>
+<li>STEP 6〜7 審査 → リリース</li>
+<li>困ったとき Q&A ／ 最終チェック</li>
+</ol>
+</div>
+
+<h2 class="sec"><span class="num">!</span> まず知ってほしい 3つのこと</h2>
+<p>Steamは Google Play より「時間」が厳しいです。ここを間違えると、ゲームが完成しても公開できません。</p>
+
+<div class="big3">
+<div><div class="emoji">💰</div><b>お金は 100ドル・作品ごと</b><p>Steam Direct 料金。1作品ごとに払います。日本円で約15,000円前後（レートで変わります）。売上が1,000ドルを超えると返ってきますが、最初は戻らない前提で考えてください。</p></div>
+<div><div class="emoji">⏳</div><b>払ってから30日は公開できない</b><p>ルールで決まっています。短くできません。<b>払った日がスタート</b>です。1月12日に払ったら、最速でも2月11日まで公開できません。</p></div>
+<div><div class="emoji">🪪</div><b>本人確認・税務の審査が長い</b><p>身分証と税務の確認に <b>15〜30日</b> かかることがあります（混雑時はさらに長く、最長45営業日かかった例もあります）。これが終わらないと先へ進めません。</p></div>
+</div>
+
+<div class="alert red"><div class="icon">🚨</div><div><b>Steam組はいちばん急いでください</b><br>今（12月上旬）に支払っても、最速の公開は1月上旬です。支払いが12月下旬になると公開は1月下旬、1月に払うと2月になります。<b>ゲームの完成を待たずに、今週中に登録と支払いを終わらせる</b>ことが最優先です。</div></div>
+
+<div class="card">
+<h3>Google Play との違い（かんたん比較）</h3>
+<table class="compare">
+<tr><th></th><th>Steam</th><th>Google Play</th></tr>
+<tr><td><b>費用</b></td><td>100ドル ／ 作品ごと</td><td>25ドル ／ 1回だけ</td></tr>
+<tr><td><b>待ち時間</b></td><td>支払いから30日 ＋ Coming Soon 2週間 ＋ 審査</td><td>クローズドテスト 14日間 ＋ 審査</td></tr>
+<tr><td><b>審査</b></td><td>ストアページ審査 ＋ ビルド審査（各3〜5営業日、今は最大12営業日まで延びています）</td><td>本番申請の審査 約7日</td></tr>
+<tr><td><b>必要なもの</b></td><td>銀行口座・税務インタビュー・身分証</td><td>身分証・テスター12人</td></tr>
+</table>
+<p class="small">※ 審査の延長は Valve 公式発表（2025年11月）による現在の状況です。余裕を持った日程にしてください。</p>
+</div>
+
+<h2 class="sec"><span class="num">1</span> 全体の流れ</h2>
+
+<div class="flow">
+<div class="flow-step"><div class="n">1</div><b>Steamworks登録</b><small>アカウント<br>100ドル支払い</small></div><div class="arrow">›</div>
+<div class="flow-step"><div class="n">2</div><b>税務・銀行・本人確認</b><small>審査 15〜30日<br>並行して進む</small></div><div class="arrow">›</div>
+<div class="flow-step"><div class="n">3</div><b>ストアページ作成</b><small>画像・説明文<br>Coming Soon公開</small></div><div class="arrow">›</div>
+<div class="flow-step"><div class="n">4</div><b>ゲームを<br>アップロード</b><small>exeを上げる<br>動作確認</small></div><div class="arrow">›</div>
+<div class="flow-step"><div class="n">5</div><b>審査</b><small>ストア＋ビルド<br>3〜12営業日</small></div><div class="arrow">›</div>
+<div class="flow-step"><div class="n">6</div><b>30日経過 ＋<br>2週間経過</b><small>両方満たす<br>まで待つ</small></div><div class="arrow">›</div>
+<div class="flow-step"><div class="n">7</div><b>🎉 リリース！</b><small>自分でボタンを<br>押して公開</small></div>
+</div>
+
+<div class="card">
+<h3>言葉の説明（4つだけ）</h3>
+<table>
+<tr><th style="width:28%">言葉</th><th>意味（かんたんに）</th></tr>
+<tr><td><b>Steamworks</b><br>スチームワークス</td><td>Steamでゲームを出すための管理画面。登録・ストア作り・アップロードは全部ここです。<br>▶ <a href="https://partner.steamgames.com/" target="_blank" rel="noopener">partner.steamgames.com</a></td></tr>
+<tr><td><b>Steam Direct</b></td><td>誰でもSteamで出せる仕組みの名前。その入口料金が100ドルです。</td></tr>
+<tr><td><b>Coming Soon</b><br>（近日登場）</td><td>発売前に出す「予告ページ」。ウィッシュリストを集めるページです。<b>リリースの2週間以上前に公開</b>が必要です。</td></tr>
+<tr><td><b>ビルド</b></td><td>ゲームの実行ファイル一式（exe とデータ）。Steamにアップロードするゲーム本体です。</td></tr>
+</table>
+</div>
+
+<h2 class="sec"><span class="num">2</span> スケジュール（逆算）</h2>
+<p>支払った日で、公開できる日がほぼ決まります。</p>
+
+<table>
+<tr><th>100ドルを払う日</th><th>30日ルールで公開できる最速日</th><th>卒業制作との関係</th></tr>
+<tr><td><b>12月5日まで</b></td><td>1月4日ごろ</td><td>✅ 余裕あり。理想はここ</td></tr>
+<tr><td><b>12月13日まで</b></td><td>1月12日ごろ</td><td>⚠️ 申請期限ギリギリ。審査が延びると危ない</td></tr>
+<tr><td><b>12月22日</b></td><td>1月21日ごろ</td><td>⚠️ 1/12には間に合わない。公開は1月下旬</td></tr>
+<tr><td><b>1月12日</b></td><td>2月11日ごろ</td><td>🚨 制作終了（2/15）の直前。何か起きたら終わらない</td></tr>
+</table>
+
+<div class="timeline">
+<div class="tl"><div class="tl-dot"><i></i></div><div class="tl-body"><b>今週中　登録 ＋ 100ドル支払い ＋ 税務・銀行の入力</b> <span>最優先</span><br><span class="small">ここがスタートライン。ゲームが未完成でもできます。むしろ未完成のうちにやるのが正解です。</span></div></div>
+<div class="tl"><div class="tl-dot"><i></i></div><div class="tl-body"><b>12月8日（月）ベータ</b> <span>授業の締切</span><br><span class="small">遊べる形にする。ストアページの材料（スクショ・紹介文）もここで撮る。</span></div></div>
+<div class="tl"><div class="tl-dot"><i></i></div><div class="tl-body"><b>12月中旬まで　Coming Soon 公開</b> <span>2週間ルール</span><br><span class="small">ストアページ審査（3〜12営業日）を通して予告ページを出す。リリース予定日は「30日ルールの後」に設定する。</span></div></div>
+<div class="tl"><div class="tl-dot"><i></i></div><div class="tl-body"><b>12月22日（月）マスター候補</b><br><span class="small">完成に近いビルドをアップロードして、ビルド審査に出す。</span></div></div>
+<div class="tl"><div class="tl-dot"><i></i></div><div class="tl-body"><b>1月12日　リリース申請期限</b> <span>卒業制作</span><br><span class="small">この時点で「審査通過 ＋ 公開待ち」か「公開済み」になっているのが目標。</span></div></div>
+<div class="tl"><div class="tl-dot"><i></i></div><div class="tl-body"><b>2月15日　制作終了・最終版</b><br><span class="small">公開された状態で最終版を提出。ストアページのURLを先生に報告します。</span></div></div>
+</div>
+
+<div class="alert yellow"><div class="icon">📅</div><div><b>年末年始は審査が止まりやすい</b><br>Valve（アメリカの会社）の休暇と混雑で、12月下旬〜1月上旬は返事が遅くなります。「営業日」で数える審査は、土日と祝日を含みません。カレンダーより長めに見積もってください。</div></div>
+
+<h2 class="sec"><span class="num">3</span> 用意するもの</h2>
+<ul class="check">
+<li><b>Steamアカウント</b> ― 普段ゲームを買っているアカウントでOK。Steamガード（スマホ認証）を有効にしておく。</li>
+<li><b>クレジットカード等</b> ― 100ドルの支払い用。家族のカードは必ず許可をもらう。</li>
+<li><b>本人確認の書類</b> ― 運転免許証、マイナンバーカード、パスポートなど、顔写真つきのもの。</li>
+<li><b>銀行口座（自分の名義）</b> ― 売上を受け取る口座。日本の銀行でOK。口座番号・支店情報が分かるもの（通帳やアプリ画面）。無料ゲームでも登録が必要です。</li>
+<li><b>住所が分かる情報</b> ― 税務インタビューで、英語表記の住所を聞かれます。下のSTEP 3で書き方を説明します。</li>
+<li><b>ゲームの素材</b> ― カプセル画像、スクリーンショット最低5枚、紹介文。STEP 4でサイズを説明します。</li>
+</ul>
+
+<h2 class="sec"><span class="num">4</span> Steamworks 登録・支払い・税務</h2>
+
+<div class="step"><div class="step-head"><div class="step-no">1</div><div><b class="title">Steamworks に登録する</b><div class="where">partner.steamgames.com ＞ Steam Direct の申し込み</div><p>Steamアカウントでログインし、「開発者として登録」を進めます。名前・住所・電話番号を入力します。<b>本名で登録</b>してください（税務・本人確認と一致しないと審査で止まります）。</p></div></div></div>
+
+<div class="step"><div class="step-head"><div class="step-no">2</div><div><b class="title">Steam Direct 料金 100ドルを払う</b><p>Steamストアの買い物と同じ流れで支払います。<b>この支払いが終わった瞬間から「30日」のカウントが始まります。</b> 領収書を保存してください。</p><div class="tip">支払うと「アプリID」が1つもらえます。これがあなたのゲームの番号です。ストアページもビルドも、このIDに紐づきます。</div></div></div></div>
+
+<div class="step"><div class="step-head"><div class="step-no">3</div><div><b class="title">税務インタビューに答える（英語・選択式）</b><p>アメリカの税金の確認です。ブラウザの翻訳機能を使いながら進めて大丈夫です。日本の個人の場合は、だいたい次の流れになります。</p><table><tr><th>聞かれること</th><th>答え方（日本の個人の場合）</th></tr><tr><td>国・居住地</td><td>Japan ／ 日本に住んでいる</td></tr><tr><td>個人か法人か</td><td>Individual（個人）</td></tr><tr><td>米国の市民・居住者か</td><td>No（W-8BEN という書類が自動で作られます）</td></tr><tr><td>名前・住所</td><td>身分証と同じ表記。住所は英語表記（下記参照）</td></tr></table>
+<div class="code">住所の英語表記の例：
+日本：〒260-0001 千葉県千葉市中央区〇〇 1-2-3
+英語：1-2-3, OO, Chuo-ku, Chiba-shi, Chiba, 260-0001, Japan
+※ 順番が逆になります。郵便番号検索サイトで「住所 英語表記」と調べると変換できます。</div>
+<div class="warn">分からない項目を適当に選ぶと、審査が長引いたり差し戻されたりします。迷ったら画面のスクショを撮って、先生に聞いてから先へ進んでください。</div></div></div></div>
+
+<div class="step"><div class="step-head"><div class="step-no">4</div><div><b class="title">銀行口座を登録する</b><p>売上を受け取る口座を入力します。無料で出す場合も必須です。名義は登録した本名と合わせてください。</p></div></div></div>
+
+<div class="step"><div class="step-head"><div class="step-no">5</div><div><b class="title">本人確認の審査を待つ</b><p>身分証の情報を送ると審査が始まります。目安は <b>15〜30日</b>、長い例では45営業日かかったケースもあります。この間、ゲーム作りとストアページ作りは進められます。<b>「審査中」の表示が出ていれば、あなたの作業は終わっています。</b> 返事が来るまで毎日メールを確認してください。</p></div></div></div>
+
+<h2 class="sec"><span class="num">5</span> ストアページを作る</h2>
+<p>ストアページは「お店の看板」です。ここが審査に通ると、まず <b>Coming Soon（予告ページ）</b> として公開できます。</p>
+
+<div class="store-mock">
+<div class="capsule">🎮 ここにメインカプセル画像<br><span style="font-size:14px;font-weight:400">ゲーム名のロゴ ＋ キービジュアル（1232 × 706）</span></div>
+<div class="body"><b style="color:#fff;font-size:19px">あなたのゲーム名</b><br><span style="font-size:14px">短い説明：どんなゲームか1〜2文で。最初に目に入る文章です。</span><div class="shots"><div>スクショ①</div><div>スクショ②</div><div>スクショ③</div><div>動画（トレーラー）</div></div><p style="font-size:13px;margin:10px 0 0">発売日：2027年1月 ／ ジャンル：アクション ／ ウィッシュリストに追加ボタン</p></div>
+</div>
+<p class="small" style="text-align:center">▲ 実際に Steam でこう見えます</p>
+
+<h3>必要な画像（カプセル）</h3>
+<div class="capsule-grid">
+<div class="capsule-item"><b>メインカプセル（いちばん大事）</b><span class="size">1232 × 706 px</span><br><span class="small">検索結果や特集で大きく出る画像。ゲーム名の文字を大きく読めるように。</span></div>
+<div class="capsule-item"><b>ヘッダーカプセル</b><span class="size">920 × 430 px</span><br><span class="small">ストアページの一番上に出ます。</span></div>
+<div class="capsule-item"><b>小型カプセル</b><span class="size">462 × 174 px</span><br><span class="small">検索結果のリストで小さく出ます。小さくても読める文字の大きさで。</span></div>
+<div class="capsule-item"><b>縦型カプセル</b><span class="size">748 × 896 px</span><br><span class="small">ライブラリや特集の一部で使われます。</span></div>
+</div>
+<div class="tip">カプセルは全部同じ絵の縮小ではなく、サイズごとに文字の大きさを調整すると見やすくなります。まずはメインカプセルを全力で作り、他はそれを元に作るのがおすすめです。</div>
+
+<h3>文章と素材のルール</h3>
+<table>
+<tr><th style="width:30%">項目</th><th>内容</th></tr>
+<tr><td><b>短い説明（300文字まで）</b></td><td>「何をするゲームか」を具体的に。例）剣と魔法でダンジョンを進む、短編アクションRPG。全5ステージ、1プレイ約30分。</td></tr>
+<tr><td><b>このゲームについて</b></td><td>詳しい説明。遊び方・操作・おすすめポイント・ステージ数などを、見出しと箇条書きで読みやすく。</td></tr>
+<tr><td><b>スクリーンショット</b></td><td><b>最低5枚</b>、実際のプレイ画面。メニュー画面だけ、タイトル画面だけはNGです。</td></tr>
+<tr><td><b>トレーラー（動画）</b></td><td>必須ではありませんが、強く推奨。30秒〜1分のプレイ動画。ゲームの面白さが最初の5秒で分かる編集に。</td></tr>
+<tr><td><b>タグ</b></td><td>ジャンルや特徴を表す言葉（アクション、パズル、シングルプレイヤーなど）。内容と合わないタグは付けない。</td></tr>
+<tr><td><b>価格</b></td><td>無料でも有料でもOK。卒業制作は <b>無料</b> が無難です。有料にする場合は日本円の価格を設定します。</td></tr>
+<tr><td><b>対応言語・動作環境</b></td><td>日本語にチェック。OS（Windows）、必要なメモリやストレージを正直に書く。</td></tr>
+</table>
+
+<div class="step"><div class="step-head"><div class="step-no">✓</div><div><b class="title">できたら「審査に出す」→ Coming Soon 公開</b><p>ストアページのチェックリストが全部埋まったら、審査に提出します。審査は <b>3〜5営業日</b>（現在は最大12営業日）。通ると予告ページが公開され、ウィッシュリストが集まり始めます。</p><div class="warn">Coming Soon は <b>リリースの2週間以上前</b> に公開されている必要があります。リリース日を決めるときは「30日ルール」と「2週間ルール」の両方を満たす日にしてください。</div></div></div></div>
+
+<h2 class="sec"><span class="num">6</span> ゲームをアップロードする</h2>
+<p>Unityでも他のエンジンでも、流れは同じです。「exe一式を作る → Steamに上げる → Steamから起動テスト」の3つです。</p>
+
+<div class="step"><div class="step-head"><div class="step-no">1</div><div><b class="title">Windows用にビルドする</b><p>Unityの場合：File ＞ Build Settings ＞ PC, Mac &amp; Linux Standalone ＞ Windows ＞ Build。<br>出来上がった <b>exe と、その横のデータフォルダ一式</b> がゲーム本体です。exe単体だけでは動きません。</p><div class="tip">まず自分のPCで、Steamを通さずに exe を起動して最後まで遊べるか確認してください。ここで動かないものはSteamでも動きません。</div></div></div></div>
+
+<div class="step"><div class="step-head"><div class="step-no">2</div><div><b class="title">Steamworks のアップロード道具を使う</b><div class="where">Steamworks ＞ SteamPipe（アップロード機能）</div><p>方法は2つあります。最初は画面で操作できる方が分かりやすいです。</p><table><tr><th>方法</th><th>向いている人</th></tr><tr><td><b>SteamPipe GUI（画面操作）</b></td><td>初めての人。フォルダを選んでボタンを押す方式。</td></tr><tr><td>steamcmd（コマンド操作）</td><td>2回目以降、何度も上げ直す人。慣れると速い。</td></tr></table><p>アップロード先（デポ）を選び、起動ファイル（exe）の名前を設定します。</p></div></div></div>
+
+<div class="step"><div class="step-head"><div class="step-no">3</div><div><b class="title">「defaultブランチ」に公開して自分でテスト</b><p>上げたビルドを公開ブランチに設定すると、自分のSteamライブラリにゲームが現れます。<b>Steamからインストールして起動 → 最後まで遊ぶ</b> まで確認してください。</p><ul class="check"><li>Steamから起動できる</li><li>音が出る、セーブできる（ある場合）</li><li>別のPCでも動く（学校のPCなどで確認できるとベスト）</li><li>終了ボタンでちゃんと閉じられる</li></ul></div></div></div>
+
+<div class="step"><div class="step-head"><div class="step-no">4</div><div><b class="title">ビルド審査に出す</b><p>動作確認ができたら、ビルドを審査に提出します。ストア審査と同じく <b>3〜5営業日（現在は最大12営業日）</b>。マルウェアチェックと起動確認が中心です。</p><div class="warn">審査に出した後にビルドを差し替えると、再審査になることがあります。審査に出すのは「完成に近い版」にしてください。小さい直しは、リリース後のアップデートでも出せます。</div></div></div></div>
+
+<p class="small">※ 実績・クラウドセーブなどの Steam 機能（Steamworks SDK）は、卒業制作では必須ではありません。余裕がある人だけ付けてください。付けなくても公開できます。</p>
+
+<h2 class="sec"><span class="num">7</span> 審査 → リリース</h2>
+
+<div class="step"><div class="step-head"><div class="step-no">1</div><div><b class="title">2つの審査が両方通っているか確認</b><p>☑ ストアページ審査　☑ ビルド審査<br>片方だけではリリースできません。差し戻されたら、メールと Steamworks の通知に理由が書いてあります。理由を直して再提出してください（再審査も日数がかかります）。</p></div></div></div>
+
+<div class="step"><div class="step-head"><div class="step-no">2</div><div><b class="title">3つの条件がそろうのを待つ</b><table><tr><th>条件</th><th>内容</th></tr><tr><td>① 30日ルール</td><td>100ドルを払ってから30日経っている</td></tr><tr><td>② 2週間ルール</td><td>Coming Soon を公開してから2週間経っている</td></tr><tr><td>③ 本人確認・税務</td><td>審査が「完了」になっている</td></tr></table></div></div></div>
+
+<div class="step"><div class="step-head"><div class="step-no">3</div><div><b class="title">リリース日を設定して、自分でボタンを押す</b><p>Steamは自動では公開されません。Steamworks の「リリース」ボタン（Release Your Game）を自分で押した瞬間に公開されます 🎉<br>押す前に、価格・リリース日・ストアの文章を最後にもう一度読み直してください。</p><div class="tip">公開されたら、ストアページのURLをコピーして先生に報告！ SNSやクラスでもシェアしましょう。ウィッシュリストを入れてくれた人には自動で通知が届きます。</div></div></div></div>
+
+<h2 class="sec"><span class="num">8</span> 困ったとき Q&A</h2>
+<dl class="faq">
+<dt>Q. 英語が分からず、税務インタビューで止まっています</dt>
+<dd>A. ブラウザの翻訳機能（右クリック→日本語に翻訳）を使いながら進めて大丈夫です。ただし選択肢の意味が曖昧なまま進めないでください。スクショを撮って先生に聞くのが安全です。</dd>
+<dt>Q. 100ドルを払うのが遅くなりました。もう間に合いませんか？</dt>
+<dd>A. 払った日から30日数えてください。2月15日に間に合うかどうかで判断します。間に合わない見込みなら、すぐに先生に相談を。公開先の変更（Google Play、東京ゲームダンジョン等）も含めて早めに決める方が、未公開で終わるよりずっと良いです。</dd>
+<dt>Q. 本人確認の返事が何週間も来ません</dt>
+<dd>A. まず Steamworks の登録画面で「何待ちか」を確認してください。追加書類を求められているのに気づいていないケースが多いです。メール（迷惑メール含む）も確認を。それでも止まっていれば、Steamworks のサポートへ問い合わせます。</dd>
+<dt>Q. ストア審査で落ちました</dt>
+<dd>A. 理由が具体的に書いてあります（画像の文字が小さい、スクショが足りない、説明が実物と違う等）。理由の文をコピーして先生に見せてください。直して再提出すれば大丈夫です。再審査の日数も計算に入れてください。</dd>
+<dt>Q. 無料で出すのに、なぜ銀行口座が要るのですか？</dt>
+<dd>A. Steamのルールで、無料でも売上受取口座の登録が必須です。あとから有料にしたり、将来別の作品を売ったりするときにも使います。</dd>
+<dt>Q. カプセル画像を作るのが苦手です</dt>
+<dd>A. 「ゲーム画面のスクショ ＋ 大きなゲーム名の文字」だけでも成立します。文字が読めること、ゲームの内容が伝わることが、凝ったデザインより大事です。クラスメイトに見せて「何のゲームか分かる？」と聞くのが良いテストです。</dd>
+<dt>Q. リリース後にバグが見つかりました</dt>
+<dd>A. 大丈夫です。直したビルドを SteamPipe で上げ直せば、アップデートとして配信できます。Steamでは公開後の更新が普通です。</dd>
+</dl>
+
+<hr>
+
+<div class="print-check">
+<h3 style="margin-top:0">✅ 最終チェックリスト（提出前に全部 ☑）</h3>
+<ul class="check">
+<li>Steamworks 登録 ＋ 100ドル支払い 完了（支払日をメモした）</li>
+<li>税務インタビュー ＋ 銀行口座 ＋ 本人確認が「完了」になった</li>
+<li>カプセル画像4種 ＋ スクショ5枚以上 ＋ 紹介文を入れた</li>
+<li>Coming Soon 公開済み（リリースの2週間以上前）</li>
+<li>ビルドをアップし、Steamから起動して最後まで遊べた</li>
+<li>ストア審査 ＋ ビルド審査の両方が通過した</li>
+<li>30日ルール ＋ 2週間ルールを両方満たした</li>
+<li>リリースボタンを押して公開された</li>
+<li>公開URLを先生に報告した</li>
+</ul>
+</div>
+
+<div style="text-align:center;margin:28px 0">
+<a class="btn" href="https://partner.steamgames.com/" target="_blank" rel="noopener">▶ Steamworks を開く</a>
+<a class="btn accent" href="https://partner.steamgames.com/doc/gettingstarted" target="_blank" rel="noopener">公式ドキュメントを見る</a>
+<a class="btn" href="https://chinomasato.github.io/muse-pages-test/googleplay-guide-4d-20261202/" style="background:var(--green)">Google Play手順書はこちら</a>
+</div>
+
+<p class="small" style="text-align:center">分からないところは、止まっている画面のスクリーンショットを撮って Slack #4d で先生に聞いてください。<br>Steamは「待ち時間」の戦いです。止まったら放置せず、その日のうちに相談してください。</p>
+
+</div>
+<footer>4D 卒業制作 ｜ Steam リリース手順書 ｜ 専門学校国際理工カレッジ クリエイター学部<br>最終更新：2026年12月2日 ｜ 審査日数・仕様は Steam の状況で変わります。最新の案内は Steamworks の表示を優先してください。</footer>
+</body>
+</html>
