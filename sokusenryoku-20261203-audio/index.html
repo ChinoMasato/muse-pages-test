@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>即戦力ゲームプログラミング ─ 音をつなぐ｜音の3層 2026.12.03</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main-color:#00ffcc;--accent-color:#ff00ff;--yellow:#ffea00;--bg-color:#05050a;--card-bg:rgba(15,15,30,.7);--border-color:#22223b}
+.reveal{background-color:var(--bg-color);background-image:radial-gradient(at 0% 0%,rgba(255,0,255,.08) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.08) 0px,transparent 50%);color:#f0f0f5;font-family:'Inter',"Yu Gothic","Meiryo",sans-serif}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'DotGothic16',sans-serif;text-transform:none;letter-spacing:.05em}
+.reveal h1{color:var(--accent-color);text-shadow:0 0 20px rgba(255,0,255,.6);font-size:2.3em!important;line-height:1.25}
+.reveal h2{color:var(--main-color);text-shadow:0 0 15px rgba(0,255,204,.5);font-size:1.45em!important;margin:0 0 .35em!important;line-height:1.3}
+.reveal h3{font-size:1.02em!important;margin:0 0 .35em!important}
+.reveal p,.reveal li{line-height:1.55}
+.glass-card{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.7em .9em!important;box-shadow:0 8px 32px 0 rgba(0,0,0,.37);margin:.25em 0;text-align:left;width:100%;box-sizing:border-box}
+.glass-card.mint{border-color:var(--main-color);background:rgba(0,255,204,.03)}
+.glass-card.pink{border-color:var(--accent-color);background:rgba(255,0,85,.03)}
+.glass-card.yel{border-color:var(--yellow);background:rgba(255,234,0,.03)}
+.glass-card .t{font-weight:bold;font-size:1.05em;display:block;margin-bottom:.2em}
+.mint .t,.hl{color:var(--main-color);font-weight:bold}
+.pink .t,.ac{color:var(--accent-color);font-weight:bold}
+.yel .t,.yl{color:var(--yellow);font-weight:bold}
+.glass-card p{margin:.2em 0 0;color:#ddd}
+.glass-card ul,.glass-card ol{margin:.2em 0 0 1.1em;color:#ddd}
+.glass-card li{margin:.12em 0}
+.kicker{font-family:'DotGothic16',sans-serif;font-size:.78em;color:var(--accent-color);letter-spacing:.12em;margin-bottom:.3em;align-self:flex-start}
+.kicker .no{display:inline-block;background:var(--accent-color);color:#05050a;padding:0 .45em;border-radius:4px;margin-right:.5em;font-weight:bold}
+.lead{font-size:1.02em;color:#ddd;margin:0 0 .55em!important;align-self:flex-start;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;width:100%}
+.banner{width:100%;box-sizing:border-box;border-radius:8px;padding:.55em .9em;font-weight:bold;color:#fff;margin-top:.55em;text-align:center;line-height:1.55}
+.banner.mint{background:rgba(0,255,204,.08);border:1px solid rgba(0,255,204,.35)}
+.banner.pink{background:rgba(255,0,85,.08);border:1px solid rgba(255,0,85,.35)}
+.banner.yel{background:rgba(255,234,0,.07);border:1px solid rgba(255,234,0,.35)}
+.small{font-size:.88em;color:#aab}
+.reveal table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:.92em;margin:.2em 0;background:rgba(0,0,0,.35);border:1px solid var(--border-color);border-radius:10px;overflow:hidden}
+.reveal table.gt th,.reveal table.gt td{border:none;border-bottom:1px solid var(--border-color);padding:.42em .7em;text-align:left;vertical-align:top;line-height:1.5}
+.reveal table.gt th{background:rgba(0,255,204,.1);color:var(--main-color);font-family:'DotGothic16',sans-serif;font-weight:normal}
+.reveal table.gt tr:last-child td{border-bottom:none}
+.reveal table.gt td:first-child{white-space:nowrap;color:var(--yellow);font-weight:bold}
+.reveal table.gt td.wrap{white-space:normal}
+.tag{display:inline-block;font-family:'DotGothic16',sans-serif;background:rgba(255,234,0,.15);border:1px solid var(--yellow);color:var(--yellow);border-radius:4px;padding:0 .35em;margin-right:.35em;font-size:.95em}
+.timeline-bar{display:flex;justify-content:space-between;align-items:stretch;margin:.3em 0 .5em;background:rgba(255,255,255,.02);padding:.45em;border-radius:10px;border:1px solid var(--border-color);width:100%;box-sizing:border-box}
+.timeline-step{text-align:center;padding:.35em;border-radius:6px;background:rgba(0,0,0,.5);border:1px solid var(--border-color);flex:1;display:flex;flex-direction:column;justify-content:center}
+.step-time{font-size:.85em;color:var(--accent-color);font-weight:bold;margin-bottom:2px;font-family:'DotGothic16',sans-serif}
+.step-name{font-size:.82em;font-weight:bold;line-height:1.35}
+.timeline-arrow{color:var(--main-color);font-weight:bold;font-size:1.2em;display:flex;align-items:center;justify-content:center;padding:0 .2em}
+.prompt{font-family:'Inter',"Yu Gothic",sans-serif;background:rgba(0,0,0,.55);border:1px dashed var(--main-color);border-radius:8px;padding:.5em .8em;color:#e8fffa;margin:.25em 0 0;line-height:1.6;font-size:.92em}
+.prompt::before{content:'▶ COPY';display:block;font-family:'DotGothic16',sans-serif;font-size:.72em;color:var(--main-color);letter-spacing:.15em;margin-bottom:.15em}
+.checks{list-style:none!important;margin:.2em 0 0!important;padding:0}
+.checks li{position:relative;padding-left:1.4em!important}
+.checks li::before{content:'□';position:absolute;left:0;color:var(--main-color)}
+.checks.ng li::before{content:none}
+.steps li::marker{color:var(--main-color);font-weight:bold}
+.jump{display:inline-block;font-family:'DotGothic16',sans-serif;font-size:.72em;font-weight:normal;color:#05050a!important;background:var(--main-color);border-radius:999px;padding:.05em .7em;margin:.1em .15em;text-decoration:none!important;white-space:nowrap;box-shadow:0 0 8px rgba(0,255,204,.45);vertical-align:middle;letter-spacing:.03em}
+.jump:hover{background:#fff;box-shadow:0 0 14px rgba(0,255,204,.9)}
+.backline{margin-top:.5em!important;text-align:center}.backline .jump{background:var(--accent-color);box-shadow:0 0 8px rgba(255,0,255,.45);font-size:.85em}
+.quicknav{position:fixed;top:10px;right:14px;z-index:50;display:flex;gap:8px}
+.quicknav a{font-family:'DotGothic16',sans-serif;font-size:clamp(12px,1vw,18px);color:#fff!important;text-decoration:none;background:rgba(15,15,30,.85);border:1px solid var(--accent-color);border-radius:6px;padding:4px 10px;box-shadow:0 0 8px rgba(255,0,255,.35)}
+.quicknav a:hover{background:var(--accent-color);color:#05050a!important}
+.backbtn{position:fixed;left:14px;bottom:14px;z-index:60;font-family:'DotGothic16',sans-serif;font-size:clamp(14px,1.25vw,24px);color:#05050a;background:var(--yellow);border:none;border-radius:8px;padding:.35em .9em;cursor:pointer;box-shadow:0 0 14px rgba(255,234,0,.6);max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:backPulse 1.6s ease-in-out 2}
+.backbtn:hover{background:#fff}
+.backbtn[hidden]{display:none}
+@keyframes backPulse{50%{box-shadow:0 0 26px rgba(255,234,0,1)}}
+.slack{background:#1a1d21;border:1px solid #3a3f45;border-radius:10px;text-align:left;overflow:hidden;font-family:"Yu Gothic","Meiryo",sans-serif;width:100%;box-sizing:border-box}
+.slack-h{background:#2c2f33;color:#d1d2d3;font-weight:bold;padding:.3em .7em;font-size:.82em}
+.slack-m{padding:.4em .8em;font-size:.8em;color:#d1d2d3;line-height:1.55;border-top:1px solid #2c2f33}
+.slack-name{display:block;font-weight:bold;color:#fff;margin-bottom:.1em}
+.slack .lnk{color:#1d9bd1;text-decoration:underline}
+.reveal-viewport{max-width:100%!important;max-height:100%!important}
+.reveal .slides{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;inset:0!important;margin:0!important;transform:none!important}
+.reveal .slides section{width:100%!important;height:100%!important;max-width:100%!important;max-height:96vh!important;box-sizing:border-box!important;padding:2.2vh 3.2vw!important;min-height:100%!important;top:0!important;left:0!important;display:flex!important;flex-direction:column!important;justify-content:safe center!important;align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:clamp(16px,min(2.15vw,3.9vh),46px)}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.timeline-bar{flex-wrap:wrap}.timeline-arrow{display:none}.reveal .slides section{justify-content:flex-start!important;font-size:15px}.reveal table.gt td:first-child{white-space:normal}.quicknav{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}.reveal .slides section#title{padding-top:64px!important;justify-content:flex-start!important}}
+
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;width:100%;margin:.3em 0}
+.shots figure{margin:0}.shots img{width:100%;height:19vh;object-fit:cover;border-radius:10px;border:2px solid var(--border-color);display:block}
+.shots figcaption{font-size:.72em;color:#aab;margin-top:.25em;text-align:left}
+.shots.two{grid-template-columns:1fr 1fr}.shots.two img{height:24vh}
+.heroimg{width:100%;height:34vh;object-fit:cover;border-radius:12px;border:2px solid var(--main-color);display:block;box-shadow:0 0 18px rgba(0,255,204,.35)}
+.sideimg{width:100%;height:100%;max-height:52vh;object-fit:cover;border-radius:12px;border:2px solid var(--border-color);display:block}
+.charimg{height:30vh;border-radius:12px;border:2px solid var(--yellow);background:rgba(255,234,0,.05);display:block;margin:0 auto;padding:.3em}
+.flowimg{width:100%;height:30vh;object-fit:cover;border-radius:12px;border:2px solid var(--accent-color);display:block;box-shadow:0 0 18px rgba(255,0,255,.3)}
+.layer-view{position:relative;width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2px solid var(--border-color);overflow:hidden;background:#0a0f1e}
+canvas.relief-view{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2px solid var(--border-color);display:block;background:#0a0f1e}
+img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2px solid var(--border-color);display:block;object-fit:cover}
+.layer-hero{width:46%;max-height:34vh;margin:0 auto;border-color:var(--main-color);box-shadow:0 0 18px rgba(0,255,204,.35)}
+@media (max-width:760px){.shots{grid-template-columns:1fr}.shots img,.shots.two img{height:auto}}
+</style>
+</head>
+<body>
+<button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
+<nav class="quicknav"><a href="#/map">🗺 音マップ</a><a href="#/today">🎧 今日の2本</a><a href="#/odai">💬 お題</a><a href="#/bgm-flow">🎵 BGM</a><a href="#/se-flow">🔔 SE</a><a href="#/voice">🎙 ボイス</a><a href="#/jitsubutsu">🎮 実物</a><a href="#/order-bgm">📋 発注文</a><a href="#/steps">⏱ 進め方</a><a href="#/submit">✅ 提出</a></nav>
+<div class="reveal">
+<div class="slides">
+<!-- 01 表紙 -->
+<section id="title"><div class="kicker"><span class="no">00</span>即戦力ゲームプログラミング</div>
+<img class="coverimg" src="assets/hub_diffuse.webp" alt="AIエージェントが道具を呼び出すハブのイラスト">
+<h1>音を<span class="ac">3層</span>でつなぐ</h1>
+<p class="sub">BGM＋SE＋ボイス ─ 卒業制作の音を「仮のまま」で終わらせない</p>
+<p class="meta">2026.12.03（木）1限　4Dクラス・626教室　担当：千野正登（ゲームクリエイター科）</p>
+<aside class="notes">即戦力ゲームプログラミング第4回。前回（11/26）はツールの連携をやった。今日はテーマを「音」に絞る：BGM・SE・ボイスの3層で設計し、生成フローを自分の卒業制作に実際につなぐ。卒業制作の公開先も決まり、作品は形になってきた段階で、残りやすい弱点が音。今日の成果はそのまま卒業制作の底上げになる。</aside>
+</section>
+
+<!-- 02 前回 -->
+<section id="recap"><div class="kicker"><span class="no">01</span>前回の復習 ─ 11/26 ツール連携</div>
+<h2>前回は「絵をつなぐ」。今日は「音をつなぐ」。</h2>
+<div class="grid3">
+<div class="glass-card mint"><h3>🔗 11/26 CONNECT</h3><p>ChatGPT（絵）→ AutoSprite（アニメ化）→ Muse（ゲーム化）。連携は3層：インストール型／標準連携型／ブラウザ操作型。</p></div>
+<div class="glass-card"><h3>📮 課題の提出</h3><p>連携課題への返信は<span class="hl">1件</span>（武川隆斗君）。ChatGPTとAutoSpriteのログインで止まったが「ブラウザをコントロール」で解決し、スクショが撮れなかったので動画で提出。<span class="hl">止まった所と切り分けを書いた一言レポート</span>が模範。</p></div>
+<div class="glass-card yel"><h3>🎓 卒業制作の現在地</h3><p>通し動画は<span class="yl">25/43人</span>（12/2時点）。公開先はSteam 18／Google Play 11／東京ゲームダンジョン 9／未定 5と決まった。形はできてきた。次に効くのは<span class="yl">音の仕上げ</span>。</p></div>
+</div>
+<div class="banner mint">前回未提出の人は、今日の演習（卒業制作への音入れ）と合わせて回収できる。<span class="hl">提出は「できた所まで＋止まった所の切り分け」でも成立する</span>のがこの授業のルール。</div>
+<aside class="notes">数字の出典：#4dプログラマの11/26課題スレッドへの返信は武川隆斗君の1件（11/26 11:22、動画提出）。卒業制作の通し動画は25/43、公開先内訳は12/2時点の集計。提出が少ないこと自体を責めるのではなく、「途中でも切り分けを書けば提出になる」ルールを再確認する。</aside>
+</section>
+
+<!-- 03 問い -->
+<section id="thesis"><div class="kicker"><span class="no">02</span>今日の問い</div>
+<h2>なぜ「音」が、最後まで仮のまま残るのか。</h2>
+<img class="flowimg" src="assets/pixel-flow.jpg" alt="スプライトシートのキャラがフィールドを歩くドット絵">
+<p class="lead">絵とプログラムは目に見えて進むのに、音は無音か仮素材のまま残りやすい。ところがプレイヤーの印象は、音で大きく変わる。場面の感情はBGMが、手触りはSEが、キャラクターの記憶はボイスが担うからだ。今日は音を<span class="hl">「3層」で設計し直し</span>、生成フローで自分の卒業制作に実際につなぐ。</p>
+<aside class="notes">この1週間のダメ出し分析でも「音や素材がプレースホルダのまま」は共通パターンの一つだった。音は「あとで」と言い続けると最後まで入らない。だから今日、授業時間の中でつないでしまう。</aside>
+</section>
+
+<!-- 04 音の作り方マップ -->
+<section id="map"><div class="kicker"><span class="no">03</span>音の作り方マップ ─ 3層それぞれの道具</div>
+<h2>3層とも、生成フローは実証済み。</h2>
+<table class="gt"><tr><th>層</th><th>役割</th><th>作り方（実証済み）</th><th>状態</th></tr>
+<tr><td>🎵 BGM</td><td class="wrap">場面の感情の土台。会話中は下げる（ダッキング）</td><td class="wrap">Gemini「音楽を作成」／Sunoで生成 → ループ整形 → 組み込み</td><td>✅ 稼働</td></tr>
+<tr><td>🔔 SE</td><td class="wrap">操作と判定の手触り。短く、重ねても濁らない</td><td class="wrap">ElevenLabsで生成／Lumina SFX（オフライン合成）→ 割り当て → 発音確認</td><td>✅ 稼働</td></tr>
+<tr><td>🎙 ボイス</td><td class="wrap">人物の記憶。要所だけ濃く付ける</td><td class="wrap">台本を全部書く → 声と指示を固定して一括生成 → 無音区間で自動分割 → 状態に割り当て</td><td>✅ 稼働</td></tr>
+<tr><td>🔇 無音</td><td class="wrap">大事な場面の前に、あえて音を落とす演出</td><td class="wrap">生成ではなく設計。キューの表に「無音」と明記して初めて成立する</td><td>🧑 設計</td></tr>
+<tr><td>👂 最終判断</td><td class="wrap">世界観に合っているか、耳障りでないか</td><td class="wrap">数値では測れない。自分の耳で聞いて決める</td><td>🧑 人の仕事</td></tr>
+</table>
+<div class="banner yel">今日つなぐのは<span class="yl">BGMとSEの2本</span>。ボイスは発展として型を見せる。</div>
+<aside class="notes">実証の出典：BGMは『スターホース牧場』（Gemini生成、組み込みはSuno版も併用）と先生バトルのBGM 8曲×2版（Suno）。SEは競馬SE 15点（ElevenLabs）とLumina SFX試作3音（千野判定「ばっちし使えます」）。ボイスは競馬実況29本・先生バトル実況73本の一括生成→無音分割。無音と最終判断だけは生成では代替できない、という線引きがこの表の肝。</aside>
+</section>
+
+<!-- 05 今日つなぐ2本 -->
+<section id="today"><div class="kicker"><span class="no">04</span>今日の演習 ─ 2本立て</div>
+<h2>対象は、自分の卒業制作。</h2>
+<div class="grid2">
+<div class="glass-card mint"><h3>🎵 フロー1：BGM</h3><p>発注 → Geminiで生成 → ダウンロード → 自分のゲームに組み込み → 再生確認。タイトルかプレイ中、どちらかで鳴れば前半クリア。</p></div>
+<div class="glass-card"><h3>🔔 フロー2：効果音（SE）</h3><p>必要な音のリスト化 → ElevenLabs等で生成 → 組み込み → 発音確認。最低3点（決定・キャンセル・成功など）をつなぐ。</p></div>
+</div>
+<div class="banner mint">卒業制作から<span class="hl">音をつけたい場面を1つ</span>選ぶ（タイトル／会話／戦闘／結果画面など）。場面がまだ無い人は、お題（アドベンチャー形式：会話シーン1つ）で作る。進め方は前回と同じ型：工程をエージェントに発注し、止まる条件と完成条件を先に決める。</div>
+<aside class="notes">対象は卒業制作が本命。2本立ての狙いは、BGM（面の音）とSE（点の音）で生成サービスの使い方も組み込み方も違うことを体験させること。まず次のスライドの「場面×3層の対応表」を作ってから生成に入る。</aside>
+</section>
+
+<!-- お題 アドベンチャーパート -->
+<section id="odai"><div class="kicker"><span class="no">05</span>お題 ─ アドベンチャーパートで音を考える</div>
+<h2>例はSRPGの「拠点・支援会話」。</h2>
+<p class="lead">アドベンチャー形式（会話が中心の場面）は、音の役割が分かれて見えるので今日のお題に最適だ。例にするSRPG『EMBER TACTICS』では、拠点パートの支援会話や待機ボイスが「物語の温度を作る場所」と定義されている。その音響仕様は<span class="hl">3層＋無音</span>で設計されている。</p>
+<div class="grid3">
+<div class="glass-card mint"><h3>🎵 BGM＝感情の流れ</h3><p>場面を支配する土台。曲数は少なく、ループで長く使う。会話が始まったら音量を下げて（ダッキング）、セリフを前に出す。</p></div>
+<div class="glass-card"><h3>🎙 ボイス＝人物の記憶</h3><p>全台詞には付けない。要所だけフルボイス、通常の会話は冒頭の一文だけ声が付く「パートボイス」。だからキャラクターが残る。</p></div>
+<div class="glass-card yel"><h3>🔔 SE＝手触りと合図</h3><p>決定・キャンセル、ページ送り、感情の合図。操作と場面転換を耳で確認させる、短く鋭い音。そして大事な場面では<span class="yl">無音も演出</span>として設計する。</p></div>
+</div>
+<div class="banner mint">今日の演習の進め方：まず自分の場面について<span class="hl">「場面×3層の対応表」</span>を作る。そこからBGMとSEの2本をつなぎ、ボイスは発展とする。</div>
+<aside class="notes">出典は『EMBER TACTICS』音響仕様書：音の3層（音楽＝感情の流れ／SE＝戦術の手触り／ボイス＝人物の記憶）＋無音も演出の一部。ボイスの線引きは「フルボイスは要所のみ、会話は頭出し（パートボイス）、戦闘は掛け声」で、本編の台詞総量は約3,200行という前提。音量基準もあり、ボイスが鳴る間はBGMを-6dBにダッキングする。アドベンチャーパートは拠点シナリオ（支援会話・待機ボイス・サブエピソード）を指す。</aside>
+</section>
+
+<!-- 06 BGMフロー -->
+<section id="bgm-flow"><div class="kicker"><span class="no">06</span>フロー1 ─ BGMをつなぐ</div>
+<h2>BGMフロー：発注→生成→組み込み→耳で確認。</h2>
+<div class="steps"><span>① 曲の指示を決める（人）</span><i>→</i><span>② Gemini「音楽を作成」で生成</span><i>→</i><span>③ MP3をダウンロード</span><i>→</i><span>④ ゲームへ配置・再生実装</span><i>→</i><span>⑤ 起動して耳で確認（人）</span></div>
+<div class="grid2">
+<div class="glass-card mint"><h3>🎼 ①で決めること</h3><p>場面（タイトル／戦闘／村など）、雰囲気、テンポ、長さ、ループさせるか。この「曲の設計」は人の仕事で、ここが曖昧だと生成も組み込みもぶれる。</p></div>
+<div class="glass-card yel"><h3>🔀 詰まったら代替経路</h3><p>Geminiで生成できない場合は<span class="yl">Sunoの無料枠</span>に切り替える。実例の競馬ゲームでも、最終的に組み込みに使われたのはSuno版だった。経路は1本に絞らない。</p></div>
+</div>
+<aside class="notes">Geminiの「音楽を作成」はブラウザ操作型の連携。ログイン画面が出たら本人が処理して引き継ぐ。ループは生成曲そのままだと継ぎ目が目立つことがあるので、気になる場合は0.5〜2秒のクロスフェードをエージェントに指示するとよい。</aside>
+</section>
+
+<!-- 07 BGM実例 -->
+<section id="bgm-proof"><div class="kicker"><span class="no">07</span>実例 ─ 『スターホース牧場』のBGM</div>
+<h2>このフローは、実物で通したことがある。</h2>
+<img class="heroimg" style="height:30vh" src="assets/horse_race3d.jpg" alt="スターホース牧場の最新レース画面（生成モデルを組み込んだ実3Dレース）">
+<div class="grid3">
+<div class="glass-card mint"><h3>🎵 生成</h3><p>Gemini「音楽を作成」でレース用BGM「BEYOND THE FIRST RIDGE」（2分59秒）を生成し、再生まで確認した。</p></div>
+<div class="glass-card"><h3>🔀 経路の現実</h3><p>生成した曲はまず手元のPCに保存され、ゲームへの組み込みにはSuno版も併用した。「1つのサービスで全部」は実務ではこう崩れる、という実例。</p></div>
+<div class="glass-card yel"><h3>🎙 音は他にも</h3><p>同じ作品で、AI Studioの読み上げによる実況29本と、効果音15点もつないだ。今日の2本はその縮小版。</p></div>
+</div>
+<aside class="notes">正直な内訳：Geminiで生成した曲の組み込みそのものはSuno版と併用になっている。だからこそ代替経路を最初から設計に入れる、という教訓として話す。実況29本は声を揃えるため一括生成→無音区間で分割する方式。</aside>
+</section>
+
+<!-- 08 SEフロー -->
+<section id="se-flow"><div class="kicker"><span class="no">08</span>フロー2 ─ 効果音をつなぐ</div>
+<h2>SEフロー：リスト化→生成→組み込み→発音確認。</h2>
+<div class="steps"><span>① 必要な音をリスト化（人）</span><i>→</i><span>② ElevenLabs等で生成</span><i>→</i><span>③ 長さ・音量を確認</span><i>→</i><span>④ イベントに割り当て</span><i>→</i><span>⑤ 操作して発音確認（人）</span></div>
+<div class="grid2">
+<div class="glass-card mint"><h3>📝 ①のリストが設計</h3><p>「どの操作・出来事に、どんな音が、何秒くらいか」を先に表にする。この表がそのまま発注書になる。最低ラインはUI音3点（決定／キャンセル／成功）。</p></div>
+<div class="glass-card"><h3>🛠 生成の選択肢</h3><p>ElevenLabsの効果音生成が本命。ほかに、レシピとフリー録音を合成するオフライン方式（Lumina SFX）もあり、試作3音は実用判定済み。アカウントが無い場合は後者かフリー素材で代替する。</p></div>
+</div>
+<aside class="notes">Lumina SFXはClaude Code／エージェント用のスキルとして導入済みで、試作3音を千野が聴いて「ばっちし使えます」と判定した（11/28）。学生の環境で直接使えるかは各自のセットアップ次第なので、スライドでは選択肢として提示し、本命はブラウザで使えるElevenLabsに置く。</aside>
+</section>
+
+<!-- 09 SE実例 -->
+<section id="se-proof"><div class="kicker"><span class="no">09</span>実例 ─ 効果音15点と実況73本</div>
+<h2>点の音は「まとめて作って、まとめてつなぐ」。</h2>
+<div class="grid3">
+<div class="glass-card mint"><h3>🔔 SE 15点（競馬）</h3><p>UI音8点＋競馬の音7点（ゲート開放5秒／蹄音ループ10秒／大歓声10秒／拍手12秒／いななき／鞭／パドック蹄音）。全点の長さを実測してから組み込んだ。</p></div>
+<div class="glass-card"><h3>🎙 実況 73本（格闘）</h3><p>別の作品では実況73行を一括生成→無音区間で自動分割→1行1ファイル化。競馬の29本で作った量産の型を、そのまま使い回した。</p></div>
+<div class="glass-card yel"><h3>💡 型の再利用</h3><p>フローは1回作れば資産になる。今日つなぐ2本も、次は別の作品・別の工程に使い回せる。それが「フローを考える」ことの価値。</p></div>
+</div>
+<aside class="notes">SE15点はElevenLabs生成で、保存先はプロジェクトのfiles/se/。実況73本は先生バトル（格闘）の依頼で、声は競馬と同じMako指定。量産の型＝一括生成→無音分割→状態分岐で再生、までが1セット。</aside>
+</section>
+
+<!-- 09 発展例 ボイス -->
+<section id="voice"><div class="kicker"><span class="no">10</span>発展例 ─ ボイス（実況・掛け声）</div>
+<h2>ボイスは「一括生成 → 切り分け」が型。</h2>
+<div class="steps"><span>① 台本を全部書く（人）</span><i>→</i><span>② 声と指示を固定して一括生成</span><i>→</i><span>③ 無音区間で自動分割</span><i>→</i><span>④ 1行＝1ファイル</span><i>→</i><span>⑤ 状態に割り当て</span><i>→</i><span>⑥ 再生確認（人）</span></div>
+<div class="grid2">
+<div class="glass-card mint"><h3>🎙 なぜ一括なのか</h3><p>ボイスを1本ずつ生成すると、声質もテンションも毎回ぶれる。同じ声・同じスタイル指示で<span class="hl">全行を一息に生成</span>すると揃う。切り分けは無音区間の検出で機械化できるので、人の手間は台本と確認だけになる。</p></div>
+<div class="glass-card yel"><h3>🏇 実例が2つある</h3><p><span class="yl">競馬実況29本</span>（『スターホース牧場』、声はMako、レースの状態で分岐再生）と、<span class="yl">格闘アクションの実況73本</span>（別の作品、同じ型で量産）。型は使い回せる、という証拠。</p></div>
+</div>
+<div class="banner mint">発展課題：自分のゲームに実況や掛け声が欲しい人は、この型でつなぐこと。台本を書くのは人、生成と切り分けはエージェント。</div>
+<aside class="notes">ボイス生成はAI Studioの読み上げ（TTS）。競馬29本は千野の提案で「一括生成→無音区間で分割」が型になった（声色を揃えるため）。格闘アクション（先生バトル）の73本は同じ型の再利用で、1行＝1ファイル（clash_01.wav等）で納品し、ゲーム側は状態分岐で再生する。今日の演習の必須はBGMとSEの2本で、ボイスは発展として紹介する。</aside>
+</section>
+
+<!-- 10 実物 -->
+<section id="jitsubutsu"><div class="kicker"><span class="no">11</span>実物 ─ 生成素材だけでできたゲーム</div>
+<h2>『プログラミング指令室_先生バトル』</h2>
+<img class="heroimg" style="height:26vh" src="assets/mob_40.jpg" alt="ChatGPTで生成した観客キャラクターのスプライト（3ポーズ）">
+<div class="grid3">
+<div class="glass-card mint"><h3>🎙 ボイス</h3><p>実況73本をAI Studioで一括生成→無音分割。選手の名前コールまで音声ファイルで持っている。</p></div>
+<div class="glass-card"><h3>🎵 音楽と絵</h3><p>BGMはSunoで8曲×2版＋勝敗ジングル。観客スプライトはChatGPT生成で正面40枚＋斜め40枚。</p></div>
+<div class="glass-card yel"><h3>📦 1ファイルに全部入り</h3><p>素材もプログラムも1つのHTMLファイル（約43MB）に収まっていて、ブラウザで開けばそのまま遊べる。</p></div>
+</div>
+<p class="backline"><a class="jump" href="https://chinomasato.github.io/muse-pages-test/sensei-battle/" target="_blank" rel="noopener">▶ ゲームを開く（先生バトル）</a></p>
+<aside class="notes">実物提示用。生成素材の内訳：実況73本（AI Studio、声Mako、1行1ファイル）、BGM 8曲×2版＋ジングル2本（Suno）、観客スプライト80枚（ChatGPT、正面40＋斜め40、上の画像はその1枚で3ポーズ入り）。ゲーム本体はDrive「Muse共有_ゲーム開発／04_個別ゲーム／プログラミング指令室_先生バトル」のオフライン版HTMLを、授業用にPagesへ置いたもの。開くのに少し読み込みがかかる（43MB）。</aside>
+</section>
+
+<!-- 10 発注文BGM -->
+<section id="order-bgm"><div class="kicker"><span class="no">12</span>発注文テンプレート ─ BGM</div>
+<h2>BGM用の発注文（全文のまま渡す）。</h2>
+<p class="lead">自分のAIエージェントに貼る。曲の指示と対象ゲームは自分の作品に書き換えること。<span class="hl">要約せず全文のまま</span>渡す（条件が抜けるのを防ぐ）。</p>
+<div class="glass-card mint"><div class="prompt" style="white-space:pre-wrap">私のゲームにBGMを1曲つないでください。工程ごとに進め、成果物をファイルで残してください。
+1. ブラウザでGeminiを開き、「音楽を作成」で次の曲を生成する：。生成できたらMP3をダウンロードする。
+2. Geminiで生成できない場合は、止まらずにSunoの無料枠で同じ指示の曲を生成してダウンロードする。
+3. ダウンロードした曲をゲームのプロジェクトに配置し、タイトル画面で再生が始まり、ゲーム画面に移っても鳴り続けるよう実装する。ブラウザの自動再生制限に触れる場合は、最初のクリックやキー入力をきっかけに再生を始めること。
+4. 完成条件：実際にゲームを起動し、BGMが鳴っている画面のスクリーンショット（または動画）と、使った曲ファイルの置き場所を報告すること。「組み込みました」だけの報告は完成とみなさない。
+ログインや課金が必要な画面で止まったら、自分で判断せず私に回してください。</div></div>
+<aside class="notes">発注文の型は前回と同じ：工程・順序・代替経路・止める条件・完成条件。の中は自分のゲームに合わせて書き換えさせる。完成条件に「実際に鳴っている証拠」を入れるのが今日のポイント。</aside>
+</section>
+
+<!-- 11 発注文SE -->
+<section id="order-se"><div class="kicker"><span class="no">13</span>発注文テンプレート ─ SE</div>
+<h2>SE用の発注文（全文のまま渡す）。</h2>
+<p class="lead">まず自分のゲームに必要な音を3点以上リストにしてから、この発注文のに書き入れる。</p>
+<div class="glass-card mint"><div class="prompt" style="white-space:pre-wrap">私のゲームに効果音をつないでください。工程ごとに進め、成果物をファイルで残してください。
+1. 次の効果音を、ブラウザでElevenLabsの効果音生成を使って作る：。1点ずつ生成してダウンロードし、ファイル名は意味が分かる英語にすること。
+2. ElevenLabsが使えない場合は、フリーの効果音素材で同じ役割の音を代替し、出典とライセンスを一覧で報告すること。
+3. ダウンロードした音をゲームのプロジェクトに配置し、対応する操作・イベントで鳴るよう実装する。同時に鳴る場合は音量バランスを調整すること。
+4. 完成条件：実際に操作して音が鳴る場面のスクリーンショット（または動画）と、音の一覧（ファイル名・長さ・割り当て先）を報告すること。
+ログインや課金が必要な画面で止まったら、自分で判断せず私に回してください。</div></div>
+<aside class="notes">SEは「リスト化が設計」という話とセット。リストを先に作らせることで、生成が場当たりにならない。ライセンス報告を完成条件に入れてあるのは、素材の出典管理が公開時の必須事項だから。</aside>
+</section>
+
+<!-- 12 進め方 -->
+<section id="steps"><div class="kicker"><span class="no">14</span>演習の進め方</div>
+<h2>2本で約75分。順番は固定。</h2>
+<table class="gt"><tr><th>時間</th><th>やること</th><th>詰まったら</th></tr>
+<tr><td>〜35分</td><td class="wrap">フロー1（BGM）：発注→生成→組み込み→再生確認</td><td class="wrap">生成経路をSunoへ切替。それでも無理なら曲ファイルの提出までで前半クリア</td></tr>
+<tr><td>〜65分</td><td class="wrap">フロー2（SE）：リスト化→生成3点→組み込み→発音確認</td><td class="wrap">組み込みが間に合わなければ、音ファイル＋割り当て表の提出で前半クリア</td></tr>
+<tr><td>〜75分</td><td class="wrap">提出：動画またはスクショ＋つないだフローのメモをスレッドへ</td><td class="wrap">動画が撮れなければスクショ＋文章で可</td></tr>
+</table>
+<div class="banner mint">完成条件は2段階：<span class="hl">前半＝素材ができて提出できた／後半＝ゲームの中で実際に鳴った</span>。後半まで行くのが今日の目標。</div>
+<aside class="notes">時間は目安。BGMの生成待ちが発生するので、その間にSEのリスト化を先に進める並行作業も可と伝える。2段階の完成条件は、前回のAutoSpriteでクレジット制約に当たった経験から来ている。</aside>
+</section>
+
+<!-- 13 分担ルール -->
+<section id="rules"><div class="kicker"><span class="no">15</span>分担ルール ─ 人が残る場所</div>
+<h2>任せる範囲が広がっても、人の場所は3つ残る。</h2>
+<div class="grid3">
+<div class="glass-card mint"><h3>🔑 ログイン・課金・公開</h3><p>本人確認が要る画面と、お金と公開の判断は人がやる。止まったらエージェントは報告して待つ、が正しい動き。</p></div>
+<div class="glass-card"><h3>🎼 設計と好み</h3><p>どんな曲・どんな音が自分のゲームに合うかは、作っている本人しか決められない。発注文のを書くのは人の仕事。</p></div>
+<div class="glass-card yel"><h3>👂 最後の検証</h3><p>「鳴ったか」「合っているか」は自分の耳で確かめる。AIの「できました」は報告であって証拠ではない。証拠（動画・スクショ）までが完成条件。</p></div>
+</div>
+<aside class="notes">この3つは前回のモットーの拡張。特に検証は、AIが実在しない機能を「成功」と報告した実例（Androidアプリの件）が今月あったので、証拠主義を強調する。</aside>
+</section>
+
+<!-- 14 境界 -->
+<section id="border"><div class="kicker"><span class="no">16</span>境界 ─ 自動化できないもの</div>
+<h2>チェックは自動化できる。面白さはできない。</h2>
+<div class="grid2">
+<div class="glass-card mint"><h3>🤖 数値で判定できるもの</h3><p>足が滑っていないか、画面がチラついていないか、音量が適正か、カメラが壁にめり込んでいないか、構図が崩れていないか。道具群が数値で返すので、直す作業までエージェントに任せられる。</p></div>
+<div class="glass-card yel"><h3>🧑 人にしかできないもの</h3><p>そのゲームが面白いか、曲が世界観に合っているか、公開してよい品質か。ここは判定基準そのものが人の感覚と責任でできている。<span class="yl">自動化の地図を描く力＝どこで人が出るかを設計する力</span>。</p></div>
+</div>
+<aside class="notes">品質チェック道具群（Phase 18）は昨夜全完了：素材レシピ、ポーズ・トゥ・ポーズ、カメラチェック、シネカメラ37種（全テンプレがチェック合格）、構図チェック、漫画演出など。ただしこれはU.ZU Engine側の道具で、学生が今日そのまま使うものではない。概念として「壊れていないかの判定は自動化が進んでいる」ことを伝える。</aside>
+</section>
+
+<!-- 15 提出 -->
+<section id="submit"><div class="kicker"><span class="no">17</span>提出</div>
+<h2>提出は #4dプログラマ のスレッドへ。</h2>
+<div class="glass-card mint"><h3>📮 提出物（3点セット）</h3><p>① BGMが鳴っている動画またはスクショ　② SEが鳴る場面の動画またはスクショ＋音の一覧　③ つないだフローのメモ（工程と使ったサービス名、詰まった場所と切り替えた経路）。前半クリアの人は、できた所までの素材＋メモでよい。</p></div>
+<div class="banner yel">卒業制作の提出締切は<span class="yl">2/15</span>。今日つないだ音は、そのまま本番の素材として育てていくこと。次回までに、今日選んだ場面以外の場面についても「場面×3層の対応表」を埋めてくること。</div>
+<aside class="notes">提出先は#4dプログラマ（C05U2L6VBMF）の今日の課題スレッド。フローのメモを提出物に入れるのは、今日のテーマが単発の生成ではなく「音を3層で設計する力」だから。</aside>
+</section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>14&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+const backStack=[];const backBtn=document.getElementById('backbtn');
+function slideName(sec){const k=sec&&sec.querySelector('.kicker');if(!k)return 'タイトル';const no=k.querySelector('.no');return (no?no.textContent+' ':'')+k.textContent.replace(no?no.textContent:'','').trim().split(' ─ ')[0].slice(0,18)}
+function updateBack(){if(!backStack.length){backBtn.hidden=true;return}const t=backStack[backStack.length-1];backBtn.hidden=false;backBtn.textContent='◀ 戻る（'+t.name+'）'+(backStack.length>1?' ×'+backStack.length:'')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a)return;const cur=Reveal.getCurrentSlide();if('#/'+cur.id===a.getAttribute('href'))return;backStack.push({idx:Reveal.getIndices(),name:slideName(cur)});if(backStack.length>20)backStack.shift();updateBack()},true);
+function goBack(){const t=backStack.pop();if(!t)return;Reveal.slide(t.idx.h,t.idx.v);updateBack()}
+backBtn.addEventListener('click',goBack);
+addEventListener('keydown',e=>{if(e.key==='Backspace'&&backStack.length){e.preventDefault();goBack()}});
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
+<script src="assets/relief-viewer.js?v=20261123-relief6"></script>
+</body>
+</html>
