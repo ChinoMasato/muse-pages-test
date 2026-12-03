@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>15人のレジェンドの視点で見る 全26チーム評価</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f7f7f4; --surface:#ffffff; --surface2:#f0efe9; --ink:#1c1e22; --ink2:#4a4f57; --line:#ddd9cf;
+  --fix:#8a5a00; --fix-bg:#fff6d9; --fix-line:#e3b93c;
+  --warn:#b3261e; --warn-bg:#fdecea;
+  --ok:#177245; --accent:#1d5fa8;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14161a; --surface:#1e2126; --surface2:#262a31; --ink:#eceef1; --ink2:#b6bcc6; --line:#3a3f47;
+    --fix:#ffd968; --fix-bg:#332b12; --fix-line:#8a6d1f;
+    --warn:#ff9d97; --warn-bg:#3a201e;
+    --ok:#6fd598; --accent:#82b6f0;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+a{color:var(--accent)}
+button{min-height:44px}
+.hero{padding:44px 0 8px}
+.hero .kicker{display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.06em;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink2)}
+.hero h1{font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(1.7rem,5.2vw,2.7rem);line-height:1.35;margin:18px 0 14px}
+.hero h1 .n{white-space:nowrap}
+.hero .lead{font-size:1.06rem;max-width:46em;margin:0 0 18px}
+.note{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--fix-line);border-radius:10px;padding:14px 18px;max-width:52em}
+.note p{margin:0;font-size:.95rem}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:128px}
+.stat b{display:block;font-size:1.35rem;line-height:1.3}
+.stat span{font-size:.82rem;color:var(--ink2)}
+section{margin-top:52px}
+h2{font-family:"Noto Serif JP",serif;font-size:clamp(1.3rem,3.6vw,1.7rem);line-height:1.4;margin:0 0 6px;padding-bottom:10px;border-bottom:3px solid var(--ink)}
+h2 .sub{display:block;font-family:"Noto Sans JP",sans-serif;font-size:.92rem;font-weight:500;color:var(--ink2);margin-top:4px}
+.sec-lead{max-width:48em;color:var(--ink2);margin:12px 0 20px}
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.howto .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.howto .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900;margin-bottom:8px}
+.howto h3{margin:0 0 6px;font-size:1.02rem}
+.howto p{margin:0;font-size:.93rem;color:var(--ink2)}
+@media(max-width:760px){.howto{grid-template-columns:1fr}}
+.lgroup{margin-bottom:22px}
+.lgroup>h3{font-size:1.08rem;margin:0 0 10px}
+.people{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:760px){.people{grid-template-columns:1fr}}
+.person{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.person h4{margin:0;font-size:1.12rem;font-family:"Noto Serif JP",serif}
+.person .works{margin:2px 0 0;font-size:.82rem;color:var(--ink2)}
+.person .one{margin:6px 0 0;font-size:.93rem;font-weight:700}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;font-size:.92rem;vertical-align:top}
+th{background:var(--surface2);font-weight:900}
+tr:last-child td{border-bottom:0}
+.tblwrap{overflow-x:auto}
+@media(max-width:640px){ table,thead,tbody,tr,th,td{display:block} thead{display:none} tr{border-bottom:2px solid var(--line);padding:8px 0} td{border-bottom:0;padding:4px 12px} }
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.panel h3{margin:0 0 10px;font-size:1.05rem}
+.panel ul{margin:0;padding-left:1.25em}
+.panel li{margin:7px 0;font-size:.95rem}
+.controls{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.controls .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;font-size:.92rem;color:var(--ink2);cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.search{flex:1;min-width:200px}
+.search input{width:100%;font:inherit;padding:11px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
+.count{font-size:.88rem;color:var(--ink2);margin-top:8px}
+.teams{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+.team{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.team.hidden{display:none}
+.team-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.team-id{font-weight:900;background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 10px;font-size:.9rem}
+.team h3{margin:0;font-size:1.25rem;font-family:"Noto Serif JP",serif}
+.team .genre{color:var(--ink2);font-size:.9rem;font-weight:700}
+.team .members{width:100%;font-size:.86rem;color:var(--ink2);margin-top:2px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.badge{font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 11px;border:1px solid var(--line);background:var(--surface2)}
+.badge.warn{color:var(--warn);background:var(--warn-bg);border-color:var(--warn)}
+.badge.changed{color:var(--fix);background:var(--fix-bg);border-color:var(--fix-line)}
+.fixbox{margin-top:14px;background:var(--fix-bg);border:2px solid var(--fix-line);border-radius:12px;padding:14px 16px}
+.fixbox .label{font-weight:900;color:var(--fix);font-size:.85rem;letter-spacing:.04em}
+.fixbox p{margin:4px 0 0;font-size:.98rem}
+.fixbox p:first-of-type{font-size:1.02rem;font-weight:700;line-height:1.6}
+.viewpoints{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.vp{border-radius:10px;padding:12px 14px;font-size:.93rem}
+.vp .vn{font-weight:900;font-size:.9rem;display:block}
+.vp .vdesc{font-size:.83rem;color:var(--ink2);font-weight:700}
+.vp .newtag{font-size:.72rem;font-weight:900;background:var(--ink);color:var(--bg);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.vp ul{margin:6px 0 0;padding-left:1.2em}
+.vp li{margin:4px 0}
+.consensus{margin-top:14px;font-size:.95rem}
+.consensus-body p{margin:2px 0 0;font-size:.95rem}
+.splitbox{margin-top:10px;background:var(--surface2);border-radius:10px;padding:12px 14px;font-size:.93rem}
+.splitbox p{margin:2px 0 0}
+.team details{margin-top:10px}
+.team summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink2);padding:8px 0;min-height:36px}
+.team .evidence{font-size:.88rem;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:10px 14px;margin-top:6px}
+.team .evidence ul{margin:0;padding-left:1.2em}
+.team .evidence li{margin:4px 0}
+.limit{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.limit ul{margin:0;padding-left:1.25em}
+.limit li{margin:7px 0;font-size:.95rem}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;font-size:.86rem;color:var(--ink2)}
+footer p{margin:6px 0}
+.noresult{display:none;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:24px;text-align:center;color:var(--ink2)}
+.vp.p-sakurai{background:#fdf0e7} .vp.p-sakurai .vn{color:#c2410c}
+.vp.p-miyamoto{background:#e9f5ee} .vp.p-miyamoto .vn{color:#177245}
+.vp.p-miyazaki{background:#f7ece5} .vp.p-miyazaki .vn{color:#7c2d12}
+.vp.p-tajiri{background:#e6f4f1} .vp.p-tajiri .vn{color:#0f766e}
+.vp.p-horii{background:#eaf2fb} .vp.p-horii .vn{color:#1d5fa8}
+.vp.p-sakaguchi{background:#f2eafa} .vp.p-sakaguchi .vn{color:#6d28a8}
+.vp.p-yokoo{background:#eceef1} .vp.p-yokoo .vn{color:#374151}
+.vp.p-kojima{background:#e6f1f8} .vp.p-kojima .vn{color:#075985}
+.vp.p-nomura{background:#fbeaf2} .vp.p-nomura .vn{color:#9d174d}
+.vp.p-masuda{background:#fdf6e0} .vp.p-masuda .vn{color:#a16207}
+.vp.p-nagoshi{background:#fdecec} .vp.p-nagoshi .vn{color:#b91c1c}
+.vp.p-iwata{background:#e7f3ee} .vp.p-iwata .vn{color:#065f46}
+.vp.p-yoshida{background:#faf0dc} .vp.p-yoshida .vn{color:#854d0e}
+.vp.p-zun{background:#fcebf3} .vp.p-zun .vn{color:#be185d}
+.vp.p-toby{background:#eceafb} .vp.p-toby .vn{color:#4338ca}
+@media (prefers-color-scheme: dark){
+.vp.p-sakurai{background:#33231b} .vp.p-sakurai .vn{color:#ff9a66}
+.vp.p-miyamoto{background:#1d2f26} .vp.p-miyamoto .vn{color:#6fd598}
+.vp.p-miyazaki{background:#33231d} .vp.p-miyazaki .vn{color:#f0a37e}
+.vp.p-tajiri{background:#1c2f2c} .vp.p-tajiri .vn{color:#5ec8bd}
+.vp.p-horii{background:#1d2a3d} .vp.p-horii .vn{color:#82b6f0}
+.vp.p-sakaguchi{background:#2c2138} .vp.p-sakaguchi .vn{color:#c39bf0}
+.vp.p-yokoo{background:#262a31} .vp.p-yokoo .vn{color:#c3cad4}
+.vp.p-kojima{background:#1d2c36} .vp.p-kojima .vn{color:#6db8dd}
+.vp.p-nomura{background:#36202a} .vp.p-nomura .vn{color:#f08ab5}
+.vp.p-masuda{background:#332d16} .vp.p-masuda .vn{color:#f5cf6b}
+.vp.p-nagoshi{background:#382020} .vp.p-nagoshi .vn{color:#f59a94}
+.vp.p-iwata{background:#1e2f29} .vp.p-iwata .vn{color:#63c9a4}
+.vp.p-yoshida{background:#332a18} .vp.p-yoshida .vn{color:#eebd63}
+.vp.p-zun{background:#35202a} .vp.p-zun .vn{color:#f78fb8}
+.vp.p-toby{background:#252238} .vp.p-toby .vn{color:#a5a0f0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="kicker">ゲーム開発（2D・3Dクラス）／ 全26チームのチェック結果・15視点版</span>
+  <h1>15人のレジェンドの<span class="n">視点</span>で見る<br>全26チーム評価</h1>
+  <p class="lead">学生のみなさんが作っているゲームを、日本のゲーム作りを代表する15人なら「どこを見て、何と言うか」という考え方でチェックした結果です。前回の3人（桜井政博さん・宮本茂さん・堀井雄二さん）に12人を足し、チームごとに作品に合う視点を選んで見直しました（最大5視点。資料が足りないチームは、判定できる視点だけ）。</p>
+  <div class="note">
+    <p>これは<strong>15人本人の言葉ではありません</strong>。本・動画・インタビューなどの公開資料から読み取った「考え方のクセ」をものさしにしたチェックです。実際にゲームを遊んだ感触は判定しておらず、もとにした資料は<strong>2026年12月3日 8:35時点</strong>のものです。</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>26チーム</b><span>2D 15チーム ＋ 3D 11チーム</span></div>
+    <div class="stat"><b>15視点</b><span>チームごとに合う視点を選んで評価（最大5視点）</span></div>
+    <div class="stat"><b>4チーム＋1</b><span>前回から「まず直す1つ」が変わった</span></div>
+    <div class="stat"><b>2026年12月3日 8:35</b><span>この時点の資料で確認</span></div>
+  </div>
+</header>
+
+<section aria-labelledby="howto-h">
+  <h2 id="howto-h">このページの読み方<span class="sub">1チームにつき、見る順番はこの3つだけです</span></h2>
+  <div class="howto">
+    <div class="step"><span class="num">1</span><h3>まず「直す1つ」を見る</h3><p>各チームのカードで一番目立つ黄色い枠が「まず直す1つ」です。指摘が多くても、最初に手をつけるのはこれ1つで大丈夫です。前回から変わったチームには「前回から変更」の印が付いています。</p></div>
+    <div class="step"><span class="num">2</span><h3>視点ごとの指摘を読む</h3><p>各チームは、作品のジャンルと弱点に合う視点を選んで見ています（最大5視点。資料が足りないチームは、判定できる視点だけ。15人全員で見ているわけではありません）。多くの視点が同じことを言っている指摘が、一番大事な直しどころです。</p></div>
+    <div class="step"><span class="num">3</span><h3>「資料の状態」を確かめる</h3><p>各カードの「資料の状態（根拠）」を開くと、ダメ出しの件数や動画の状態など、指摘のもとになった事実が書いてあります。資料が足りないチームは、その旨を明記しました。</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="legends-h">
+  <h2 id="legends-h">15人の視点を紹介します<span class="sub">見る場所の違いで、4つのグループに分けました</span></h2>
+  <p class="sec-lead">15人全員を全チームに当てているわけではありません。チームごとに作品に合う視点を選んで見ています（最大5視点。資料が足りないチームは、判定できる視点だけ）。野村哲也さんと田尻智さんは公開資料が少なく、ものさしは「資料が薄いドラフト版」として扱っています。</p>
+  <div class="lgroup"><h3>（a）遊びの設計を見る</h3><div class="people"><div class="person p-sakurai"><h4>桜井政博</h4><p class="works">『星のカービィ』『大乱闘スマッシュブラザーズ』</p><p class="one">遊びの核が言葉にできているか、危なさと嬉しさの釣り合いを見る人</p></div><div class="person p-miyamoto"><h4>宮本茂</h4><p class="works">『スーパーマリオ』『ゼルダの伝説』</p><p class="one">初めて触る人が、説明なしで楽しめるかを見る人</p></div><div class="person p-miyazaki"><h4>宮崎英高</h4><p class="works">『ダークソウルズ』『ELDEN RING』</p><p class="one">難しさが「乗り越えた喜び」のために設計されているかを見る人</p></div><div class="person p-tajiri"><h4>田尻智</h4><p class="works">『ポケットモンスター』</p><p class="one">自分の体験から、集める・交換する遊びが生まれているかを見る人 ※公開資料が少なく、薄いドラフト版のものさし</p></div></div></div><div class="lgroup"><h3>（b）物語と感情を見る</h3><div class="people"><div class="person p-horii"><h4>堀井雄二</h4><p class="works">『ドラゴンクエスト』</p><p class="one">プレイヤーを迷子にせず、物語に乗せて最後まで運べているかを見る人</p></div><div class="person p-sakaguchi"><h4>坂口博信</h4><p class="works">『ファイナルファンタジー』</p><p class="one">物語の力でプレイヤーを最後まで連れていけるかを見る人</p></div><div class="person p-yokoo"><h4>横尾太郎</h4><p class="works">『NieR』シリーズ</p><p class="one">プレイヤーの心が一番動く瞬間から逆算して作れているかを見る人</p></div><div class="person p-kojima"><h4>小島秀夫</h4><p class="works">『メタルギア』『DEATH STRANDING』</p><p class="one">テーマが一言で言えて、それが遊び方そのものに埋め込まれているかを見る人</p></div></div></div><div class="lgroup"><h3>（c）人と世界を作る</h3><div class="people"><div class="person p-nomura"><h4>野村哲也</h4><p class="works">『キングダム ハーツ』『ファイナルファンタジーVII』</p><p class="one">キャラクターが立っているかを見る人 ※公開資料が少なく、薄いドラフト版のものさし</p></div><div class="person p-masuda"><h4>増田順一</h4><p class="works">『ポケットモンスター』の音楽・ゲームデザイン</p><p class="one">音とやさしさで、初めて遊ぶ人の手が止まらないかを見る人</p></div><div class="person p-nagoshi"><h4>名越稔洋</h4><p class="works">『龍が如く』</p><p class="one">誰に絞って届けるか、そして遊んでもらえる形になっているかを見る人</p></div></div></div><div class="lgroup"><h3>（d）作り方と続け方を見る</h3><div class="people"><div class="person p-iwata"><h4>岩田聡</h4><p class="works">任天堂・元社長</p><p class="one">作る人を不安にさせない環境があるか、最後は遊ぶ人の心で測れているかを見る人</p></div><div class="person p-yoshida"><h4>吉田直樹</h4><p class="works">『ファイナルファンタジーXIV』</p><p class="one">失敗を言葉にして、直す計画を見せ続けられるかを見る人</p></div><div class="person p-zun"><h4>ZUN</h4><p class="works">『東方Project』</p><p class="one">作りたいものを、一人で作り切れる大きさに収めているかを見る人</p></div><div class="person p-toby"><h4>Toby Fox</h4><p class="works">『UNDERTALE』『DELTARUNE』</p><p class="one">プレイヤーの思い込みを、気持ちよく裏切れているかを見る人</p></div></div></div>
+</section>
+
+<section aria-labelledby="summary-h">
+  <h2 id="summary-h">全体まとめ（15視点版）<span class="sub">結論は前回と変わりません。「中身はあるのに、初めての人が入れない・伝わらない」――新しい視点はこの結論を覆さず、理由の解像度を上げました</span></h2>
+  <h3 style="margin:18px 0 8px">前回から「まず直す1つ」が変わったチーム（4チーム＋作り方の変更1チーム）</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>チーム</th><th>前回（3視点）</th><th>今回（15視点）</th><th>変えた視点</th></tr></thead>
+    <tbody>
+      <tr><td><b>2D-06 Steel Waltz</b></td><td>チュートリアルと技セット画面の説明を作る</td><td>ステージ1の敵配置を「学べば進める」順序に並べ替える</td><td>宮崎英高（配置そのものが教える入口）</td></tr>
+      <tr><td><b>2D-07 KINETIC BREAK</b></td><td>まず1周が回ることの確認、次にボスの釣り合い</td><td>ボスの体力と銃威力の釣り合い＋覚えれば避けられる攻撃パターン</td><td>宮崎英高（1周が回ることは確認済みだった）</td></tr>
+      <tr><td><b>2D-10 ころころ障害物レース</b></td><td>ダイブの強さを調整する</td><td>コンセプトを一言で決める（ダイブが主役か脇役か）</td><td>小島秀夫（テーマが決まらないと調整基準が置けない）</td></tr>
+      <tr><td><b>3D-07 Traitor Cooking</b></td><td>食材箱の可視化＋通し動画の提出（並記）</td><td>通し動画の提出を先頭に</td><td>Toby Fox（裏切りの手がかりは通しでしか判定できない）</td></tr>
+      <tr><td><b>3D-05 単語ノベル</b></td><td>チュートリアルを作る</td><td>同じだが作り方が変化：操作説明ではなく「最初の単語を拾う場面を小さな山場にする」</td><td>横尾太郎（感情のピークから逆算）</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin:22px 0 8px">新しい視点が運んできた指摘（前回の3視点では出なかったもの）</h3>
+  <div class="panel">
+    <ul>
+      <li><b>宮崎英高 ＝ 罰と配置の設計：</b>2D-09の全リセット、3D-10の初撃即死など「罰が達成感から逆算されていない」指摘が複数チームで最優先級に一致しました。難易度そのものより「死んで学べるか」がものさしです。</li>
+      <li><b>増田順一 ＝ 音は標識：</b>無音・サウンド0点のチーム（2D-05、3D-02、3D-08ほか）で、「音がない＝状態変化を知らせる標識がない」という実務的な指摘に変わりました。怖さ・奪取・時間差など、音が担うべき仕事が言葉になりました。</li>
+      <li><b>吉田直樹 ＝ 立て直しと信頼の回路：</b>2D-01・2D-08・2D-12・3D-01など、作品の中身以前に「止まっている理由を言葉にして、計画を見せる」「声を集める回路があるか」という、チームの進め方への指摘が入りました。</li>
+      <li><b>小島秀夫 ＝ テーマ一語：</b>2D-10と2D-15で「2つの遊びを繋ぐ設計（棒ではなく縄）」「テーマが決まれば調整基準が決まる」という、核の言葉化を一段深くする指摘が出ました。</li>
+      <li><b>ZUN ＝ 作り切れる大きさ：</b>2D-03・2D-12・2D-15で「絞れないこと自体が問題」という規模の指摘。前回の3視点の「核が言えない」と同じ場所を、作る側の現実から裏付けました。</li>
+    </ul>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h3>変わらなかったこと</h3>
+    <ul>
+      <li>全体の最大の結論は前回と同じです。「中身はあるのに、初めての人が入れない・伝わらない」。新しい視点はこの結論を覆さず、理由の解像度を上げました。</li>
+      <li>資料不足の最も深刻なチームは 2D-01 と 3D-11 のままです。3D-11は宮崎視点が本命の作品ですが、材料がないため全視点が「判定不能」で一致しました。</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="teams-h" id="teams-section">
+  <h2 id="teams-h">チーム別チェック（全26チーム）<span class="sub">黄色い枠の「まず直す1つ」から読んでください。各チームで選んだ視点（最大5視点）の指摘・一致点・分かれた点を載せています</span></h2>
+  <div class="controls">
+    <div class="row">
+      <div class="seg" role="group" aria-label="クラスで絞り込む">
+        <button type="button" data-filter="all" aria-pressed="true">全部（26）</button>
+        <button type="button" data-filter="2d" aria-pressed="false">2D（15）</button>
+        <button type="button" data-filter="3d" aria-pressed="false">3D（11）</button>
+        <button type="button" data-filter="lack" aria-pressed="false">資料不足</button>
+      </div>
+      <label class="search"><input type="search" id="q" placeholder="チーム名・作品名・キーワードで探す（例：チュートリアル）" aria-label="チームを検索"></label>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+  <div class="teams" id="teamList">
+
+    <article class="team" data-class="2d" data-lack="1">
+      <div class="team-head"><span class="team-id">2D-01</span><h3>ローグライターズ「形容の塔」</h3><span class="genre">カードバトル</span><span class="members">メンバー：一丸・小林・西・石𣘺</span></div>
+      <div class="badges"><span class="badge vp-count">5視点でチェック</span><span class="badge warn">資料不足</span></div>
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>批評以前に「見せる物」がない。見せ方まで含めて設計、という物差しでは、通し動画が1本もない状態は、企画の核が言葉になって外に出ていないのと同じ。</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔が見えているかを見る人</span><ul><li>初めての人の反応を測る材料（動画・試遊記録）がゼロ。「素人の反応を取る」という工程自体が始まっていない。</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語に乗せて運べているかを見る人</span><ul><li>導入以前の問題。プレイヤーが作品にたどり着く入口（動画による提示）自体がない。</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗を言葉にして、直す計画を見せ続けられるかを見る人</span> <span class="newtag">今回追加</span><ul><li>「止まっている理由を言葉にして出す」ができていない。吉田の物差しでは、立て直しは「何が原因で止まっているか」を具体的な言葉にするところから始まる。今は原因も現状も外から見えない（根拠: 11/27以降コミットなし、ダメ出し0件、動画なし）。</li><li>「計画を先に出す」という動きもない。現状と残りの計画を先に見せるだけで、見る側（先生・他のチーム）は「待てばいいのか、助けが要るのか」を判断できる。今はその判断材料がゼロ。</li></ul></div><div class="vp p-zun"><span class="vn">ZUNさんのものさし</span><span class="vdesc">作りたいものを、作り切れる大きさに収めているかを見る人</span> <span class="newtag">今回追加</span><ul><li>「作り切れる大きさに切れているか」を判定する材料自体がない。古い記録ではエンディングなしが未対応のまま（11/19〜20）。完成まで持っていける大きさに切る判断をしたのか、していないのかも、材料が出てこないと分からない。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>全視点一致: チェックできる材料が存在しないこと。これが直らない限り、作品の良し悪しの話は1つも始まらない。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>なし（分かれる以前に、判断材料がない）。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p><b>今の状態の通し動画を1本撮って提出する</b>（前回と同じ。直す前の記録にもなる）。あわせて吉田視点からの追加として、その動画と一緒に「どこまで出来ていて、何が残っているか」を数行で添えると、次の相談が一気に具体的になる。</p><p>※ 前回から変更なし。新しい視点が加わっても、結論は同じ場所を指した。</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li><b>資料不足（最重度）</b>。通し動画は未提出（12/3確認、提出フォルダが空）。ダメ出し0件。GitHubの最新コミットは11/27で、それ以降動きなし。</li><li>あるのは古い構造チェック（11/19〜20）だけ: クリア＆エンディングとセーブが0点で、「エンディングなしは未対応のまま」と記録されている。</li><li>作品そのものを批評する材料がないので、ここでの指摘は「材料がないこと」と「止まっていることの見せ方」に限ります。中身の憶測はしません。</li></ul></div></details>
+    </article>
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-02</span><h3>ペンギンのせかい大冒険</h3><span class="genre">横スクロール・拡縮パズル</span><span class="members">メンバー：内田・髙𣘺・織本</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span></div>
+      
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>カメラの抜け穴が核を壊している。「カメラがなくても通常視点で編集できてしまう」「カメラ起動中でも動き回れる」は、このゲームの核のはずの「撮って・拡縮する駆け引き」を無効にする配置ミス（根拠: ダメ出し）。</li><li>ギミックが散らばってメインの操作がはっきりしないのは、「解く課題が1つに定まっていない」状態。</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔が見えているかを見る人</span><ul><li>「説明が文章だらけで理解しづらい」は、初めての人の顔が曇る典型（根拠: ダメ出し）。</li><li>「使うボタンが多い」も同じ。序盤のボタンは減らすべきで、今は間口が狭くなっている。</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語に乗せて運べているかを見る人</span><ul><li>チュートリアルが伝わっていない。動画には看板チュートリアルがあったのに、自己評価では「チュートリアルがない」と出た＝看板だけでは遊び方の文法が伝わっていない（根拠: 動画11/20とダメ出しの食い違い）。</li><li>ステージ6は「ヒントを聞かないとわからない」＝途中で静かに詰まる場所が残っている（根拠: ダメ出し）。</li></ul></div><div class="vp p-masuda"><span class="vn">増田順一さんのものさし</span><span class="vdesc">音とやさしさで、初めて遊ぶ人の手が止まらないかを見る人</span> <span class="newtag">今回追加</span><ul><li>「音は標識」という物差しが使える。看板の文字で伝えきれないなら、「大きくなった／小さくなった」が音の違いでも分かるようにすると、文字を読まなくても体で覚えられる。今の資料では、音がその役目をしているかは確認できない（根拠: ダメ出しは文章説明の分かりにくさが中心で、音への言及がない）。</li><li>「入口は軽く、奥は深く」。ボタンが多い・説明が長いという指摘は、増田の物差しでも同じ結論になる。序盤で受け取る情報量を絞るのが先。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>初見に遊び方が伝わらないこと。文章説明・ボタン過多・導入不足が、桜井・宮本・堀井・増田の4方向から重なっている。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>特になし。ただしカメラの抜け穴（桜井）は「伝わらなさ」とは別の、核そのものの問題として早めに塞ぐ価値がある。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p><b>序盤は拡縮の操作1つだけに絞り、文章説明を「やって覚える」導入に替える</b>（前回と同じ）。看板の文字を増やすのではなく、触れば分かる形＋音の標識で教える方向で。あわせてカメラなし編集の抜け穴は核に関わるので早めに塞ぐ。</p><p>※ 前回から変更なし。増田視点は「音でも教える」という直し方の幅を足した。</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている: ダメ出し17件。動画はゴール到達までの通しあり（11/20、看板チュートリアル含む）。GitHubは12/2にpush（切り抜き処理の修正）。</li><li>弱い点: 構造チェックは11/20時点のもの（セーブのみ0点）。</li></ul></div></details>
+    </article>
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-03</span><h3>Nade♡Me</h3><span class="genre">キャラ交流</span><span class="members">メンバー：角・石原・植田</span></div>
+      <div class="badges"><span class="badge vp-count">5視点でチェック</span></div>
+      
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>核である「なでる体験」そのものが未実装。課題を解く以前に、解く対象が置かれていない。</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔が見えているかを見る人</span><ul><li>プレイヤーの顔を見る相手（キャラクター）が画面にいない。交流ゲームで交流相手がいないのは、遊びの種そのものがない状態。</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語に乗せて運べているかを見る人</span><ul><li>物語のレールも、会話という進み方もない。導入以前に本編がない。</li></ul></div><div class="vp p-nomura"><span class="vn">野村哲也さんのものさし</span><span class="vdesc">キャラクターが立っているかを見る人（。※野村視点は公開資料が少なく、薄いドラフト版の物差し）</span> <span class="newtag">今回追加</span><ul><li>キャラが「立っていない」以前に、画面に存在していない。野村の物差しで大事なのは「細部に理由があると、キャラクターの性格になる」という点。だから最初に置く1人は、見た目の細部（色・形）になでたときの反応まで含めて「この子はこういう性格」と言える1人にすること。人数を増やすのはその後（根拠: ダメ出し「キャラクターが出てこない」「なでる対象がいない」）。</li></ul></div><div class="vp p-zun"><span class="vn">ZUNさんのものさし</span><span class="vdesc">作りたいものを、作り切れる大きさに収めているかを見る人</span> <span class="newtag">今回追加</span><ul><li>「作り切れる大きさに先に切る」ができていない。ストーリー・会話・エンディングを全部やろうとして、核の1ループすら閉じていない（根拠: ダメ出しの未実装申告、ソース302行）。ZUNの順序は逆で、まず「自分たちが一番作りたい場面」だけを完成できる大きさに切る。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>ゲームの本体（キャラ＋なでる＋会話）が未実装であること。全視点が同じ場所を指した。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>なし。ただし直し方の順序は視点で少し違う: 野村は「1人のキャラを立てる」、ZUNは「作り切れる大きさに切る」。両方合わせると「キャラ1人＋なでる反応だけ」に行き着く。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p><b>なでる対象のキャラクターを1人置き、「なでる→反応する」だけの最小ループを先に作る</b>（前回と同じ）。その1人は、反応の細部まで性格が伝わる1人に絞ること。ストーリーと会話は、そのループが回ってから足す。</p><p>※ 前回から変更なし。新しい視点は「誰を置くか（野村）」と「どこまで切るか（ZUN）」の判断材料を足した。</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>ダメ出し10件。その内容が「キャラクターが出てこない」「なでる対象がいない」「ストーリーがない」「会話がない」「エンディングがない」「ゲームとして成り立っていない」と、本体が未実装であることを自分たちで申告している。</li><li>動画（11/20）は設定ウィンドウの操作が大半で、本編の通しになっていない。新しい動画は11/27に提出済みだが、到達点の記録はない。ソースは302行と全チーム最小級（11/25計測）。GitHub最新は11/27。</li></ul></div></details>
+    </article>
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-04</span><h3>貯めて解放</h3><span class="genre">縦画面アリーナシューター</span><span class="members">メンバー：中村・日笠・池永・比連﨑</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span></div>
+      
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>「ライフの上限値が高すぎて、被弾のリスクがなく勝ててしまう」「回避が強すぎる」は、リスクが消えてリターンだけ残った状態（根拠: ダメ出し）。</li><li>核の「吸収と解放」が初見に伝わらないのは、核を言葉にして見せる工程の不足。</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔が見えているかを見る人</span><ul><li>右パネルの情報過多と長すぎる説明文は、初めての人が最初に見る画面として重すぎる。核は一言で言えるゲームなのに、画面がそれを隠している（根拠: ダメ出し、動画11/20）。</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語に乗せて運べているかを見る人</span><ul><li>「ふつう／エンドレスに初回案内がない」「チュートリアルの説明がない」は、入口で迷わせる設計。WAVE制は進み方のレールを敷きやすいジャンルなのに、その利点を使えていない（根拠: ダメ出し）。</li></ul></div><div class="vp p-miyazaki"><span class="vn">宮崎英高さんのものさし</span><span class="vdesc">難しさが「乗り越えた喜び」のために設計されているかを見る人</span> <span class="newtag">今回追加</span><ul><li>宮崎の物差しは「難易度が目的ではなく、乗り越えたときの達成感が目的」。今の状態は逆で、ライフが高すぎ・回避が強すぎて、WAVEを進んでも「乗り越えた感じ」が生まれない設計になっている（根拠: ダメ出しのリスクなし申告）。難しくしろという話ではなく、「危なかったけど切り抜けた」という瞬間が1回は起きる配分にしろ、という指摘。</li><li>「覚えれば進める配置」も物差しになる。敵の出方や強化の選び方に「前回より上手くやれる」余地があると、リトライが学習になる。今の資料では、その学習の余地より先に「リスクのなさ」が目立っている。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>中身の密度はあるのに、「伝わらない」と「リスクがない（＝達成感がない）」が重なっていること。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>直す順序で分かれる。宮本・堀井は「まず入口（伝わる導入）」、桜井・宮崎は「まず駆け引き（リスクと達成感）」。どちらも正しいが、初めての人が核を理解できないとリスク調整の意味も伝わらないので、順序は入口が先、と整理する。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p><b>初見に「吸収と解放」を実演で伝える導入を入れる</b>（前回と同じ）。次点はライフ上限と回避の調整で、宮崎視点が加わったことで「調整の狙いは難しくすることではなく、切り抜けた瞬間を作ること」と目的がはっきりした。</p><p>※ 前回から変更なし（次点の優先度と目的の言語化が変わった）。</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている: ダメ出し22件。動画はWAVE 7到達・強化選択の密度が高い（11/20）。GitHubは12/2にpush。</li><li>弱い点: 構造チェックは11/19時点のもの（タイトル画面とクリア＆エンディングが0点）。</li></ul></div></details>
+    </article>
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-05</span><h3>見越し入道ホラー</h3><span class="genre">ステルスホラー</span><span class="members">メンバー：早川・宮廻・齋藤響</span></div>
+      <div class="badges"><span class="badge vp-count">5視点でチェック</span></div>
+      
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>「インベントリで作業を効率化すると、怪異を見つけるタイミングがほぼない」は核の配置ミス。効率化（得られるもの）を上げると、怪異との遭遇（このゲームの怖さであり売り）が消える設計になっている（根拠: ダメ出し）。</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔が見えているかを見る人</span><ul><li>「手応えがない」「見た目が地味」は手触りの問題。なおホラーは「楽しい顔」だけでは測れないジャンルで、宮本の物差しはここでは重みを下げる。怖がっている顔が見えるか、の検証材料（試遊の反応記録）もない（根拠: ダメ出し）。</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語に乗せて運べているかを見る人</span><ul><li>「目的が分かりづらい」「チュートリアルの目的がわかりづらい」は、進み方の始点がない状態。ホラーでも、「何をすればいいか分からない怖さ」と「何をすればいいか自体が分からない混乱」は別物で、後者はやめたくなる原因になる（根拠: ダメ出し）。</li></ul></div><div class="vp p-yokoo"><span class="vn">横尾太郎さんのものさし</span><span class="vdesc">プレイヤーの心が一番動く瞬間から逆算して作れているかを見る人</span> <span class="newtag">今回追加</span><ul><li>横尾の物差しは「一番心が動く瞬間を先に決めて、そこから逆算して作る」。このゲームの一番の瞬間は「怪異と出会ってしまう瞬間」のはず。ところが効率化するとその瞬間がほぼ消える（根拠: ダメ出し）＝ピークが消える設計になっている。ピークを守る配置（効率化しても必ずどこかで出会う、など）に直すのが横尾視点の指摘。</li><li>「遊んだ人にしか分からない体験」という物差しもホラーと相性がいい。動画で見るだけでは伝わらない「自分で歩いて見つけてしまった」感覚が核になるジャンルなので、実演動画の見栄えより、実際に遊んだ人の反応で測ること。</li></ul></div><div class="vp p-masuda"><span class="vn">増田順一さんのものさし</span><span class="vdesc">音とやさしさで、初めて遊ぶ人の手が止まらないかを見る人</span> <span class="newtag">今回追加</span><ul><li>「音は標識」。ホラーでは音は怖さの標識そのもの（近づいている、ここは安全、など）。11/25時点で無音と記録されているのは、このジャンルでは大きな欠け。音が付けば、怪異の接近を「見えないのに分かる」形にでき、怖さと分かりやすさが同時に上がる（根拠: 11/25の音の記録、ダメ出し「手応えがない」）。</li><li>増田の「怖がらせない設計」はホラーでは逆向きになる物差しだが、「怖がらせる対象とタイミングを選ぶ」という形では使える。ずっと無音→突然大きい音、だけに頼らない選び方が要る。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>目的が伝わらないこと（桜井・宮本・堀井）。ここに今回、横尾の「ピーク（遭遇）が消える」と増田の「音の標識がない」が別方向から加わった。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>宮本の物差しはホラーでは効きにくい（前回から明記）。「楽しくない＝悪い」ではなく、「怖さが狙い通りに届いているか」で測るのがこの作品の正しい測り方、という点で横尾視点と整理が一致する。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p><b>目的を伝える仕組みを完成させる</b>（前回と同じ。12/2のコミットで着手が見えるので、その状態を通し動画で確認できる形にすること）。僅差の2番手として、増田視点の「音を入れる（怪異の接近が音で分かる標識として）」が上がってきた。目的が伝わるようになったら、次は音。</p><p>※ 前回から変更なし（2番手がはっきりした）。</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている: ダメ出し6件。ソースはUnity一式（C#62本・シーン32）が活発（11/20）。GitHubは12/2にpushされ、「独り言で目的」「張り紙はがし」など目的を伝える仕組みの追加が見える（ダメ出しへの対応かどうかは未確認）。</li><li>注意: 音は11/25の記録で「無音」と記録されている。</li></ul></div></details>
+    </article>
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-06</span><h3>Steel Waltz</h3><span class="genre">ロボットアクション</span><span class="members">メンバー：棕澤・星野・黒澤大輝・齊藤</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span><span class="badge changed">前回から変更</span></div>
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>「格闘のリスクとリターンが見合っていない」「ライフルの連射が強すぎて、それだけで勝てる」は駆け引きの偏りそのもの（根拠: ダメ出し）。</li><li>「最初のステージから終盤の敵が多すぎて難しすぎる」は、間口（初心者の層）と奥行きの同時設計が崩れている。</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔が見えているかを見る人</span><ul><li>「敵がステージの色と同化して見えにくい」「警報で画面が暗くなり、さらに見えにくい」は、初めての人が最初につまずく見え方の問題（根拠: ダメ出し）。</li><li>「世界観が決まっておらず、自機とマップの雰囲気がちぐはぐ」は、プレイヤーに見える絵の統一感の問題。</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語に乗せて運べているかを見る人</span><ul><li>チュートリアルがなく、操作説明を1回で理解できない（根拠: ダメ出し）。</li><li>「装置起動後、扉が閉まっていて進めない（敵を倒せば開くことが分からない）」「脱出口の開け方が分からない」は、序盤〜中盤で静かに詰まる場所。</li></ul></div><div class="vp p-miyazaki"><span class="vn">宮崎英高さんのものさし</span><span class="vdesc">難しさが「乗り越えた喜び」のために設計されているかを見る人</span> <span class="newtag">今回追加</span><ul><li>宮崎の物差しは「敵の配置は、覚えれば進めるように置く」。最初のステージから終盤の敵が多い今の状態は、覚える前に押し切られる配置で、学習による攻略が始まらない（根拠: ダメ出し）。難しさを下げる話ではなく、「この敵はこう動く」と学んで越える順序をステージ1に作る話。</li><li>達成感の側から見ても、序盤が理不尽に硬いと「越えられた」という信頼が積み上がらない。信頼が積み上がるからこそ、後半の難しい敵が「意地悪」ではなく「挑戦」に見える。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>内容と到達点（クリアまで）はあるのに、初見が入れないこと。導入・見え方・難易度の入口設計に、4視点の指摘が集中している。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>特になし。ただし「入口を直す」の中身は視点で違う: 堀井は説明（チュートリアル）、宮本は見え方（視認性）、宮崎は配置（学べる順序）。全部入口だが、作業は別々。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p><b>ステージ1の敵の配置を「学べば進める」順序に並べ替える</b>（終盤の敵を外し、敵の動きを1体ずつ覚えられる並びにする）。</p><p>※ 前回（チュートリアルと技セット画面の説明を作る）から変更。理由: 宮崎視点が加わり、文字の説明より先に「配置そのものが教える入口」を作る方が、この作品の詰まり（序盤から終盤の敵）の根に近いと分かったため。チュートリアル作成はその次でよい。</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている: ダメ出し28件で全チーム最多＝自分たちで問題を見つける作業が最も回っている。動画は「脱出成功」（クリア）まで到達（11/20）。GitHubは12/2にpush。</li></ul></div></details>
+    </article>
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-07</span><h3>KINETIC BREAK</h3><span class="genre">FPS</span><span class="members">メンバー：根本・荒巻・福田</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span><span class="badge changed">前回から変更</span></div>
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>「銃の威力とボスの体力が釣り合わず、ボスを一瞬で倒せてしまう」は、最大の見せ場でリスクとリターンが成立していない（根拠: ダメ出し）。フェイズ制という構造はあるので、山場の設計が追いついていない。</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔が見えているかを見る人</span><ul><li>「操作が画面から分かるようにする」が残っている＝画面だけ見て動けない状態。FPSは操作の前提が多いジャンルなので、間口の工夫が要る（根拠: ダメ出し）。</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語に乗せて運べているかを見る人</span><ul><li>「フェーズ暗転を分かりやすく」「ボスの出現条件が伝わらない」は進み方の切れ目。進んでいるのに次が読めないと、プレイヤーは置いていかれる（根拠: ダメ出し）。</li></ul></div><div class="vp p-miyazaki"><span class="vn">宮崎英高さんのものさし</span><span class="vdesc">難しさが「乗り越えた喜び」のために設計されているかを見る人</span> <span class="newtag">今回追加</span><ul><li>ボス戦は、このゲームで「乗り越えた喜び」が一番大きくなるはずの場所。その山場が一瞬で終わるのは、達成感の置き場所を自分で消している状態（根拠: ダメ出し）。宮崎の物差しでは、ボスは「敵の動きを覚えて、自分の腕で越える」相手として置く。体力を増やすだけではなく、攻撃のパターンを覚えれば避けられる・当てられる形にして、越えた理由がプレイヤーの学習になるようにする。</li><li>12/2にボス撃破演出の強化コミットがあるのは良い方向（根拠: GitHub）。ただし演出は「越えた後」の話で、先に「越える過程」の手応えが要る。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>仕組みは回っているのに、「伝わらなさ」と山場（ボス戦）の駆け引きの弱さが残っていること。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>特になし。宮本・堀井の「伝わらなさ」は道中の話、桜井・宮崎の「山場の弱さ」はクライマックスの話で、場所が違う。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p><b>ボスの体力と銃の威力の釣り合いを取り、ボスの攻撃を「覚えれば避けられる」パターンにする</b>。</p><p>※ 前回（まず1周が回ることの確認、その次にボスの釣り合い）から変更。理由: 1周（タイトル→遊ぶ→終わり）が回ることは11/20の動画で確認できているので、その確認作業はもう不要。残る一番大きな穴は山場の駆け引きだと、宮崎視点がはっきりさせたため。</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている: ダメ出し19件。動画はフェイズ3/3まで進行し、クリア条件を確認できる（11/20。以前の評価指摘に応えてフェイズ制とクリア条件を追加した経緯あり）。GitHubは12/2にpush（ボス撃破演出の強化コミットあり）。</li></ul></div></details>
+    </article>
+    <article class="team" data-class="2d" data-lack="1">
+      <div class="team-head"><span class="team-id">2D-08</span><h3>ドパっとNOW</h3><span class="genre">倍率ゲーム</span><span class="members">メンバー：中山・清水・及川</span></div>
+      <div class="badges"><span class="badge vp-count">5視点でチェック</span><span class="badge warn">資料不足</span></div>
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>倍率ゲームは「賭けるリスクと倍率のリターン」そのものが核のはずで、要素の揃い方は良い。ただし11/20時点でクリア＆エンディングが0点＝駆け引きを閉じる出口がなかった（12/3時点の状態は未確認）。</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔が見えているかを見る人</span><ul><li>自己評価（ダメ出し）がないこと自体が指摘になる。素人の目を借りて間口を測る作業が、このチームだけ止まっている。</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語に乗せて運べているかを見る人</span><ul><li>ダメ出し0件は、「黙ってやめていく人」を自分たちで見つけられていない状態。序盤のつまずきの自己点検が未実施。</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗を言葉にして、直す計画を見せ続けられるかを見る人</span> <span class="newtag">今回追加</span><ul><li>吉田の物差しでは「声を集めて、やること／やらないことを分けて返す」までが1セット。今のこのチームは、声を集める回路自体がない（根拠: ダメ出し0件）。作品の出来とは別に、「フィードバックを受ける仕組みがない」ことが指摘になる。</li><li>「当たり前を整える」という物差しも当たる。要素は高得点なのに、クリア＆エンディングとセーブが0点（11/20）＝ジャンルとして当たり前に要る「終わり方」が欠けている。新しさの前に、当たり前の欠けを埋める順序。</li></ul></div><div class="vp p-nagoshi"><span class="vn">名越稔洋さんのものさし</span><span class="vdesc">誰に絞って届けるか、そして遊んでもらえる形になっているかを見る人</span> <span class="newtag">今回追加</span><ul><li>名越の物差しは「誰に届けるかを絞る」。倍率ゲームは「賭けるドキドキ」が好きな人に濃く届く題材のはずだが、誰に届けたいかが言葉になっているかは、今の資料からは確認できない（根拠: 自己評価の記録がないため、届け先の言語化も確認できない）。これは作品の批評ではなく、「言語化の材料がない」という指摘として受け取ること。</li><li>「売れて初めて意味がある」という物差しは、授業の課題にはそのまま当てない（名越視点の限界）。読み替えるなら「遊んでもらえて、最後まで遊び切ってもらえる形か」。その点ではエンディングの有無（11/20時点で0点）が効いてくる。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>作品の材料は揃っているのに、自己評価のループが回っていないこと。全視点がここに集まる。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>なし。ただし名越の「売れるか」の物差しは、この課題では「最後まで遊び切ってもらえるか」に読み替えて使う（視点の限界として明記）。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p><b>自チームでダメ出しをして、タスク化する</b>（前回と同じ）。あわせてクリア＆エンディングの有無を現在の状態で再確認する。ダメ出しのときは、名越視点の問い「これは誰に遊んでほしいゲームか」を1行目に書くと、指摘の軸がぶれにくい。</p><p>※ 前回から変更なし。新しい視点は、ダメ出しの「やり方」（声を集める回路として設計する＝吉田、届け先を先に書く＝名越）を足した。</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li><b>自己評価は資料不足</b>: ダメ出し0件＝自分たちで問題を見つけた記録がない。</li><li>ただし作品側の資料は厚い: ソースの評価は11/25時点で全2Dチーム最高の78点（テストの仕組みが完備・要素が揃っていると記録）。構造（11/20）ではタイトル・操作感・UI・サウンド・演出が高得点の一方、クリア＆エンディングとセーブが0点。動画は11/30に提出済み。GitHub最新は11/27。</li></ul></div></details>
+    </article>
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-09</span><h3>森さん家</h3><span class="genre">コミカルレース</span><span class="members">メンバー：久保・黒澤大雅・森</span></div>
+      <div class="badges"><span class="badge vp-count">5視点でチェック</span></div>
+      
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">駆け引き（危ないことと嬉しいことの釣り合い）になっているかを見る人</span><ul><li>「制限時間がギリギリでマンボウが死ぬことが多い」「死ぬと毎回最初からリセットで不快感が多い」というダメ出しは、危ないこと（リスク）に対して嬉しいこと（リターン）の見通しがない配置だという指摘。死ぬ理由は分かるのに、「次は行ける」という手応えが返ってこない。</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて遊ぶ人が、説明なしで楽しめるかを見る人</span><ul><li>「メンタルの変化が数字の色だけで、どこまで変わったかわからない」は、キャラクターの状態＝「顔」が見えない設計だという指摘。コミカルレースの売りは表情の変化のはずなのに、それが数字に潰れている。</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語に乗せて運べているかを見る人</span><ul><li>死ぬたびに最初から、というリセットの不快感は、プレイヤーが黙ってやめてしまう典型パターン。</li><li>「トラップの位置が全ステージ固定で流れ作業になる」は、進む道の上に驚き（いたずら）が1つもない状態だという指摘。</li></ul></div><div class="vp p-miyazaki"><span class="vn">宮崎英高さんのものさし</span><span class="vdesc">難しさが「乗り越えた喜び」のためにあるかを見る人</span> <span class="newtag">今回追加</span><ul><li>宮崎の物差しでは、難しさそのものが目的ではなく、「乗り越えた瞬間の達成感」が目的で、難易度はその手段にすぎない（招式「達成感から逆算する」）。このゲームの制限時間とリセットは、達成感から逆算された厳しさではなく、ただの罰になっている。死んだときに「あと少しだった」と思える手応え（進み具合が見える、惜しさが残る）がなければ、リトライは苦行になる。</li><li>「死に意味を持たせる」という招式から見ると、全リセットは死を「全部やり直し」という一番重い意味づけにしている。チェックポイント的に「途中までは残る」形にするだけでも、死の意味は「学習の機会」に変わる。</li></ul></div><div class="vp p-masuda"><span class="vn">増田順一さんのものさし</span><span class="vdesc">音とやさしさで、初めて遊ぶ人の手が止まらないかを見る人</span> <span class="newtag">今回追加</span><ul><li>増田の物差しでは、音や表示は「ここは安全／ここは危ない」「今どういう気持ちか」を言葉なしで教える標識（招式「音で場所を覚えさせる」、模型「音は標識である」）。メンタルの変化が数字の色だけで伝わらないのは、標識が1種類しかないから。表情の変化に音の変化（鳴き声や効果音のトーン）を重ねれば、見なくても状態が分かるようになる。</li><li>「怖がらせない設計」という模型から見ると、時間切れでマンボウが死ぬ見せ方は、コミカルな世界観に対して罰の表現が重すぎる。「疲れて寝てしまう」くらいの柔らかい失敗表現に変えると、世界の約束と罰の感じ方がそろう。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>罰の設計（全リセット・制限時間の厳しさ）が重すぎること。桜井・堀井に加え、今回の宮崎（達成感のための厳しさになっていない）・増田（罰の表現が世界観に対して重い）も同じ場所を指した。</p><p>キャラクターの状態が見えないこと（宮本・増田が一致）。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>分かれた点は特にない。ただし「死の扱い」については、宮崎視点は「厳しくても、乗り越えた喜びが見えればよい」と読むのに対し、増田視点は「そもそも罰の表現を軽く」と読む。制限時間を緩めるか、失敗の見せ方を変えるか、どちらを先にやるかの判断はチームに残る。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p><b>最新のスクリプトをプロジェクトへ入れる移植を終わらせる</b>（前回から変更なし）。</p><p>理由: 直すべき実物がプロジェクトの外にある状態では、罰の設計も状態表示も直しようがない。今回追加した2視点の指摘も、すべて移植が終わった実物に対しての話になる。</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: ダメ出し8件。通し動画はクリア画面まで確認（11/20時点。前回から最も大きく動いたチームと記録されている）。GitHub は 12/2 に push あり。</li><li>不足している資料: 最新のスクリプトがまだプロジェクト本体に入っていない（移植が未完了）ため、「今の実物」と資料の間にずれがある可能性がある。</li></ul></div></details>
+    </article>
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-10</span><h3>ころころ障害物レース</h3><span class="genre">障害物レース</span><span class="members">メンバー：城之内・染谷・湯田</span></div>
+      <div class="badges"><span class="badge vp-count">5視点でチェック</span><span class="badge changed">前回から変更</span></div>
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">駆け引きになっているかを見る人</span><ul><li>「ダイブが強すぎる」「NPCが弱すぎる」は、レースの駆け引きが成立していないという指摘。安全で強い手が1つあると、障害物を読む緊張が消える。</li><li>「全体的なコンセプトが決まっていない」は、解くべき課題そのものが定まっていない状態だという指摘。</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて遊ぶ人が説明なしで楽しめるかを見る人</span><ul><li>コンセプト未定＝このゲームの核を一言で言えないこと。宮本の物差しでは最優先の欠落。</li><li>「キャラクターがカプセルのまま」は、プレイヤーがずっと見る「顔」が仮の姿のまま、ということでもある。</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず運べているかを見る人</span><ul><li>「UI・効果音・BGMがない」は、案内の手がかりと区切りの不足。ただしレースは物語のレールが主役ではないジャンルなので、この視点からの指摘は序盤の目的提示に限る。</li></ul></div><div class="vp p-kojima"><span class="vn">小島秀夫さんのものさし</span><span class="vdesc">テーマが一言で言えて、そのテーマが遊び方そのものに埋め込まれているかを見る人</span> <span class="newtag">今回追加</span><ul><li>小島の物差しは「テーマを一語で先に決める」。コンセプトが決まっていないという申告は、この物差しでは「まだ企画が始まっていない」と読む。たとえばテーマが「かわす」なのか「ぶつかる」なのかで、ダイブの強さも、NPCの強さも、障害物の置き方が全部変わる。一言が決まらないうちは、調整の基準が置けない。</li><li>「棒ではなく縄（繋がりで設計する）」という模型は対戦・競争が主役の作品では中心に置けない（本人の模型の失效条件）。だからこのチームに効くのは縄の話ではなく、一語化のほうだけだ、と割り切って使う。</li></ul></div><div class="vp p-masuda"><span class="vn">増田順一さんのものさし</span><span class="vdesc">音とやさしさで、初めて遊ぶ人の手が止まらないかを見る人</span> <span class="newtag">今回追加</span><ul><li>増田の物差しでは、音は「ここは安全／ここは危ない」「ゴールが近い」を言葉なしで教える標識（模型「音は標識である」）。UI・効果音・BGMが丸ごとない現状は、標識がゼロの状態で、チェックポイントを通過したのか、ゴールまであとどれくらいかも、目を凝らさないと分からない。全部の音を作る必要はなく、まず「チェックポイント通過」と「ゴール」の2つの音だけでも案内として効く。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>1周は回るのに、核（コンセプト）が決まっていないこと。桜井・宮本に加え、小島（一語で言えない＝調整の基準がない）も同じ場所を指した。</p><p>駆け引きのバランス（ダイブが強すぎる・NPCが弱すぎる）は桜井視点の指摘として残る。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>「まず手を動かして調整する（桜井）」か「まず一言を決める（宮本・小島）」かで順番が割れる。ダイブ調整は今すぐできるが、その「ちょうどいい強さ」はコンセプトが決まらないと決められない、というのが今回の追加視点で見えた分かれ目。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p><b>コンセプトを一言で決める</b>（例: 「障害物をダイブでかわし続けるレース」のように、ダイブが主役なのか脇役なのかまで含めた一文にする）。<b>前回から変更あり</b>。</p><p>変更の理由: 前回は「ダイブの強さを調整する」が1つ目だったが、小島視点を追加したことで、ダイブの「正しい強さ」はコンセプトが決まらないと決められないことがはっきりしたため。順番を入れ替える。</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: ダメ出し5件。通し動画はチェックポイント経由でゴールまでの完全な通し（11/20時点）。コミット数は全チーム最多級で活動は活発（11/20時点）。GitHub は 12/2 に push あり。</li><li>不足している資料: 特になし。ただし「全体的なコンセプトが決まっていない」はチーム自身の申告であり、作品の核を資料から読み取ることはできない。</li></ul></div></details>
+    </article>
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-11</span><h3>深淵の錬金探査</h3><span class="genre">探索×錬金アクション</span><span class="members">メンバー：髙木・櫻井・鷲見</span></div>
+      <div class="badges"><span class="badge vp-count">5視点でチェック</span></div>
+      
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">駆け引きになっているかを見る人</span><ul><li>「目的が分からない（ボス討伐の動機が提示されていない）」は、解くべき課題がプレイヤーに渡されていないという指摘。</li><li>「戦闘がつまらない（敵がもろい・報酬の価値が分かりにくい）」は、危なさも嬉しさも薄い戦闘になっているという指摘で、作り込みの量と釣り合っていない。</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて遊ぶ人が説明なしで楽しめるかを見る人</span><ul><li>「素材を集めている感じがしない（剣で薬草や水を採取している）」は、日常の行為の翻訳の弱さ。集める行為自体の気持ちよさが種になるジャンルなのに、行為と対象が噛み合っていない。属性が付いているのに活かす要素がない点も同じ。</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず運べているかを見る人</span><ul><li>「チュートリアルが足りない（戦闘・錬金）」「何をしたらよいかわからない」は、遊びの文法を覚える場がないまま広い世界に出される設計。規模が大きい作品ほど、序盤の小さなつまずきに当たる人の絶対数が増える。</li></ul></div><div class="vp p-tajiri"><span class="vn">田尻智さんのものさし</span><span class="vdesc">自分の体験から、集める・交換する遊びが生まれているかを見る人※ 資料が薄いドラフトの視点</span> <span class="newtag">今回追加</span><ul><li>田尻の物差しは「原体験をそのまま遊びにする」。虫取りの楽しさは「見つける→捕まえる→集める→特徴を知る」の流れそのものにある。このゲームの採取が「剣で切るだけ」になっているのは、その流れの最初の2つ（見つける・捕まえる）が抜けて、いきなり「集める」になっているから気持ちよさがしない、と読める。草むらをかき分けたら光る、近づくと逃げる、といった「見つける・捕まえる」の小さな手間を足すと、採取は作業ではなく遊びになる。</li><li>「数を絞って決断する」という招式から見ると、属性や素材の種類は「活かす要素がない」なら増やすより先に絞る対象。活かせない属性は、プレイヤーにとっては覚えるだけの負担になる。</li></ul></div><div class="vp p-sakaguchi"><span class="vn">坂口博信さんのものさし</span><span class="vdesc">物語の力でプレイヤーを最後まで連れていけるかを見る人</span> <span class="newtag">今回追加</span><ul><li>坂口の物差しは「物語がプレイヤーを連れていく」。システム（探索・錬金・戦闘）は器で、器だけでは人は最後まで歩かない（模型「物語がプレイヤーを連れていく」）。「ボス討伐の動機が提示されていない」はこの物差しでは致命的で、なぜ深淵へ潜るのか、なぜそのボスを倒すのかという「連れていく力」が序盤に置かれていない。長い物語を書く必要はなく、潜る理由を1つ、序盤の短い場面で渡すだけでいい。</li><li>ただしこの模型には失效条件がある: 対戦や手触りそのものが商品の作品では物語は推進力にならない。この作品は探索×錬金という「進む理由」が要るジャンルなので、今回は中心に置ける。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>量は全チーム随一なのに、「入り方」と「目的」が薄いこと。桜井（目的が渡されていない）・堀井（文法を覚える場がない）に加え、坂口（連れていく物語がない）・田尻（集める行為の最初の手間がない）も、違う言葉で同じ入口の弱さを指した。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>「目的の渡し方」が割れる。坂口視点は「物語の場面で理由を渡す」、田尻視点は「物語より先に、採取という行為自体を楽しくすれば目的は後からついてくる」と読む。どちらが先かは、チームがこの作品を「物語で引っ張るゲーム」と「行為で引っ張るゲーム」のどちらにしたいかで決まる。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p><b>戦闘と錬金のチュートリアルを足す</b>（最初の「採取→調合→使う」を、小さい範囲で体で覚えさせる）（前回から変更なし）。</p><p>理由: 今回追加した坂口・田尻の2視点も、結局は同じ「入口」を指していたため、優先順位は動かなかった。チュートリアルの中に「潜る理由の一言」と「見つける・捕まえるの手間」を一緒に埋め込むと、4視点分の指摘に1つの作業で答えられる。</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: ダメ出し14件。通し動画は複数エリアの探索・戦闘まで収録され、作り込みの深さが裏付けられている（11/20時点）。ソース規模・活動は全チーム上位（11/20時点のソーススコア95点）。GitHub は 12/2 に push あり。</li><li>不足している資料: エンディングは動画で未確認（11/20時点）。終わりまで通るかどうかは判定していない。</li></ul></div></details>
+    </article>
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-12</span><h3>おぎゃあ</h3><span class="genre">茂木・髙橋・松岡・中嶋</span><span class="members">メンバー：</span></div>
+      <div class="badges"><span class="badge vp-count">5視点でチェック</span></div>
+      
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">駆け引きになっているかを見る人</span><ul><li>作品が1本に定まっていない時点で、チームとしての課題設定が成立していない。各試作品への指摘（導線不足、敵に危なさを感じない、倒したときの嬉しさの提示がない）は、いずれも「1本に絞った後」に効く話で、順序が逆になっている。</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて遊ぶ人が説明なしで楽しめるかを見る人</span><ul><li>核が1つではなく4つある。核を一言で決める工程が、作品を選ぶ段階で止まっている。</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず運べているかを見る人</span><ul><li>どの試作品にも「始まってすぐ何をすればいいか分からない」「ボスを倒したあとの誘導がない」といった導線の指摘が並ぶ。絞った1本では、導入の作り込みが最初の仕事になる。</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗を言葉にして、直す計画を見せ続けられるかを見る人</span> <span class="newtag">今回追加</span><ul><li>吉田の物差しは「失敗の原因を名前で言い切る」ことから立て直しが始まる、というもの（模型「失敗の言語化が再建の起点」）。このチームの状態は、まだ「失敗」ですらなく「決まっていない」。まず必要なのは、なぜ4本に分かれたのか（やりたいことが割れたのか、得意分野で分けたのか、話し合いが済んでいないのか）を、チームの言葉で1つに言い切ること。原因が言えないまま1本に絞ると、同じ分かれ方を繰り返す。</li><li>「計画を先に公開する」という招式も効く。絞った1本について「いつまでに・何ができていれば完成か」を先に決めて言葉にしておくと、途中で別の試作品に手が伸びるのを止める物差しになる。</li></ul></div><div class="vp p-zun"><span class="vn">ZUNさんのものさし</span><span class="vdesc">作りたいものを、一人で作り切れる大きさに収めているかを見る人</span> <span class="newtag">今回追加</span><ul><li>ZUNの物差しは「作り切れる形に切る」（模型「一人で作り切れる形に切る」）。試作品が4本あること自体は悪くないが、4本とも「作りかけの大きさ」のままだと、どれも完成しない。1本に絞るときの基準は「一番好きか」だけでなく「残りの期間で、この人数で作り切れる大きさか」を入れること。絞った後に規模を切り直す（ステージ数・ボス数を先に決める）までが、この物差しの使い方。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>批評の前に、チームとして作る作品を1本に絞ること。5視点すべてが一致した。吉田（絞る前に原因を言葉にする）・ZUN（絞るときは作り切れる大きさで選ぶ）は、その「絞り方」に中身を足した。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>大きな対立はない。あえて言えば、吉田視点は「原因の言葉→計画」の順でチームの進め方を先に整えたがるのに対し、ZUN視点は「作りたいものを1つ選んで作り始める」が先で、進め方は作りながら付いてくる、と読む。締切までの残り時間を考えると、言葉にする作業は半日以内に区切るのが現実的。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p><b>作品を1本に絞り、その1本について「始まってすぐ何をすればいいか分かる」導線を作る</b>（前回から変更なし）。</p><p>理由: 吉田・ZUNの2視点を追加しても結論は同じだったため据え置く。ただし絞る会議では、吉田の問い（なぜ分かれたのかを一言で）とZUNの問い（作り切れる大きさか）を必ず通すこと。</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>ダメ出し26件は<b>単一作品への指摘ではない</b>。内訳はメンバーごとの試作品1〜4と個人作品への指摘で、11/20時点の記録でも「メンバーごとに別の作品になっている。チームとして1本に絞るのかは要確認」とある。</li><li>基準資料のジャンル表記（弾幕ボスシューティング）は現状と一致していない可能性が高い。GitHub の代表リポジトリ（髙橋の prototype）は 11/27 から動きなし。</li><li>つまりこのチームは「1本の作品の資料」がそろっていない。以下の批評は、作品そのものではなく「作品が1本に定まっていないこと」自体に向けたものになる。</li></ul></div></details>
+    </article>
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-13</span><h3>人生建国記</h3><span class="genre">村づくりシム</span><span class="members">メンバー：原田・宍倉・川野</span></div>
+      <div class="badges"><span class="badge vp-count">5視点でチェック</span></div>
+      
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">駆け引きになっているかを見る人</span><ul><li>1周は回っている。このチームの残りは「見せ方」の設計。「操作中に画面中央へ選択肢が突然出てきて、思った通りの操作にならない」「ステータスが上がる選択なのに矢印が下向きで、どれも損に見える」は、選択の危なさと嬉しさの読み違えを起こさせる提示ミスだという指摘。</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて遊ぶ人が説明なしで楽しめるかを見る人</span><ul><li>「表示されている情報が多すぎて、どれに注目すればいいかわからない」「文章ばかりで情報がまとまらない」は、初めての人の顔が曇る画面。作り手が慣れて、情報の優先順位を落としてしまっている。</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず運べているかを見る人</span><ul><li>「自由度が高すぎて、最初に何をすればいいかわからない」は、進む道の始点がない状態。「エンディングの入り方があっさりしすぎている」は終点の弱さ。始点と終点の両方が指摘されている。</li></ul></div><div class="vp p-iwata"><span class="vn">岩田聡さんのものさし</span><span class="vdesc">作る人を不安にさせない環境があるか、最後は遊ぶ人の心で測れているかを見る人</span> <span class="newtag">今回追加</span><ul><li>岩田の物差しは「心はゲーマー」——判断の最後は「遊ぶ人がどう感じるか」に通す（模型「心はゲーマー」、招式「ゲーマーの心で測る」）。情報量の多さは、作る側の理屈（全部の数字が大事だから全部出す）では正しくても、遊ぶ側の心で測れば「どれを見ればいいか分からなくて疲れる」が答えになる。出す・出さないの判断を、作り手の都合ではなく「初めての人がこの画面で迷わないか」で測り直すのがこの物差し。</li><li>「全員の話を聞く」という招式は、チーム内にも向けられる。ダメ出し20件が集まっているのは材料がそろっている証拠で、あとはその声を「情報の優先順位」の判断に実際に使えているかどうかが問われる。</li></ul></div><div class="vp p-nagoshi"><span class="vn">名越稔洋さんのものさし</span><span class="vdesc">誰に絞って届けるか、そして売れるかを見る人</span> <span class="newtag">今回追加</span><ul><li>名越の物差しは「対象をあえて絞る」「絞ることで濃くする」。画面の情報も同じで、全部のプレイヤーに全部の情報を出すのではなく、「この画面で、このプレイヤーに、今いちばん見てほしいもの」を絞ることで、残った情報の濃さが上がる。情報過多は「作り手が捨てる判断をしていない」状態だ、とこの物差しでは読む。</li><li>ただし名越の模型「売れて初めて意味がある」は、授業の制作にはそのまま当てはまらない（本人の模型の失效条件にも、販売が目的でない制作には当てはまらないとある）。ここで使うのは「絞る」の部分だけ。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>完成度は高いのに、案内（情報の優先順位と最初の導線）が弱いこと。桜井・宮本・堀井に加え、岩田（遊ぶ人の心で測れば情報過多は疲れ）・名越（絞っていないから濃くならない）も同じ画面を指した。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>分かれた点は特にない。情報の減らし方について、宮本・名越は「絞る（捨てる）」寄り、桜井は「提示の仕方（矢印の向きや出現のタイミング）を直す」寄りで、減らす前に直せるものがある、という程度の違い。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p><b>見せる必要のあるもの・ないもののすみ分けをする</b>（情報を減らすのではなく、順番と強弱を付ける）（前回から変更なし）。</p><p>理由: 追加した岩田・名越の2視点も同じ結論だったため据え置く。作業の合言葉は名越の「絞ることで濃くする」で十分に足りる。</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: ダメ出し20件。通し動画はキャラ作成→建国→エンド画面までの完全な通しで、セーブもソースで確認済み（11/20時点）。構造の要素は全チームで最も揃っている。GitHub は 12/2 に別ブランチ（yuto）へ push あり（ダンジョン追加のコミット）。</li><li>不足している資料: 特になし。資料の厚さは全チームでも上位。</li></ul></div></details>
+    </article>
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-14</span><h3>横スクSTG</h3><span class="genre">横スクロールシューティング</span><span class="members">メンバー：藤井・安田・ラモス</span></div>
+      <div class="badges"><span class="badge vp-count">5視点でチェック</span></div>
+      
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">駆け引きになっているかを見る人</span><ul><li>「オリジナリティがない（他のゲームで見たことのない要素も、独自の組み合わせもない）」という自己評価は、課題設定が「STGを作る」止まりであることの申告。駆け引きの置き場所が他の作品と同じなら、選ぶ理由が生まれない。</li><li>「ボスごとの特徴がなく、どのボスも同じ行動パターン」も、配置の設計不足だという指摘。</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて遊ぶ人が説明なしで楽しめるかを見る人</span><ul><li>核を一言で言えない作品は、要素を足しても決まらない。このチームは「独自の要素を1つ入れること」自体が、核を作る作業そのもの。</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず運べているかを見る人</span><ul><li>「ゲーム開始前に説明や演出がなく、突然プレイが始まる」「チュートリアルがない」は、遊びの文法の提示がないまま始まる導入だという指摘。</li></ul></div><div class="vp p-toby"><span class="vn">Toby Foxさんのものさし</span><span class="vdesc">プレイヤーの思い込みを、気持ちよく裏切れているかを見る人</span> <span class="newtag">今回追加</span><ul><li>Toby Foxの物差しは「約束事の反転」——ジャンルの「こうするものだ」という前提を1つ見つけて反転させたところに核を置く（模型「約束事の反転」）。横スクSTGなら前提は山ほどある:「敵は撃って倒すもの」「ボスは大きいもの」「弾は避けるもの」。このうち1つを反転させる（例: 敵を撃つほど自機が弱くなる、ボスの弾を取ると回復する）だけで、「このゲームは○○するゲーム」と言える核が1つできる。</li><li>ただし本人の模型にも失效条件がある: 反転自体が目的になると、土台の遊び（移動・射撃・回避）が普通に面白くない作品では、ただの奇抜さで終わる（招式「プレイテストの反応で刺さりすぎを削る」も参照）。反転は1つだけに絞り、残りの土台は普通に丁寧に作るのが条件。</li></ul></div><div class="vp p-miyazaki"><span class="vn">宮崎英高さんのものさし</span><span class="vdesc">難しさが「乗り越えた喜び」のためにあるかを見る人</span> <span class="newtag">今回追加</span><ul><li>宮崎の物差しは「学習による攻略を設計する」——敵の配置とパターンは、覚えれば進めるように置く（招式「学習による攻略を設計する」）。「どのボスも同じ行動パターン」は、この物差しでは「ボスごとに覚えることが違う」という学習の楽しさがゼロだということ。ボスごとに「覚えるべき動き」を1つ変えるだけで、5ステージ分の学習曲線ができる。</li><li>「達成感から逆算する」という招式から見ると、STAGE 1 のボスまでしか動画がない現状では、ステージを重ねるごとに達成感が積み上がる設計になっているかどうかが未確認。ここは資料不足として、断定はしない。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>独自要素の欠如。桜井・宮本・堀井の3視点に加え、Toby Fox（反転させる前提が1つも選ばれていない）・宮崎（ボスごとに覚えることが違わない）も、別々の言葉で「このゲームでしかないものがない」を指した。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>独自要素の「作り方」が割れる。Toby Fox視点は「既存の約束事を1つ反転させる」、宮本視点は「日常の体験から種を持ってくる」、宮崎視点は「ボスの学習パターンを変える」という地味な積み上げでも独自性になると読む。派手な反転が必須というわけではなく、どれか1つの方法で1つ入れればよい、というのが分かれ目の着地点。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p><b>独自の要素を1つ入れる</b>（小さくてよいので「このゲームは○○するゲーム」と言える形にする）（前回から変更なし）。</p><p>理由: 追加した2視点も同じ結論だったため据え置く。迷ったら Toby Fox の方法（STGの約束事を1つだけ反転させる）が一番速く決まる。</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: ダメ出し8件。通し動画は全5ステージ中 STAGE 1 のボス戦まで（11/20時点）。</li><li>不足している資料: STAGE 2 以降の動画がないため、後半の出来は判定していない。GitHub の最新は 11/27 で、12/2 以降の動きは確認できていない。</li></ul></div></details>
+    </article>
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-15</span><h3>PUZZLE SHIFT KNIGHT</h3><span class="genre">分割画面アクション×パズル</span><span class="members">メンバー：芳村・菅谷・前田</span></div>
+      <div class="badges"><span class="badge vp-count">5視点でチェック</span></div>
+      
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">駆け引きになっているかを見る人</span><ul><li>「アクション中にパズルをする理由がない」「初めにパズルをたくさんすると、それ以降パズルをしなくてもクリアできてしまう」は、2つの遊びの間に駆け引きの接続がないことの指摘。パズル側の危なさと嬉しさがアクション側に影響しないため、組み合わせた意味が消えている。</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて遊ぶ人が説明なしで楽しめるかを見る人</span><ul><li>「テーマやコンセプトが定まっていない（ただアクションしながらパズルしているだけ）」は核の不在そのもの。あわせて「ゲーム性に対して操作が難しすぎる」は、初めての人の入口の問題。</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず運べているかを見る人</span><ul><li>「解き方がわからないギミック（薄い床）がある」は、遊びの文法を教える場の欠如。「パズルが凍って詰む」は、詰んだ時点で黙ってやめてしまうことが確定する、最悪のつまずきだという指摘。</li></ul></div><div class="vp p-kojima"><span class="vn">小島秀夫さんのものさし</span><span class="vdesc">テーマが一言で言えて、そのテーマが遊び方そのものに埋め込まれているかを見る人</span> <span class="newtag">今回追加</span><ul><li>小島の物差しは「テーマを一語で先に決める」。この作品は「アクション×パズル」という組み合わせの名前はあるが、テーマの一語がない。だから2つの遊びが並んでいるだけで、1つの作品になっていない、と読む。</li><li>「棒ではなく縄（繋がりで設計する）」という模型は、この作品にそのまま効く。パズルとアクションを「並べる」のではなく「繋ぐ」——パズルを解くことがアクション側の状況を変え、アクションの結果がパズルの盤面に返る——という設計に変えたとき、初めて「分割画面である理由」が生まれる。今は繋がっていないから、桜井の言う「パズルをする理由がない」が起きている。</li></ul></div><div class="vp p-zun"><span class="vn">ZUNさんのものさし</span><span class="vdesc">作りたいものを、一人で作り切れる大きさに収めているかを見る人</span> <span class="newtag">今回追加</span><ul><li>ZUNの物差しは「作り切れる形に切る」。アクションとパズルは、それぞれ単体でも1本分の調整が要るジャンルで、2つを対等に両立させるのは3人チームでも重い。「パズルが凍って詰む」のような詰みパターンの洗い出しが追いつかないのは、規模の問題でもある。どちらを主役にし、どちらを従にするか（例: アクションが主、パズルは鍵開けの役だけ）を決めて、従の側の要素を思い切って小さくすると、詰みの検証も接続の設計も手が回るようになる。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>複合ジャンルの接続（なぜパズルをするのか）と核の不在。桜井・宮本に加え、小島（繋がっていないから1つの作品になっていない）も同じ場所を指した。ZUNはその裏側として「両立させる規模の重さ」を指した。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>接続の作り方が割れる。小島視点は「テーマの一語を決めれば接続はそこから決まる」と読むのに対し、ZUN視点は「テーマより先に、主従を決めて規模を切らないと接続を検証し切れない」と読む。順番の違いであり、両方やるなら「主従を決める→テーマを一語に→接続を1つ作る」の順が現実的。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p><b>テーマ・コンセプトを一言で定め、パズルの成果がアクション側に返る接続を1つ作る</b>（前回から変更なし）。</p><p>理由: 小島視点が前回の結論をそのまま裏付けたため据え置く。接続の具体例は小島の「縄」の考え方で、パズルを解く→アクション側の足場や敵配置が変わる、という一方通行でよいのでまず1つ作ること。</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: ダメ出し22件。通し動画は複数ステージ・STAGE CLEAR まで（11/20時点）。</li><li>対応済みの可能性が高い指摘: 12/2 のコミットで「ステージ1〜3の床の穴を埋めた」とあり、ダメ出しの「マップに穴がある」は解消方向として扱い、以下の批評からは外した。</li></ul></div></details>
+    </article>
+    <article class="team" data-class="3d" data-lack="1">
+      <div class="team-head"><span class="team-id">3D-01</span><h3>億万長者宇宙船</h3><span class="genre">協力サバイバル</span><span class="members">メンバー：髙木晴・関谷・小島</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span><span class="badge warn">資料不足</span></div>
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>動画は出たが自己評価と到達点の記録がないため、核が何で、どこまで遊べるのかが外から言葉にできない。見せ方の設計以前に「見せた内容の記録」がない</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔を見ている人</span><ul><li>素人の反応を取る材料（ダメ出し・試遊記録）がなく、間口の広さの検証がまだ行われていない</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語のレールに乗せて運ぶ人</span><ul><li>導入や序盤のつまずきについて判断材料がゼロ。ここで批評を作るのは憶測になるので、作らない</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗を言葉にして、直す計画を見せ続けられるかを見る人</span> <span class="newtag">今回追加</span><ul><li>吉田の物差しでは、立て直しの第一歩は「何がうまくいっていないかを名前で言い切る」こと。このチームは、その言語化の材料（ダメ出し）がまだ0件で、立て直しの出発点に立っていない</li><li>もう1つ、動画とソースが食い違っている状態は「見せているものと実物が違う」状態で、信頼の物差しでは一番まずい形。直したと言えるのは、動画とリポジトリが一致してから</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>動画は提出されたが、チェックできる記録（自己評価・到達点）がまだそろっていないこと</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>なし（作品そのものへの評価は、材料がそろってからになる）</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>自チームでダメ出しをしてタスク化し、あわせて提出動画の版をリポジトリへ push して動画とソースを一致させる（前回と同じ。吉田視点が加わっても結論は変わらず、「失敗を言葉にすること」がこのチームの最初の作業だと裏づけられた）</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>通し動画: 12/2 14:18 に初提出。ただし到達点（どこまで遊べるか）の目視メモはまだない</li><li>ダメ出し（自己評価）: 0件</li><li>リポジトリ: 代表リポジトリの最新コミットは 11/20 で止まっており、提出動画の版とソースが食い違っている可能性がある</li><li><b>資料不足</b>: 「何が面白いゲームなのか」を外から確かめる材料がそろっていない</li></ul></div></details>
+    </article>
+    <article class="team" data-class="3d">
+      <div class="team-head"><span class="team-id">3D-02</span><h3>いつかの足場</h3><span class="genre">時間差パズル</span><span class="members">メンバー：南・三沢・大場</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span></div>
+      
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>最終面まで行けるのにクリア＆エンディングがない＝出口の設計が未完成。到達と完了は別物で、駆け引きは「終わった」という提示があって初めて閉じる</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔を見ている人</span><ul><li>「ステージの系統が一緒すぎる」は、時間差という種の見せ分け不足。遊びの表情が13ステージ変わらないと、プレイヤーの顔も変わらない</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語のレールに乗せて運ぶ人</span><ul><li>「下の説明が文字化けしている」は案内の提示が壊れている状態。読めない説明は、説明がないより悪い（あると思って読もうとして詰まる）。「UIが仮で置いたまま」も案内の放棄に近い</li></ul></div><div class="vp p-masuda"><span class="vn">増田順一さんのものさし</span><span class="vdesc">音を「場所と気持ちを教える標識」として見る人</span> <span class="newtag">今回追加</span><ul><li>構造チェックでサウンドが0点。増田の物差しでは、音は飾りではなく「ここは安全か危険か、今どういう場面か」を言葉なしで教える標識。時間差パズルは「過去の自分と今の自分」という、目だけでは追いにくい仕組みなので、足場ができた瞬間・時間差が発生した瞬間に音の合図があるかどうかが、仕組みの分かりやすさに直結する</li><li>ゲームオーバー＆リトライも0点で、失敗したことが音でも画面でも返ってこない。失敗の合図がないと、プレイヤーは「なぜ戻ったのか」を学べない</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>中身は最終面まで届いているのに「案内と締め」が未完成であること</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>なし</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>説明テキストの文字化けを直す（前回と同じ。その次がクリア＆エンディング、さらにその次に増田視点の「足場と時間差の合図音」）</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>通し動画: 全13ステージの最終ステージ到達を確認（11/20時点）</li><li>ただしソースにクリア／エンディング関連の記述がなく「最終ステージ到達止まり」。構造チェック（11/20）でゲームオーバー＆リトライとサウンドが0点</li><li>ダメ出し: 6件</li><li>リポジトリ: 12/2 に装飾系ブランチへ push あり</li></ul></div></details>
+    </article>
+    <article class="team" data-class="3d">
+      <div class="team-head"><span class="team-id">3D-03</span><h3>ReflectShadow</h3><span class="genre">光反射パズル</span><span class="members">メンバー：大田・小池・菊地</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span></div>
+      
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>「影と本体を切り替えた時の表示が右上に文字で小さいし、キャラクター側に変化がなくて切り替わったかわからない」は、行為への反応（リターン）の提示がない問題。このゲームの核は切り替えなのに、その瞬間が無音になっている</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔を見ている人</span><ul><li>切り替わったか分からないのは、プレイヤーが自分の行為の結果を確認できない状態。顔を見る以前に、手応えを確認する手段がない</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語のレールに乗せて運ぶ人</span><ul><li>「ギミックが増えてきて、初見でわからないギミックがある」「ドアの開閉がわかりづらい」は、新しい仕組みの段階的な追加が崩れているサイン。増えるものは進行の中で1つずつ、が守れていない</li></ul></div><div class="vp p-nomura"><span class="vn">野村哲也さんのものさし</span><span class="vdesc">キャラクターの見た目と中身が一致しているかを見る人（。※野村視点は公開資料が少ない「資料が薄いドラフト」）</span> <span class="newtag">今回追加</span><ul><li>野村の物差しは「見た目の変化には理由があり、その変化がそのまま状態を語る」こと。切り替えはこのゲームの主人公の状態変化そのものなのに、キャラクター側に変化がなく、右上の小さい文字でしか分からないのは、「キャラクターが自分の状態を語っていない」状態。切り替えた瞬間に姿・色・エフェクトのどれかで「今は影だ／今は本体だ」がキャラクター自身から見えるようにするのが、この視点での直し方</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>切り替えという核の瞬間の「見えなさ」（桜井・宮本・野村の3視点が、フィードバック／確認手段／キャラクターの見た目という別々の入口から同じ場所に行き着いた）</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>なし</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>ギミックのない場面で Q キーを押すと操作できなくなるバグ（詰み系バグは全視点に先立って最優先。前回と同じ。その次に、野村視点も加わって「切り替えをキャラクターの見た目で見せる」こと）</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>通し動画: ステージクリアの流れを確認（11/20時点。作品は当初の神経衰弱系から光反射パズルに変わっている）</li><li>ダメ出し: 9件</li><li>リポジトリ: 最新は 11/30（develop へのマージ）</li></ul></div></details>
+    </article>
+    <article class="team" data-class="3d">
+      <div class="team-head"><span class="team-id">3D-04</span><h3>G「重力レース」</h3><span class="genre">重力反転レース</span><span class="members">メンバー：土田・小林・工藤</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span></div>
+      
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>「重力反転を活用しきれていない（このゲームならではのコース設計が必要）」は、課題（重力でしかできないコース）と解決がつながっていない</li><li>「リザルト画面がない」「タイムアタックシステムがないので、レースゲーム感がない」は、「速く走る」という駆け引きを閉じる装置の欠如</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔を見ている人</span><ul><li>重力反転は「ひっくり返る」行為そのものが種になる。その快感の増幅装置であるはずのブーストが「演出が乏しく、早くなった感覚が感じにくい」＝プレイヤーの顔が変わる瞬間を作れていない（ゲージは 12/2 に制作中のコミットあり）</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語のレールに乗せて運ぶ人</span><ul><li>「操作説明がどこにも記載がない」は操作の教え方がゼロ。重力反転という特殊な操作ほど、最初の小さい区間で体に覚えさせる場が要る</li></ul></div><div class="vp p-nagoshi"><span class="vn">名越稔洋さんのものさし</span><span class="vdesc">誰に絞って届けるか、そして「売り物として成立しているか」を見る人</span> <span class="newtag">今回追加</span><ul><li>名越の物差しは「そのジャンルの作品として、当たり前に期待されるものがそろっているか」。レースゲームでタイム表示とリザルトがないのは、新しさ以前の「当たり前の欠落」。重力反転という目玉は立っているのに、レースとして測る物差し（タイム）がないため、買う側・遊ぶ側が「上手くなった」と確かめる方法がない</li><li>もう1つ、「誰のためのレースか」がまだ言葉になっていない。タイムを競う層に絞るならリザルトと記録が主役になるし、ひっくり返る快感を楽しむ層ならコースの仕掛けが主役になる。どちらに絞るかで、次に作るものが変わる</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>核（重力反転）の使い切り不足と、それを測る物差し（タイム・リザルト）の欠如</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>名越視点だけが「誰に届けるか」を先に決めよと言い、桜井・宮本は「まず駆け引きと快感を閉じよ」と言う。順序の違いで、作る物自体は同じ（リザルト＋タイム）</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>リザルト画面＋タイム表示を作る（前回と同じ。名越視点が加わり、「これはレースゲームの当たり前」という理由が1つ増えた）</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>通し動画: 11/28 に 3Dver、12/2 14:25 に 3Dver2 が追加提出</li><li>ダメ出し: 8件</li><li>リポジトリ: 12/2 に push（「ブーストゲージを制作中」）</li></ul></div></details>
+    </article>
+    <article class="team" data-class="3d">
+      <div class="team-head"><span class="team-id">3D-05</span><h3>単語ノベル</h3><span class="genre">単語収集ノベル</span><span class="members">メンバー：佐々木・永野・西山</span></div>
+      <div class="badges"><span class="badge vp-count">5視点でチェック</span><span class="badge changed">作り方が変更</span></div>
+      <div class="viewpoints"><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語のレールに乗せて運ぶ人（このチームでは重み最大）</span><ul><li>「チュートリアルを入れる」「UIが見づらい」「操作が分からない」は、操作の教え方がゼロ＋レール（UI）の破損。ノベルはレールそのものが作品のジャンルなので、UIの見づらさは世界観以前の問題になる</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔を見ている人</span><ul><li>「操作が、初めてプレイする人には全く分からない」は間口として致命的。「AIっぽさをなくしたい」は、作り手の顔が見えない文章への自己評価として読める</li></ul></div><div class="vp p-sakaguchi"><span class="vn">坂口博信さんのものさし</span><span class="vdesc">物語の力でプレイヤーを最後まで連れていけるかを見る人（重み大）</span> <span class="newtag">今回追加</span><ul><li>坂口の物差しは「推進力は物語に置く。システムは物語を運ぶ器でしかない」。単語収集ノベルでは、単語を集める行為が物語を前に進める力になっていなければ、集める作業だけが残る。ただし今回の資料（ダメ出し5件）には物語の中身や単語と物語のつながりについての材料がなく、この点は<b>資料からは判定できない</b>。言えるのは、器（UI・操作）が壊れている現状では、物語の推進力以前の問題だということ</li></ul></div><div class="vp p-yokoo"><span class="vn">横尾太郎さんのものさし</span><span class="vdesc">プレイヤーの心が一番動く瞬間から逆算して作れているかを見る人（重み大）</span> <span class="newtag">今回追加</span><ul><li>横尾の物差しは「一番心が動く場面を先に決め、そこへ向けて材料を少しずつ置いていく」こと。この作品で「どの場面が一番残ってほしいか」は資料からは読み取れない（ダメ出しが操作・UIの話に集中している）。だから今の段階での指摘は1つだけ: チュートリアルを作るとき、それを単なる操作説明にせず、「最初の単語を拾う場面」を小さな山場として設計してほしい。最初の1個を拾う瞬間に気持ちが動かなければ、その先の収集も物語も乗ってこない</li><li>なお横尾の作風のうち、破壊的な仕掛け（セーブ削除など）の模倣はこの視点でも対象外。転用するのは「ピークから逆算する」という手順だけ</li></ul></div><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人（このジャンルでは弱い視点）</span><ul><li>ノベルは駆け引き以外の面白さ（物語・収集）が主役になり得るジャンルで、桜井の物差し（リスクとリターン）は効きにくい。指摘は「単語を集める行為の目的と見せ方が言葉にされているか」に限るが、ダメ出しにその材料はない</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>初見の人に遊び方が伝わらないこと（堀井・宮本が強く一致し、坂口・横尾も「器が直るのが先」という形で同じ結論）</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>桜井視点だけが、このジャンルでは物差し自体が効きにくい（前回からの継続）。物語系の作品は堀井・坂口・横尾の軸で見るのが正しい、というジャンルの分かれ目</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>チュートリアルを入れる（前回と同じ。ただし横尾視点が加わったことで作り方が変わる: 操作説明としてではなく、「最初の単語を拾うまでを、操作しながら覚えさせ、その瞬間を小さな山場にする」形で作る）</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>通し動画: 11/27 に提出済み（録画ファイル名は renai_proto2）</li><li>11/20 時点ではソースにクリア関連の記述が9ファイルに確認されている</li><li>ダメ出し: 5件</li><li>リポジトリ: <b>GitHub の最新状態は今回 API で確認できなかった</b>ため、リポジトリの新しさは未確認</li></ul></div></details>
+    </article>
+    <article class="team" data-class="3d">
+      <div class="team-head"><span class="team-id">3D-06</span><h3>GolfBlackhole</h3><span class="genre">ゴルフ×ブラックホール</span><span class="members">メンバー：齋藤結翔・粕谷・黒澤航</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span></div>
+      
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>「引力のオンオフとショットが同じボタンで、オンにした瞬間すぐ吸い込まれてしまう」は、リスクを冒すつもりが事故になる配置。逆に言えば「狙って吸わせる」駆け引きにできれば核になる場所で、直しがいのある指摘</li><li>「壁越しにブラックホールに吸い込まれるとスタックする」バグは、その駆け引きの前提を壊す</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔を見ている人</span><ul><li>「ブラックホールでゴルフ」は一言で伝わる種で、核の言葉化は成立しているチーム。その上で「壁が小惑星になっていて反射の予測が難しい」は素人の詰まり（予測できないと試行錯誤が始まらない）</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語のレールに乗せて運ぶ人</span><ul><li>「第2ステージに行った後、新要素が追加されるペースがちょっと早い」は、新しい仕組みの段階的な追加のペース違反。小さいが的確な自己評価</li></ul></div><div class="vp p-kojima"><span class="vn">小島秀夫さんのものさし</span><span class="vdesc">テーマが一言で言えて、そのテーマが遊び方そのものに埋め込まれているかを見る人</span> <span class="newtag">今回追加</span><ul><li>小島の物差しでは、テーマは一語で言えるだけでなく、遊びの仕組みに変換されていて初めて成立する。この作品は「ブラックホール（引力）でゴルフ」というテーマが、そのまま打つ・吸わせるという遊び方になっている点で、15チーム中でもテーマと遊びの一致が強い側</li><li>だからこそ、引力とショットの同ボタン事故と壁越しスタックは、テーマそのものの体験を壊す事故として重い。「狙って引力を使う」ことがテーマの体験なのに、意図せず吸い込まれると、テーマが「運と事故」に化ける</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>核は強いのに、操作の事故（同ボタン・スタック）と段階設計が足を引っ張っている</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>なし（小島視点は珍しく「テーマは成立している」という肯定側に回り、直す場所の優先順位だけが一致した）</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>壁越し吸い込みでスタックするバグ（詰み系は最優先。前回と同じ。次に引力とショットのボタン分離）</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>通し動画: 複数ホールの通しで、UIと遊び方説明の充実が確認されている（11/20時点）。クリア画面は未確認</li><li>ダメ出し: 6件</li><li>リポジトリ: 最新は 11/27</li></ul></div></details>
+    </article>
+    <article class="team" data-class="3d" data-lack="1">
+      <div class="team-head"><span class="team-id">3D-07</span><h3>Traitor Cooking</h3><span class="genre">料理×リズム×疑心暗鬼</span><span class="members">メンバー：髙品・山内・中尾</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span><span class="badge changed">前回から変更</span><span class="badge warn">資料不足</span></div>
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>「裏切り者を見抜く」疑心暗鬼は駆け引きそのものが核のはずだが、通しの材料がないため駆け引きの成立を確認できない。確認できないこと自体がこのチームの現状</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔を見ている人</span><ul><li>「startボタンを押した後、いきなりゲームが始まる」は、初めての人が構える間もなく始まる導入。料理×リズムは行為の気持ちよさが種なので、始まりの間（ま）が要る</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語のレールに乗せて運ぶ人</span><ul><li>「食材箱に何の食材が取れるのかわからない」は案内の提示不足（取る前に中身が見えないと、選択ではなく運になる）。開始の唐突さもレールの始点の欠如</li></ul></div><div class="vp p-toby"><span class="vn">Toby Foxさんのものさし</span><span class="vdesc">プレイヤーの思い込みを、気持ちよく裏切れているかを見る人</span> <span class="newtag">今回追加</span><ul><li>Toby Fox の物差しは「ジャンルの約束事を1つ反転させ、裏切りを気持ちよく調整できているか」。この作品の「仲間だと思っていた相手が裏切り者かもしれない」は、まさに裏切りを核にした設計で、題材選びはこの視点では強み</li><li>ただし裏切りが「気持ちいい」ものになるには、疑うための手がかり（ヒントの出し方）が設計されている必要がある。食材箱の中身が見えない問題は、この視点では「裏切り以前に、手がかりのない運任せになっている」問題として重なる。疑心暗鬼は「手がかりはあるが読み切れない」から生まれるもので、「何も見えない」からは生まれない</li><li>なお、裏切りの成立そのもの（見抜けるかどうか）は通し動画がないため<b>判定できない</b></li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>本編の通し材料がなく、導入の案内も薄いこと</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>なし</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>本編の通し動画を1本出す（前回は「食材箱の中身の可視化」と並記だったが、Toby Fox 視点が加わり、「裏切りの手がかりが設計されているか」は通しでしか判定できないことがはっきりしたため、動画を先に置く。食材箱の可視化はその動画の中で直っているかを確認する項目になる）</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>ダメ出し: 3件のみ</li><li>通し動画: 11/20時点では Unity エディタ上のテストシーン中心で、本編の通しになっていない</li><li>一方でソースは Unity 一式（C#49本・シーン32）と大きく、「動画の出し方の問題である可能性が高い」と記録されている</li><li>リポジトリ: 12/2 に push あり</li><li><b>やや資料不足</b>: 作ってある量と、見せられている量が食い違っている</li></ul></div></details>
+    </article>
+    <article class="team" data-class="3d">
+      <div class="team-head"><span class="team-id">3D-08</span><h3>SHOGI BLINK</h3><span class="genre">将棋×横スクロールアクション</span><span class="members">メンバー：飛留間・五十嵐・岡野</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span></div>
+      
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>「敵を取っても評価値の数字とバーが変わるだけで地味。取った瞬間にその場で得点が出る表示がない」「持ち駒が増える演出がない」は、駒を取るという最大のリターンの瞬間が無音になっている問題。このチームの課題はほぼ全てフィードバック設計に集約される（対応が今朝始まったのは正しい順序）</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔を見ている人</span><ul><li>「駒の形が8種類とも同じで、漢字を読まないと区別がつかない」「駒が横向きで漢字も横向き」は、将棋を知らない人への間口の問題。将棋を知っている人だけがプレイヤーではない</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語のレールに乗せて運ぶ人</span><ul><li>「操作方法が文字で書いてあるだけで、遊びながら操作を覚える仕組みがない」は操作の教え方の問題。タイトル画面が完全に静止していてフリーズと区別がつかない点も、入口での不安＝離脱の原因になる</li></ul></div><div class="vp p-masuda"><span class="vn">増田順一さんのものさし</span><span class="vdesc">音を「場所と気持ちを教える標識」として見る人</span> <span class="newtag">今回追加</span><ul><li>増田の物差しは「音は飾りではなく、起きたことを言葉なしで知らせる標識」。このチームのフィードバック不足は表示だけの話ではなく、駒を取った瞬間の音も同じ役割を持つ。今朝始まった奪取演出（回転しながら落下→持ち駒欄へ）に、取る音・持ち駒に入る音をセットで付けると、「取れた」ことが目を離していても分かるようになる</li><li>逆に、駒の種類の見分けは音では助けられない部分。将棋を知らない人向けには、駒ごとの色や形の差など、目で見分ける標識が別に要る（宮本視点の指摘と一致）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>フィードバック（取った瞬間の快感の提示）と見分け（駒の区別）の不足</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>なし</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>取った瞬間にその場で得点が出る表示（奪取演出は 12/3 朝に対応開始済みなので、その流れで得点表示までつなげる。前回と同じ。増田視点からは「そのときに音も1つ足す」ことが追加の具体策）</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>通し動画: 勝利画面（勝敗エンディング）まで到達（11/20時点）</li><li>ダメ出し: 18件。その大半がフィードバックと見分けの問題に集中している</li><li><b>本日 12/3 08:29 のコミットで「取った駒の動きを変更: 回転しながら落下→持ち駒欄へ」と、ダメ出しへの対応が始まっている</b>。該当指摘は「対応中」として扱う</li></ul></div></details>
+    </article>
+    <article class="team" data-class="3d">
+      <div class="team-head"><span class="team-id">3D-09</span><h3>MATCH♡UNKNOWN</h3><span class="genre">マッチングアプリ風・探索</span><span class="members">メンバー：Tay・粂内・井出・渡部</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span></div>
+      
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>「『今どこ？』が何回でも聞けて場所をそのまま答えるので、最強の攻略法になっている。他の質問を使う理由がない」は、駆け引きの崩壊そのもの。質問ごとにリスクとリターンの差がないため、探索の設計が1つの質問に潰れている。このチームで最も本質的な指摘</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔を見ている人</span><ul><li>マッチングアプリという日常の題材は種として強い。その上で「お店に入れることに気づけない。入り方がヘルプにしか書いておらず、画面にヒントがない」は素人の詰まりの典型</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語のレールに乗せて運ぶ人</span><ul><li>店の入り方の案内不足はレールの破損。「電話をかけて環境音を聞く要素がなくなっている」「『何が聞こえる？』と聞くと文字で答えるが、実際には何も聞こえない」は、物語のレールと実際の体験がずれている問題でもある</li></ul></div><div class="vp p-nomura"><span class="vn">野村哲也さんのものさし</span><span class="vdesc">キャラクターの見た目と中身が一致しているかを見る人（。※野村視点は公開資料が少ない「資料が薄いドラフト」）</span> <span class="newtag">今回追加</span><ul><li>野村の物差しは「キャラクターは見た目の細部の理由が性格になり、性格が物語になる」。マッチングアプリ風の作品では、相手キャラクターが「誰に会いたいか」を決める主役のはず。ただし今回の資料（ダメ出し15件）には相手キャラクターの見た目や性格についての材料がほぼなく、<b>キャラクターが立っているかどうかは資料からは判定できない</b></li><li>判定できる範囲で1つだけ: 「『何が聞こえる？』に文字で答えるが実際には何も聞こえない」ずれは、この視点では「キャラクターと世界の反応が言葉だけになっていて、体験が付いてきていない」問題。相手の反応が文字の説明で済まされるほど、マッチング相手は「人」ではなく「情報源」に見えてくる</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>核の駆け引き（質問の使い分け）が「今どこ？」一択に崩れていること</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>なし（野村視点は、キャラクター面は資料不足で判定を保留し、直す順序には影響しなかった）</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>「今どこ？」の強さを調整する（回数制限・発生率・フェイクなど、他の質問を使う理由を作る。前回と同じ）</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>通し動画: チュートリアル→街探索の導入部を確認（11/20時点）。エンディングは未確認</li><li>ダメ出し: 15件</li><li>リポジトリ: 12/2 に push あり</li></ul></div></details>
+    </article>
+    <article class="team" data-class="3d" data-lack="1">
+      <div class="team-head"><span class="team-id">3D-10</span><h3>SmashBump</h3><span class="genre">ボールバトル</span><span class="members">メンバー：小堀・新垣・野村</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span><span class="badge warn">資料不足</span></div>
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>「最初の1発で即死しうる」は、間口の設計として最も悪い形。初心者のリスクが開始直後に最大になり、駆け引きが始まる前に試合が終わる。対戦ゲームのリスクとリターンは「負けても次の一手が見える」範囲に置く必要がある</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔を見ている人</span><ul><li>初めての人が最初の数秒で死ぬと、プレイヤーの顔を見る前に終わる。素人が「もう一回」を思える余白がない</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語のレールに乗せて運ぶ人</span><ul><li>静かな離脱の最短経路。文句を言う前にアプリを閉じるタイプのつまずきで、序盤の罰の設計として真っ先に潰す対象</li></ul></div><div class="vp p-miyazaki"><span class="vn">宮崎英高さんのものさし</span><span class="vdesc">難しさは達成感のためにあり、死には意味を持たせる人</span> <span class="newtag">今回追加</span><ul><li>宮崎の物差しは「死は罰ではなく、学んで次に活かすための材料」。死にゲーですら、死んだ理由が分かり、回収やリトライに意味があるからこそ、プレイヤーは「もう一回」を選ぶ</li><li>この作品の初撃即死は、その逆で、死んでも学ぶものが何もない死。相手の動きを読む前に終わるため、達成感の材料（学習の積み重ね）が発生しない。宮崎視点でも「理不尽さではなく、学習で越えられる設計か」が線引きで、開幕の即死はその線の外側にある</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>唯一のダメ出しが、そのまま4視点一致の最優先になった（初撃即死）。宮崎視点が加わっても結論は揺るがなかった</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>なし</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>最初の1発で即死しないようにする（開幕の無敵時間・初期配置・威力の段階付けのいずれか。前回と同じ）</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>ダメ出し: 1件のみ（ただし内容は重い）</li><li>通し動画: 11/27 に提出済み</li><li>11/20 時点では GitHub 報告もなく「要フォロー」と記録されていた</li><li>リポジトリ: 最新は 11/27</li><li><b>資料不足気味</b>: 自己評価が1件しかなく、それ以外の弱点は外から拾えていない</li></ul></div></details>
+    </article>
+    <article class="team" data-class="3d" data-lack="1">
+      <div class="team-head"><span class="team-id">3D-11</span><h3>ELDEN MINI</h3><span class="genre">死にゲー系ARPG</span><span class="members">メンバー：大山・横山・鈴木</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span><span class="badge warn">資料不足</span></div>
+      <div class="viewpoints"><div class="vp p-miyazaki"><span class="vn">宮崎英高さんのものさし</span><span class="vdesc">難しさは達成感のためにあり、死には意味を持たせる人（本来は本命の視点）</span> <span class="newtag">今回追加</span><ul><li>死にゲー系ARPGは、宮崎の物差し（達成感から逆算する／死に意味を持たせる／学習による攻略を設計する）が最も強く当たるはずのジャンル。だからこそ正直に言う: <b>通し動画がなく、自己評価も0件の現状では、その設計ができているかどうかを判定する材料が存在しない</b>。ここで「死に意味があるか」「理不尽でなく学習で越えられるか」を語るのは憶測になるので、語らない</li><li>この視点から今言えるのは1つだけ。宮崎の作品群が信頼されているのは、理不尽に見える難しさの裏に「学べば越えられる」という約束が常に見える形で置かれているから。その約束がこの作品にあるかどうかは、通し動画1本があれば初めて検証できる</li></ul></div><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">遊びの核は言葉にできるか、リスクとリターンの配置を見る人</span><ul><li>死にゲーは「高いリスクに見合うリターンの設計」が全てのジャンルで、桜井の物差しが最も強く当たるはずの作品。だが通し動画がなく、その設計を検証する材料が存在しない。批評ではなく「検証不能」が正確な判定</li></ul></div><div class="vp p-miyamoto"><span class="vn">宮本茂さんのものさし</span><span class="vdesc">初めて触る人の顔を見ている人</span><ul><li>初めての人の反応を取る材料がない。死にゲーこそ「理不尽で辞めたか、納得して続けたいか」の顔の差が作品の価値になる</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">プレイヤーを迷子にせず、物語のレールに乗せて運ぶ人</span><ul><li>死にゲーは意図的な不親切さが価値になる場合があり、堀井の「分かりやすさ」の物差しには効かない条件がある。ただしそれは「序盤の難しさが設計されている場合」の話で、動画がない現状では、設計か未完成かの区別もつかない</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>開発は進んでいるのに、提出物（動画・自己評価）がゼロで、外から検証できないこと。宮崎視点が本命として加わったことで、「検証できないこと」の重さがむしろ増した</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>なし（全視点が「判定不能」で一致）</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>今の状態の通し動画を1本提出する（前回と同じ。完成していなくてよい。今の状態が見えることが、宮崎視点を含む全ての批評の前提になる）</p><p>---</p></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>通し動画: <b>未提出</b>（12/3確認、提出フォルダが空）</li><li>ダメ出し（自己評価）: 0件</li><li>リポジトリ: 12/2 14:15 に push があり、開発は進行中</li><li>素材は全3Dチーム最大級（11/27 センサスで357ファイル）。11/19 のループ要素は9項目中1項目のみ確認と記録されている</li><li><b>資料不足・最重度</b>: 作品の中身を外から検証する材料がほぼない</li></ul></div></details>
+    </article>
+  </div>
+  <div class="noresult" id="noresult">条件に合うチームが見つかりませんでした。検索の言葉を変えてみてください。</div>
+</section>
+
+<section aria-labelledby="limit-h">
+  <h2 id="limit-h">このチェックの限界（正直な注記）<span class="sub">鵜呑みにせず、ここを踏まえて使ってください</span></h2>
+  <div class="limit">
+    <ul>
+      <li><b>資料ベースのチェックです。</b>実際にゲームを遊んではいません。手触り・難易度・面白さそのものの判定は、提出された通し動画の記録と、学生自身のダメ出しの範囲に限ります。</li>
+      <li><b>15人の視点は、本人の見解ではありません。</b>公開資料から作った「考え方のクセ」のものさしです。特に野村哲也さん・田尻智さんは公開資料が少なく、薄いドラフト版のものさしとして扱っています。</li>
+      <li><b>資料不足のチームがあります。</b>最も深刻なのは 2D-01 と 3D-11（動画・ダメ出しともになし）で、この2チームは作品の中身の批評をしていません。2D-08・3D-01・3D-07・3D-10も資料が薄く、カードにその旨を書きました。</li>
+      <li><b>古い資料も混ざっています。</b>動画の到達点や構造の一部は11月19〜20日時点の記録で、その後直っている可能性があります。各カードの「資料の状態（根拠）」に時点を書きました。</li>
+      <li><b>前回と同じ資料で見直した版です。</b>確認時点は2026年12月3日 8:35で、前回（3視点版）と同一の資料を使い、新しい取り直しはしていません。12月3日の授業での修正報告は反映されていません。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p><strong>このページについて：</strong>ゲーム開発（2D・3Dクラス）全26チームのチェック結果を、学生が読んでそのまま行動できるようにまとめた解説ページ（15視点版）です。15人の視点は、各人の公開資料（著作・動画・講演・インタビュー）から「考え方のクセ」を読み取って作ったチェック用のものさしであり、本人の見解・発言ではありません。</p>
+  <p>確認時点：2026年12月3日 8:35（JST）。各チームは、チームごとに作品に合う視点を選んで評価しています（最大5視点。資料が足りないチームは、判定できる視点だけ）。</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var buttons = document.querySelectorAll('.seg button');
+  var input = document.getElementById('q');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.team'));
+  var count = document.getElementById('count');
+  var noresult = document.getElementById('noresult');
+  var filter = 'all';
+  function apply(){
+    var q = (input.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var okFilter = filter === 'all' || (filter === 'lack' ? card.getAttribute('data-lack') === '1' : card.getAttribute('data-class') === filter);
+      var okQuery = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = okFilter && okQuery;
+      card.classList.toggle('hidden', !show);
+      if (show) shown++;
+    });
+    count.textContent = '表示中：' + shown + ' / 26チーム';
+    noresult.style.display = shown === 0 ? 'block' : 'none';
+  }
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      filter = btn.getAttribute('data-filter');
+      apply();
+    });
+  });
+  input.addEventListener('input', apply);
+  apply();
+})();
+</script>
+</body>
+</html>
