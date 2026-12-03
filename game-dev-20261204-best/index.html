@@ -11,31 +11,31 @@
 html,body{background:var(--bg)}
 .reveal{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);font-size:38px}
 .reveal section{text-align:left;padding:0 24px;box-sizing:border-box}
-.reveal h1{font-size:2.35em;line-height:1.25;font-weight:800;letter-spacing:-.01em;text-transform:none;margin:.25em 0}
-.reveal h2{font-size:1.62em;line-height:1.3;font-weight:800;text-transform:none;margin:.2em 0 .45em}
+.reveal h1{font-size:2.2em;line-height:1.22;font-weight:800;letter-spacing:-.01em;text-transform:none;margin:.25em 0}
+.reveal h2{font-size:1.62em;line-height:1.3;font-weight:800;text-transform:none;margin:.2em 0 .32em}
 .kick{display:inline-block;background:#e8e8ed;color:#3a3a3c;border-radius:999px;padding:.18em .9em;font-size:.52em;font-weight:700;letter-spacing:.08em}
 .sub{color:var(--sub);font-size:.82em;line-height:1.55;margin:.2em 0}
 .next{display:inline-block;margin-top:.7em;background:#fff;border:1px solid #d2d2d7;border-radius:999px;padding:.22em 1em;font-size:.55em;color:var(--sub)}
-.cards{display:grid;gap:22px;margin-top:.4em}
+.cards{display:grid;gap:18px;margin-top:.35em}
 .c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}.c4{grid-template-columns:1fr 1fr}
-.card{background:#fff;border-radius:26px;padding:.65em .8em;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.card{background:#fff;border-radius:26px;padding:.52em .8em;box-shadow:0 6px 24px rgba(0,0,0,.06)}
 .card .t{font-weight:800;font-size:.92em;line-height:1.35}
-.card p{font-size:.66em;color:var(--sub);line-height:1.55;margin:.3em 0 0}
-.bignum{font-size:2.5em;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.card p{font-size:.66em;color:var(--sub);line-height:1.5;margin:.3em 0 0}
+.bignum{font-size:2.3em;font-weight:800;line-height:1.05;letter-spacing:-.02em}
 .bignum small{font-size:.38em;color:var(--sub);font-weight:700}
 .blue{color:var(--blue)}.green{color:var(--green)}.orange{color:var(--orange)}.purple{color:var(--purple)}.pink{color:var(--pink)}
 .flow{display:flex;align-items:stretch;gap:14px;margin-top:.5em}
-.fstep{flex:1;background:#fff;border-radius:22px;padding:.55em .6em;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.fstep{flex:1;background:#fff;border-radius:22px;padding:.45em .6em;box-shadow:0 6px 24px rgba(0,0,0,.06)}
 .fstep .when{font-size:.5em;color:var(--blue);font-weight:800;letter-spacing:.06em}
 .fstep .what{font-size:.78em;font-weight:800;line-height:1.4;margin-top:.15em}
 .farrow{align-self:center;font-size:1em;color:#86868b;font-weight:800}
 .steps{list-style:none;margin:.3em 0;padding:0;counter-reset:st}
-.steps li{background:#fff;border-radius:20px;padding:.5em .8em;margin:.35em 0;font-size:.78em;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+.steps li{background:#fff;border-radius:20px;padding:.42em .8em;margin:.26em 0;font-size:.78em;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.05)}
 .steps li::before{counter-increment:st;content:counter(st);display:inline-block;background:var(--blue);color:#fff;border-radius:50%;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;margin-right:.6em;font-weight:800}
 .checks{list-style:none;margin:.3em 0;padding:0}
 .checks li{background:#fff;border-radius:20px;padding:.55em .8em;margin:.4em 0;font-size:.85em;font-weight:800;box-shadow:0 6px 24px rgba(0,0,0,.05)}
 .checks li::before{content:"✓";color:var(--green);margin-right:.6em;font-weight:800}
-.banner{border-radius:22px;padding:.55em .9em;font-size:.78em;font-weight:800;margin-top:.6em;background:#eef6ff;color:#0b4ea2}
+.banner{border-radius:22px;padding:.45em .9em;font-size:.75em;font-weight:800;margin-top:.5em;background:#eef6ff;color:#0b4ea2}
 .banner.warn{background:#fff4e5;color:#8a4a00}
 .urlpill{display:inline-block;background:#fff;border:1px solid #d2d2d7;border-radius:14px;padding:.3em .7em;font-size:.55em;color:var(--blue);word-break:break-all;margin-top:.5em}
 .ma{text-align:center!important}
@@ -50,13 +50,13 @@ html,body{background:var(--bg)}
 <section>
 
 <span class="kick">2026.12.04（金）1・2限　ゲーム開発（2D・3D）　担当：千野正登</span>
-<h1>直して、報告して、<br>動画で残せば、<br>指摘は消えて、次に進める。</h1>
+<h1>直して、報告して、<br>動画で残せば、<br>指摘は消えて、<br>次に進める。</h1>
 <p class="sub">今日は、あなたのゲームを1つ前に進める日。</p>
 <div class="flow">
 <div class="fstep"><div class="what">読む</div></div><div class="farrow">→</div>
 <div class="fstep"><div class="what">直す</div></div><div class="farrow">→</div>
 <div class="fstep"><div class="what">報告する</div></div><div class="farrow">→</div>
-<div class="fstep"><div class="what">動画で残す</div></div>
+<div class="fstep"><div class="what">動画で<br>残す</div></div>
 </div>
 <aside class="notes">タイトル。Big Idea はこの1文だけを大きく置く。授業の全体像は次のスライドで示すので、ここでは詰め込まない。</aside>
 </section>
@@ -65,10 +65,10 @@ html,body{background:var(--bg)}
 <span class="kick">今日の流れ</span>
 <h2>1限は「決める」。2限は「直して、残す」。</h2>
 <div class="flow">
-<div class="fstep"><div class="when">1限・前半</div><div class="what">資料の読み方を知る</div></div><div class="farrow">→</div>
-<div class="fstep"><div class="when">1限・後半</div><div class="what">今日直すものを決める</div></div><div class="farrow">→</div>
-<div class="fstep"><div class="when">2限・前半</div><div class="what">直す／試してもらう</div></div><div class="farrow">→</div>
-<div class="fstep"><div class="when">2限・後半</div><div class="what">報告／動画を提出</div></div>
+<div class="fstep"><div class="when">1限・前半</div><div class="what">資料の読み方</div></div><div class="farrow">→</div>
+<div class="fstep"><div class="when">1限・後半</div><div class="what">直すものを決める</div></div><div class="farrow">→</div>
+<div class="fstep"><div class="when">2限・前半</div><div class="what">直す／<br>試す</div></div><div class="farrow">→</div>
+<div class="fstep"><div class="when">2限・後半</div><div class="what">報告／動画提出</div></div>
 </div>
 <p class="sub">2限の終わりに、全チームが通し動画を提出している状態にする。そこから逆算して動く。</p>
 <span class="next">次は ― その資料が何か</span>
@@ -79,42 +79,42 @@ html,body{background:var(--bg)}
 <span class="kick">この資料は何か</span>
 <h2>15人の物差しで、26チームを見た結果。</h2>
 <div class="cards c3">
-<div class="card"><div class="bignum blue">15<small> 人</small></div><p>レジェンドクリエイターの「考え方のクセ」が物差し</p></div>
+<div class="card"><div class="bignum blue">15<small> 人</small></div><p>レジェンドの「考え方のクセ」が物差し</p></div>
 <div class="card"><div class="bignum blue">26<small> チーム</small></div><p>2D・3Dの全チームが対象</p></div>
 <div class="card"><div class="bignum">13:57</div><p>データ時点は 2026年12月3日 13:57</p></div>
 </div>
 <div class="cards c2">
 <div class="card"><div class="t">本人の言葉ではない</div><p>公開資料から読み取った「見方の再現」として読む。</p></div>
-<div class="card"><div class="t">実プレイの判定ではない</div><p>材料は通し動画・GitHub・ダメ出し・Slack報告。</p></div>
+<div class="card"><div class="t">実プレイ判定ではない</div><p>材料は通し動画・GitHub・ダメ出し・Slack報告。</p></div>
 </div>
-<span class="urlpill">資料はこちら（授業中ずっと開いておく）： chinomasato.github.io/muse-pages-test/game-dev-15perspectives-20261203/</span>
+<span class="urlpill">資料はこちら： chinomasato.github.io/muse-pages-test/game-dev-15perspectives-20261203/（授業中ずっと開いておく）</span>
 <aside class="notes">URLを読み上げ、全員が開けたか確認する。本人の発言ではないこと、実プレイ判定ではないことは口頭でも言う。</aside>
 </section>
 <section>
 
 <span class="kick">物差しの例</span>
-<h2>今日よく出てくる、4つの物差し。</h2>
+<h2>今日よく出てくる、<br>4つの物差し。</h2>
 <div class="cards c4">
 <div class="card"><div class="t blue">堀井雄二</div><p>導入で迷わせない。</p></div>
 <div class="card"><div class="t green">宮本茂</div><p>説明なしで分かるか。</p></div>
 <div class="card"><div class="t orange">増田順一</div><p>音は、言葉のない標識。</p></div>
 <div class="card"><div class="t purple">宮崎英高</div><p>罰は達成感から逆算する。</p></div>
 </div>
-<p class="sub">残りの物差しは資料の中にいる。チームごとに、当たる物差しは違う。</p>
+<p class="sub">残りは資料の中にいる。当たる物差しはチームごとに違う。</p>
 <span class="next">次は ― 全チームに共通する傾向</span>
 <aside class="notes">4人の物差しは次のスライドの傾向と対応している。全員分を覚える必要はないと伝える。</aside>
 </section>
 <section>
 
 <span class="kick">全体の傾向</span>
-<h2>みんな、同じ所で止まっている。</h2>
+<h2>みんな、同じ所で<br>止まっている。</h2>
 <div class="cards c4">
 <div class="card"><div class="bignum pink">11<small> / 26チーム</small></div><p>導入・チュートリアルが足りない</p></div>
 <div class="card"><div class="t">説明が文章だらけ</div><p>「読ませる」より「触って分かる」が足りない</p></div>
 <div class="card"><div class="t">罰が重すぎる</div><p>達成感から逆算できていない罰は、ただの意地悪</p></div>
 <div class="card"><div class="t">音が標識になっていない</div><p>取った・当たった・終わったが、音で分からない</p></div>
 </div>
-<div class="banner">中身はある。止まっているのは「入口」。だから今日の直しは、入口が中心になる。</div>
+<div class="banner">中身はある。止まっているのは入口。今日は入口を直す。</div>
 <aside class="notes">全体の結論は「中身はあるのに、初めての人が入れない・伝わらない」。大きな作り直しではなく入口まわりが中心だと伝えて、負担感を下げる。中身そのものの不足が主問題なのは少数派。</aside>
 </section>
 <section>
@@ -134,12 +134,12 @@ html,body{background:var(--bg)}
 <section>
 
 <span class="kick">良い実例</span>
-<h2>直して報告すると、指摘は消える。</h2>
+<h2>直して報告すると、<br>指摘は消える。</h2>
 <div class="cards c2">
-<div class="card"><div class="bignum green">8<small> 件</small></div><div class="t">3D-08『SHOGI BLINK』</div><p>最初のチェックで「まず直す1つ」とされた得点表示は、報告とプルリクエスト（変更を取り込むための提案）の両方で対応を確認。次の課題は「駒の見分け」。</p></div>
-<div class="card"><div class="bignum green">6<small> 件</small></div><div class="t">3D-06『GolfBlackhole』</div><p>バグ修正など6件が、報告とコードの一致で対応済み。残る課題は「直した状態の通し動画を出す」こと。</p></div>
+<div class="card"><div class="bignum green">8<small> 件</small></div><div class="t">3D-08『SHOGI BLINK』</div><p>最初のチェックの「まず直す1つ」、得点表示は報告とプルリクエスト（変更を取り込むための提案）で対応済み。次の課題は「駒の見分け」。</p></div>
+<div class="card"><div class="bignum green">6<small> 件</small></div><div class="t">3D-06『GolfBlackhole』</div><p>バグ修正など6件が報告とコードの一致で対応済み。残るは、修正後の通し動画を出すこと。</p></div>
 </div>
-<div class="banner">直しただけでは伝わらない。「報告」と「コード」がそろって、初めて「直った」と数えられる。</div>
+<div class="banner">直しただけでは伝わらない。「報告」と「コード」がそろって初めて「直った」と数えられる。</div>
 <aside class="notes">この2チームをほめる場面でもある。学生は以前の資料を見ていないので、「最初のチェックで」という前提で語る。進んだ証拠として、次の課題に移っていることを示す。</aside>
 </section>
 <section>
@@ -161,7 +161,7 @@ html,body{background:var(--bg)}
 <ul class="checks">
 <li>自チームのカードを、読み方の順で読む</li>
 <li>ダメ出しの未修正が何件あるか数える</li>
-<li>今日直すものをチームで決めて、書き出す</li>
+<li>今日直すものをチームで決め書き出す</li>
 </ul>
 <p class="sub">「直したつもり」は未修正に数える。終わったチームから、2限を待たずに修正に入ってよい。</p>
 <span class="next">次は ― 少し止まって、核を確認する</span>
@@ -182,10 +182,10 @@ html,body{background:var(--bg)}
 <div class="flow">
 <div class="fstep"><div class="when">最初</div><div class="what">決めた順番で直す</div></div><div class="farrow">→</div>
 <div class="fstep"><div class="when">中盤</div><div class="what">隣のチームに試してもらう</div></div><div class="farrow">→</div>
-<div class="fstep"><div class="when">終盤</div><div class="what">報告して、push する</div></div><div class="farrow">→</div>
+<div class="fstep"><div class="when">終盤</div><div class="what">報告と push</div></div><div class="farrow">→</div>
 <div class="fstep"><div class="when">最後</div><div class="what">通し動画を提出</div></div>
 </div>
-<div class="banner warn">試遊のルール：作った人は口を出さない。教えたくなったら、それが「伝わっていない証拠」。詰まった場所だけをメモでもらう。</div>
+<div class="banner warn">試遊のルール：作った人は口を出さない。教えたくなったら、それが「伝わっていない証拠」。詰まった所だけメモでもらう。</div>
 <aside class="notes">相互試遊は宮本の物差し（説明なしで分かるか）の実地版。時間が押したら試遊は1往復だけでも成立させる。動画は直した状態で撮るので最後。</aside>
 </section>
 <section>
@@ -211,7 +211,7 @@ html,body{background:var(--bg)}
 <li>クリア（またはゲームオーバー）まで1周、そのまま撮る ― 編集でごまかさない</li>
 <li>Drive「ゲーム開発 通し動画 2026-11-27」フォルダの自チームの場所へ入れる</li>
 </ol>
-<div class="banner warn">2D-01『ローグライターズ「形容の塔」』と 3D-11『ELDEN MINI』は、この動画を出すことが今日の最優先。</div>
+<div class="banner warn">2D-01『ローグライターズ「形容の塔」』と 3D-11『ELDEN MINI』は、動画を出すのが今日の最優先。</div>
 <aside class="notes">未提出は2D-01と3D-11（12/3 13:57時点）。この動画が次のチェックの判定材料になる。責める調子ではなく「動画1本で状況が変わる」ことを強調する。</aside>
 </section>
 <section>
