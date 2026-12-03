@@ -36,6 +36,7 @@ html,body{background:var(--bg)}
 .steps{list-style:none;margin:.3em 0;padding:0;counter-reset:st}
 .steps li{background:#fff;border:1px solid rgba(0,0,0,.05);border-radius:18px;padding:.4em .8em;margin:.24em 0;font-size:.78em;font-weight:700;box-shadow:0 4px 24px rgba(0,0,0,.04)}
 .steps li::before{counter-increment:st;content:counter(st);display:inline-block;background:var(--blue);color:#fff;border-radius:50%;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;margin-right:.6em;font-weight:800}
+.steps.tight li{padding:.26em .8em;margin:.12em 0}
 .checks{list-style:none;margin:.3em 0;padding:0}
 .checks li{background:#fff;border:1px solid rgba(0,0,0,.05);border-radius:18px;padding:.55em .8em;margin:.4em 0;font-size:.85em;font-weight:700;box-shadow:0 4px 24px rgba(0,0,0,.04)}
 .checks li::before{content:"✓";color:var(--green);margin-right:.6em;font-weight:800}
@@ -68,7 +69,7 @@ a.urlpill{display:inline-block;background:var(--blue);color:#fff;border-radius:9
 <section>
 
 <span class="kick">今日の流れ</span>
-<h2>1限は「決める」。2限は「直して、残す」。</h2>
+<h2>1限は「決める」。<br>2限は「直して、残す」。</h2>
 <div class="flow">
 <div class="fstep"><div class="when">1限・前半</div><div class="what">資料の読み方</div></div><div class="farrow">→</div>
 <div class="fstep"><div class="when">1限・後半</div><div class="what">直すものを決める</div></div><div class="farrow">→</div>
@@ -82,7 +83,7 @@ a.urlpill{display:inline-block;background:var(--blue);color:#fff;border-radius:9
 <section>
 
 <span class="kick">この資料は何か</span>
-<h2>15人の物差しで、26チームを見た結果。</h2>
+<h2>15人の物差しで、<br>26チームを見た結果。</h2>
 <div class="cards c3">
 <div class="card"><div class="bignum blue">15<small> 人</small></div><p>レジェンドの「考え方のクセ」が物差し</p></div>
 <div class="card"><div class="bignum blue">26<small> チーム</small></div><p>2D・3Dの全チームが対象</p></div>
@@ -125,7 +126,7 @@ a.urlpill{display:inline-block;background:var(--blue);color:#fff;border-radius:9
 <section>
 
 <span class="kick">カードの読み方</span>
-<h2>自チームのカードは、この順で読む。</h2>
+<h2>自チームのカードは、<br>この順で読む。</h2>
 <ol class="steps">
 <li>資料の状態 ― どの材料で見たか</li>
 <li>視点ごとの指摘 ― どこが引っかかったか</li>
@@ -162,7 +163,7 @@ a.urlpill{display:inline-block;background:var(--blue);color:#fff;border-radius:9
 <section>
 
 <span class="kick">1限の作業</span>
-<h2>1限の終わりに、「今日直すもの」が決まっている。</h2>
+<h2>1限の終わりに、「今日直すもの」<br>が決まっている。</h2>
 <ul class="checks">
 <li>自チームのカードを、読み方の順で読む</li>
 <li>ダメ出しの未修正が何件あるか数える</li>
@@ -209,15 +210,16 @@ a.urlpill{display:inline-block;background:var(--blue);color:#fff;border-radius:9
 <section>
 
 <span class="kick">最後に ― 通し動画</span>
-<h2>今日の終わりに、26チーム全員が出している。</h2>
-<div class="bignum blue">24 / 26 <small>→</small> 26 / 26</div>
-<ol class="steps">
+<h2>今日の終わりに、<br>26チーム全員が出している。</h2>
+<div class="bignum blue" style="font-size:1.85em">26 / 26<small> ― 全チーム提出</small></div>
+<p class="sub" style="margin:.05em 0">前回出したチームも、12月4日の成果として、もう一度出す。</p>
+<ol class="steps tight">
 <li>タイトル画面から撮る</li>
 <li>クリア（またはゲームオーバー）まで1周、そのまま撮る ― 編集でごまかさない</li>
 <li>Drive「ゲーム開発 通し動画 2026-12-4」フォルダの自チームの場所へ入れる</li>
 </ol>
-<div class="banner warn">2D-01『ローグライターズ「形容の塔」』と 3D-11『ELDEN MINI』は、動画を出すのが今日の最優先。</div>
-<aside class="notes">未提出は2D-01と3D-11（12/3 13:57時点）。この動画が次のチェックの判定材料になる。責める調子ではなく「動画1本で状況が変わる」ことを強調する。</aside>
+<div class="banner warn" style="margin-top:.3em">2D-01『ローグライターズ「形容の塔」』と 3D-11『ELDEN MINI』は、動画を出すのが今日の最優先。</div>
+<aside class="notes">未提出は2D-01と3D-11（12/3 13:57時点）。前回提出済みの24チームも、12月4日の成果として全員が再度提出する。この動画が次のチェックの判定材料になる。責める調子ではなく「動画1本で状況が変わる」ことを強調する。</aside>
 </section>
 <section>
 
