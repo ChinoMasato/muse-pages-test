@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>3人のレジェンドの視点で見る 全26チーム評価</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f7f7f4; --surface:#ffffff; --surface2:#f0efe9; --ink:#1c1e22; --ink2:#4a4f57; --line:#ddd9cf;
+  --sakurai:#c2410c; --sakurai-bg:#fdf0e7;
+  --miyamoto:#177245; --miyamoto-bg:#e9f5ee;
+  --horii:#1d5fa8; --horii-bg:#eaf2fb;
+  --fix:#8a5a00; --fix-bg:#fff6d9; --fix-line:#e3b93c;
+  --warn:#b3261e; --warn-bg:#fdecea;
+  --ok:#177245;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14161a; --surface:#1e2126; --surface2:#262a31; --ink:#eceef1; --ink2:#b6bcc6; --line:#3a3f47;
+    --sakurai:#ff9a66; --sakurai-bg:#33231b;
+    --miyamoto:#6fd598; --miyamoto-bg:#1d2f26;
+    --horii:#82b6f0; --horii-bg:#1d2a3d;
+    --fix:#ffd968; --fix-bg:#332b12; --fix-line:#8a6d1f;
+    --warn:#ff9d97; --warn-bg:#3a201e;
+    --ok:#6fd598;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+a{color:var(--horii)}
+button{min-height:44px}
+
+/* ---------- hero ---------- */
+.hero{padding:44px 0 8px}
+.hero .kicker{display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.06em;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink2)}
+.hero h1{font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(1.7rem,5.2vw,2.7rem);line-height:1.35;margin:18px 0 14px}
+.hero h1 .n{white-space:nowrap}
+.hero .lead{font-size:1.06rem;max-width:46em;margin:0 0 18px}
+.note{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--fix-line);border-radius:10px;padding:14px 18px;max-width:52em}
+.note strong{color:var(--fix)}
+.note p{margin:0;font-size:.95rem}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:128px}
+.stat b{display:block;font-size:1.35rem;line-height:1.3}
+.stat span{font-size:.82rem;color:var(--ink2)}
+
+/* ---------- sections ---------- */
+section{margin-top:52px}
+h2{font-family:"Noto Serif JP",serif;font-size:clamp(1.3rem,3.6vw,1.7rem);line-height:1.4;margin:0 0 6px;padding-bottom:10px;border-bottom:3px solid var(--ink)}
+h2 .sub{display:block;font-family:"Noto Sans JP",sans-serif;font-size:.92rem;font-weight:500;color:var(--ink2);margin-top:4px}
+.sec-lead{max-width:48em;color:var(--ink2);margin:12px 0 20px}
+
+/* how to read */
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.howto .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.howto .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900;margin-bottom:8px}
+.howto h3{margin:0 0 6px;font-size:1.02rem}
+.howto p{margin:0;font-size:.93rem;color:var(--ink2)}
+@media(max-width:760px){.howto{grid-template-columns:1fr}}
+
+/* legend cards */
+.legends{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.legends{grid-template-columns:1fr}}
+.legend{background:var(--surface);border:1px solid var(--line);border-top:8px solid;border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
+.legend.s{border-top-color:var(--sakurai)} .legend.m{border-top-color:var(--miyamoto)} .legend.h{border-top-color:var(--horii)}
+.legend .who{font-size:.85rem;font-weight:700;color:var(--ink2)}
+.legend h3{font-size:1.45rem;margin:2px 0 4px;font-family:"Noto Serif JP",serif}
+.legend .one{font-weight:700;font-size:1.02rem;line-height:1.6;margin:6px 0 14px}
+.legend.s .one{color:var(--sakurai)} .legend.m .one{color:var(--miyamoto)} .legend.h .one{color:var(--horii)}
+.legend dl{margin:0;display:flex;flex-direction:column;gap:14px}
+.legend dt{font-weight:900;font-size:.88rem;margin-bottom:4px}
+.legend dd{margin:0;font-size:.93rem;color:var(--ink2)}
+.legend dd ul{margin:4px 0 0;padding-left:1.2em}
+.legend dd li{margin:3px 0}
+.legend .say{background:var(--surface2);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:.9rem;color:var(--ink)}
+.legend .weak{margin-top:14px;font-size:.85rem;background:var(--warn-bg);border-radius:8px;padding:10px 12px;color:var(--ink)}
+.legend .weak b{color:var(--warn)}
+
+/* common / differ */
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.twocol{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.panel h3{margin:0 0 10px;font-size:1.05rem}
+.panel ul{margin:0;padding-left:1.25em}
+.panel li{margin:7px 0;font-size:.95rem}
+.panel li b{font-weight:700}
+
+/* findings */
+.findings{display:flex;flex-direction:column;gap:14px}
+.finding{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:grid;grid-template-columns:52px 1fr;gap:16px}
+.finding .big{font-family:"Noto Serif JP",serif;font-size:1.9rem;font-weight:900;line-height:1.1}
+.finding h3{margin:0 0 4px;font-size:1.08rem}
+.finding p{margin:0;font-size:.95rem;color:var(--ink2)}
+.finding p b{color:var(--ink)}
+.finding .teams{margin-top:8px;font-size:.85rem}
+.finding .teams span{display:inline-block;background:var(--surface2);border-radius:999px;padding:2px 10px;margin:2px 3px 2px 0}
+@media(max-width:560px){.finding{grid-template-columns:1fr}.finding .big{font-size:1.4rem}}
+
+/* controls */
+.controls{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.controls .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;font-size:.92rem;color:var(--ink2);cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.search{flex:1;min-width:200px}
+.search input{width:100%;font:inherit;padding:11px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
+.count{font-size:.88rem;color:var(--ink2);margin-top:8px}
+
+/* team cards */
+.teams{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+.team{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.team.hidden{display:none}
+.team-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.team-id{font-weight:900;background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 10px;font-size:.9rem}
+.team h3{margin:0;font-size:1.25rem;font-family:"Noto Serif JP",serif}
+.team .genre{color:var(--ink2);font-size:.9rem;font-weight:700}
+.team .members{width:100%;font-size:.86rem;color:var(--ink2);margin-top:2px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.badge{font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 11px;border:1px solid var(--line);background:var(--surface2)}
+.badge.ok{color:var(--ok);border-color:var(--ok)}
+.badge.warn{color:var(--warn);background:var(--warn-bg);border-color:var(--warn)}
+.team .summary{margin:12px 0 0;font-size:.95rem}
+.team .summary b{background:linear-gradient(transparent 62%, var(--fix-bg) 62%)}
+.fixbox{margin-top:14px;background:var(--fix-bg);border:2px solid var(--fix-line);border-radius:12px;padding:14px 16px}
+.fixbox .label{font-weight:900;color:var(--fix);font-size:.85rem;letter-spacing:.04em}
+.fixbox p{margin:4px 0 0;font-size:1.02rem;font-weight:700;line-height:1.6}
+.viewpoints{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.vp{border-radius:10px;padding:12px 14px;font-size:.93rem}
+.vp.s{background:var(--sakurai-bg)} .vp.m{background:var(--miyamoto-bg)} .vp.h{background:var(--horii-bg)}
+.vp .vn{font-weight:900;font-size:.85rem}
+.vp.s .vn{color:var(--sakurai)} .vp.m .vn{color:var(--miyamoto)} .vp.h .vn{color:var(--horii)}
+.vp p{margin:3px 0 0}
+.vp ul{margin:4px 0 0;padding-left:1.2em}
+.vp li{margin:3px 0}
+.consensus{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:.93rem}
+.consensus b{font-weight:900}
+.team details{margin-top:10px}
+.team summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink2);padding:8px 0;min-height:36px}
+.team .evidence{font-size:.88rem;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:10px 14px;margin-top:6px}
+.team .evidence p{margin:0}
+
+/* disagree + limits */
+.limit{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.limit ul{margin:0;padding-left:1.25em}
+.limit li{margin:7px 0;font-size:.95rem}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;font-size:.86rem;color:var(--ink2)}
+footer p{margin:6px 0}
+.noresult{display:none;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:24px;text-align:center;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="kicker">ゲーム開発（2D・3Dクラス）／ 全26チームのチェック結果</span>
+  <h1>3人のレジェンドの<span class="n">「ものさし」</span>で見る<br>全26チーム評価</h1>
+  <p class="lead">学生のみなさんが作っているゲームを、日本のゲーム作りを代表する3人――<strong>桜井政博さん、宮本茂さん、堀井雄二さん</strong>――なら「どこを見て、何と言うか」という考え方でチェックした結果をまとめたページです。むずかしい言葉は使わず、「何を言われていて、次に何を直せばいいか」が分かるように書きました。</p>
+  <div class="note">
+    <p><strong>先に大事な注意です。</strong>これは<strong>3人本人の言葉ではありません</strong>。本・動画・インタビューから読み取った「考え方のクセ」をもとに作った、<strong>チェック用のものさし</strong>です。</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>26チーム</b><span>2D 15チーム ＋ 3D 11チーム</span></div>
+    <div class="stat"><b>24 / 26</b><span>通し動画を提出したチーム</span></div>
+    <div class="stat"><b>276件</b><span>学生自身のダメ出しの合計</span></div>
+    <div class="stat"><b>2026年12月3日 8:35</b><span>この時点の最新状態で確認</span></div>
+  </div>
+  <p style="font-size:.86rem;color:var(--ink2);max-width:52em;margin:10px 0 0">※ 実際にゲームを遊んで判定したものではありません。提出された通し動画・自分たちで書いたダメ出し（全276件）・プログラムの記録をもとにしたチェックです。</p>
+</header>
+
+<section aria-labelledby="howto-h">
+  <h2 id="howto-h">このページの読み方<span class="sub">1チームにつき、見る順番はこの3つだけです</span></h2>
+  <div class="howto">
+    <div class="step"><span class="num">1</span><h3>まず「直す1つ」を見る</h3><p>各チームのカードで一番目立つ黄色い枠が「まず直す1つ」です。たくさん指摘があっても、最初に手をつけるのはこれ1つで大丈夫です。</p></div>
+    <div class="step"><span class="num">2</span><h3>3人の指摘を読む</h3><p>桜井さん・宮本さん・堀井さん、それぞれのものさしで「どこが気になるか」を書きました。3人ともが同じことを言っている指摘が、一番大事な直しどころです。</p></div>
+    <div class="step"><span class="num">3</span><h3>「根拠」を確かめる</h3><p>指摘は思いつきではありません。各カードの「根拠となった資料」を開くと、ダメ出しの件数や動画の状態など、もとになった事実が書いてあります。</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="legends-h">
+  <h2 id="legends-h">3人の「ものさし」を紹介します<span class="sub">それぞれ「何を見る人か」が違います。だから同じゲームでも、言うことが変わります</span></h2>
+  <p class="sec-lead">3人の共通点は「初めて遊ぶ人を大事にする」こと。違いは、見る場所です。下の3枚が、このページ全体の見取り図になります。</p>
+  <div class="legends">
+
+    <article class="legend s">
+      <div class="who">『星のカービィ』『大乱闘スマッシュブラザーズ』を作った人</div>
+      <h3>桜井政博 の視点</h3>
+      <p class="one">「その遊びは、危ないことと嬉しいことの駆け引きになっているか」を見る</p>
+      <dl>
+        <div><dt>① 何を見ているか</dt><dd>ゲームの中で「危ないけど、うまくいくと嬉しい」という綱引きができているかを見ます。安全な方法だけで勝ててしまうゲームは、緊張が消えて退屈になります。逆に、良いことをした瞬間に音や表示で「やった！」と返ってくるかも見ます。</dd></div>
+        <div><dt>② 学生がよく受ける指摘の例</dt><dd>
+          <div class="say">「強い技が1つあると、他の技を全部使わなくなります」</div>
+          <div class="say">「アイテムを取ったのに、何も表示が出なくて嬉しくありません」</div>
+          <div class="say">「このゲームの一番大事な遊びが何か、一言で言えますか？」</div>
+        </dd></div>
+        <div><dt>③ そのときの直し方</dt><dd>強すぎる技は弱くするか、使うときに隙（あぶなさ）を足します。取った・倒した瞬間には、その場で点数や音、光る演出を出します。「このゲームは○○するゲーム」と一言で言えるまで、遊びを絞ります。</dd></div>
+      </dl>
+      <p class="weak"><b>このものさしが苦手なもの：</b>物語や集める楽しさが主役のゲーム（ノベルなど）では、「駆け引き」だけでは測れません。</p>
+    </article>
+
+    <article class="legend m">
+      <div class="who">『スーパーマリオ』『ゼルダの伝説』を作った人</div>
+      <h3>宮本茂 の視点</h3>
+      <p class="one">「初めて遊ぶ人が、説明なしで楽しめるか」を見る</p>
+      <dl>
+        <div><dt>① 何を見ているか</dt><dd>ゲームを初めて触る人の顔を想像して見ます。その人がどこで困るか、どこで笑うか。遊びのもとになった「日常の楽しい行為」（投げる、集める、ひっくり返す等）が、気持ちいい動きになっているかも見ます。</dd></div>
+        <div><dt>② 学生がよく受ける指摘の例</dt><dd>
+          <div class="say">「説明の文章が長すぎて、読む前に遊びたくなっています」</div>
+          <div class="say">「画面を見ただけでは、何をすればいいか分かりません」</div>
+          <div class="say">「敵と背景の色が同じで、見えません」</div>
+        </dd></div>
+        <div><dt>③ そのときの直し方</dt><dd>文章の説明は減らして、最初の場面で「やらせてみて覚えさせる」形に変えます。情報は「今見るべきもの」だけを大きく出します。色や形は、知らない人でも見分けられるように変えます。</dd></div>
+      </dl>
+      <p class="weak"><b>このものさしが苦手なもの：</b>ホラーのように「楽しい顔」が正解ではないゲームでは、怖がっているか等、別の確かめ方が要ります。</p>
+    </article>
+
+    <article class="legend h">
+      <div class="who">『ドラゴンクエスト』を作った人</div>
+      <h3>堀井雄二 の視点</h3>
+      <p class="one">「プレイヤーを迷子にせず、物語に乗せて最後まで運べているか」を見る</p>
+      <dl>
+        <div><dt>① 何を見ているか</dt><dd>プレイヤーが迷わず進める「レール（道案内）」があるかを見ます。遊び方のルールは少しずつ教えているか。分からなくて黙って辞めてしまう場所――文句も言わずにゲームを閉じる場所――がないかも探します。</dd></div>
+        <div><dt>② 学生がよく受ける指摘の例</dt><dd>
+          <div class="say">「チュートリアルがないので、最初の1分で何をすればいいか分かりません」</div>
+          <div class="say">「扉が開かない理由が分からず、ここで詰まります」</div>
+          <div class="say">「序盤で死ぬと最初からやり直しは、罰が重すぎます」</div>
+        </dd></div>
+        <div><dt>③ そのときの直し方</dt><dd>最初の場面に「これだけ覚えれば遊べる」練習を入れます。詰まる場所には、矢印・光・キャラクターのセリフ等でヒントを置きます。序盤の罰は軽くして、「もう一回やってみよう」と思える形にします。</dd></div>
+      </dl>
+      <p class="weak"><b>このものさしが苦手なもの：</b>レースや対戦のように物語が主役でないゲームや、「死にゲー」のようにわざと難しくしているゲームでは、そのまま当てはまりません。</p>
+    </article>
+  </div>
+
+  <div class="twocol" style="margin-top:16px">
+    <div class="panel">
+      <h3>3人に共通すること</h3>
+      <ul>
+        <li><b>初めての人を落とさない。</b>作った本人は操作を知っていますが、初めての人は何も知りません。その差を埋めるのが作り手の仕事、という点で3人は一致します。</li>
+        <li><b>作り手が慣れて鈍くなることを警戒する。</b>何百回も遊んだ自分の感覚は当てにならないので、知らない人の反応で確かめます。</li>
+        <li><b>考えを言葉にする。</b>「なんとなく面白い」ではなく、「どこが・なぜ」を言葉にしてチームで共有します。</li>
+        <li><b>抽象論ではなく具体から考える。</b>大きな理想より、目の前の1場面をどう直すかから入ります。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>3人で違うところ</h3>
+      <ul>
+        <li><b>桜井さん</b>は「遊びの仕組みと見せ方」を見る。強い・弱いのバランスと、嬉しい瞬間の演出が中心です。</li>
+        <li><b>宮本さん</b>は「遊びの種と入口」を見る。その遊びはどこから生まれたか、初めての人が入れるかが中心です。</li>
+        <li><b>堀井さん</b>は「案内と気持ちの流れ」を見る。迷わせない道案内と、辞めずに続けられる流れが中心です。</li>
+        <li>だから、<b>3人が同じことを言ったら最優先</b>。意見が割れたら、それは「どちらを先に直すか」という設計の判断ポイントです。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="findings-h">
+  <h2 id="findings-h">全26チームを通して見えたこと<span class="sub">結論を先に言うと――「中身はあるのに、初めての人が入れない」が一番大きな問題でした</span></h2>
+  <p class="sec-lead">資料のある22チームのほぼ全てで、3人が形を変えて同じ場所を指しました。中身そのものが足りないのは2チームだけで、ほとんどのチームに足りないのは「入れる力・伝える力・終わらせる力」でした。</p>
+  <div class="findings">
+    <div class="finding"><div class="big">1</div><div>
+      <h3>チュートリアル（遊び方の練習）が足りない ― 全体で一番多い指摘</h3>
+      <p>「チュートリアルがない／足りない／目的が伝わらない」という指摘が、資料のあるチームの<b>半数以上</b>に出ました。派手な新要素より先に、<b>入口</b>が26チーム共通の最大の穴です。</p>
+      <div class="teams"><span>2D-02</span><span>2D-04</span><span>2D-05</span><span>2D-06</span><span>2D-11</span><span>2D-14</span><span>3D-03</span><span>3D-05</span><span>3D-07</span><span>3D-08</span><span>3D-09</span></div>
+    </div></div>
+    <div class="finding"><div class="big">2</div><div>
+      <h3>強すぎる技が1つあると、他の全部が要らなくなる</h3>
+      <p>「回避が強すぎる」「連射だけで勝てる」「ダイブだけで進める」など、<b>安全で強い方法が1つあると、他の工夫が全部死んでしまう</b>という同じ形の問題が7チームに出ました（桜井さんのものさし）。</p>
+      <div class="teams"><span>2D-02</span><span>2D-04</span><span>2D-06</span><span>2D-07</span><span>2D-10</span><span>3D-06</span><span>3D-09</span></div>
+    </div></div>
+    <div class="finding"><div class="big">3</div><div>
+      <h3>良いことをした瞬間が「静か」すぎる</h3>
+      <p>アイテムを取った、敵を倒した、切り替えに成功した――<b>一番嬉しいはずの瞬間に、点数も音も演出も出ない</b>チームが複数ありました。プレイヤーは「今の、良かったの？」と分からないまま進むことになります。</p>
+      <div class="teams"><span>2D-04</span><span>3D-03</span><span>3D-08（対応中）</span></div>
+    </div></div>
+    <div class="finding"><div class="big">4</div><div>
+      <h3>説明が「文章頼み」になっている</h3>
+      <p>「文章が長すぎる」「文字が小さい」「文字だけのチュートリアル」が多くのチームに出ました（宮本さんのものさし）。<b>書けば伝わるはず、は作り手の思い込み</b>です。あわせて「このゲームは何のゲームか、一言で言えない」チームが4つありました。</p>
+      <div class="teams"><span>2D-02</span><span>2D-04</span><span>2D-06</span><span>2D-13</span><span>3D-05</span><span>3D-08</span><span>一言で言えない：2D-10／2D-12／2D-14／2D-15</span></div>
+    </div></div>
+    <div class="finding"><div class="big">5</div><div>
+      <h3>序盤の罰が重すぎて、黙って辞める人が出る</h3>
+      <p>「死ぬと最初からやり直し」「最初の1発で即死」など、<b>始めたばかりの人への罰が一番重い</b>設計が目立ちました（堀井さんのものさし）。文句を言わずに辞める人が一番多いのは、こういう場所です。</p>
+      <div class="teams"><span>2D-09</span><span>3D-10</span><span>静かに詰まる場所：2D-02／2D-06／2D-15／3D-09／2D-11</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section aria-labelledby="teams-h" id="teams-section">
+  <h2 id="teams-h">チーム別チェック（全26チーム）<span class="sub">黄色い枠の「まず直す1つ」から読んでください。資料が足りないチームは、正直に「資料不足」と書きました</span></h2>
+
+  <div class="controls">
+    <div class="row">
+      <div class="seg" role="group" aria-label="クラスで絞り込む">
+        <button type="button" data-filter="all" aria-pressed="true">全部（26）</button>
+        <button type="button" data-filter="2d" aria-pressed="false">2D（15）</button>
+        <button type="button" data-filter="3d" aria-pressed="false">3D（11）</button>
+        <button type="button" data-filter="lack" aria-pressed="false">資料不足</button>
+      </div>
+      <label class="search"><input type="search" id="q" placeholder="チーム名・作品名・キーワードで探す（例：チュートリアル）" aria-label="チームを検索"></label>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+
+  <div class="teams" id="teamList">
+
+    <!-- 2D-01 -->
+    <article class="team" data-class="2d" data-lack="1">
+      <div class="team-head"><span class="team-id">2D-01</span><h3>ローグライターズ「形容の塔」</h3><span class="genre">カードバトル</span><span class="members">メンバー：一丸・小林・西・石𣘺</span></div>
+      <div class="badges"><span class="badge warn">通し動画：未提出</span><span class="badge warn">ダメ出し：0件</span><span class="badge warn">資料不足（最も深刻）</span></div>
+      <p class="summary">このチームは、ゲームをチェックするための<b>材料そのものがまだ出ていません</b>。動画がなく、自分たちで悪い所を探すダメ出しも0件で、プログラムの更新も11月27日から止まっています。面白い・面白くない以前の段階です。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>今の状態のまま、通し動画を1本撮って提出する。直す前の記録としても必要です。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>遊ぶところを見せてもらえていないので、判断のしようがありません。「見せ方まで含めてゲーム作り」という考え方では、動画が1本もないこと自体が問題です。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>初めての人がどう感じるかを確かめる材料がゼロです。「知らない人に遊んでもらって反応を見る」という一番大事な工程が、まだ始まっていません。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>導入以前の問題です。プレイヤーが作品にたどり着く入口（動画での提示）自体がありません。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>批評の前に、チェックできる材料を出すことが先です。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>12月3日朝に提出フォルダを確認しても空でした。プログラムの最新更新は11月27日。11月19〜20日時点の記録では、クリア画面・エンディングとセーブ機能が未対応のままでした。</p></div></details>
+    </article>
+
+    <!-- 2D-02 -->
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-02</span><h3>ペンギンのせかい大冒険</h3><span class="genre">横スクロール・大きさ変更パズル</span><span class="members">メンバー：内田・髙𣘺・織本</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（ゴールまで）</span><span class="badge">ダメ出し：17件</span></div>
+      <p class="summary">「写真を撮って、物の大きさを変える」という面白い仕組みがあるのに、<b>初見の人に遊び方が伝わっていません</b>。しかも、カメラを使わなくても編集できてしまう抜け穴があり、一番大事な遊びが要らなくなっています。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>序盤は「大きさを変える操作」1つだけに絞り、文章の説明を「やって覚える」練習に替える。あわせて、カメラなしで編集できる抜け穴を塞ぐ。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><ul><li>カメラがなくても普通の画面で編集できてしまう／カメラ使用中でも動き回れる――これでは「撮って・大きさを変える」という駆け引きが成り立ちません。</li><li>ギミックが散らばっていて、メインの操作がどれか分かりません。</li></ul></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><ul><li>説明が文章だらけで理解しづらい、という自分たちのダメ出しそのままです。</li><li>使うボタンが多すぎます。序盤はボタンを減らすべきです。</li></ul></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><ul><li>看板での説明は動画で確認できましたが、自分たちでも「チュートリアルがない」と感じています。看板だけでは遊び方が伝わっていません。</li><li>ステージ6はヒントを聞かないと分からない作りで、ここで黙って辞める人が出ます。</li></ul></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>初見の人に遊び方が伝わっていないこと。文章説明・ボタン過多・導入不足が3方向から重なっています。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し17件。動画はゴール到達までの通しがあり、看板チュートリアルも確認できました（11月20日）。プログラムは12月2日に更新あり。11月20日時点で未対応だったのはセーブ機能のみです。</p></div></details>
+    </article>
+
+    <!-- 2D-03 -->
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-03</span><h3>Nade♡Me</h3><span class="genre">キャラクター交流ゲーム</span><span class="members">メンバー：角・石原・植田</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（本編の通しにはなっていない）</span><span class="badge">ダメ出し：10件</span><span class="badge warn">本体が未完成</span></div>
+      <p class="summary">自分たちのダメ出しが正直に物語っています――「キャラクターが出てこない」「なでる相手がいない」「会話がない」「エンディングがない」。つまり<b>ゲームの一番大事な部分が、まだ作られていない</b>状態です。全26チームの中で、中身そのものが足りない2チームのうちの1つです。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>なでる相手のキャラクターを1人置いて、「なでる → 反応する」だけの最小の遊びを先に作る。他はその後で大丈夫です。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>一番大事な「なでる体験」そのものがありません。工夫を考える以前に、工夫する相手が画面に置かれていません。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>交流ゲームなのに、交流する相手（キャラクター）が画面にいません。プレイヤーの顔を見る相手がいない状態です。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>物語の道案内も、会話という遊び方のルールもありません。導入以前に、本編そのものがまだありません。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>ゲームの本体（キャラクター＋なでる＋会話）が未完成であること。3人とも同じ場所を指しました。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し10件の内容が、本体の未完成を自分たちで申告するものになっています。動画（11月20日）は設定画面の操作が大半でした。プログラムの規模は全チーム最小級（11月25日計測）。最新更新は11月27日です。</p></div></details>
+    </article>
+
+    <!-- 2D-04 -->
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-04</span><h3>貯めて解放</h3><span class="genre">縦画面アリーナシューター</span><span class="members">メンバー：中村・日笠・池永・比連﨑</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（WAVE 7まで）</span><span class="badge">ダメ出し：22件</span></div>
+      <p class="summary">中身の密度は高いのに、2つの問題が重なっています。1つは<b>「吸収して、貯めて、解放する」という一番大事な遊びが初見に伝わらない</b>こと。もう1つは、体力が多すぎて回避も強すぎるため、<b>やられる心配がなく緊張感がない</b>ことです。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>初見の人に「吸収と解放」を、説明文ではなく実際にやらせて見せる導入を入れる。その次に、体力の上限と回避の強さを調整する。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><ul><li>「ライフの上限が高すぎて、被弾しても負けない」「回避が強すぎる」――危なさが消えて、嬉しさだけが残った状態です。</li><li>「吸収と解放」という一番大事な遊びが初見に伝わらないのは、言葉と見せ方で示す工程が足りないからです。</li></ul></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>右側のパネルに情報が多すぎて、説明文も長すぎます。一言で言える面白いゲームなのに、画面がそれを隠してしまっています。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>「ふつう／エンドレス」モードの最初の案内がなく、チュートリアルの説明もありません。WAVE（波）ごとに進むゲームは道案内を作りやすいジャンルなのに、その利点を使えていません。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>中身の密度はあるのに、「伝わらない」と「危なさがない」が重なっていること。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し22件。動画はWAVE 7到達と強化選択の様子を確認（11月20日）。11月19日時点でタイトル画面とクリア＆エンディングが未対応でした。プログラムは12月2日に更新あり。</p></div></details>
+    </article>
+
+    <!-- 2D-05 -->
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-05</span><h3>見越し入道ホラー</h3><span class="genre">ステルスホラー</span><span class="members">メンバー：早川・宮廻・齋藤響</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み</span><span class="badge">ダメ出し：6件</span><span class="badge ok">目的の伝え方を改善中（12/2）</span></div>
+      <p class="summary">一番の問題は<b>「何をすればいいゲームなのか」が伝わらない</b>ことです。ホラーでは「何が起きるか分からない怖さ」は魅力ですが、「自分が何をすればいいか分からない」のはただの混乱で、辞める原因になります。また、作業を効率よく進めると怪異に出会わなくなる作りになっていて、一番怖くて面白いはずの場面が消えてしまいます。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>目的の伝え方を完成させる。12月2日の更新で着手が見えるので、その状態を通し動画で「伝わるかどうか」確認できる形にする。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>「インベントリで作業を効率化すると、怪異を見つけるタイミングがほぼない」――効率化という嬉しさが上がると、怪異との遭遇という「このゲームの売り」が消える配置になっています。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>「手応えがない」「見た目が地味」は手触りの問題です。ただしホラーは「楽しい顔」だけでは測れません。「怖がってもらえたか」を試遊で確かめる材料も必要です。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>「目的が分かりづらい」「チュートリアルの目的が分かりづらい」――道案内の出発点がない状態です。怖さのための分からなさと、やること自体の分からなさは別物です。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>目的が伝わらないこと。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し6件。プログラムは活発に開発中（11月20日時点）。12月2日の更新内容に「独り言で目的を伝える」「張り紙はがし」など目的を伝える工夫の追加が見えます（ダメ出しへの対応かどうかは未確認）。11月25日の記録では音が無音でした。</p></div></details>
+    </article>
+
+    <!-- 2D-06 -->
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-06</span><h3>Steel Waltz</h3><span class="genre">ロボットアクション</span><span class="members">メンバー：棕澤・星野・黒澤大輝・齊藤</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（クリアまで）</span><span class="badge ok">ダメ出し：28件（全チーム最多＝自分で問題を探す力が一番回っている）</span></div>
+      <p class="summary">クリアまで遊べる中身と到達点はあるのに、<b>初見の人が入れない</b>チームです。チュートリアルがなく、敵が背景と同化して見えにくく、最初のステージから難しすぎます。ダメ出し28件は全チーム最多で、自分たちで問題を見つける力は一番あるチームでもあります。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>チュートリアルと、技の説明画面を作る。文字は大きく、載せる情報は絞ること。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><ul><li>「格闘の危なさと嬉しさが見合っていない」「ライフルの連射が強すぎて、それだけで勝てる」――駆け引きの偏りそのものです。</li><li>「最初のステージから終盤の敵が多すぎて難しすぎる」――初心者向けの簡単な部分と、やり込む人向けの難しい部分を、両方用意できていません。</li></ul></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><ul><li>「敵がステージの色と同化して見えにくい」「警報で画面が暗くなり、さらに見えにくい」――初めての人が最初につまずく見え方の問題です。</li><li>「世界観が決まっておらず、自機とマップの雰囲気がちぐはぐ」――プレイヤーが見る絵の統一感の問題です。</li></ul></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><ul><li>チュートリアルがなく、操作説明を1回聞いただけでは理解できません。</li><li>「装置を起動したのに扉が閉まっていて進めない（敵を倒せば開くと分からない）」「脱出口の開け方が分からない」――黙って詰まる場所です。</li></ul></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>内容と到達点はあるのに、初見の人が入れないこと（導入・見え方・難易度の入口設計）。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し28件で全チーム最多。動画は「脱出成功」（クリア）まで到達を確認（11月20日）。プログラムは12月2日に更新あり。</p></div></details>
+    </article>
+
+    <!-- 2D-07 -->
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-07</span><h3>KINETIC BREAK</h3><span class="genre">FPS（一人称シューティング）</span><span class="members">メンバー：根本・荒巻・福田</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（フェイズ3/3まで）</span><span class="badge">ダメ出し：19件</span></div>
+      <p class="summary">仕組みは回っているのに、<b>「伝わらなさ」と、一番の見せ場であるボス戦のあっけなさ</b>が弱点です。銃が強すぎてボスを一瞬で倒せてしまうと、苦労して進んだ意味が消えてしまいます。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>まず「タイトル → 遊ぶ → 終わり → もう一回」が一周スムーズに回るか確認して直す。その次に、ボスの体力と銃の強さのバランスを取る。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>「銃の威力とボスの体力が釣り合わず、ボスを一瞬で倒せてしまう」――最大の見せ場で、危なさと嬉しさが成り立っていません。フェイズ（段階）制という良い仕組みがあるので、山場の設計が追いついていない状態です。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>「操作が画面から分かるようにする」がまだ残っています。FPSは覚える操作が多いジャンルなので、初めての人への工夫が特に要ります。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>「フェイズが切り替わる暗転を分かりやすく」「ボスの出現条件が伝わらない」――道案内の切れ目です。進んでいるのに次が読めないと、プレイヤーは置いていかれます。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>仕組みは回っているが、「伝わらなさ」と山場（ボス戦）の駆け引きが弱いこと。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し19件。動画はフェイズ3/3まで進行し、クリア条件を確認（11月20日）。以前の評価指摘に応えてフェイズ制とクリア条件を追加した経緯があります。12月2日にボス撃破演出を強くする更新あり。</p></div></details>
+    </article>
+
+    <!-- 2D-08 -->
+    <article class="team" data-class="2d" data-lack="1">
+      <div class="team-head"><span class="team-id">2D-08</span><h3>ドパっとNOW</h3><span class="genre">倍率ゲーム（賭けの倍率が上がるゲーム）</span><span class="members">メンバー：中山・清水・及川</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（11/30）</span><span class="badge warn">ダメ出し：0件（自分で問題を探す作業が止まっている）</span><span class="badge">プログラムの評価資料は厚い</span></div>
+      <p class="summary">作品の材料は揃っています。プログラムの評価では2Dチームで一番高い点数でした。問題は作品ではなく、<b>自分たちで悪い所を探す作業（ダメ出し）が0件で止まっている</b>ことです。辞める人は文句を言わずに辞めるので、自分で探さないと問題は見えません。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>自チームでダメ出しをして、直すリストを作る。あわせて、クリア画面・エンディングが今の状態であるかどうかを確認する。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>倍率ゲームは「賭ける危なさと、倍率という嬉しさ」そのものが一番大事な遊びのはずで、要素の揃い方は良いです。ただし11月20日時点でクリア＆エンディングがなかった＝駆け引きを閉じる出口がありませんでした（今の状態は未確認）。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>ダメ出しがないこと自体が指摘になります。知らない人の目を借りて「初めての人が入れるか」を測る工程が、このチームだけ止まっています。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>ダメ出し0件は、「黙って辞める人」の存在を自分たちで確かめられていない状態です。序盤のつまずきの自己点検がまだ行われていません。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>作品の材料は揃っているのに、自分で問題を探す流れが回っていないこと。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し0件。一方でプログラムの評価は11月25日時点で2Dチーム最高の78点（テストの仕組みが完備し、要素も揃っていると記録）。11月20日時点ではタイトル・操作感・UI・音・演出が高得点の一方、クリア＆エンディングとセーブが未対応でした。動画は11月30日に提出済み。最新更新は11月27日。</p></div></details>
+    </article>
+
+    <!-- 2D-09 -->
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-09</span><h3>森さん家</h3><span class="genre">コミカルレース</span><span class="members">メンバー：久保・黒澤大雅・森</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（クリア画面まで）</span><span class="badge">ダメ出し：8件</span></div>
+      <p class="summary">一番の問題は<b>罰の重さ</b>です。制限時間がギリギリで、死ぬと毎回最初からやり直し。「次は行けそう」という見通しがない罰は、ただ不快で、辞める原因になります。あわせて、キャラクターの気持ちの変化が数字の色だけで表されていて、どれくらい変わったのか伝わりません。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>最新のプログラムを、実際のゲーム本体に入れる作業を終わらせる。直したいプログラムが本体の外にある状態では、他の指摘も直せません。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>「制限時間がギリギリでマンボウが死ぬことが多い」「死ぬと毎回最初からで不快感が多い」――危なさの置き方が罰ばかりで、「次は行ける」という嬉しさの見通しがない配置です。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>「メンタルの変化が数字の色だけで、どこまで変わったか分からない」――プレイヤーの状態が見えない設計です。コミカルレースの売りである表情の変化が、数字に潰れてしまっています。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>最初からやり直しの不快感は、黙って辞める典型です。「トラップの位置が全ステージ固定で流れ作業になる」は、道の上に驚き（いたずら）が1つもない状態でもあります。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>罰の設計（全部やり直し・時間の厳しさ）と、状態の見えなさ。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し8件。動画はクリア画面まで確認（11月20日）。前回から最も大きく動いたチームと記録されています。プログラムは12月2日に更新あり。</p></div></details>
+    </article>
+
+    <!-- 2D-10 -->
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-10</span><h3>ころころ障害物レース</h3><span class="genre">障害物レース</span><span class="members">メンバー：城之内・染谷・湯田</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（ゴールまでの完全な通し）</span><span class="badge">ダメ出し：5件</span></div>
+      <p class="summary">ゴールまで一周は回るのに、<b>「このゲームは何のゲームか」がまだ決まっていません</b>。そしてダイブが強すぎて相手も弱すぎるため、障害物を読み合う緊張感――レースの駆け引き――が消えています。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>ダイブの強さを弱く調整する。「何のゲームか」の議論より先に、強すぎる手を弱めることで駆け引きが戻ります。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>「ダイブが強すぎる」「NPC（コンピュータの相手）が弱すぎる」――安全で強い手が1つあると、障害物を読む緊張が消えます。「全体的なコンセプトが決まっていない」も、解くべき課題が定まっていない状態です。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>コンセプトが決まっていない＝「何のゲームか一言で言えない」という、一番直すべき欠落です。「キャラクターがカプセルのまま」は、プレイヤーが見る顔が仮の姿のままということでもあります。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>「UI・効果音・BGMがない」は、案内の手がかりと区切りの不足です。ただしレースは物語の道案内が主役ではないジャンルなので、このものさしからの指摘は「序盤に目的を伝えること」に限ります。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>一周は回るのに、一番大事な考え（コンセプト）と駆け引きのバランスが未定であること。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し5件。動画はチェックポイント経由でゴールまでの完全な通し（11月20日）。活動は活発で、プログラムは12月2日にも更新あり。</p></div></details>
+    </article>
+
+    <!-- 2D-11 -->
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-11</span><h3>深淵の錬金探査</h3><span class="genre">探索 × 錬金アクション</span><span class="members">メンバー：髙木・櫻井・鷲見</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（複数エリアの探索・戦闘）</span><span class="badge">ダメ出し：14件</span><span class="badge ok">作り込みの量は全チーム上位</span></div>
+      <p class="summary">作り込みの量は全チーム随一なのに、<b>「入り方」と「目的」が薄い</b>チームです。何のためにボスを倒すのかが伝わらず、戦闘も錬金も練習する場がないまま、広い世界に出されてしまいます。規模が大きい作品ほど、序盤の小さなつまずきで辞める人の数も増えます。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>戦闘と錬金のチュートリアルを足す。最初の「採取する → 調合する → 使う」を、小さい範囲で体で覚えさせること。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><ul><li>「目的が分からない（ボスを倒す理由が示されていない）」――解くべき目的がプレイヤーに渡されていません。</li><li>「戦闘がつまらない（敵が弱く、報酬の価値も分かりにくい）」――危なさも嬉しさも薄い戦闘で、作り込みの量と釣り合っていません。</li></ul></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>「素材を集めている感じがしない（剣で薬草や水を採っている）」――日常の行為をゲームに置き換える力が弱い点です。集める行為自体の気持ちよさが売りになるジャンルなのに、行為と対象が噛み合っていません。属性が付いているのに活かす要素がない点も同じです。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>「チュートリアルが足りない（戦闘・錬金）」「何をしたらよいか分からない」――遊び方のルールを覚える場がないまま広い世界に出される設計です。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>量は全チーム随一なのに、「入り方」と「目的」が薄いこと。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し14件。動画は複数エリアの探索・戦闘まで収録され、作り込みの深さが裏付けられました（エンディングは未確認、11月20日）。プログラムの評価は95点と全チーム上位（11月20日）。12月2日に更新あり。</p></div></details>
+    </article>
+
+    <!-- 2D-12 -->
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-12</span><h3>おぎゃあ</h3><span class="genre">作品が未確定（メンバー別の試作品が複数ある状態）</span><span class="members">メンバー：茂木・髙橋・松岡・中嶋</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み</span><span class="badge">ダメ出し：26件（ただし1本の作品への指摘ではない）</span><span class="badge warn">作品が1本に決まっていない</span></div>
+      <p class="summary"><b>読み違い注意です。</b>ダメ出し26件は、1本の作品への指摘ではありません。メンバーごとの試作品（4本）と個人作品への指摘の集まりです。つまりこのチームは、批評以前に<b>「チームとして作る作品が1本に決まっていない」</b>状態です。全26チームの中で、中身の不足が主問題の2チームのうちの1つです。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>チームで作る作品を1本に絞る。その1本について、「始まってすぐ何をすればいいか分かる」案内を作る。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>作品が1本に定まっていない時点で、チームとして「解くべき課題」が成り立っていません。各試作品への指摘（案内不足、敵に危なさを感じない、倒したときの報酬の提示がない）は、「1本に絞った後」に効く話で、順序が逆になっています。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>一番大事な遊びが1つではなく4つあります。「何のゲームか一言で決める」工程が、作品選びの段階で止まっています。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>どの試作品にも「始まってすぐ何をすればいいか分からない」「ボスを倒したあとの誘導がない」という案内の指摘が並びます。絞った1本では、導入の作り込みが最初の仕事になります。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>批評の前に、チームとして作る作品を1本に絞ること。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>11月20日の記録でも「メンバーごとに別の作品になっている。チームとして1本に絞るのかは要確認」とあります。ジャンルの記録（弾幕ボスシューティング）は現状と合っていない可能性が高いです。代表のプログラムは11月27日から動きがありません。</p></div></details>
+    </article>
+
+    <!-- 2D-13 -->
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-13</span><h3>人生建国記</h3><span class="genre">村づくりシミュレーション</span><span class="members">メンバー：原田・宍倉・川野</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（キャラ作成→建国→エンド画面までの完全な通し）</span><span class="badge">ダメ出し：20件</span><span class="badge ok">要素の揃い方は全チームで一番</span></div>
+      <p class="summary">完成度は高いのに、<b>案内が弱い</b>チームです。情報が多すぎてどれを見ればいいか分からず、自由すぎて最初に何をすればいいか分からない。なお、このチームは<b>3人の意見が割れた代表例</b>です。「見せ方を整えるのが先（桜井さん）」か「最初の案内が先（宮本さん・堀井さん）」かで、直す順序の判断が分かれました。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>見せる情報に順番と強弱をつける。情報を減らすのではなく、「今見るべきもの」が目立つようにすること。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>一周は回っています。このチームの残りは「見せ方」の設計です。「操作中に画面中央へ選択肢が突然出てきて、思った通りの操作にならない」「能力が上がる選択なのに矢印が下向きで、どれも損に見える」――選択の危なさと嬉しさを読み違えさせる表示になっています。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>「表示されている情報が多すぎて、どれに注目すればいいか分からない」「文章ばかりで情報がまとまらない」――初めての人の顔が曇る画面です。作り手が慣れて、情報の優先順位を落としてしまっています。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>「自由度が高すぎて、最初に何をすればいいか分からない」は道案内の出発点がない状態。「エンディングの入り方があっさりしすぎている」は道案内の終点の弱さです。出発点と終点の両方が指摘されています。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>完成度は高いのに、案内（情報の優先順位と最初の道案内）が弱いこと。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し20件。動画はキャラ作成→建国→エンド画面までの完全な通しで、セーブもプログラムで確認済み（11月20日）。チェックした9要素が全チームで最も揃っています。12月2日にダンジョン追加の更新あり。</p></div></details>
+    </article>
+
+    <!-- 2D-14 -->
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-14</span><h3>横スクSTG</h3><span class="genre">横スクロールシューティング</span><span class="members">メンバー：藤井・安田・ラモス</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（全5ステージ中 STAGE 1 のボス戦まで）</span><span class="badge">ダメ出し：8件</span></div>
+      <p class="summary">自分たちの言葉で言うと「オリジナリティがない」。つまり<b>「このゲームでしかないもの」が何もない</b>状態です。ボスも全部同じ動きで、遊ぶ理由・選ぶ理由が生まれません。3人が別々の言葉で、同じことを指しました。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>独自の工夫を1つ入れる。小さくてよいので、「このゲームは○○するゲーム」と言える形にすること。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>「他のゲームで見たことのない要素も、独自の組み合わせもない」という自己評価は、「シューティングを作る」という段階で止まっていることの申告です。駆け引きの置き場所が他の作品と同じなら、選ぶ理由が生まれません。ボスごとの特徴がない点も、配置の設計不足です。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>「何のゲームか一言で言えない」作品は、要素を足しても決まりません。このチームは「独自の要素を1つ決める」ことが、そのまま一番大事な作業です。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>「ゲーム開始前に説明や演出がなく、突然プレイが始まる」「チュートリアルがない」――遊び方のルールを教える場がないまま始まる導入です。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>独自の要素がないこと。3人とも「このゲームでしかないものがない」を別々の言葉で指しました。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し8件。動画は全5ステージ中STAGE 1のボス戦まで（11月20日）。最新更新は11月27日です。</p></div></details>
+    </article>
+
+    <!-- 2D-15 -->
+    <article class="team" data-class="2d">
+      <div class="team-head"><span class="team-id">2D-15</span><h3>PUZZLE SHIFT KNIGHT</h3><span class="genre">分割画面アクション × パズル</span><span class="members">メンバー：芳村・菅谷・前田</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（STAGE CLEARまで）</span><span class="badge">ダメ出し：22件</span><span class="badge ok">床の穴は12/2に修正済みの可能性が高い</span></div>
+      <p class="summary">アクションとパズルを組み合わせたのに、<b>「なぜパズルを解くのか」がアクション側につながっていません</b>。最初にパズルを解きまくれば、その後パズルなしでもクリアできてしまいます。テーマもまだ決まっていません。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>テーマ・考えを一言で定めて、パズルの成果がアクション側に返ってくる仕組みを1つ作る。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>「アクション中にパズルをする理由がない」「初めにパズルをたくさんすると、それ以降パズルをしなくてもクリアできてしまう」――2つの遊びの間に駆け引きのつながりがありません。パズル側の危なさ・嬉しさがアクション側に影響しないため、組み合わせた意味が消えています。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>「テーマやコンセプトが定まっていない（ただアクションしながらパズルしているだけ）」――一番大事な考えがまだない状態です。「ゲーム性に対して操作が難しすぎる」も、初めての人が入れるかどうかの問題です。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>「解き方が分からないギミック（薄い床）がある」は、遊び方を教える場がないこと。「パズルが凍って詰む」は、詰んだ時点で黙って辞めることが決まってしまう最悪のつまずきです。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>組み合わせた2つの遊びのつながり（なぜパズルをするのか）と、一番大事な考えが決まっていないこと。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し22件。動画は複数ステージ・STAGE CLEARまで（11月20日）。12月2日の更新で「ステージ1〜3の床の穴を埋めた」とあり、ダメ出しの「マップに穴がある」は対応済みの可能性が高いため、このページでは直し済みの方向として扱っています。</p></div></details>
+    </article>
+
+    <!-- 3D-01 -->
+    <article class="team" data-class="3d" data-lack="1">
+      <div class="team-head"><span class="team-id">3D-01</span><h3>億万長者宇宙船</h3><span class="genre">協力サバイバル</span><span class="members">メンバー：髙木晴・関谷・小島</span></div>
+      <div class="badges"><span class="badge ok">通し動画：12/2に初提出</span><span class="badge warn">ダメ出し：0件</span><span class="badge warn">資料不足（動画とプログラムが食い違う）</span></div>
+      <p class="summary">動画は出ましたが、<b>自分たちで問題を探す記録と、どこまで遊べるかの記録がまだありません</b>。さらに、提出された動画の版がプログラム置き場に入っていない可能性があり、動画と中身が食い違っています。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>自チームでダメ出しをしてリスト化する。あわせて、提出した動画の版をプログラム置き場に入れて、動画と中身を一致させる。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>動画は出ましたが、自己評価と到達点の記録がないため、一番大事な遊びが何で、どこまで遊べるのかが外から言葉にできません。見せ方の前に「見せた内容の記録」がない状態です。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>知らない人の反応を取る材料（ダメ出し・試遊の記録）がなく、「初めての人が入れるか」の確認がまだ行われていません。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>導入や序盤のつまずきについて、判断する材料がゼロです。材料がないのに批評を作らないことが、このチームへの正直な扱いになります。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>動画は提出されたが、チェックできる記録（自己評価・到達点）がまだ揃っていないこと。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し0件。動画は12月2日14:18に初提出されましたが、到達点の目視メモはまだありません。代表のプログラム置き場の最新更新は11月20日で止まっています。</p></div></details>
+    </article>
+
+    <!-- 3D-02 -->
+    <article class="team" data-class="3d">
+      <div class="team-head"><span class="team-id">3D-02</span><h3>いつかの足場</h3><span class="genre">時間差パズル</span><span class="members">メンバー：南・三沢・大場</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（全13ステージの最終ステージまで到達）</span><span class="badge">ダメ出し：6件</span></div>
+      <p class="summary">最終ステージまで届いているのに、<b>「案内と締め」が未完成</b>なチームです。説明文が文字化けして読めず、クリア表示やエンディングもありません。「着いた」と「終わった」は別物で、終わったと伝えて初めて遊びが閉じます。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>説明テキストの文字化けを直す。その次に、クリア表示とエンディングを作る。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>最終面まで行けるのにクリア＆エンディングがない＝出口の設計が未完成です。到達と完了は別で、駆け引きは「終わった」という提示で初めて閉じます。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>「ステージの系統が一緒すぎる」――時間差という面白い仕組みの見せ分けが足りません。遊びの表情が13ステージ変わらないと、プレイヤーの顔も変わりません。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>「下の説明が文字化けしている」――遊び方の提示が壊れている状態です。読めない説明は、説明がないより悪い（あると思って読もうとして詰まる）です。「UIが仮で置いたまま」も、案内を放棄しているに近い状態です。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>中身は最終面まで届いているのに、「案内と締め」が未完成であること。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し6件。動画は全13ステージの最終ステージ到達を確認（11月20日）。ただしプログラムにクリア／エンディング関連の記述がなく「最終ステージ到達止まり」と記録され、11月20日時点ではゲームオーバー＆リトライと音も未対応でした。12月2日に装飾系の更新あり。</p></div></details>
+    </article>
+
+    <!-- 3D-03 -->
+    <article class="team" data-class="3d">
+      <div class="team-head"><span class="team-id">3D-03</span><h3>ReflectShadow</h3><span class="genre">光反射パズル</span><span class="members">メンバー：大田・小池・菊地</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（ステージクリアの流れを確認）</span><span class="badge">ダメ出し：9件</span><span class="badge warn">詰むバグあり（最優先）</span></div>
+      <p class="summary">一番の問題は、<b>このゲームの一番大事な操作「影と本体の切り替え」をしたのに、切り替わったかどうか分からない</b>ことです。表示は右上の小さな文字だけで、キャラクター側は何も変わりません。一番大事な瞬間が静かになっています。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>ギミックのない場面でQキーを押すと操作できなくなるバグを直す。詰むバグは全ての指摘より最優先です。その次に、切り替えの表示を分かりやすくする。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>「切り替えた時の表示が右上に文字で小さいし、キャラクター側に変化がなくて切り替わったか分からない」――行動への返事（嬉しさの提示）がない問題です。このゲームの一番大事な操作は切り替えなのに、その瞬間が静かになっています。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>切り替わったか分からないのは、プレイヤーが自分の行動の結果を確認できない状態です。顔を見る以前に、手応えを確認する手段がありません。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>「ギミックが増えてきて、初見で分からないギミックがある」「ドアの開閉が分かりづらい」――新しいものの教え方が崩れているサインです。増えるものは、進行の中で1つずつ教えるのが原則です。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>切り替えという一番大事な瞬間の「見えなさ」。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し9件。動画はステージクリアの流れを確認（11月20日）。作品は当初の神経衰弱系から光反射パズルに変わっています。最新更新は11月30日。</p></div></details>
+    </article>
+
+    <!-- 3D-04 -->
+    <article class="team" data-class="3d">
+      <div class="team-head"><span class="team-id">3D-04</span><h3>G「重力レース」</h3><span class="genre">重力反転レース</span><span class="members">メンバー：土田・小林・工藤</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（12/2に 3Dver2 を追加）</span><span class="badge">ダメ出し：8件</span></div>
+      <p class="summary"><b>「重力反転」という面白い仕組みを使い切れていない</b>チームです。重力でしかできないコースになっておらず、レースなのに結果画面とタイム表示がありません。「速く走る」という駆け引きを測る物差しがない状態です。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>結果画面とタイム表示を作る。駆け引きを閉じてから、コース側の重力の活かし方に進む。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><ul><li>「重力反転を活用しきれていない（このゲームならではのコース設計が必要）」――解くべき課題（重力でしかできないコース）と解決がつながっていません。</li><li>「結果画面がない」「タイムアタックの仕組みがなく、レースゲーム感がない」――「速く走る」という駆け引きを閉じる装置がありません。</li></ul></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>重力反転は「ひっくり返る」行為そのものが面白さの種になります。その気持ちよさを大きくするはずのブーストが「演出が乏しく、速くなった感覚が感じにくい」――プレイヤーの顔が変わる瞬間を作れていません（ゲージは12月2日に制作中の更新あり）。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>「操作説明がどこにも記載がない」――遊び方の提示がゼロです。重力反転という特殊な操作ほど、最初の小さい区間で体に覚えさせる場が要ります。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>一番大事な仕組み（重力反転）の使い切り不足と、それを測る物差し（タイム・結果画面）がないこと。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し8件。動画は11月28日に3Dver、12月2日14:25に3Dver2が追加提出されました。12月2日の更新は「ブーストゲージを制作中」です。</p></div></details>
+    </article>
+
+    <!-- 3D-05 -->
+    <article class="team" data-class="3d">
+      <div class="team-head"><span class="team-id">3D-05</span><h3>単語ノベル</h3><span class="genre">単語収集ノベル</span><span class="members">メンバー：佐々木・永野・西山</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（11/27）</span><span class="badge">ダメ出し：5件</span><span class="badge">プログラムの最新状態は未確認</span></div>
+      <p class="summary">このチームは、<b>3つのものさしが均等には当たらない代表例</b>です。ノベルは物語と収集が主役なので、桜井さんの「駆け引き」のものさしはあまり当てはまりません。一番強く当たるのは堀井さんのものさしで、問題ははっきりしています――<b>チュートリアルがなく、UIが見づらく、初めての人に操作が全く伝わらない</b>こと。ノベルは道案内そのものが作品なので、UIの見づらさは世界観以前の問題です。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>チュートリアルを入れる。最初の単語を拾うまでを、操作しながら覚えさせる形にすること。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>ノベルは駆け引き以外の面白さ（物語・収集）が主役になり得るジャンルで、このものさしは当てはまりにくいものです。なので指摘は弱く、「単語を集める行為の目的と見せ方が言葉になっているか」に限ります。その材料はダメ出しにはありませんでした。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>「操作が、初めてプレイする人には全く分からない」は、入口として致命的です。「AIっぽさをなくしたい」は、作り手の顔が見えない文章への自己評価として読めます。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>このものさしが最も強く当たるチームです。「チュートリアルを入れる」「UIが見づらい」「操作が分からない」――遊び方の提示ゼロ＋道案内（UI）の破損です。</p></div>
+      </div>
+      <p class="consensus"><b>一致した意見：</b>初見の人に遊び方が伝わらないこと（特に宮本さん・堀井さんの2つのものさしが強く一致）。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し5件。動画は11月27日に提出済み。11月20日時点ではプログラムにクリア関連の記述が9ファイルに確認されています。今回はプログラム置き場の最新状態をシステムで確認できなかったため、「新しさは未確認」と明記します。</p></div></details>
+    </article>
+
+    <!-- 3D-06 -->
+    <article class="team" data-class="3d">
+      <div class="team-head"><span class="team-id">3D-06</span><h3>GolfBlackhole</h3><span class="genre">ゴルフ × ブラックホール</span><span class="members">メンバー：齋藤結翔・粕谷・黒澤航</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（複数ホールの通し・説明も充実）</span><span class="badge">ダメ出し：6件</span><span class="badge warn">動けなくなるバグあり（最優先）</span></div>
+      <p class="summary"><b>「ブラックホールでゴルフ」という、一言で伝わる強い題材</b>を持っているチームです。その分、足を引っ張っているのは操作の事故です。引力をつけるボタンと打つボタンが同じで、つけた瞬間に吸い込まれてしまう。さらに、壁越しに吸い込まれて動けなくなるバグがあります。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>壁越しに吸い込まれて動けなくなるバグを直す。詰むバグは最優先です。次に、引力とショットのボタンを分ける。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>「引力のオンオフとショットが同じボタンで、オンにした瞬間すぐ吸い込まれてしまう」――危ないことをするつもりが事故になる配置です。逆に言えば「狙って吸わせる」駆け引きにできれば一番大事な遊びになる場所で、直しがいのある指摘です。「壁越しに吸い込まれると動けなくなる」バグはその前提を壊します。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>「ブラックホールでゴルフ」は一言で伝わる種で、一番大事な考えの言葉化はできているチームです。その上で「壁が小惑星になっていて反射の予測が難しい」は初めての人の詰まりです（予測できないと試行錯誤が始まりません）。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>「第2ステージに行った後、新要素が追加されるペースがちょっと早い」――新しいものの教え方のペース違反です。小さいけれど的確な自己評価です。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>一番大事な考えは強いのに、操作の事故（同じボタン・動けなくなるバグ）と段階の設計が足を引っ張っていること。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し6件。動画は複数ホールの通しで、UIと遊び方説明の充実が確認されています（11月20日）。クリア画面は未確認。最新更新は11月27日です。</p></div></details>
+    </article>
+
+    <!-- 3D-07 -->
+    <article class="team" data-class="3d" data-lack="1">
+      <div class="team-head"><span class="team-id">3D-07</span><h3>Traitor Cooking</h3><span class="genre">料理 × リズム × 疑心暗鬼（裏切り者を探す）</span><span class="members">メンバー：髙品・山内・中尾</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（ただしテスト場面が中心）</span><span class="badge">ダメ出し：3件のみ</span><span class="badge warn">資料やや不足（本編の通しがない）</span></div>
+      <p class="summary">プログラム自体は大きく作られているのに、<b>提出された動画がテスト場面中心で、本編を通して遊んだ様子が見えません</b>。「動画の出し方の問題である可能性が高い」と記録されているチームです。まず本編の通しを見せることが必要です。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>食材箱の中身を、取る前に見えるようにする。あわせて本編の通し動画を1本出す（プログラムの大きさと動画の弱さの食い違いをなくす）。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>「裏切り者を見抜く」という疑心暗鬼は、駆け引きそのものが一番大事な遊びのはずです。ですが通しの材料がないため、駆け引きが成り立っているか確認できません。確認できないこと自体が、このチームの現状です。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>「スタートボタンを押した後、いきなりゲームが始まる」――初めての人が構える間もなく始まる導入です。料理×リズムは行為の気持ちよさが種なので、始まりの「間（ま）」が要ります。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>「食材箱に何の食材が取れるのか分からない」――遊び方の提示不足です（取る前に中身が見えないと、選ぶのではなく運任せになります）。開始の唐突さも、道案内の出発点がないことです。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>本編の通しの材料がなく、導入の案内も薄いこと。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し3件のみ。動画（11月20日）はUnityエディタ上のテスト場面が中心で本編の通しになっていません。一方でプログラムは大きく作られています。12月2日に更新あり。</p></div></details>
+    </article>
+
+    <!-- 3D-08 -->
+    <article class="team" data-class="3d">
+      <div class="team-head"><span class="team-id">3D-08</span><h3>SHOGI BLINK</h3><span class="genre">将棋 × 横スクロールアクション</span><span class="members">メンバー：飛留間・五十嵐・岡野</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（勝利画面まで）</span><span class="badge">ダメ出し：18件</span><span class="badge ok">奪う演出の対応を開始（12/3朝）</span></div>
+      <p class="summary">ダメ出し18件のほとんどが、<b>「返事のなさ」と「見分けにくさ」</b>に集まっています。駒を取っても数字とバーが変わるだけで地味。将棋の駒が全部同じ形で、漢字を読まないと区別がつきません。なお、駒を取ったときの演出は<b>12月3日朝に対応が始まっています</b>。正しい順序です。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>駒を取った瞬間に、その場で点数が出る表示を出す。今朝始まった奪う演出の流れで、点数表示までつなげること。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>「敵を取っても評価値の数字とバーが変わるだけで地味。取った瞬間にその場で得点が出る表示がない」「持ち駒が増える演出がない」――駒を取るという一番嬉しい瞬間が静かになっている問題です。このチームの課題は、ほぼ全部が「返事の設計」に集まります（対応が今朝始まったのは正しい順序です）。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>「駒の形が8種類とも同じで、漢字を読まないと区別がつかない」「駒が横向きで漢字も横向き」――将棋を知らない人への入口の問題です。将棋を知っている人だけがプレイヤーではありません。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>「操作方法が文字で書いてあるだけで、遊びながら操作を覚える仕組みがない」――遊び方の教え方の問題です。タイトル画面が完全に止まっていてフリーズと区別がつかない点も、入口での不安＝辞める要因になります。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>返事（取った瞬間の嬉しさの提示）と見分け（駒の区別）の不足。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し18件、その大半が返事と見分けの問題に集中。動画は勝利画面（勝敗エンディング）まで到達（11月20日）。12月3日8:29の更新で「取った駒の動きを変更：回転しながら落下→持ち駒欄へ」と、ダメ出しへの対応が始まっているため、このページでは「対応中」として扱っています。</p></div></details>
+    </article>
+
+    <!-- 3D-09 -->
+    <article class="team" data-class="3d">
+      <div class="team-head"><span class="team-id">3D-09</span><h3>MATCH♡UNKNOWN</h3><span class="genre">マッチングアプリ風・探索</span><span class="members">メンバー：Tay・粂内・井出・渡部</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（チュートリアル→街探索の導入部）</span><span class="badge">ダメ出し：15件</span></div>
+      <p class="summary">このチームで一番本質的な問題は、<b>質問の駆け引きが崩れている</b>ことです。「今どこ？」と聞けば場所をそのまま教えてくれて、何回でも聞けるので最強の攻略法になっています。他の質問を使う理由がありません。マッチングアプリという身近な題材自体は、とても強い種です。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>「今どこ？」の強さを調整する。回数制限・たまに外れる・フェイク情報など、他の質問を使う理由を作ること。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>「『今どこ？』が何回でも聞けて場所をそのまま答えるので、最強の攻略法になっている。他の質問を使う理由がない」――駆け引きの崩壊そのものです。質問ごとに危なさと嬉しさの差がないため、探索の設計が1つの質問に潰れています。このチームで最も本質的な指摘です。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>マッチングアプリという日常の題材は種として強いです。その上で「お店に入れることに気づけない。入り方がヘルプにしか書いておらず、画面にヒントがない」は、初めての人の詰まりの典型です。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>店の入り方の案内不足は道案内の破損です。「電話をかけて環境音を聞く要素がなくなっている」「『何が聞こえる？』と聞くと文字で答えるが、実際には何も聞こえない」は、物語の道案内と実際の体験がずれている問題でもあります。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>一番大事な駆け引き（質問の使い分け）が「今どこ？」一択に崩れていること。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し15件。動画はチュートリアル→街探索の導入部を確認（11月20日）。エンディングは未確認。12月2日に更新あり。</p></div></details>
+    </article>
+
+    <!-- 3D-10 -->
+    <article class="team" data-class="3d" data-lack="1">
+      <div class="team-head"><span class="team-id">3D-10</span><h3>SmashBump</h3><span class="genre">ボールバトル</span><span class="members">メンバー：小堀・新垣・野村</span></div>
+      <div class="badges"><span class="badge ok">通し動画：提出済み（11/27）</span><span class="badge">ダメ出し：1件のみ（ただし内容は重い）</span><span class="badge warn">資料やや不足</span></div>
+      <p class="summary">ダメ出しは1件だけですが、その1件が重いです――<b>「最初の1発で即死することがある」</b>。対戦が始まった瞬間に終わってしまうと、駆け引きも「もう一回やりたい」も生まれません。この1件が、そのまま3人一致の最優先になりました。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>最初の1発で即死しないようにする。開幕の無敵時間・初期配置・威力の段階付けのいずれかで直すこと。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>「最初の1発で即死しうる」は、入口の設計として最も悪い形です。初心者の危なさが開始直後に最大になり、駆け引きが始まる前に試合が終わります。対戦ゲームの危なさと嬉しさは「負けても次の一手が見える」範囲に置く必要があります。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>初めての人が最初の数秒で死ぬと、プレイヤーの顔を見る前に終わります。知らない人が「もう一回」と思える余白がありません。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>黙って辞める最短経路です。文句を言う前にアプリを閉じるタイプのつまずきで、序盤のつまずきを潰す対象の筆頭です。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>唯一のダメ出しが、そのまま3人一致の最優先になりました（初撃即死）。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>ダメ出し1件のみ。動画は11月27日に提出済み。11月20日時点ではプログラムの報告もなく「要フォロー」と記録されていました。最新更新は11月27日です。</p></div></details>
+    </article>
+
+    <!-- 3D-11 -->
+    <article class="team" data-class="3d" data-lack="1">
+      <div class="team-head"><span class="team-id">3D-11</span><h3>ELDEN MINI</h3><span class="genre">死にゲー系アクションRPG</span><span class="members">メンバー：大山・横山・鈴木</span></div>
+      <div class="badges"><span class="badge warn">通し動画：未提出</span><span class="badge warn">ダメ出し：0件</span><span class="badge warn">資料不足（最も深刻）</span><span class="badge ok">開発自体は進行中（12/2に更新あり）</span></div>
+      <p class="summary">素材の数は3Dチームで最大級で、開発自体は進んでいます。なのに<b>提出物（動画・自己評価）がゼロで、外から確かめることができません</b>。死にゲーは「難しいけど納得できる」かどうかが作品の価値そのものなので、動画がないと「わざと難しく作ったのか、まだ未完成なのか」の区別すらつきません。</p>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>今の状態の通し動画を1本提出する。</p></div>
+      <div class="viewpoints">
+        <div class="vp s"><span class="vn">桜井さんのものさし</span><p>死にゲーは「高い危なさに見合う嬉しさの設計」が全てのジャンルで、このものさしが最も強く当たるはずの作品です。ですが通し動画がなく、その設計を確かめる材料が存在しません。批評ではなく「確かめられない」が正確な判定です。</p></div>
+        <div class="vp m"><span class="vn">宮本さんのものさし</span><p>初めての人の反応を取る材料がありません。死にゲーこそ「理不尽で辞めたか、納得して続けたいか」という顔の差が、作品の価値になります。</p></div>
+        <div class="vp h"><span class="vn">堀井さんのものさし</span><p>死にゲーは、わざとの不親切さが価値になる場合があり、このものさしの「分かりやすさ」は当てはまりにくいものです。ただしそれは「序盤の難しさが設計されている場合」の話で、動画がない現状では設計か未完成かの区別もつきません。</p></div>
+      </div>
+      <p class="consensus"><b>3人の一致した意見：</b>開発は進んでいるのに、提出物がゼロで外から確かめられないこと。</p>
+      <details><summary>根拠となった資料</summary><div class="evidence"><p>12月3日朝に提出フォルダを確認しても空でした。ダメ出し0件。一方でプログラム置き場は12月2日14:15に更新があり、開発は進行中です。素材は全3Dチーム最大級（11月27日集計で357ファイル）。11月19日の記録では、基本要素9項目中1項目のみ確認できていました。</p></div></details>
+    </article>
+
+  </div>
+  <div class="noresult" id="noresult">条件に合うチームが見つかりませんでした。検索の言葉を変えてみてください。</div>
+</section>
+
+<section aria-labelledby="split-h">
+  <h2 id="split-h">3人の意見が割れたところ<span class="sub">割れた＝どちらが正しいかではなく、「どちらを先に直すか」の判断ポイントです</span></h2>
+  <div class="panel">
+    <ul>
+      <li><b>2D-13 人生建国記：</b>桜井さんのものさしでは「一周回っている完成度の高いチームで、残りは見せ方の工夫」と評価が高め。一方、宮本さん・堀井さんのものさしでは「情報が多すぎて注目点が定まらない」「自由すぎて最初に何をすればいいか分からない」と入口の問題を重く見ます。直す順序が割れる例です。</li>
+      <li><b>3D-05 単語ノベル：</b>桜井さんの「駆け引き」のものさしは、物語・収集が主役の作品では当てはまりにくく、このチームには弱くしか当たりません。主戦場は堀井さんのものさし（道案内と遊び方）です。3つのものさしを全作品に均等に当てるのではなく、ジャンルで重みが変わる実例です。</li>
+      <li><b>2D-05 見越し入道ホラー：</b>宮本さんの「プレイヤーの顔」のものさしは、ホラーでは当てはまりにくくなります（楽しい顔が正解ではない）。「手応えがない・地味」という自己評価自体は手触りの問題で、「試遊で怖がってもらえたか」という別の確かめ方が要ります。</li>
+      <li><b>2D-10 ころころ障害物レース：</b>桜井さんのものさしはバランス調整（ダイブを弱くする）を先に、宮本さんのものさしはコンセプト決定を先に、と順序が割れました。このページでは「ダイブ調整で駆け引きを先に戻す」を取りましたが、判断の分かれ目として明記します。</li>
+      <li><b>3D-11 ELDEN MINI：</b>死にゲーのわざとの不親切さは、堀井さんのものさしでは当てはまりにくいものです。ただし現状は動画がなく、「設計された難しさ」か「未完成」かの区別自体がつきません。意見の対立ではなく、材料不足が判定を止めている例です。</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="limit-h">
+  <h2 id="limit-h">このチェックの限界（正直な注記）<span class="sub">鵜呑みにせず、ここを踏まえて使ってください</span></h2>
+  <div class="limit">
+    <ul>
+      <li><b>実際に遊んではいません。</b>手触り・難易度・面白さそのものの判定は、提出動画の記録と自分たちのダメ出しの範囲に限ります。</li>
+      <li><b>3人の視点は、本人の見解ではありません。</b>公開された本・動画・インタビューから作った「考え方の模型（モデル）」で、短期間で作った下書き版です。深い論点では、元の出典を確認してください。</li>
+      <li><b>古い資料も混ざっています。</b>構造や到達点の一部は11月19〜20日時点の資料で、その後直っている可能性があります。各カードの「根拠となった資料」に日付を書きました。</li>
+      <li><b>すでに直っている指摘は外しました。</b>プログラムの更新で確認できた対応済み・対応中は3件です：3D-08（駒を取る演出、12月3日朝）、2D-15（床の穴、12月2日）、2D-05（目的の伝え方の追加、12月2日・対応かどうかは未確認）。</li>
+      <li><b>12月3日の授業での修正報告は未反映です。</b>確認時点（朝8:35）ではまだ投稿されていなかったためです。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p><strong>このページについて：</strong>ゲーム開発（2D・3Dクラス）全26チームのチェック結果を、学生が読んでそのまま行動できるようにまとめた解説ページです。3人の視点は、桜井政博さん・宮本茂さん・堀井雄二さんの公開資料（著作・動画・講演・インタビュー）から「考え方のクセ」を読み取って作ったチェック用のものさしであり、本人の見解・発言ではありません。</p>
+  <p>確認時点：2026年12月3日 8:35（JST）。もとにした資料：GitHubの最新更新（8:32〜8:35に確認、3D-05のみ確認できず）、Google Drive「ゲーム開発 通し動画 2026-11-27」（8:29〜8:31に確認）、Slack #ゲーム開発（8:35に確認、最新投稿は12月2日14:48）、ダメ出し全276件（12月2日実施分）、動画の到達点メモとプログラム走査（11月19〜20日時点のものは日付を明記）。</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var buttons = document.querySelectorAll('.seg button');
+  var input = document.getElementById('q');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.team'));
+  var count = document.getElementById('count');
+  var noresult = document.getElementById('noresult');
+  var filter = 'all';
+  function apply(){
+    var q = (input.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var okFilter = filter === 'all' || (filter === 'lack' ? card.getAttribute('data-lack') === '1' : card.getAttribute('data-class') === filter);
+      var okQuery = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = okFilter && okQuery;
+      card.classList.toggle('hidden', !show);
+      if (show) shown++;
+    });
+    count.textContent = '表示中：' + shown + ' / 26チーム';
+    noresult.style.display = shown === 0 ? 'block' : 'none';
+  }
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      filter = btn.getAttribute('data-filter');
+      apply();
+    });
+  });
+  input.addEventListener('input', apply);
+  apply();
+})();
+</script>
+</body>
+</html>
