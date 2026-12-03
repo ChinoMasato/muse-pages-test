@@ -206,7 +206,7 @@ hr{border:none;border-top:1px solid var(--line);margin:30px 0}
 
 <div class="step"><div class="step-head"><div class="step-no">3</div><div><b class="title">キーストアを作る</b><div class="where">Player Settings ＞ Publishing Settings ＞ Keystore Manager ＞ Create New</div><p>パスワードを決めて作成します。<b>パスワードはパスワードマネージャーなど安全な場所に記録</b>し、鍵のエイリアス名も控えてください。</p><div class="warn">このファイル（.keystore）とパスワードの両方が必要です。Play App Signing 利用中に紛失した場合は、Play Console でアップロード鍵のリセットを申請できます。</div></div></div></div>
 
-<div class="step"><div class="step-head"><div class="step-no">4</div><div><b class="title">AAB でビルドする</b><div class="where">Build Settings ＞ Android にチェック</div><p>☑ <b>Build App Bundle (Google Play)</b> にチェック → <b>Build</b> を押す。<br>出来上がった <b>.aab</b> ファイルが、Play Console に上げるファイルです。</p><table><tr><th>設定</th><th>選ぶもの</th></tr><tr><td>Scripting Backend</td><td>IL2CPP</td></tr><tr><td>Target Architectures</td><td>ARM64 にチェック（必須）</td></tr><tr><td>Build形式</td><td>App Bundle（.aab）</td></tr></table></div></div></div>
+<div class="step"><div class="step-head"><div class="step-no">4</div><div><b class="title">AAB でビルドする</b><div class="where">Build Settings ＞ Android にチェック</div><p>☑ <b>Build App Bundle (Google Play)</b> にチェック → <b>Build</b> を押す。<br>出来上がった <b>.aab</b> ファイルが、Play Console に上げるファイルです。</p><table><tr><th>設定</th><th>選ぶもの</th></tr><tr><td>Scripting Backend</td><td>IL2CPP</td></tr><tr><td>Target Architectures</td><td>ARM64 にチェック（必須）</td></tr><tr><td>Target API Level</td><td>Android 16（API 36）以上。Minimum API Level（最低対応 OS）とは別です。</td></tr><tr><td>Build形式</td><td>App Bundle（.aab）</td></tr></table><p class="small">提出前に <a href="https://developer.android.com/google/play/requirements/target-sdk?hl=ja">Google Play の Target API 要件</a>を確認してください。</p></div></div></div>
 </div>
 
 <div class="tip">ビルドでエラーが出たら、まずエラーメッセージをそのままコピーして先生か Muse に見せてください。スクリーンショット1枚で原因が分かることが多いです。</div>
@@ -279,7 +279,7 @@ hr{border:none;border-top:1px solid var(--line);margin:30px 0}
 <div class="steps">
 <div class="step"><div class="step-head"><div class="step-no">1</div><div><b class="title">テスターのリストを作る</b><p>方法は2つ。おすすめは <b>Googleグループ</b> です。</p><table><tr><th>方法</th><th>向いている人</th></tr><tr><td><b>Googleグループ（推奨）</b></td><td>あとから人を追加しやすい。クラスでグループを1つ作ると管理が楽。</td></tr><tr><td>メールリスト</td><td>人数が少なく、固定メンバーのとき。Gmailアドレスを1人ずつ入力。</td></tr></table></div></div></div>
 
-<div class="step"><div class="step-head"><div class="step-no">2</div><div><b class="title">テスト版をアップロードする</b><div class="where">Play Console ＞ テスト ＞ クローズドテスト ＞ 新しいリリースを作成</div><p>Unity で作った <b>.aab</b> をアップロード。リリース名は「1.0 テスト版」などでOK。保存後、Play Console の案内に沿ってテスト版を配信します。審査が必要な場合があるので、参加リンクが使える状態かを早めに確認してください。</p></div></div></div>
+<div class="step"><div class="step-head"><div class="step-no">2</div><div><b class="title">テスト版をアップロードする</b><div class="where">Play Console ＞ テスト ＞ クローズドテスト ＞ 新しいリリースを作成</div><p>Unity で作った <b>.aab</b> をアップロード。処理後に Play Console のアプリ バンドル エクスプローラで <b>16 KB メモリページへの対応</b>を確認します。ARM64 で書き出しただけでは対応を確認できません。非対応なら、Unity やネイティブプラグインを対応版に更新して再ビルドし、16 KB の端末またはエミュレータで起動を確かめてください。<a href="https://developer.android.com/guide/practices/page-sizes?hl=ja">Google の確認手順</a>。リリース名は「1.0 テスト版」などでOK。保存後、Play Console の案内に沿ってテスト版を配信します。審査が必要な場合があるので、参加リンクが使える状態かを早めに確認してください。</p></div></div></div>
 
 <div class="step"><div class="step-head"><div class="step-no">3</div><div><b class="title">テスターにリンクを送る（ここが大事！）</b><p>Play Console に表示される <b>「テストへの参加リンク」</b> をテスター全員に送ります。テスターは次の順でやります：</p><ol><li>リンクを開く</li><li>「テスターになる」を押す</li><li>Google Play からインストールする</li><li><b>14日間、テスターのままにしておく</b>（途中で辞めない）</li></ol>
 <div class="warn">人数と日数の条件は、<b>リンクから参加登録したままでいること</b>です。名簿への追加、リンク送信、インストールだけでは参加登録の代わりになりません。Play Console で人数を確認し、実際のプレイと感想もお願いしてください。</div></div></div></div>
@@ -346,7 +346,8 @@ Android スマホと Google アカウントが必要です。
 <ul class="check">
 <li>デベロッパーアカウント作成 ＋ 本人確認・Android 実機確認 完了</li>
 <li>キーストアのファイルを 2か所にバックアップした</li>
-<li>AAB でビルドできた（ARM64 / IL2CPP）</li>
+<li>AAB でビルドできた（ARM64 / IL2CPP、Target API 36 以上）</li>
+<li>Play Console で処理された AAB が 16 KB メモリページに対応し、16 KB の端末またはエミュレータで起動できた</li>
 <li>ストア画像3種（アイコン・看板・スクショ）を入れた</li>
 <li>プライバシーポリシーのURLを入れた</li>
 <li>データセーフティ／レーティング／ターゲット層に答えた</li>
