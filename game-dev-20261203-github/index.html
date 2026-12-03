@@ -87,130 +87,169 @@
 <div class="slides">
 
 <section id="title">
-<p class="kick">ゲーム開発（2D・3D）</p>
-<h2 style="font-size:52px">2026.12.03（木）<br>今日は<span class="m">「ダメを直す」</span>日</h2>
-<p class="lead" style="font-size:26px">昨日、自分たちで出し切ったダメ出し。<br>今日はそれを、<span class="y">上から順に直していく</span>日です。</p>
-</section>
-<section id="s1">
-<p class="kick">01 ｜ ゴール</p>
-<h3>今日の成果は「終わったタスクの数」</h3>
-<div class="grid g3" style="margin-top:.6em">
-<div class="card"><h4>タスク化した</h4><p>昨日のダメ出し投稿を、<br>チームごとに直すタスクの一覧にしました（全276件）。</p></div>
-<div class="card"><h4>上から直す</h4><p>迷ったら一覧の上のものから。<br>優先の3つを書いたチームは、そこから。</p></div>
-<div class="card"><h4>終わったら消す</h4><p>直したらタスクページでチェック。<br>今日何件終わったかが、<br>そのまま今日の成果です。</p></div>
+<p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:.85em;letter-spacing:.12em;margin:0 0 .4em;width:100%;box-sizing:border-box;padding-right:min(38vw,17em);text-align:center">2026.12.03（木）　ゲーム開発（2D・3D）</p>
+<div style="max-width:46em;width:100%">
+<p style="color:#aab;margin:0 0 .2em">ゲーム開発（チーム制作）</p>
+<h1 style="margin-bottom:.25em!important">今日は「ダメを直す」日。<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">昨日出し切ったダメ出しを、上から順に直していく。</span></h1>
+<div class="glass-card mint"><span class="t">今日の到達点</span><p>昨日のダメ出し投稿は、チームごとに<b>直すタスクの一覧（全276件）</b>にまとめた。今日はその一覧を上から順に直していく日。今日の成果は、ゲームの進み具合ではなく<b>「終わったタスクの数」</b>で測る。</p></div>
+<div class="banner pink">直したら「ダメ出し修正報告」スレッドに報告する。直している最中に新しいダメを見つけたら、昨日のダメ出しスレッドへ。</div>
 </div>
 </section>
-<section id="s2">
-<p class="kick">02 ｜ 実測（昨日のダメ出し）</p>
-<h3>投稿97件 → タスク276件</h3>
-<div class="grid g3" style="margin-top:.6em">
-<div class="card"><h4>投稿 97件</h4><p>2つのスレッドに、<br>メンバー一人ひとりが投稿しました<br>（63件＋34件）。</p></div>
-<div class="card"><h4>22チームが投稿</h4><p>一番多いチームはタスク28件（2D-06）。<br>1件のチーム（3D-10）もあります。</p></div>
-<div class="card"><h4>投稿なし 4チーム</h4><p>2D-01・2D-08・3D-01・3D-11。<br>この4チームは、今日はタスク作りからです。</p></div>
+
+<section id="goal">
+<div class="kicker"><span class="no">01</span>今日のゴール</div>
+<h2>成果は「終わったタスクの数」で測る</h2>
+<p class="lead">昨日のダメ出しは、今日直すための材料。タスク化したので、あとは上から順に潰していくだけ。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">タスク化した</span><p>昨日のダメ出し投稿を、チームごとに直すタスクの一覧にしました（全276件）。各タスクに、投稿した人の名前が付いています。</p></div>
+<div class="glass-card pink"><span class="t">上から直す</span><p>迷ったら一覧の上のものから。優先の3つを書いたチームは、そこから。直す順番で迷う時間がいちばんもったいない。</p></div>
+<div class="glass-card yel"><span class="t">終わったら報告する</span><p>直したら「ダメ出し修正報告」スレッドに「直しました」と報告する。チームの進み具合は、そのスレッドの報告でそろう。</p></div>
+</div>
+<div class="banner mint">進め方は単純：タスクを1つ直す → push → 別のメンバーが遊んで確認 → スレッドに報告、を回し続ける（肉付けループと同じ形）。</div>
+</section>
+
+<section id="fact">
+<div class="kicker"><span class="no">02</span>実測 ― 昨日のダメ出し</div>
+<h2>投稿97件から、タスク276件が生まれた</h2>
+<p class="lead">Slack #ゲーム開発の2つのスレッドの実測（12/2）。千野のスレッド63件＋立木先生のスレッド34件。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">投稿 ― 97件</span><p>2つのスレッドに、メンバー一人ひとりが投稿しました（63件＋34件）。1件の投稿に複数のダメが入っているものは、タスク側で分けてあります。</p></div>
+<div class="glass-card mint"><span class="t">タスク ― 276件</span><p>一番多いチームは2D-06の28件。1件だけのチーム（3D-10）もあります。件数の多さは、昨日よく見た証拠でもあります。</p></div>
+<div class="glass-card pink"><span class="t">投稿なし ― 4チーム</span><p>2D-01・2D-08・3D-01・3D-11。この4チームは、今日は自チームのゲームを遊んでダメ出しをするところから（10枚目）。</p></div>
+</div>
+<p class="small">※ タスクの一覧はタスクページにまとめてある（11枚目）。まず自チームの分を開くこと。</p>
+</section>
+
+<section id="plan">
+<div class="kicker"><span class="no">03</span>今日の進め方</div>
+<h2>タスクを直して、報告して、また直す</h2>
+<p class="lead">進め方は昨日のループと同じ形。直す → 確認する → 報告する、をタイマーに合わせて回し続ける。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">最初</div><div class="step-name">タスク確認<br>今日の目標を決める</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">中盤</div><div class="step-name">肉付けループで直す<br>直す→push→遊ぶ</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">その都度</div><div class="step-name">修正報告スレッドに<br>「直しました」</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">最後</div><div class="step-name">チームで統合<br>残りと理由を書く</div></div>
+</div>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">使うもの</span><p>タスクページで自チームの一覧を開く。タイマー（遊ぶ・見つける4分／報告1分）に合わせて回すと、ペースがそろう。URLは11枚目。</p></div>
+<div class="glass-card pink"><span class="t">新しいダメを見つけたら</span><p>直している最中に新しいダメを見つけたら、昨日のダメ出しスレッドに、昨日と同じ形（チーム名（ゲーム名）＋場所＋現象）で報告してください。直すかどうかはチームで決める。</p></div>
 </div>
 </section>
-<section id="s3">
-<p class="kick">03 ｜ 今日の進め方</p>
-<h3>タスクを見て、肉付けループで直す</h3>
-<div class="grid g3" style="margin-top:.6em">
-<div class="card"><h4>最初</h4><p>タスクページで自チームの一覧を開く。<br>「今日はどこまで終わらせるか」を<br>チームで決める。</p></div>
-<div class="card"><h4>中盤：肉付けループ</h4><p>直す（タスクを1つ）→ push →<br>遊ぶ（直ったか確認）。<br>タイマーに合わせて回し続ける。</p></div>
-<div class="card"><h4>その都度</h4><p>1つ直したら、「ダメ出し修正報告」スレッドに<br>「直しました」と報告する。</p></div>
+
+<section id="method">
+<div class="kicker"><span class="no">04</span>直し方の型</div>
+<h2>小さいものから、止めるものは先に</h2>
+<p class="lead">直す順番と、終わらせ方に決まりを作る。それだけで、今日の進みが変わる。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">小さいものから</span><p>文字・表示・数値の調整はすぐ終わります。先に件数を稼ぐと、残りの時間の使い方が見えてきます。</p></div>
+<div class="glass-card pink"><span class="t">バグ最優先</span><p>詰む・落ちる・操作できなくなるものは、見た目の改善より先。1周を止めるものから直す。</p></div>
 </div>
-<p style="margin-top:.9em;font-size:19px">直している最中に<span class="y">新しいダメ</span>を見つけたら、<br>昨日のダメ出しスレッドに、昨日と同じ形（チーム名（ゲーム名）＋場所＋現象）で報告してください。<br>直すかどうかはチームで決める。</p>
-</section>
-<section id="s4">
-<p class="kick">04 ｜ 直し方の型</p>
-<h3>直すときの4つの決めごと</h3>
-<div class="grid g2" style="margin-top:.6em">
-<div class="card"><h4>小さいものから片付ける</h4><p>文字・表示・数値の調整はすぐ終わります。<br>先に件数を稼ぐと、残りの時間の使い方が見えてきます。</p></div>
-<div class="card"><h4>バグは最優先</h4><p>詰む・落ちる・操作できなくなるものは、<br>見た目の改善より先。1周を止めるものから直す。</p></div>
-<div class="card"><h4>直したら、遊んで確認</h4><p>直したつもりで終わらせない。<br>別のメンバーが遊んで確かめてから、<br>チェックを入れる。</p></div>
-<div class="card"><h4>pushは直した単位で</h4><p>タスク1つ直したら1回push。<br>あとから「何を直したか」が追える形にしておく。</p></div>
+<div class="grid2">
+<div class="glass-card yel"><span class="t">直したら、別の人が確認</span><p>直したつもりで終わらせない。別のメンバーが遊んで、本当に直ったか確かめてから、直したことにする。</p></div>
+<div class="glass-card"><span class="t" style="color:var(--yellow)">pushは直した単位で</span><p>タスク1つ直したら1回push。あとから「何を直したか」が追える形にしておく。</p></div>
 </div>
 </section>
-<section id="s5">
-<p class="kick">05 ｜ チーム別タスク（2D 1/4）</p>
-<h3>タスク数と、まず直す1つ</h3>
-<table class="gt"><tr><th>チーム</th><th>作品</th><th>メンバー</th><th>タスク</th><th>まず直す1つ</th></tr><tr><td>2D-01</td><td>ローグライターズ「形容の塔」</td><td>一丸・小林・西・石𣘺</td><td><span style="color:#ff5f78">投稿なし</span></td><td>まず自チームでダメ出しをして、タスクを作る</td></tr><tr><td>2D-02</td><td>ペンギンのせかい大冒険</td><td>内田・髙𣘺・織本</td><td><span style="color:#ffd76a">17件</span></td><td>説明を、文章だらけでない形に伝える（チュートリアル）</td></tr><tr><td>2D-03</td><td>Nade♡Me</td><td>角・石原・植田</td><td><span style="color:#ffd76a">10件</span></td><td>なでる対象のキャラを置く</td></tr><tr><td>2D-04</td><td>貯めて解放</td><td>中村・日笠・池永・比連﨑</td><td><span style="color:#ffd76a">22件</span></td><td>初見に「吸収と解放」を伝える</td></tr></table>
+
+<section id="teams2d1">
+<div class="kicker"><span class="no">05</span>チーム別タスク ― 2D 1/2</div>
+<h2>2Dのタスク数と、まず直す1つ</h2>
+<p class="lead">タスクの全文はタスクページにある。ここでは件数と「まず直す1つ」だけを示す。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th>タスク</th><th>まず直す1つ</th></tr><tr><td>2D-01『ローグライターズ「形容の塔」』</td><td class="wrap">一丸・小林・西・石𣘺</td><td>投稿なし</td><td class="wrap">まず自チームでダメ出しをして、タスクを作る</td></tr><tr><td>2D-02『ペンギンのせかい大冒険』</td><td class="wrap">内田・髙𣘺・織本</td><td>17件</td><td class="wrap">説明を、文章だらけでない形に伝える（チュートリアル）</td></tr><tr><td>2D-03『Nade♡Me』</td><td class="wrap">角・石原・植田</td><td>10件</td><td class="wrap">なでる対象のキャラを置く</td></tr><tr><td>2D-04『貯めて解放』</td><td class="wrap">中村・日笠・池永・比連﨑</td><td>22件</td><td class="wrap">初見に「吸収と解放」を伝える</td></tr><tr><td>2D-05『見越し入道ホラー』</td><td class="wrap">早川・宮廻・齋藤響</td><td>6件</td><td class="wrap">目的を明確に伝える</td></tr><tr><td>2D-06『Steel Waltz』</td><td class="wrap">棕澤・星野・黒澤大輝・齊藤</td><td>28件</td><td class="wrap">チュートリアルと、技セット画面の説明</td></tr><tr><td>2D-07『KINETIC BREAK』</td><td class="wrap">根本・荒巻・福田</td><td>19件</td><td class="wrap">1周（タイトル→遊ぶ→終わり→もう一回）が回るように</td></tr><tr><td>2D-08『ドパっとNOW』</td><td class="wrap">中山・清水・及川</td><td>投稿なし</td><td class="wrap">まず自チームでダメ出しをして、タスクを作る</td></tr></table>
 </section>
-<section id="t2">
-<p class="kick">06 ｜ チーム別タスク（2D 2/4）</p>
-<h3>タスク数と、まず直す1つ</h3>
-<table class="gt"><tr><th>チーム</th><th>作品</th><th>メンバー</th><th>タスク</th><th>まず直す1つ</th></tr><tr><td>2D-05</td><td>見越し入道ホラー</td><td>早川・宮廻・齋藤響</td><td><span style="color:#ffd76a">6件</span></td><td>目的を明確に伝える</td></tr><tr><td>2D-06</td><td>Steel Waltz</td><td>棕澤・星野・黒澤大輝・齊藤</td><td><span style="color:#ffd76a">28件</span></td><td>チュートリアルと、技セット画面の説明</td></tr><tr><td>2D-07</td><td>KINETIC BREAK</td><td>根本・荒巻・福田</td><td><span style="color:#ffd76a">19件</span></td><td>1周（タイトル→遊ぶ→終わり→もう一回）が回るように</td></tr><tr><td>2D-08</td><td>ドパっとNOW</td><td>中山・清水・及川</td><td><span style="color:#ff5f78">投稿なし</span></td><td>まず自チームでダメ出しをして、タスクを作る</td></tr></table>
+
+<section id="teams2d2">
+<div class="kicker"><span class="no">06</span>チーム別タスク ― 2D 2/2</div>
+<h2>2Dのタスク数と、まず直す1つ（つづき）</h2>
+<p class="lead">「まず直す1つ」は、こちらから見た入口。チームの判断で変えてよいが、変えたら理由を言えるように。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th>タスク</th><th>まず直す1つ</th></tr><tr><td>2D-09『森さん家』</td><td class="wrap">久保・黒澤大雅・森</td><td>8件</td><td class="wrap">最新のスクリプトをプロジェクトへ入れる（移植）</td></tr><tr><td>2D-10『ころころ障害物レース』</td><td class="wrap">城之内・染谷・湯田</td><td>5件</td><td class="wrap">ダイブの強さを調整する</td></tr><tr><td>2D-11『深淵の錬金探査』</td><td class="wrap">髙木・櫻井・鷲見</td><td>14件</td><td class="wrap">チュートリアルの不足（戦闘・錬金）</td></tr><tr><td>2D-12『おぎゃあ』</td><td class="wrap">茂木・髙橋・松岡・中嶋</td><td>26件</td><td class="wrap">導線（始まってすぐ何をすればいいか）</td></tr><tr><td>2D-13『人生建国記』</td><td class="wrap">原田・宍倉・川野</td><td>20件</td><td class="wrap">見せるもの・見せないもののすみ分け</td></tr><tr><td>2D-14『横スクSTG』</td><td class="wrap">藤井・安田・ラモス</td><td>8件</td><td class="wrap">独自の要素を1つ入れる</td></tr><tr><td>2D-15『PUZZLE SHIFT KNIGHT』</td><td class="wrap">芳村・菅谷・前田</td><td>22件</td><td class="wrap">テーマ・コンセプトを定める</td></tr></table>
 </section>
-<section id="s6">
-<p class="kick">07 ｜ チーム別タスク（2D 3/4）</p>
-<h3>タスク数と、まず直す1つ</h3>
-<table class="gt"><tr><th>チーム</th><th>作品</th><th>メンバー</th><th>タスク</th><th>まず直す1つ</th></tr><tr><td>2D-09</td><td>森さん家</td><td>久保・黒澤大雅・森</td><td><span style="color:#ffd76a">8件</span></td><td>最新のスクリプトをプロジェクトへ入れる（移植）</td></tr><tr><td>2D-10</td><td>ころころ障害物レース</td><td>城之内・染谷・湯田</td><td><span style="color:#ffd76a">5件</span></td><td>ダイブの強さを調整する</td></tr><tr><td>2D-11</td><td>深淵の錬金探査</td><td>髙木・櫻井・鷲見</td><td><span style="color:#ffd76a">14件</span></td><td>チュートリアルの不足（戦闘・錬金）</td></tr><tr><td>2D-12</td><td>おぎゃあ</td><td>茂木・髙橋・松岡・中嶋</td><td><span style="color:#ffd76a">26件</span></td><td>導線（始まってすぐ何をすればいいか）</td></tr></table>
+
+<section id="teams3d1">
+<div class="kicker"><span class="no">07</span>チーム別タスク ― 3D 1/2</div>
+<h2>3Dのタスク数と、まず直す1つ</h2>
+<p class="lead">タスクの全文はタスクページにある。ここでは件数と「まず直す1つ」だけを示す。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th>タスク</th><th>まず直す1つ</th></tr><tr><td>3D-01『億万長者宇宙船』</td><td class="wrap">髙木晴・関谷・小島</td><td>投稿なし</td><td class="wrap">まず自チームでダメ出しをして、タスクを作る</td></tr><tr><td>3D-02『いつかの足場』</td><td class="wrap">南・三沢・大場</td><td>6件</td><td class="wrap">BGMを入れる</td></tr><tr><td>3D-03『ReflectShadow』</td><td class="wrap">大田・小池・菊地</td><td>9件</td><td class="wrap">Qキーで操作できなくなるバグ</td></tr><tr><td>3D-04『G「重力レース」』</td><td class="wrap">土田・小林・工藤</td><td>8件</td><td class="wrap">リザルト画面を作る</td></tr><tr><td>3D-05『単語ノベル』</td><td class="wrap">佐々木・永野・西山</td><td>5件</td><td class="wrap">チュートリアルを入れる</td></tr><tr><td>3D-06『GolfBlackhole』</td><td class="wrap">齋藤結翔・粕谷・黒澤航</td><td>6件</td><td class="wrap">壁越しに吸い込まれてスタックするバグ</td></tr></table>
 </section>
-<section id="t4">
-<p class="kick">08 ｜ チーム別タスク（2D 4/4）</p>
-<h3>タスク数と、まず直す1つ</h3>
-<table class="gt"><tr><th>チーム</th><th>作品</th><th>メンバー</th><th>タスク</th><th>まず直す1つ</th></tr><tr><td>2D-13</td><td>人生建国記</td><td>原田・宍倉・川野</td><td><span style="color:#ffd76a">20件</span></td><td>見せるもの・見せないもののすみ分け</td></tr><tr><td>2D-14</td><td>横スクSTG</td><td>藤井・安田・ラモス</td><td><span style="color:#ffd76a">8件</span></td><td>独自の要素を1つ入れる</td></tr><tr><td>2D-15</td><td>PUZZLE SHIFT KNIGHT</td><td>芳村・菅谷・前田</td><td><span style="color:#ffd76a">22件</span></td><td>テーマ・コンセプトを定める</td></tr></table>
+
+<section id="teams3d2">
+<div class="kicker"><span class="no">08</span>チーム別タスク ― 3D 2/2</div>
+<h2>3Dのタスク数と、まず直す1つ（つづき）</h2>
+<p class="lead">「まず直す1つ」は、こちらから見た入口。チームの判断で変えてよいが、変えたら理由を言えるように。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th>タスク</th><th>まず直す1つ</th></tr><tr><td>3D-07『Traitor Cooking』</td><td class="wrap">髙品・山内・中尾</td><td>3件</td><td class="wrap">BGMやSEを追加</td></tr><tr><td>3D-08『SHOGI BLINK』</td><td class="wrap">飛留間・五十嵐・岡野</td><td>18件</td><td class="wrap">取った瞬間にその場で得点が出る表示</td></tr><tr><td>3D-09『MATCH♡UNKNOWN』</td><td class="wrap">Tay・粂内・井出・渡部</td><td>15件</td><td class="wrap">「今どこ？」が最強の攻略法になっている問題</td></tr><tr><td>3D-10『SmashBump』</td><td class="wrap">小堀・新垣・野村</td><td>1件</td><td class="wrap">最初の1発で即死する問題</td></tr><tr><td>3D-11『ELDEN MINI』</td><td class="wrap">大山・横山・鈴木</td><td>投稿なし</td><td class="wrap">まず自チームでダメ出しをして、タスクを作る</td></tr></table>
 </section>
-<section id="s7">
-<p class="kick">09 ｜ チーム別タスク（3D 1/4）</p>
-<h3>タスク数と、まず直す1つ</h3>
-<table class="gt"><tr><th>チーム</th><th>作品</th><th>メンバー</th><th>タスク</th><th>まず直す1つ</th></tr><tr><td>3D-01</td><td>億万長者宇宙船</td><td>髙木晴・関谷・小島</td><td><span style="color:#ff5f78">投稿なし</span></td><td>まず自チームでダメ出しをして、タスクを作る</td></tr><tr><td>3D-02</td><td>いつかの足場</td><td>南・三沢・大場</td><td><span style="color:#ffd76a">6件</span></td><td>BGMを入れる</td></tr><tr><td>3D-03</td><td>ReflectShadow</td><td>大田・小池・菊地</td><td><span style="color:#ffd76a">9件</span></td><td>Qキーで操作できなくなるバグ</td></tr></table>
-</section>
-<section id="t6">
-<p class="kick">10 ｜ チーム別タスク（3D 2/4）</p>
-<h3>タスク数と、まず直す1つ</h3>
-<table class="gt"><tr><th>チーム</th><th>作品</th><th>メンバー</th><th>タスク</th><th>まず直す1つ</th></tr><tr><td>3D-04</td><td>G「重力レース」</td><td>土田・小林・工藤</td><td><span style="color:#ffd76a">8件</span></td><td>リザルト画面を作る</td></tr><tr><td>3D-05</td><td>単語ノベル</td><td>佐々木・永野・西山</td><td><span style="color:#ffd76a">5件</span></td><td>チュートリアルを入れる</td></tr><tr><td>3D-06</td><td>GolfBlackhole</td><td>齋藤結翔・粕谷・黒澤航</td><td><span style="color:#ffd76a">6件</span></td><td>壁越しに吸い込まれてスタックするバグ</td></tr></table>
-</section>
-<section id="s8">
-<p class="kick">11 ｜ チーム別タスク（3D 3/4）</p>
-<h3>タスク数と、まず直す1つ</h3>
-<table class="gt"><tr><th>チーム</th><th>作品</th><th>メンバー</th><th>タスク</th><th>まず直す1つ</th></tr><tr><td>3D-07</td><td>Traitor Cooking</td><td>髙品・山内・中尾</td><td><span style="color:#ffd76a">3件</span></td><td>BGMやSEを追加</td></tr><tr><td>3D-08</td><td>SHOGI BLINK</td><td>飛留間・五十嵐・岡野</td><td><span style="color:#ffd76a">18件</span></td><td>取った瞬間にその場で得点が出る表示</td></tr><tr><td>3D-09</td><td>MATCH♡UNKNOWN</td><td>Tay・粂内・井出・渡部</td><td><span style="color:#ffd76a">15件</span></td><td>「今どこ？」が最強の攻略法になっている問題</td></tr></table>
-</section>
-<section id="t8">
-<p class="kick">12 ｜ チーム別タスク（3D 4/4）</p>
-<h3>タスク数と、まず直す1つ</h3>
-<table class="gt"><tr><th>チーム</th><th>作品</th><th>メンバー</th><th>タスク</th><th>まず直す1つ</th></tr><tr><td>3D-10</td><td>SmashBump</td><td>小堀・新垣・野村</td><td><span style="color:#ffd76a">1件</span></td><td>最初の1発で即死する問題</td></tr><tr><td>3D-11</td><td>ELDEN MINI</td><td>大山・横山・鈴木</td><td><span style="color:#ff5f78">投稿なし</span></td><td>まず自チームでダメ出しをして、タスクを作る</td></tr></table>
-</section>
-<section id="s9">
-<p class="kick">13 ｜ 声かけ</p>
-<h3>昨日の投稿がなかった4チームへ</h3>
-<div class="grid g2" style="margin-top:.6em">
-<div class="card"><h4>2D-01・2D-08・3D-01・3D-11</h4><p>今日はまず、自チームのゲームを遊んで<br>ダメ出しをするところから始めてください。<br>出てきたものをタスクにして、直す順番を決める。<br>そこまでが今日の最低ラインです。</p></div>
-<div class="card"><h4>動画もまだのチーム</h4><p>2D-01・3D-01・3D-11は<br>通し動画も未提出のままです。<br>直し始める前に、まず今の状態を1本撮って<br>ドライブへ。それが直す前の記録になります。</p></div>
+
+<section id="stalled">
+<div class="kicker"><span class="no">09</span>声かけ ― 投稿のなかったチームへ</div>
+<h2>今日の最低ラインは、別に置く</h2>
+<p class="lead">ダメ出し投稿のなかった4チームと、動画も未提出の3チームへ。</p>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">投稿なし ― 2D-01・2D-08・3D-01・3D-11</span><ul>
+<li>今日はまず、自チームのゲームを遊んでダメ出しをするところから始める</li>
+<li>出てきたものをタスクにして、直す順番を決める。そこまでが今日の最低ライン</li>
+<li>ダメ出しは昨日の形で、ダメ出しスレッドへ投稿する</li></ul></div>
+<div class="glass-card"><span class="t" style="color:var(--yellow)">動画も未提出 ― 2D-01・3D-01・3D-11</span><ul>
+<li>直し始める前に、まず今の状態を1本撮ってドライブの自チームフォルダへ</li>
+<li>それが「直す前の記録」になる。直した後の動画と比べられるようにする</li></ul></div>
 </div>
 </section>
-<section id="s10">
-<p class="kick">14 ｜ タスクページの使い方</p>
-<h3>チェックで「終わった」が見える</h3>
-<div class="grid g3" style="margin-top:.6em">
-<div class="card"><h4>開く</h4><p>タスクページを開いて、<br>自チームのカードを見る。<br>各タスクに、投稿した人の名前が付いています。</p></div>
-<div class="card"><h4>チェックする</h4><p>直し終わって、遊んで確認できたらチェック。<br>チェックは自分のPCに保存される、<br>自分の作業メモです。</p></div>
-<div class="card"><h4>報告する</h4><p>直したら、「ダメ出し修正報告」スレッドに<br>「直しました」と報告。<br>チーム全員の進み具合は、<br>そのスレッドを見れば分かります。</p></div>
-<p style="margin-top:1em;font-size:17px">タスクページ：<span class="c">chinomasato.github.io/muse-pages-test/dame-tasks-20261203/</span><br>タイマー：<span class="c">chinomasato.github.io/muse-pages-test/dame-loop-timer/</span></p>
-<div class="card" style="display:none"><h4>数える</h4><p>ページの一番上に、全体の進み具合（終わった件数／全276件）が出ます。チームの進み具合はカードの右上です。</p></div>
+
+<section id="usage">
+<div class="kicker"><span class="no">10</span>タスクページの使い方</div>
+<h2>開く → チェックする → 報告する</h2>
+<p class="lead">チェックは自分の作業メモ。チームの記録は、Slackの修正報告でそろえる。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">開く</span><p>タスクページを開いて、自チームのカードを見る。各タスクに、投稿した人の名前が付いています。</p></div>
+<div class="glass-card pink"><span class="t">チェックする</span><p>直し終わって、遊んで確認できたらチェック。チェックは自分のPCに保存される、自分の作業メモです（チームで同じPCは使えないので、共有の記録にはなりません）。</p></div>
+<div class="glass-card yel"><span class="t">報告する</span><p>直したら、「ダメ出し修正報告」スレッドに「直しました」と報告。チーム全員の進み具合は、そのスレッドを見れば分かります。</p></div>
 </div>
+<div class="banner mint">タスクページ：<a href="https://chinomasato.github.io/muse-pages-test/dame-tasks-20261203/" target="_blank" rel="noopener" style="color:var(--main-color);text-decoration:underline">ダメ出し修正タスク一覧（全276件）</a>／タイマー：<a href="https://chinomasato.github.io/muse-pages-test/dame-loop-timer/" target="_blank" rel="noopener" style="color:var(--main-color);text-decoration:underline">ダメ出しループ・タイマー</a></div>
 </section>
-<section id="s11">
-<p class="kick">15 ｜ 日程</p>
-<h3>提出は2回、コンテスト応募は要件</h3>
-<div class="grid g3" style="margin-top:.6em">
-<div class="card"><h4>授業提出</h4><p>2月中旬（最終授業の週）。<br>1周通って遊べる形で一度出す。</p></div>
-<div class="card"><h4>コンテスト応募開始</h4><p>12月15日。応募の準備は、作品が1周通ってから。</p></div>
-<div class="card"><h4>最終版＋応募</h4><p>3月15日（月）23:59。<br>最終版を再度提出して、<br>あわせてコンテストへ応募する（要件）。</p></div>
+
+<section id="schedule">
+<div class="kicker"><span class="no">11</span>日程 ― 2月と3月の2段階</div>
+<h2>提出は2回ある。コンテスト応募は要件</h2>
+<p class="lead">授業は2月で終わる。その先のコンテスト締切まで、2段階で進める。今日直すタスクが、2月までの作業計画の元になる。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">① 授業の提出 ― 2月中旬（最終授業の週）</span><p>条件は「1周通って遊べる形」。今日のタスクを上から順に潰していくのが、そのまま間に合わせる道筋。</p></div>
+<div class="glass-card yel"><span class="t">② コンテスト ― 応募開始 12/15</span><p>応募の受付は12月15日に始まる。応募の準備は、作品が1周通ってから。</p></div>
+<div class="glass-card pink"><span class="t">③ 最終版の提出＋応募 ― 3月15日（月）23:59</span><p>2月の提出のあと磨き込んで、最終版を再度提出し、あわせてコンテストへ応募する。応募はこの授業の要件。</p></div>
 </div>
-<p style="margin-top:1em;font-size:17px">チーム状況（動画つき）：<span class="c">chinomasato.github.io/muse-pages-test/game-dev-status-20261127/</span></p>
+<div class="banner mint">詳しい状況と動画は状況ページで確認できる：<a href="https://chinomasato.github.io/muse-pages-test/game-dev-status-20261127/" target="_blank" rel="noopener" style="color:var(--main-color);text-decoration:underline">チーム状況まとめ（動画つき）</a></div>
 </section>
-<section id="s12">
-<p class="kick">16 ｜ 終了チェック</p>
-<h3>帰る前に、チームで数える</h3>
-<ul style="font-size:20px;line-height:2">
-<li>今日終わったタスクは <span class="y">何件</span>か（修正報告スレッドの「直しました」の数）</li>
-<li>直した分は全部 <span class="y">push</span> したか</li>
-<li>直したところを、<span class="y">別のメンバーが遊んで</span>確かめたか</li>
-<li>残ったタスクと、その理由を修正報告スレッドに一言書いたか</li>
-</ul>
+
+<section id="close">
+<div class="kicker"><span class="no">12</span>終了チェック</div>
+<h2>授業の終わりに、全チームで確認する</h2>
+<p class="lead">今日の成果は「終わったタスクの数」。最後にチームで数えて、残りを書く。</p>
+<div class="glass-card mint"><ul class="checks">
+<li>今日終わったタスクは何件か（修正報告スレッドの「直しました」の数）</li>
+<li>終わったタスクには、タスクページでチェックが付いている</li>
+<li>残ったタスクと、その理由を修正報告スレッドに一言書いた</li>
+<li>次に直す上位3つが、チームで決まっている</li>
+</ul></div>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">報告が進んでいないチーム</span><p>直す作業そのものより、報告が止まっていないかを見る。報告が無いと、チームの進み具合が誰にも分からない。</p></div>
+<div class="glass-card yel"><span class="t">次回から</span><p>残ったタスクの上位から、肉付けループで1つずつ潰していく。リストが尽きる頃には、1周が通っているはず。</p></div>
+</div>
 </section>
 </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
-<script>Reveal.initialize({hash:true,slideNumber:true,width:1280,height:720,margin:0.04});</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>14&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+const backStack=[];const backBtn=document.getElementById('backbtn');
+function slideName(sec){const k=sec&&sec.querySelector('.kicker');if(!k)return 'タイトル';const no=k.querySelector('.no');return (no?no.textContent+' ':'')+k.textContent.replace(no?no.textContent:'','').trim().split(' ─ ')[0].slice(0,18)}
+function updateBack(){if(!backStack.length){backBtn.hidden=true;return}const t=backStack[backStack.length-1];backBtn.hidden=false;backBtn.textContent='◀ 戻る（'+t.name+'）'+(backStack.length>1?' ×'+backStack.length:'')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a)return;const cur=Reveal.getCurrentSlide();if('#/'+cur.id===a.getAttribute('href'))return;backStack.push({idx:Reveal.getIndices(),name:slideName(cur)});if(backStack.length>20)backStack.shift();updateBack()},true);
+function goBack(){const t=backStack.pop();if(!t)return;Reveal.slide(t.idx.h,t.idx.v);updateBack()}
+backBtn.addEventListener('click',goBack);
+addEventListener('keydown',e=>{if(e.key==='Backspace'&&backStack.length){e.preventDefault();goBack()}});
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
 </body>
 </html>
