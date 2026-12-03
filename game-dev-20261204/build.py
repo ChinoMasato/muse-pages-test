@@ -23,8 +23,8 @@ slides.append(f'''
 <p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:.85em;letter-spacing:.12em;margin:0 0 .4em;width:100%;box-sizing:border-box;padding-right:min(38vw,17em);text-align:center">2026.12.04（金）1・2限　ゲーム開発（2D・3D）　担当：千野正登</p>
 <div style="max-width:46em;width:100%">
 <p style="color:#aab;margin:0 0 .2em">ゲーム開発（チーム制作）</p>
-<h1 style="margin-bottom:.25em!important">レジェンドの視点で、直す。<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">15人の物差しで見た指摘を、今日のうちに直して、動画で残す。</span></h1>
-<div class="glass-card mint"><span class="t">今日の到達点</span><p>全26チームのゲームを、<b>レジェンドクリエイター15人の「考え方のクセ」を物差し</b>にしてチェックした資料がある。今日はそれを読み、<b>「まず直す1つ」から直して、報告して、最後に通し動画を提出する</b>ところまでを1周する。</p></div>
+<h1 style="margin-bottom:.25em!important">レジェンドの視点で、直す。<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">直して、報告して、動画で残せば、指摘は消えて、次に進める。</span></h1>
+<div class="glass-card mint"><span class="t">今日の資料</span><p>全26チームのゲームを、<b>レジェンドクリエイター15人の「考え方のクセ」を物差し</b>にしてチェックした資料がある。今日はその資料を使って作業する。</p></div>
 <div class="banner pink">直す対象は2系統：①資料の「まず直す1つ」　②ダメ出しループでまだ直っていない項目。</div>
 </div>
 <aside class="notes">今日の授業の全体像を最初に宣言する。資料は学生にとって初見なので、「あとで詳しく説明する」と予告してよい。ポイントは「読む→直す→報告→動画」までを今日1日で1周すること。</aside>
@@ -68,7 +68,7 @@ slides.append(S("rulers","03","物差しの例","「誰の目で見るか」で�
 slides.append(S("common","04","全体の傾向","全チームに共通して出た指摘",
 "26チーム分のカードを通して読むと、同じ場所を指す指摘が何度も出てくる。今日の直しは、だいたいこの4つのどれか。",
 '''<div class="grid2">
-<div class="glass-card pink"><span class="t">① 導入・チュートリアルが足りない</span><p>資料のあるチームの<b>半数以上</b>で出た指摘。始まってすぐに何をすればいいか分からない、操作を覚える仕組みがない（堀井の物差し）。</p></div>
+<div class="glass-card pink"><span class="t">① 導入・チュートリアルが足りない</span><p><b>26チーム中 11チーム</b>で出た指摘。始まってすぐに何をすればいいか分からない、操作を覚える仕組みがない（堀井の物差し）。</p></div>
 <div class="glass-card pink"><span class="t">② 説明が文章に頼りすぎ</span><p>文字だらけの説明・文字だけのチュートリアル・読めない小さな文字。「読ませる」のではなく「触って分かる」が足りない（宮本の物差し）。</p></div>
 <div class="glass-card yel"><span class="t">③ 罰の設計が逆算できていない</span><p>失敗したら全部やり直し、最初の攻撃で即死、など。達成感から逆算されていない罰は、ただの意地悪になる（宮崎の物差し）。</p></div>
 <div class="glass-card mint"><span class="t">④ 音が無い・音が標識になっていない</span><p>無音のチームが目立つ。取った・当たった・終わったが、音で分からない。手応えの提示不足とセットで出てくる（増田の物差し）。</p></div>
@@ -92,7 +92,7 @@ slides.append(S("howto","05","カードの読み方","自チームのカード�
 slides.append(S("good","06","良い実例","直して・報告すると、指摘が前に進む",
 "昨日（12/3）の半日で、指摘→修正→報告の輪が実際に回った2チーム。何が起きたかを見る。",
 '''<div class="grid2">
-<div class="glass-card mint"><span class="t">3D-08『SHOGI BLINK』― 修正報告8件</span><p>前回の「まず直す1つ」だった「取った瞬間に得点が出る表示」は、Slackの報告とGitHubのPRの両方で対応が確認できた。他の7件も概ね対応済み。<b>指摘が消えたので、見る物差しが差し替わり</b>、次の「まず直す1つ」は「駒の見分け」に進んだ。</p></div>
+<div class="glass-card mint"><span class="t">3D-08『SHOGI BLINK』― 修正報告8件</span><p>最初のチェックで「まず直す1つ」とされた「取った瞬間に得点が出る表示」は、Slackの報告とGitHubのプルリクエスト（変更を取り込むための提案）の両方で対応が確認できた。他の7件も概ね対応済み。<b>指摘が消えたので、見る物差しが差し替わり</b>、次の「まず直す1つ」は「駒の見分け」に進んだ。</p></div>
 <div class="glass-card mint"><span class="t">3D-06『GolfBlackhole』― 修正報告6件</span><p>壁越しスタックのバグ、引力とショットのボタン分離、バンカー減速の強化など6件が、報告とコードの一致で対応済み。残る課題は作品の中身ではなく、<b>「直した状態の通し動画を出す」</b>ことになった。</p></div>
 </div>
 <div class="banner pink">教訓：直しただけでは、チェックする側には伝わらない。「報告」と「コード」の両方がそろって、初めて「直った」と数えられる。</div>''',
@@ -166,7 +166,7 @@ slides.append(S("video","12","最後に ― 通し動画の提出","全チーム
 "今日の締めは動画。直した状態を、1本の通し動画にして提出する。",
 '''<div class="grid3">
 <div class="glass-card mint"><span class="t">撮り方</span><p><b>タイトル画面から、クリア（またはゲームオーバー）まで1周</b>を通して撮る。編集でごまかさない。詰まった所も含めて、そのまま。</p></div>
-<div class="glass-card yel"><span class="t">提出先</span><p>ドライブの<b>「ゲーム開発 通し動画 2026-11-27」</b>フォルダの、自チームの場所へ入れる。</p></div>
+<div class="glass-card yel"><span class="t">提出先</span><p>ドライブの<b>「ゲーム開発 通し動画 2026-12-4」</b>フォルダの、自チームの場所へ入れる。</p></div>
 <div class="glass-card pink"><span class="t">なぜ必須か</span><p>この動画が、<b>次のチェックの判定材料</b>になる。「直しました」の報告と動画がそろえば、次の資料では指摘が消えて、物差しが差し替わる。</p></div>
 </div>
 <div class="banner mint">現在の提出は 24／26チーム。今日の終わりには 26／26 にする。</div>''',

@@ -7,44 +7,44 @@
 <title>ゲーム開発｜2026.12.04｜直して、報告して、動画で残す（2D・3D）</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
 <style>
-:root{--ink:#1d1d1f;--sub:#6e6e73;--bg:#f5f5f7;--blue:#0071e3;--green:#248a3d;--orange:#b25000;--purple:#8944ab;--pink:#d70015}
+:root{--ink:#1d1d1f;--sub:#6e6e73;--bg:#fbfbfd;--blue:#0071e3;--link:#0066cc;--green:#248a3d;--orange:#b25000;--purple:#8944ab;--pink:#d70015;--hair:rgba(0,0,0,.08)}
 html,body{background:var(--bg)}
-.reveal{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);font-size:38px}
+.reveal{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);font-size:38px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .reveal section{text-align:left;padding:0 24px;box-sizing:border-box}
 .reveal .slides section{height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c7c7cc transparent}
 .reveal .slides section::-webkit-scrollbar{width:6px}
 .reveal .slides section::-webkit-scrollbar-thumb{background:#c7c7cc;border-radius:3px}
 .reveal .slides section::-webkit-scrollbar-track{background:transparent}
-.reveal h1{font-size:2.2em;line-height:1.22;font-weight:800;letter-spacing:-.01em;text-transform:none;margin:.25em 0}
-.reveal h2{font-size:1.62em;line-height:1.3;font-weight:800;text-transform:none;margin:.2em 0 .32em}
-.kick{display:inline-block;background:#e8e8ed;color:#3a3a3c;border-radius:999px;padding:.18em .9em;font-size:.52em;font-weight:700;letter-spacing:.08em}
-.sub{color:var(--sub);font-size:.82em;line-height:1.55;margin:.2em 0}
-.next{display:inline-block;margin-top:.7em;background:#fff;border:1px solid #d2d2d7;border-radius:999px;padding:.22em 1em;font-size:.55em;color:var(--sub)}
-.cards{display:grid;gap:18px;margin-top:.35em}
+.reveal h1{font-size:2.2em;line-height:1.18;font-weight:700;letter-spacing:-.022em;text-transform:none;margin:.25em 0}
+.reveal h2{font-size:1.62em;line-height:1.25;font-weight:700;letter-spacing:-.02em;text-transform:none;margin:.2em 0 .26em}
+.kick{display:inline-block;background:rgba(255,255,255,.72);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--hair);color:#3a3a3c;border-radius:999px;padding:.18em .9em;font-size:.52em;font-weight:700;letter-spacing:.08em}
+.sub{color:var(--sub);font-size:.82em;line-height:1.65;margin:.2em 0}
+.next{display:inline-block;margin-top:.7em;background:rgba(255,255,255,.72);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--hair);border-radius:999px;padding:.22em 1em;font-size:.55em;color:var(--sub)}
+.cards{display:grid;gap:16px;margin-top:.3em}
 .c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}.c4{grid-template-columns:1fr 1fr}
-.card{background:#fff;border-radius:26px;padding:.52em .8em;box-shadow:0 6px 24px rgba(0,0,0,.06)}
-.card .t{font-weight:800;font-size:.92em;line-height:1.35}
+.card{background:#fff;border:1px solid rgba(0,0,0,.05);border-radius:22px;padding:.48em .85em;box-shadow:0 4px 24px rgba(0,0,0,.05)}
+.card .t{font-weight:700;font-size:.92em;line-height:1.35;letter-spacing:-.01em}
 .card p{font-size:.66em;color:var(--sub);line-height:1.5;margin:.3em 0 0}
-.bignum{font-size:2.3em;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.bignum{font-size:2.2em;font-weight:700;line-height:1.05;letter-spacing:-.03em}
 .bignum small{font-size:.38em;color:var(--sub);font-weight:700}
 .blue{color:var(--blue)}.green{color:var(--green)}.orange{color:var(--orange)}.purple{color:var(--purple)}.pink{color:var(--pink)}
 .flow{display:flex;align-items:stretch;gap:14px;margin-top:.5em}
-.fstep{flex:1;background:#fff;border-radius:22px;padding:.45em .6em;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.fstep{flex:1;background:#fff;border:1px solid rgba(0,0,0,.05);border-radius:20px;padding:.45em .65em;box-shadow:0 4px 24px rgba(0,0,0,.05)}
 .fstep .when{font-size:.5em;color:var(--blue);font-weight:800;letter-spacing:.06em}
-.fstep .what{font-size:.78em;font-weight:800;line-height:1.4;margin-top:.15em}
+.fstep .what{font-size:.78em;font-weight:700;line-height:1.4;margin-top:.15em}
 .farrow{align-self:center;font-size:1em;color:#86868b;font-weight:800}
 .steps{list-style:none;margin:.3em 0;padding:0;counter-reset:st}
-.steps li{background:#fff;border-radius:20px;padding:.42em .8em;margin:.26em 0;font-size:.78em;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+.steps li{background:#fff;border:1px solid rgba(0,0,0,.05);border-radius:18px;padding:.4em .8em;margin:.24em 0;font-size:.78em;font-weight:700;box-shadow:0 4px 24px rgba(0,0,0,.04)}
 .steps li::before{counter-increment:st;content:counter(st);display:inline-block;background:var(--blue);color:#fff;border-radius:50%;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;margin-right:.6em;font-weight:800}
 .checks{list-style:none;margin:.3em 0;padding:0}
-.checks li{background:#fff;border-radius:20px;padding:.55em .8em;margin:.4em 0;font-size:.85em;font-weight:800;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+.checks li{background:#fff;border:1px solid rgba(0,0,0,.05);border-radius:18px;padding:.55em .8em;margin:.4em 0;font-size:.85em;font-weight:700;box-shadow:0 4px 24px rgba(0,0,0,.04)}
 .checks li::before{content:"✓";color:var(--green);margin-right:.6em;font-weight:800}
-.banner{border-radius:22px;padding:.45em .9em;font-size:.75em;font-weight:800;margin-top:.5em;background:#eef6ff;color:#0b4ea2}
-.banner.warn{background:#fff4e5;color:#8a4a00}
-a.urlpill{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:.35em 1.1em;font-size:.58em;font-weight:700;text-decoration:none;margin-top:.5em}
+.banner{border-radius:20px;padding:.45em .9em;font-size:.75em;font-weight:700;margin-top:.45em;background:rgba(0,113,227,.08);color:var(--link)}
+.banner.warn{background:rgba(255,149,0,.13);color:#8a4a00}
+a.urlpill{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:.35em 1.2em;font-size:.58em;font-weight:700;text-decoration:none;margin-top:.25em}
 .opennote{font-size:.5em;color:var(--sub);margin-left:.9em}
 .ma{text-align:center!important}
-.ma .big{font-size:2.6em;font-weight:800;line-height:1.35;letter-spacing:-.01em}
+.ma .big{font-size:2.6em;font-weight:700;line-height:1.35;letter-spacing:-.02em}
 .ma .tiny{color:var(--sub);font-size:.55em;margin-top:1.2em;letter-spacing:.15em}
 .center{text-align:center}
 </style>
@@ -214,7 +214,7 @@ a.urlpill{display:inline-block;background:var(--blue);color:#fff;border-radius:9
 <ol class="steps">
 <li>タイトル画面から撮る</li>
 <li>クリア（またはゲームオーバー）まで1周、そのまま撮る ― 編集でごまかさない</li>
-<li>Drive「ゲーム開発 通し動画 2026-11-27」フォルダの自チームの場所へ入れる</li>
+<li>Drive「ゲーム開発 通し動画 2026-12-4」フォルダの自チームの場所へ入れる</li>
 </ol>
 <div class="banner warn">2D-01『ローグライターズ「形容の塔」』と 3D-11『ELDEN MINI』は、動画を出すのが今日の最優先。</div>
 <aside class="notes">未提出は2D-01と3D-11（12/3 13:57時点）。この動画が次のチェックの判定材料になる。責める調子ではなく「動画1本で状況が変わる」ことを強調する。</aside>
