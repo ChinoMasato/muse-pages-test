@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>地図の果て、灯りの門</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background: #10131f; color: #fff; overflow: hidden; }
+  button { min-height: 44px; min-width: 44px; cursor: pointer; }
+  #app { position: relative; width: 100%; height: 100dvh; max-width: 1100px; margin: 0 auto; overflow: hidden; background: #1a2036; }
+  #bg { position: absolute; inset: 0; }
+  #bg-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #2b3a5e, #4a6b4f 55%, #7a5a34); color: rgba(255,255,255,.78); font-size: 15px; text-align: center; padding: 20px; }
+  #bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+  #char-wrap { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+  #char-img { height: min(78%, 720px); max-width: 92%; object-fit: contain; display: none; filter: drop-shadow(0 6px 18px rgba(0,0,0,.45)); }
+  #char-placeholder { display: none; height: min(62%, 540px); width: min(300px, 62vw); margin-bottom: 130px; border-radius: 140px 140px 18px 18px; background: linear-gradient(180deg, rgba(30,36,60,.88), rgba(30,36,60,.65)); border: 2px dashed rgba(255,255,255,.5); align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: #fff; text-align: center; padding: 16px; }
+  #char-placeholder .cname { font-size: 22px; font-weight: 700; }
+  #char-placeholder .cexpr { font-size: 14px; opacity: .8; }
+  #char-placeholder .cnote { font-size: 12px; opacity: .6; }
+  #chapter { position: absolute; top: 10px; left: 12px; background: rgba(10,14,28,.65); padding: 8px 14px; border-radius: 999px; font-size: 14px; z-index: 5; }
+  #controls { position: absolute; top: 8px; right: 8px; z-index: 6; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; max-width: 70vw; }
+  #controls button, #controls label { background: rgba(10,14,28,.78); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 10px 12px; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+  #controls input[type="range"] { width: 84px; min-height: 44px; }
+  #duck-indicator { position: absolute; top: 64px; right: 12px; z-index: 5; background: rgba(90,60,10,.88); color: #ffe9b0; padding: 6px 12px; border-radius: 999px; font-size: 12px; display: none; }
+  #textwin { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(8,11,22,.55), rgba(8,11,22,.93) 30%); cursor: pointer; min-height: 132px; }
+  #speaker { display: inline-block; font-weight: 700; font-size: 17px; color: #ffd97a; margin-bottom: 6px; min-height: 22px; }
+  #text { font-size: clamp(16px, 2.6vw, 20px); line-height: 1.75; white-space: pre-wrap; word-break: break-word; }
+  #next-hint { text-align: right; font-size: 13px; opacity: .75; margin-top: 4px; animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+  #progress { font-size: 12px; opacity: .7; margin-top: 2px; }
+  .overlay { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 24px; background: linear-gradient(180deg, rgba(10,14,30,.55), rgba(10,14,30,.88)); }
+  .overlay h1 { font-size: clamp(30px, 7vw, 54px); letter-spacing: .06em; text-shadow: 0 4px 18px rgba(0,0,0,.7); }
+  .overlay p { font-size: 15px; line-height: 1.8; opacity: .92; }
+  .big-btn { background: #ffd97a; color: #231a05; border: none; border-radius: 999px; padding: 14px 42px; font-size: 19px; font-weight: 700; min-height: 52px; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+  #end-screen { display: none; }
+  #backlog { position: absolute; inset: 0; z-index: 9; background: rgba(6,8,16,.95); display: none; flex-direction: column; padding: 18px; }
+  #backlog h2 { font-size: 19px; margin: 12px 0; }
+  #backlog-list { flex: 1; overflow-y: auto; line-height: 1.8; font-size: 15px; }
+  #backlog-list .bl-name { color: #ffd97a; font-weight: 700; margin-top: 10px; }
+  #backlog-close { align-self: flex-end; background: #ffd97a; color: #231a05; border: none; border-radius: 10px; padding: 10px 22px; font-weight: 700; }
+  @media (max-width: 600px) { #char-placeholder { margin-bottom: 160px; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="bg">
+    <div id="bg-placeholder"><span id="bg-placeholder-text">背景画像を読み込み中…</span></div>
+    <img id="bg-img" alt="">
+  </div>
+  <div id="char-wrap">
+    <img id="char-img" alt="">
+    <div id="char-placeholder">
+      <div class="cname" id="ph-name">？</div>
+      <div class="cexpr" id="ph-expr"></div>
+      <div class="cnote">立ち絵は準備中です<br>（素材を置くと自動で表示されます）</div>
+    </div>
+  </div>
+  <div id="chapter"></div>
+  <div id="controls">
+    <button id="btn-backlog" type="button">ログ</button>
+    <button id="btn-bgm" type="button">BGM: ON</button>
+    <label>BGM音量 <input id="bgm-volume" type="range" min="0" max="100" value="70"></label>
+    <button id="btn-voice" type="button">ボイス: ON</button>
+    <button id="btn-se" type="button">SE: ON</button>
+  </div>
+  <div id="duck-indicator">ボイス再生中・BGMを下げています</div>
+  <div id="textwin" role="button" aria-label="次へ">
+    <div id="speaker"></div>
+    <div id="text"></div>
+    <div id="progress"></div>
+    <div id="next-hint">▼ クリック / スペース</div>
+  </div>
+  <div id="backlog">
+    <button id="backlog-close" type="button">閉じる</button>
+    <h2>バックログ</h2>
+    <div id="backlog-list"></div>
+  </div>
+  <div class="overlay" id="title-screen">
+    <h1>地図の果て、灯りの門</h1>
+    <p>ファンタジービジュアルノベル<br>
+    BGM: 「WHERE THE MAP ENDS」（Gemini生成）<br>
+    立ち絵・ボイス素材は順次追加されます。未配置の素材があっても物語は最後まで進めます。</p>
+    <button class="big-btn" id="btn-start" type="button">冒険をはじめる</button>
+  </div>
+  <div class="overlay" id="end-screen">
+    <h1>― 終 ―</h1>
+    <p>『地図の果て、灯りの門』<br>ごプレイありがとうございました。</p>
+    <button class="big-btn" id="btn-restart" type="button">最初から</button>
+  </div>
+  <audio id="bgm" src="assets/bgm/Where_the_Map_Ends.mp3" loop preload="auto"></audio>
+  <audio id="voice" preload="auto"></audio>
+  <audio id="se" preload="auto"></audio>
+  <audio id="se-loop" preload="auto" loop></audio>
+</div>
+<script src="scenario.js"></script>
+<script>
+(function () {
+  "use strict";
+  var EXPR_JP = { normal: "通常", smile: "笑顔", angry: "怒り", sad: "悲しみ", surprised: "驚き", shy: "照れ" };
+  function charCandidates(line) {
+    var f = line.speaker + "_" + (line.expression || "normal") + ".png";
+    return ["assets/characters/" + f, "../images/characters/" + f];
+  }
+  function bgCandidates(line) {
+    var f = line.background + ".png";
+    return ["assets/backgrounds/" + f, "../images/backgrounds/" + f];
+  }
+  function voiceCandidates(line) {
+    var f = line.speaker + "/" + line.speaker + "_" + line.id + ".wav";
+    return ["assets/voice/" + f, "../voice/" + f];
+  }
+  // ---- SE (05_SE発注書_ElevenLabs.md の再生ルールどおり。トリガーは行IDでこのマップに持つ) ----
+  var SE_TRIGGER = {
+    "L001": ["se_castle_bell.mp3"],
+    "N004": ["se_footsteps_grass.mp3"],
+    "S008": ["se_page_turn.mp3"],
+    "K003": ["se_pendant_gem.mp3"],
+    "K001": ["se_sword_draw.mp3"],
+    "L012": ["se_sword_draw.mp3", "se_fog_dark.mp3"],
+    "G006": ["se_dragon_roar.mp3"],
+    "S010": ["se_healing.mp3"],
+    "N007": ["se_gate_open.mp3"],
+    "N008": ["se_light_fanfare.mp3"]
+  };
+  var SE_UI_ADVANCE = "se_ui_advance.mp3";
+  var SE_TITLE_START = "se_title_start.mp3";
+  var SE_FOREST_LOOP = "se_forest_birds.mp3";
+  var SE_UI_VOLUME = 0.3;
+  var SE_VOLUME = 0.9;
+  var SE_LOOP_VOLUME = 0.45;
+  function seCandidates(file) {
+    return ["assets/se/" + file, "../se/" + file];
+  }
+  var idx = -1, started = false, bgmOn = true, voiceOn = true, seOn = true, baseVolume = 0.7;
+  var suppressUiSeOnce = false;
+  var bgm = document.getElementById("bgm");
+  var voice = document.getElementById("voice");
+  var se = document.getElementById("se");
+  var seLoop = document.getElementById("se-loop");
+  var bgImg = document.getElementById("bg-img");
+  var bgPhText = document.getElementById("bg-placeholder-text");
+  var charImg = document.getElementById("char-img");
+  var charPh = document.getElementById("char-placeholder");
+  var elSpeaker = document.getElementById("speaker");
+  var elText = document.getElementById("text");
+  var elChapter = document.getElementById("chapter");
+  var elProgress = document.getElementById("progress");
+  var duckEl = document.getElementById("duck-indicator");
+  var log = [];
+  var lineSeq = 0;
+  function applyBgmVolume(ducked) {
+    bgm.volume = Math.max(0, Math.min(1, ducked ? baseVolume * 0.18 : baseVolume));
+    duckEl.style.display = ducked ? "block" : "none";
+  }
+  function stopVoice() {
+    try { voice.pause(); voice.removeAttribute("src"); voice.load(); } catch (e) {}
+    applyBgmVolume(false);
+  }
+  function playVoice(line, seq) {
+    if (!voiceOn) return;
+    var candidates = voiceCandidates(line);
+    var ci = 0;
+    function tryNext() {
+      if (seq !== lineSeq) return;
+      if (ci >= candidates.length) { applyBgmVolume(false); return; }
+      voice.src = candidates[ci++];
+      var p = voice.play();
+      if (p && p.catch) p.catch(function () { tryNext(); });
+    }
+    voice.onended = function () { if (seq === lineSeq) applyBgmVolume(false); };
+    voice.onerror = function () { tryNext(); };
+    voice.onplay = function () { if (seq === lineSeq) applyBgmVolume(true); };
+    tryNext();
+  }
+  // SEは専用の単一Audio要素を使い回す。キュー方式で直列再生し、新しい行では前のSEを止める。
+  // SEファイルが無い場合は候補を順に試して無音で次へ進む（エラーで止めない）。
+  // ボイス時のダッキングはBGMだけに適用し、SEには適用しない（通常音量）。
+  var seQueue = [];
+  var seBusy = false;
+  var seCurrentFinish = null;
+  function stopSe() {
+    seQueue.length = 0;
+    if (seCurrentFinish) {
+      var f = seCurrentFinish;
+      seCurrentFinish = null;
+      try { se.pause(); se.removeAttribute("src"); se.load(); } catch (e) {}
+      f(false);
+    } else {
+      try { se.pause(); se.removeAttribute("src"); se.load(); } catch (e) {}
+    }
+    seBusy = false;
+  }
+  function enqueueSe(file, volume, seq, onDone) {
+    if (!seOn) { if (onDone) onDone(false); return; }
+    // 同じ音の多重再生防止: 同一seqで同じファイルがキューにあれば追加しない
+    for (var i = 0; i < seQueue.length; i++) {
+      if (seQueue[i].file === file && seQueue[i].seq === seq) { if (onDone) onDone(false); return; }
+    }
+    seQueue.push({ file: file, volume: volume, seq: seq, onDone: onDone || null });
+    pumpSe();
+  }
+  function pumpSe() {
+    if (seBusy) return;
+    var item = seQueue.shift();
+    if (!item) return;
+    if (item.seq !== lineSeq) { if (item.onDone) item.onDone(false); pumpSe(); return; }
+    seBusy = true;
+    var candidates = seCandidates(item.file);
+    var ci = 0;
+    var resolved = false;
+    function finish(ok) {
+      if (resolved) return;
+      resolved = true;
+      if (seCurrentFinish === finish) seCurrentFinish = null;
+      seBusy = false;
+      if (item.onDone) item.onDone(ok);
+      pumpSe();
+    }
+    seCurrentFinish = finish;
+    function tryNext() {
+      if (resolved) return;
+      if (item.seq !== lineSeq) { finish(false); return; }
+      if (ci >= candidates.length) { finish(false); return; }
+      se.src = candidates[ci++];
+      se.volume = item.volume;
+      var p = se.play();
+      if (p && p.catch) p.catch(function () { tryNext(); });
+    }
+    se.onended = function () { finish(true); };
+    se.onerror = function () { tryNext(); };
+    tryNext();
+  }
+  // 森の背景音ループはワンショットSEと同時に鳴る必要があるため、SE専用の別要素（ループ用）で持つ。
+  // bg_01（第2章・翠の森／エピローグ）の場面でのみ再生し、場面が変わったら止める。
+  function stopSeLoop() {
+    seLoop.removeAttribute("data-active");
+    try { seLoop.pause(); seLoop.removeAttribute("src"); seLoop.load(); } catch (e) {}
+  }
+  function updateSeLoop(line, seq) {
+    var wantForest = !!line && line.background === "bg_01_forest_morning";
+    if (!wantForest || !seOn) { stopSeLoop(); return; }
+    if (seLoop.getAttribute("data-active") === "forest" && !seLoop.paused) return;
+    var candidates = seCandidates(SE_FOREST_LOOP);
+    var ci = 0;
+    function tryNext() {
+      if (seq !== lineSeq) return;
+      if (ci >= candidates.length) { seLoop.removeAttribute("data-active"); return; }
+      seLoop.src = candidates[ci++];
+      seLoop.volume = SE_LOOP_VOLUME;
+      seLoop.setAttribute("data-active", "forest");
+      var p = seLoop.play();
+      if (p && p.catch) p.catch(function () { tryNext(); });
+    }
+    seLoop.onerror = function () { tryNext(); };
+    tryNext();
+  }
+  function loadWithFallback(imgEl, candidates, onOk, onFail, seq) {
+    var ci = 0;
+    function attempt() {
+      if (seq !== lineSeq) return;
+      if (ci >= candidates.length) { onFail(); return; }
+      var src = candidates[ci++];
+      var probe = new Image();
+      probe.onload = function () { if (seq === lineSeq) { imgEl.src = src; onOk(); } };
+      probe.onerror = function () { attempt(); };
+      probe.src = src;
+    }
+    attempt();
+  }
+  function showLine(i) {
+    var line = SCENARIO[i];
+    var seq = ++lineSeq;
+    stopVoice();
+    stopSe();
+    elChapter.textContent = line.chapter || "";
+    elProgress.textContent = (i + 1) + " / " + SCENARIO.length + "　" + line.id;
+    loadWithFallback(bgImg, bgCandidates(line),
+      function () { bgImg.style.display = "block"; },
+      function () { bgImg.style.display = "none"; bgPhText.textContent = "背景（" + line.background + "）は準備中です"; }, seq);
+    if (line.speaker === "narration") {
+      charImg.style.display = "none"; charPh.style.display = "none";
+      elSpeaker.textContent = "";
+    } else {
+      elSpeaker.textContent = line.speakerName;
+      document.getElementById("ph-name").textContent = line.speakerName;
+      document.getElementById("ph-expr").textContent = EXPR_JP[line.expression] || line.expression || "";
+      loadWithFallback(charImg, charCandidates(line),
+        function () { charImg.style.display = "block"; charPh.style.display = "none"; },
+        function () { charImg.style.display = "none"; charPh.style.display = "flex"; }, seq);
+    }
+    elText.textContent = line.text;
+    log.push(line);
+    if (line.id === "N007") { try { bgm.pause(); } catch (e) {} }
+    else if (bgmOn && started && bgm.paused) { bgm.play().catch(function () {}); }
+    // SE: 行送り音（小さく）→ この行のトリガーSE、の順に単一要素で直列再生する
+    if (!suppressUiSeOnce) enqueueSe(SE_UI_ADVANCE, SE_UI_VOLUME, seq, null);
+    suppressUiSeOnce = false;
+    var triggers = SE_TRIGGER[line.id] || [];
+    triggers.forEach(function (file) {
+      if (line.id === "N007" && file === "se_gate_open.mp3") {
+        enqueueSe(file, SE_VOLUME, seq, function () {
+          // 門SEの終了後（ファイルが無く再生できなかった場合も）BGMを再開する。
+          // すでに次の行へ進んでいる場合は、そちらのBGM制御に任せる。
+          if (started && bgmOn && SCENARIO[idx] && SCENARIO[idx].id === "N007") {
+            bgm.play().catch(function () {});
+          }
+        });
+      } else {
+        enqueueSe(file, SE_VOLUME, seq, null);
+      }
+    });
+    updateSeLoop(line, seq);
+    playVoice(line, seq);
+  }
+  function advance() {
+    if (!started) return;
+    if (document.getElementById("backlog").style.display === "flex") return;
+    if (idx + 1 >= SCENARIO.length) {
+      stopVoice();
+      stopSe();
+      stopSeLoop();
+      document.getElementById("end-screen").style.display = "flex";
+      started = false;
+      return;
+    }
+    idx++;
+    showLine(idx);
+  }
+  function startGame() {
+    document.getElementById("title-screen").style.display = "none";
+    document.getElementById("end-screen").style.display = "none";
+    log = []; idx = -1; started = true;
+    stopSe();
+    stopSeLoop();
+    if (bgmOn) { applyBgmVolume(false); try { bgm.currentTime = 0; } catch (e) {} bgm.play().catch(function () {}); }
+    // 最初の行では行送りSEを重ねず、行を表示してからタイトル開始SEを鳴らす
+    suppressUiSeOnce = true;
+    advance();
+    enqueueSe(SE_TITLE_START, SE_VOLUME, lineSeq, null);
+  }
+  document.getElementById("btn-start").addEventListener("click", function (e) { e.stopPropagation(); startGame(); });
+  document.getElementById("btn-restart").addEventListener("click", function (e) { e.stopPropagation(); startGame(); });
+  document.getElementById("textwin").addEventListener("click", advance);
+  document.getElementById("app").addEventListener("click", function (e) {
+    if (e.target.closest("#controls") || e.target.closest(".overlay") || e.target.closest("#backlog")) return;
+    advance();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.code === "Space" || e.code === "Enter" || e.code === "ArrowRight") { e.preventDefault(); advance(); }
+  });
+  document.getElementById("btn-bgm").addEventListener("click", function (e) {
+    e.stopPropagation(); bgmOn = !bgmOn;
+    this.textContent = "BGM: " + (bgmOn ? "ON" : "OFF");
+    if (bgmOn) { applyBgmVolume(false); bgm.play().catch(function () {}); } else { bgm.pause(); }
+  });
+  document.getElementById("bgm-volume").addEventListener("input", function () {
+    baseVolume = this.value / 100; applyBgmVolume(!voice.paused);
+  });
+  document.getElementById("btn-voice").addEventListener("click", function (e) {
+    e.stopPropagation(); voiceOn = !voiceOn;
+    this.textContent = "ボイス: " + (voiceOn ? "ON" : "OFF");
+    if (!voiceOn) stopVoice();
+  });
+  document.getElementById("btn-se").addEventListener("click", function (e) {
+    e.stopPropagation(); seOn = !seOn;
+    this.textContent = "SE: " + (seOn ? "ON" : "OFF");
+    if (!seOn) { stopSe(); stopSeLoop(); }
+    else if (started && idx >= 0) { updateSeLoop(SCENARIO[idx], lineSeq); }
+  });
+  document.getElementById("btn-backlog").addEventListener("click", function (e) {
+    e.stopPropagation();
+    var list = document.getElementById("backlog-list");
+    list.innerHTML = "";
+    log.forEach(function (line) {
+      var name = document.createElement("div");
+      name.className = "bl-name";
+      name.textContent = line.speaker === "narration" ? "" : line.speakerName;
+      var body = document.createElement("div");
+      body.textContent = line.text;
+      list.appendChild(name); list.appendChild(body);
+    });
+    document.getElementById("backlog").style.display = "flex";
+  });
+  document.getElementById("backlog-close").addEventListener("click", function (e) {
+    e.stopPropagation(); document.getElementById("backlog").style.display = "none";
+  });
+})();
+</script>
+</body>
+</html>
