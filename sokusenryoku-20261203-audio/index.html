@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>即戦力ゲームプログラミング ─ 音をつなぐ｜音の3層 2026.12.03</title>
+<title>即戦力ゲームプログラミング ─ フローをつないで仕上げる｜アセット入りのゲームを作る 2026.12.03</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:,">
@@ -95,16 +95,16 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </head>
 <body>
 <button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
-<nav class="quicknav"><a href="#/map">🗺 音マップ</a><a href="#/today">🎧 今日の2本</a><a href="#/odai">💬 お題</a><a href="#/bgm-flow">🎵 BGM</a><a href="#/se-flow">🔔 SE</a><a href="#/voice">🎙 ボイス</a><a href="#/jitsubutsu">🎮 実物</a><a href="#/order-bgm">📋 発注文</a><a href="#/steps">⏱ 進め方</a><a href="#/submit">✅ 提出</a></nav>
+<nav class="quicknav"><a href="#/map">🗺 フローマップ</a><a href="#/audiomap">🎧 音の3層</a><a href="#/today">🎧 今日の2本</a><a href="#/odai">💬 お題</a><a href="#/bgm-flow">🎵 BGM</a><a href="#/se-flow">🔔 SE</a><a href="#/voice">🎙 ボイス</a><a href="#/jitsubutsu">🎮 実物</a><a href="#/order-bgm">📋 発注文</a><a href="#/steps">⏱ 進め方</a><a href="#/submit">✅ 提出</a></nav>
 <div class="reveal">
 <div class="slides">
 <!-- 01 表紙 -->
 <section id="title"><div class="kicker"><span class="no">00</span>即戦力ゲームプログラミング</div>
 <img class="coverimg" src="assets/hub_diffuse.webp" alt="AIエージェントが道具を呼び出すハブのイラスト">
-<h1>音を<span class="ac">3層</span>でつなぐ</h1>
-<p class="sub">BGM＋SE＋ボイス ─ 卒業制作の音を「仮のまま」で終わらせない</p>
+<h1>フローをつないで、<span class="ac">仕上げる</span></h1>
+<p class="sub">今日の課題：開発フローをつなげて、アセット入りのゲームを作る</p>
 <p class="meta">2026.12.03（木）1限　4Dクラス・626教室　担当：千野正登（ゲームクリエイター科）</p>
-<aside class="notes">即戦力ゲームプログラミング第4回。前回（11/26）はツールの連携をやった。今日はテーマを「音」に絞る：BGM・SE・ボイスの3層で設計し、生成フローを自分の卒業制作に実際につなぐ。卒業制作の公開先も決まり、作品は形になってきた段階で、残りやすい弱点が音。今日の成果はそのまま卒業制作の底上げになる。</aside>
+<aside class="notes">即戦力ゲームプログラミング第4回。前回（11/26）はツールの連携（絵の1区間）をやった。今日の課題は、開発フロー全体をつなげて「アセット入りのゲーム」を仕上げること。素材（絵・音）は個別に作れる時代になったが、ゲームは工程をつないで初めて遊べる1本になる。音の3層はその中核として扱う。対象は卒業制作。</aside>
 </section>
 
 <!-- 02 前回 -->
@@ -121,15 +121,31 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 
 <!-- 03 問い -->
 <section id="thesis"><div class="kicker"><span class="no">02</span>今日の問い</div>
-<h2>なぜ「音」が、最後まで仮のまま残るのか。</h2>
+<h2>素材は作れる。でも「ゲーム」には、まだなっていない。</h2>
 <img class="flowimg" src="assets/pixel-flow.jpg" alt="スプライトシートのキャラがフィールドを歩くドット絵">
-<p class="lead">絵とプログラムは目に見えて進むのに、音は無音か仮素材のまま残りやすい。ところがプレイヤーの印象は、音で大きく変わる。場面の感情はBGMが、手触りはSEが、キャラクターの記憶はボイスが担うからだ。今日は音を<span class="hl">「3層」で設計し直し</span>、生成フローで自分の卒業制作に実際につなぐ。</p>
-<aside class="notes">この1週間のダメ出し分析でも「音や素材がプレースホルダのまま」は共通パターンの一つだった。音は「あとで」と言い続けると最後まで入らない。だから今日、授業時間の中でつないでしまう。</aside>
+<p class="lead">絵も音も、個別には生成できるようになった。でも素材がフォルダに並んでいるだけではゲームではない。<span class="hl">企画→素材→実装→組み込み→動くゲーム</span>という流れ（フロー）を1本につないで初めて、遊べる作品になる。今日の目標は、そのフローを通しで走って<span class="hl">アセット入りのゲームを仕上げる</span>こと。中でも音は仮のまま残りやすいので、3層で設計して重点的につなぐ。</p>
+<aside class="notes">この1週間のダメ出し分析でも「音や素材がプレースホルダのまま」「1ループで終わって結果画面がない」は共通パターンだった。素材を作る力と、つないで仕上げる力は別物。今日は後者を授業時間の中でやり切る。</aside>
 </section>
 
 <!-- 04 音の作り方マップ -->
-<section id="map"><div class="kicker"><span class="no">03</span>音の作り方マップ ─ 3層それぞれの道具</div>
-<h2>3層とも、生成フローは実証済み。</h2>
+<!-- 04 自動化マップ -->
+<section id="map"><div class="kicker"><span class="no">03</span>開発フローマップ ─ 全工程の実証状況</div>
+<h2>今日つなぐのは、この地図の全区間。</h2>
+<table class="gt"><tr><th>工程</th><th>自動化の実例（実証済み）</th><th>状態</th></tr>
+<tr><td>企画・仕様</td><td class="wrap">企画書12ページ→仕様書16ページ→公開用キットまで生成（SRPGの実例）。段階ごとに人が確定させる方式</td><td>✅ 稼働</td></tr>
+<tr><td>素材：絵・3D</td><td class="wrap">ChatGPT生成→AutoSpriteアニメ化／Hi3D・Meshyで3D化し、モデルデータを抽出して持ち出す</td><td>✅ 稼働</td></tr>
+<tr><td>素材：音</td><td class="wrap">BGM生成（Gemini／Suno）、実況73本の一括生成→自動分割、効果音15点の生成</td><td>✅ 稼働</td></tr>
+<tr><td>実装・組み込み</td><td class="wrap">生成→配置→ビルド→exe／Web公開まで一連で実行</td><td>✅ 稼働</td></tr>
+<tr><td>品質チェック</td><td class="wrap">動き・画面・音・リグ・カメラ・構図を数値で自動判定する道具群が完成（昨夜、全項目が揃った）</td><td>✅ 稼働</td></tr>
+<tr><td>公開・運用</td><td class="wrap">Gogashare／itchへの差し替え、毎朝のログインボーナス自動回収、期限つきクレジットの管理</td><td>✅ 稼働</td></tr>
+<tr><td>面白さの判定</td><td class="wrap">数値チェックは「壊れていないか」まで。「面白いか」は測れない</td><td>🧑 人の仕事</td></tr>
+</table>
+<div class="banner yel">今日はこの全区間を通しで走り、<span class="yl">アセット入りのゲーム</span>まで持っていく。いちばん残りやすい<span class="yl">音の区間</span>は、次のスライドで3層に分解する。</div>
+<aside class="notes">この表は全部、この1〜2週間に実際に動かした実績から作っている。品質チェック道具群は昨夜Phase 18が全完了し、カタログ309エントリ・MCP 99ツール。面白さの判定だけは最後まで人の仕事として残る、という線引きが今日の結論にもつながる。</aside>
+</section>
+
+<section id="audiomap"><div class="kicker"><span class="no">04</span>音の3層 ─ それぞれの道具</div>
+<h2>音は3層に分けると、設計できる。</h2>
 <table class="gt"><tr><th>層</th><th>役割</th><th>作り方（実証済み）</th><th>状態</th></tr>
 <tr><td>🎵 BGM</td><td class="wrap">場面の感情の土台。会話中は下げる（ダッキング）</td><td class="wrap">Gemini「音楽を作成」／Sunoで生成 → ループ整形 → 組み込み</td><td>✅ 稼働</td></tr>
 <tr><td>🔔 SE</td><td class="wrap">操作と判定の手触り。短く、重ねても濁らない</td><td class="wrap">ElevenLabsで生成／Lumina SFX（オフライン合成）→ 割り当て → 発音確認</td><td>✅ 稼働</td></tr>
@@ -142,18 +158,18 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 05 今日つなぐ2本 -->
-<section id="today"><div class="kicker"><span class="no">04</span>今日の演習 ─ 2本立て</div>
-<h2>対象は、自分の卒業制作。</h2>
+<section id="today"><div class="kicker"><span class="no">05</span>今日の演習 ─ 2本立て</div>
+<h2>目標：アセット入りのゲームを、動く形で仕上げる。</h2>
 <div class="grid2">
-<div class="glass-card mint"><h3>🎵 フロー1：BGM</h3><p>発注 → Geminiで生成 → ダウンロード → 自分のゲームに組み込み → 再生確認。タイトルかプレイ中、どちらかで鳴れば前半クリア。</p></div>
-<div class="glass-card"><h3>🔔 フロー2：効果音（SE）</h3><p>必要な音のリスト化 → ElevenLabs等で生成 → 組み込み → 発音確認。最低3点（決定・キャンセル・成功など）をつなぐ。</p></div>
+<div class="glass-card mint"><h3>🔗 フローを通す</h3><p>企画（場面の選定）→ 素材の生成 → 実装・組み込み → 起動して遊べるか確認。工程ごとに「できた証拠」を残しながら進める。</p></div>
+<div class="glass-card"><h3>🎵 音は3層で入れる</h3><p>BGM（場面の感情）＋SE最低3点（決定・キャンセル・成功など）。ボイスは発展。絵の素材も、仮のままの物があれば正規の素材に差し替える。</p></div>
 </div>
-<div class="banner mint">卒業制作から<span class="hl">音をつけたい場面を1つ</span>選ぶ（タイトル／会話／戦闘／結果画面など）。場面がまだ無い人は、お題（アドベンチャー形式：会話シーン1つ）で作る。進め方は前回と同じ型：工程をエージェントに発注し、止まる条件と完成条件を先に決める。</div>
+<div class="banner mint">対象は卒業制作。場面がまだ無い人は、お題（アドベンチャー形式：会話シーン1つ）で作る。完成条件は2段階：<span class="hl">前半＝素材が揃った／後半＝ゲームが起動して、絵と音のアセット入りで遊べる</span>。後半まで行くのが今日の目標。</div>
 <aside class="notes">対象は卒業制作が本命。2本立ての狙いは、BGM（面の音）とSE（点の音）で生成サービスの使い方も組み込み方も違うことを体験させること。まず次のスライドの「場面×3層の対応表」を作ってから生成に入る。</aside>
 </section>
 
 <!-- お題 アドベンチャーパート -->
-<section id="odai"><div class="kicker"><span class="no">05</span>お題 ─ アドベンチャーパートで音を考える</div>
+<section id="odai"><div class="kicker"><span class="no">06</span>お題 ─ アドベンチャーパートで音を考える</div>
 <h2>例はSRPGの「拠点・支援会話」。</h2>
 <p class="lead">アドベンチャー形式（会話が中心の場面）は、音の役割が分かれて見えるので今日のお題に最適だ。例にするSRPG『EMBER TACTICS』では、拠点パートの支援会話や待機ボイスが「物語の温度を作る場所」と定義されている。その音響仕様は<span class="hl">3層＋無音</span>で設計されている。</p>
 <div class="grid3">
@@ -166,7 +182,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 06 BGMフロー -->
-<section id="bgm-flow"><div class="kicker"><span class="no">06</span>フロー1 ─ BGMをつなぐ</div>
+<section id="bgm-flow"><div class="kicker"><span class="no">07</span>フロー1 ─ BGMをつなぐ</div>
 <h2>BGMフロー：発注→生成→組み込み→耳で確認。</h2>
 <div class="steps"><span>① 曲の指示を決める（人）</span><i>→</i><span>② Gemini「音楽を作成」で生成</span><i>→</i><span>③ MP3をダウンロード</span><i>→</i><span>④ ゲームへ配置・再生実装</span><i>→</i><span>⑤ 起動して耳で確認（人）</span></div>
 <div class="grid2">
@@ -177,7 +193,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 07 BGM実例 -->
-<section id="bgm-proof"><div class="kicker"><span class="no">07</span>実例 ─ 『スターホース牧場』のBGM</div>
+<section id="bgm-proof"><div class="kicker"><span class="no">08</span>実例 ─ 『スターホース牧場』のBGM</div>
 <h2>このフローは、実物で通したことがある。</h2>
 <img class="heroimg" style="height:30vh" src="assets/horse_race3d.jpg" alt="スターホース牧場の最新レース画面（生成モデルを組み込んだ実3Dレース）">
 <div class="grid3">
@@ -189,7 +205,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 08 SEフロー -->
-<section id="se-flow"><div class="kicker"><span class="no">08</span>フロー2 ─ 効果音をつなぐ</div>
+<section id="se-flow"><div class="kicker"><span class="no">09</span>フロー2 ─ 効果音をつなぐ</div>
 <h2>SEフロー：リスト化→生成→組み込み→発音確認。</h2>
 <div class="steps"><span>① 必要な音をリスト化（人）</span><i>→</i><span>② ElevenLabs等で生成</span><i>→</i><span>③ 長さ・音量を確認</span><i>→</i><span>④ イベントに割り当て</span><i>→</i><span>⑤ 操作して発音確認（人）</span></div>
 <div class="grid2">
@@ -200,7 +216,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 09 SE実例 -->
-<section id="se-proof"><div class="kicker"><span class="no">09</span>実例 ─ 効果音15点と実況73本</div>
+<section id="se-proof"><div class="kicker"><span class="no">10</span>実例 ─ 効果音15点と実況73本</div>
 <h2>点の音は「まとめて作って、まとめてつなぐ」。</h2>
 <div class="grid3">
 <div class="glass-card mint"><h3>🔔 SE 15点（競馬）</h3><p>UI音8点＋競馬の音7点（ゲート開放5秒／蹄音ループ10秒／大歓声10秒／拍手12秒／いななき／鞭／パドック蹄音）。全点の長さを実測してから組み込んだ。</p></div>
@@ -211,7 +227,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 09 発展例 ボイス -->
-<section id="voice"><div class="kicker"><span class="no">10</span>発展例 ─ ボイス（実況・掛け声）</div>
+<section id="voice"><div class="kicker"><span class="no">11</span>発展例 ─ ボイス（実況・掛け声）</div>
 <h2>ボイスは「一括生成 → 切り分け」が型。</h2>
 <div class="steps"><span>① 台本を全部書く（人）</span><i>→</i><span>② 声と指示を固定して一括生成</span><i>→</i><span>③ 無音区間で自動分割</span><i>→</i><span>④ 1行＝1ファイル</span><i>→</i><span>⑤ 状態に割り当て</span><i>→</i><span>⑥ 再生確認（人）</span></div>
 <div class="grid2">
@@ -223,7 +239,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 10 実物 -->
-<section id="jitsubutsu"><div class="kicker"><span class="no">11</span>実物 ─ 生成素材だけでできたゲーム</div>
+<section id="jitsubutsu"><div class="kicker"><span class="no">12</span>実物 ─ 生成素材だけでできたゲーム</div>
 <h2>『プログラミング指令室_先生バトル』</h2>
 <img class="heroimg" style="height:26vh" src="assets/mob_40.jpg" alt="ChatGPTで生成した観客キャラクターのスプライト（3ポーズ）">
 <div class="grid3">
@@ -236,7 +252,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 10 発注文BGM -->
-<section id="order-bgm"><div class="kicker"><span class="no">12</span>発注文テンプレート ─ BGM</div>
+<section id="order-bgm"><div class="kicker"><span class="no">13</span>発注文テンプレート ─ BGM</div>
 <h2>BGM用の発注文（全文のまま渡す）。</h2>
 <p class="lead">自分のAIエージェントに貼る。曲の指示と対象ゲームは自分の作品に書き換えること。<span class="hl">要約せず全文のまま</span>渡す（条件が抜けるのを防ぐ）。</p>
 <div class="glass-card mint"><div class="prompt" style="white-space:pre-wrap">私のゲームにBGMを1曲つないでください。工程ごとに進め、成果物をファイルで残してください。
@@ -249,7 +265,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 11 発注文SE -->
-<section id="order-se"><div class="kicker"><span class="no">13</span>発注文テンプレート ─ SE</div>
+<section id="order-se"><div class="kicker"><span class="no">14</span>発注文テンプレート ─ SE</div>
 <h2>SE用の発注文（全文のまま渡す）。</h2>
 <p class="lead">まず自分のゲームに必要な音を3点以上リストにしてから、この発注文のに書き入れる。</p>
 <div class="glass-card mint"><div class="prompt" style="white-space:pre-wrap">私のゲームに効果音をつないでください。工程ごとに進め、成果物をファイルで残してください。
@@ -262,19 +278,19 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 12 進め方 -->
-<section id="steps"><div class="kicker"><span class="no">14</span>演習の進め方</div>
-<h2>2本で約75分。順番は固定。</h2>
+<section id="steps"><div class="kicker"><span class="no">15</span>演習の進め方</div>
+<h2>約75分で、フローを通しで走る。</h2>
 <table class="gt"><tr><th>時間</th><th>やること</th><th>詰まったら</th></tr>
-<tr><td>〜35分</td><td class="wrap">フロー1（BGM）：発注→生成→組み込み→再生確認</td><td class="wrap">生成経路をSunoへ切替。それでも無理なら曲ファイルの提出までで前半クリア</td></tr>
-<tr><td>〜65分</td><td class="wrap">フロー2（SE）：リスト化→生成3点→組み込み→発音確認</td><td class="wrap">組み込みが間に合わなければ、音ファイル＋割り当て表の提出で前半クリア</td></tr>
-<tr><td>〜75分</td><td class="wrap">提出：動画またはスクショ＋つないだフローのメモをスレッドへ</td><td class="wrap">動画が撮れなければスクショ＋文章で可</td></tr>
+<tr><td>〜35分</td><td class="wrap">素材を揃える：BGM生成＋SEリスト化と生成（並行して絵素材の不足分も）</td><td class="wrap">生成経路を切り替える（BGMはGemini⇔Suno）。素材ファイルの提出までで前半クリア</td></tr>
+<tr><td>〜65分</td><td class="wrap">組み込む：素材をゲームへ実装し、起動→プレイ→音が鳴る所まで確認</td><td class="wrap">組み込みが間に合わなければ、素材＋割り当て表の提出で前半クリア</td></tr>
+<tr><td>〜75分</td><td class="wrap">提出：動くゲーム（exe／URL）またはプレイ動画＋アセット一覧＋フローのメモ</td><td class="wrap">動画が撮れなければスクショ＋文章で可</td></tr>
 </table>
-<div class="banner mint">完成条件は2段階：<span class="hl">前半＝素材ができて提出できた／後半＝ゲームの中で実際に鳴った</span>。後半まで行くのが今日の目標。</div>
+<div class="banner mint">完成条件は2段階：<span class="hl">前半＝素材が揃った／後半＝アセット入りのゲームが動いた</span>。後半まで行くのが今日の目標。</div>
 <aside class="notes">時間は目安。BGMの生成待ちが発生するので、その間にSEのリスト化を先に進める並行作業も可と伝える。2段階の完成条件は、前回のAutoSpriteでクレジット制約に当たった経験から来ている。</aside>
 </section>
 
 <!-- 13 分担ルール -->
-<section id="rules"><div class="kicker"><span class="no">15</span>分担ルール ─ 人が残る場所</div>
+<section id="rules"><div class="kicker"><span class="no">16</span>分担ルール ─ 人が残る場所</div>
 <h2>任せる範囲が広がっても、人の場所は3つ残る。</h2>
 <div class="grid3">
 <div class="glass-card mint"><h3>🔑 ログイン・課金・公開</h3><p>本人確認が要る画面と、お金と公開の判断は人がやる。止まったらエージェントは報告して待つ、が正しい動き。</p></div>
@@ -285,7 +301,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 14 境界 -->
-<section id="border"><div class="kicker"><span class="no">16</span>境界 ─ 自動化できないもの</div>
+<section id="border"><div class="kicker"><span class="no">17</span>境界 ─ 自動化できないもの</div>
 <h2>チェックは自動化できる。面白さはできない。</h2>
 <div class="grid2">
 <div class="glass-card mint"><h3>🤖 数値で判定できるもの</h3><p>足が滑っていないか、画面がチラついていないか、音量が適正か、カメラが壁にめり込んでいないか、構図が崩れていないか。道具群が数値で返すので、直す作業までエージェントに任せられる。</p></div>
@@ -295,9 +311,9 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 15 提出 -->
-<section id="submit"><div class="kicker"><span class="no">17</span>提出</div>
+<section id="submit"><div class="kicker"><span class="no">18</span>提出</div>
 <h2>提出は #4dプログラマ のスレッドへ。</h2>
-<div class="glass-card mint"><h3>📮 提出物（3点セット）</h3><p>① BGMが鳴っている動画またはスクショ　② SEが鳴る場面の動画またはスクショ＋音の一覧　③ つないだフローのメモ（工程と使ったサービス名、詰まった場所と切り替えた経路）。前半クリアの人は、できた所までの素材＋メモでよい。</p></div>
+<div class="glass-card mint"><h3>📮 提出物（3点セット）</h3><p>① 動くゲーム本体（exeまたはURL）／無理ならプレイ動画　② 使ったアセットの一覧（絵・BGM・SE・ボイスと生成元）　③ つないだフローのメモ（どの工程をどうつないだか、詰まった場所と切り替えた経路）。前半クリアの人は、できた所までの素材＋メモでよい。</p></div>
 <div class="banner yel">卒業制作の提出締切は<span class="yl">2/15</span>。今日つないだ音は、そのまま本番の素材として育てていくこと。次回までに、今日選んだ場面以外の場面についても「場面×3層の対応表」を埋めてくること。</div>
 <aside class="notes">提出先は#4dプログラマ（C05U2L6VBMF）の今日の課題スレッド。フローのメモを提出物に入れるのは、今日のテーマが単発の生成ではなく「音を3層で設計する力」だから。</aside>
 </section>
