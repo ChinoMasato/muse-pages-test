@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>レジェンドの視点で見る 4D卒業制作 全43作品</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f7f7f4; --surface:#ffffff; --surface2:#f0efe9; --ink:#1c1e22; --ink2:#4a4f57; --line:#ddd9cf;
+  --fix:#8a5a00; --fix-bg:#fff6d9; --fix-line:#e3b93c;
+  --warn:#b3261e; --warn-bg:#fdecea;
+  --ok:#177245; --accent:#1d5fa8;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14161a; --surface:#1e2126; --surface2:#262a31; --ink:#eceef1; --ink2:#b6bcc6; --line:#3a3f47;
+    --fix:#ffd968; --fix-bg:#332b12; --fix-line:#8a6d1f;
+    --warn:#ff9d97; --warn-bg:#3a201e;
+    --ok:#6fd598; --accent:#82b6f0;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+a{color:var(--accent)}
+button{min-height:44px}
+.hero{padding:44px 0 8px}
+.hero .kicker{display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.06em;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink2)}
+.hero h1{font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(1.7rem,5.2vw,2.7rem);line-height:1.35;margin:18px 0 14px}
+.hero h1 .n{white-space:nowrap}
+.hero .lead{font-size:1.06rem;max-width:46em;margin:0 0 18px}
+.note{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--fix-line);border-radius:10px;padding:14px 18px;max-width:52em}
+.note p{margin:0;font-size:.95rem}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:128px}
+.stat b{display:block;font-size:1.35rem;line-height:1.3}
+.stat span{font-size:.82rem;color:var(--ink2)}
+section{margin-top:52px}
+h2{font-family:"Noto Serif JP",serif;font-size:clamp(1.3rem,3.6vw,1.7rem);line-height:1.4;margin:0 0 6px;padding-bottom:10px;border-bottom:3px solid var(--ink)}
+h2 .sub{display:block;font-family:"Noto Sans JP",sans-serif;font-size:.92rem;font-weight:500;color:var(--ink2);margin-top:4px}
+.sec-lead{max-width:48em;color:var(--ink2);margin:12px 0 20px}
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.howto .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.howto .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900;margin-bottom:8px}
+.howto h3{margin:0 0 6px;font-size:1.02rem}
+.howto p{margin:0;font-size:.93rem;color:var(--ink2)}
+@media(max-width:760px){.howto{grid-template-columns:1fr}}
+.lgroup{margin-bottom:32px}
+.lgroup>h3{font-size:1.12rem;margin:0 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.people{display:flex;flex-direction:column;gap:14px}
+.person{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.person h4{margin:0;font-size:1.22rem;font-family:"Noto Serif JP",serif}
+.person .works{margin:2px 0 0;font-size:.84rem;color:var(--ink2)}
+.person .one{margin:8px 0 0;font-size:1rem;font-weight:900;line-height:1.6}
+.person .detail{margin:10px 0 0;font-size:.95rem;line-height:1.85;color:var(--ink)}
+.person .exbox{margin-top:14px;background:var(--surface2);border-radius:10px;padding:12px 14px}
+.person .exbox p{margin:0;font-size:.92rem;line-height:1.75}
+.person .exbox p+p{margin-top:8px}
+.person .exbox .exlabel{font-weight:900;font-size:.82rem;letter-spacing:.03em}
+@media(max-width:640px){.person{padding:16px}}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;font-size:.92rem;vertical-align:top}
+th{background:var(--surface2);font-weight:900}
+tr:last-child td{border-bottom:0}
+.tblwrap{overflow-x:auto}
+@media(max-width:640px){ table,thead,tbody,tr,th,td{display:block} thead{display:none} tr{border-bottom:2px solid var(--line);padding:8px 0} td{border-bottom:0;padding:4px 12px} }
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.panel h3{margin:0 0 10px;font-size:1.05rem}
+.panel ul{margin:0;padding-left:1.25em}
+.panel li{margin:7px 0;font-size:.95rem}
+.controls{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.controls .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;font-size:.92rem;color:var(--ink2);cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.search{flex:1;min-width:200px}
+.search input{width:100%;font:inherit;padding:11px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
+.count{font-size:.88rem;color:var(--ink2);margin-top:8px}
+.teams{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+.team{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.team.hidden{display:none}
+.team-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.team-id{font-weight:900;background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 10px;font-size:.9rem}
+.team h3{margin:0;font-size:1.25rem;font-family:"Noto Serif JP",serif}
+.team .genre{color:var(--ink2);font-size:.9rem;font-weight:700}
+.team .members{width:100%;font-size:.86rem;color:var(--ink2);margin-top:2px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.badge{font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 11px;border:1px solid var(--line);background:var(--surface2)}
+.badge.warn{color:var(--warn);background:var(--warn-bg);border-color:var(--warn)}
+.badge.changed{color:var(--fix);background:var(--fix-bg);border-color:var(--fix-line)}
+.fixbox{margin-top:14px;background:var(--fix-bg);border:2px solid var(--fix-line);border-radius:12px;padding:14px 16px}
+.fixbox .label{font-weight:900;color:var(--fix);font-size:.85rem;letter-spacing:.04em}
+.fixbox p{margin:4px 0 0;font-size:.98rem}
+.fixbox p:first-of-type{font-size:1.02rem;font-weight:700;line-height:1.6}
+.viewpoints{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.vp{border-radius:10px;padding:12px 14px;font-size:.93rem}
+.vp .vn{font-weight:900;font-size:.9rem;display:block}
+.vp .vdesc{font-size:.83rem;color:var(--ink2);font-weight:700}
+.vp .newtag{font-size:.72rem;font-weight:900;background:var(--ink);color:var(--bg);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.vp ul{margin:6px 0 0;padding-left:1.2em}
+.vp li{margin:4px 0}
+.consensus{margin-top:14px;font-size:.95rem}
+.consensus-body p{margin:2px 0 0;font-size:.95rem}
+.splitbox{margin-top:10px;background:var(--surface2);border-radius:10px;padding:12px 14px;font-size:.93rem}
+.splitbox p{margin:2px 0 0}
+.team details{margin-top:10px}
+.team summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink2);padding:8px 0;min-height:36px}
+.team .evidence{font-size:.88rem;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:10px 14px;margin-top:6px}
+.team .evidence ul{margin:0;padding-left:1.2em}
+.team .evidence li{margin:4px 0}
+.limit{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.limit ul{margin:0;padding-left:1.25em}
+.limit li{margin:7px 0;font-size:.95rem}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;font-size:.86rem;color:var(--ink2)}
+footer p{margin:6px 0}
+.noresult{display:none;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:24px;text-align:center;color:var(--ink2)}
+.vp.p-sakurai{background:#fdf0e7} .vp.p-sakurai .vn{color:#c2410c}
+.vp.p-miyamoto{background:#e9f5ee} .vp.p-miyamoto .vn{color:#177245}
+.vp.p-miyazaki{background:#f7ece5} .vp.p-miyazaki .vn{color:#7c2d12}
+.vp.p-tajiri{background:#e6f4f1} .vp.p-tajiri .vn{color:#0f766e}
+.vp.p-horii{background:#eaf2fb} .vp.p-horii .vn{color:#1d5fa8}
+.vp.p-sakaguchi{background:#f2eafa} .vp.p-sakaguchi .vn{color:#6d28a8}
+.vp.p-yokoo{background:#eceef1} .vp.p-yokoo .vn{color:#374151}
+.vp.p-kojima{background:#e6f1f8} .vp.p-kojima .vn{color:#075985}
+.vp.p-nomura{background:#fbeaf2} .vp.p-nomura .vn{color:#9d174d}
+.vp.p-masuda{background:#fdf6e0} .vp.p-masuda .vn{color:#a16207}
+.vp.p-nagoshi{background:#fdecec} .vp.p-nagoshi .vn{color:#b91c1c}
+.vp.p-iwata{background:#e7f3ee} .vp.p-iwata .vn{color:#065f46}
+.vp.p-yoshida{background:#faf0dc} .vp.p-yoshida .vn{color:#854d0e}
+.vp.p-zun{background:#fcebf3} .vp.p-zun .vn{color:#be185d}
+.vp.p-toby{background:#eceafb} .vp.p-toby .vn{color:#4338ca}
+@media (prefers-color-scheme: dark){
+.vp.p-sakurai{background:#33231b} .vp.p-sakurai .vn{color:#ff9a66}
+.vp.p-miyamoto{background:#1d2f26} .vp.p-miyamoto .vn{color:#6fd598}
+.vp.p-miyazaki{background:#33231d} .vp.p-miyazaki .vn{color:#f0a37e}
+.vp.p-tajiri{background:#1c2f2c} .vp.p-tajiri .vn{color:#5ec8bd}
+.vp.p-horii{background:#1d2a3d} .vp.p-horii .vn{color:#82b6f0}
+.vp.p-sakaguchi{background:#2c2138} .vp.p-sakaguchi .vn{color:#c39bf0}
+.vp.p-yokoo{background:#262a31} .vp.p-yokoo .vn{color:#c3cad4}
+.vp.p-kojima{background:#1d2c36} .vp.p-kojima .vn{color:#6db8dd}
+.vp.p-nomura{background:#36202a} .vp.p-nomura .vn{color:#f08ab5}
+.vp.p-masuda{background:#332d16} .vp.p-masuda .vn{color:#f5cf6b}
+.vp.p-nagoshi{background:#382020} .vp.p-nagoshi .vn{color:#f59a94}
+.vp.p-iwata{background:#1e2f29} .vp.p-iwata .vn{color:#63c9a4}
+.vp.p-yoshida{background:#332a18} .vp.p-yoshida .vn{color:#eebd63}
+.vp.p-zun{background:#35202a} .vp.p-zun .vn{color:#f78fb8}
+.vp.p-toby{background:#252238} .vp.p-toby .vn{color:#a5a0f0}
+}
+</style>
+
+<style>
+.team.hidden{display:none}
+.vp{border-left:5px solid var(--line)}
+.vp .vn{font-weight:700}
+.p-kamiya{border-left-color:#d2691e}.p-uematsu{border-left-color:#7a5fd0}.p-tufte{border-left-color:#555f6e}
+.p-toriyama{border-left-color:#e08a00}.p-miyazakihayao{border-left-color:#4d9e57}.p-mikami{border-left-color:#8e2f2f}
+.p-feynman{border-left-color:#c0392b}.p-matsuno{border-left-color:#5b6abf}.p-graham{border-left-color:#2f7f7f}
+.p-howard{border-left-color:#96762f}.p-meier{border-left-color:#3f7fbf}.p-newell{border-left-color:#666}
+.p-mcmillen{border-left-color:#a03d63}.p-faucher{border-left-color:#c7a23a}.p-dejong{border-left-color:#3a7fc7}
+.badge.grp{background:var(--surface2);color:var(--ink2)}
+.dlink{font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">4D 卒業制作 ─ レジェンド視点チェック（2026-12-04）</span>
+    <h1>レジェンドの視点で見る<br>4D卒業制作 <span class="n">全43作品</span></h1>
+    <p class="lead">卒業制作43作品を、著名ゲームクリエイターの「考え方のクセ」を物差しにしてチェックしました。一人につき2〜4の視点を選び、指摘には根拠（どの資料でそう判断したか）を付けています。黄色い枠の「まず直す1つ」から読んでください。</p>
+    <div class="note"><p>※ ここで使う視点は、各クリエイター本人の見解・発言ではありません。公開資料から読み取った考え方を物差しにした、模倣フレームワークによるチェックです。<br>※ 実際に遊んだ感触（操作感・手触りそのもの）は判定していません。根拠は2026-12-02時点の資料（GitHubの実測・通し動画の提出状況・プラン確認表）です。資料にない内容は憶測で埋めず、「資料不足」と書いています。</p></div>
+    <div class="stats">
+      <div class="stat"><b>43作品</b><span>4D全員分をチェック</span></div>
+      <div class="stat"><b>のべ120視点</b><span>1作品に2〜4視点</span></div>
+      <div class="stat"><b>25人</b><span>通し動画の提出（12/2時点）</span></div>
+      <div class="stat"><b>12/8</b><span>ベータ提出</span></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>はじめに<span class="sub">初めて読む人のために、このページが何かを説明します</span></h2>
+    <p class="sec-lead">このページは、ベータ提出（12/8）を前にした最終チェックです。作業できる授業は12/4の1回だけなので、指摘はすべて「その1回と、ベータまでの数日で直せること」に絞ってあります。</p>
+    <div class="howto">
+      <div class="step"><span class="num">1</span><p><b>自分の作品を探す</b><br>下の検索かグループのボタンで、自分の名前を探してください。</p></div>
+      <div class="step"><span class="num">2</span><p><b>「まず直す1つ」を読む</b><br>黄色い枠が、今日やるべき1件です。まずこれを終わらせてください。</p></div>
+      <div class="step"><span class="num">3</span><p><b>余力があれば視点ごとの指摘へ</b><br>各視点が「何を見て、どこを直せと言っているか」を読むと、直し方の理由が分かります。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>全体まとめ<span class="sub">43作品を通して見えた、いまの状態です</span></h2>
+    <div class="panel">
+      <ul>
+        <li><b>一番多い指摘は「提出の形がそろっていない」こと</b>でした。ビルド・通し動画・pushのどれかが欠けている作品が目立ち、作る力そのものより「そろえる力」で差がついています。</li>
+        <li><b>「置き場の中身と実物の食い違い」</b>も頻出です。動画には写っているのに置き場にない、置き場が古いまま、という作品が複数あります。見る側（先生・審査する人）からは、置き場にあるものが「その作品の実力」として扱われます。</li>
+        <li><b>Steam組は、開発より手続きが律速</b>になっています。登録・支払い・本人確認が終わっていない人は、今日の授業の最初に手続きを済ませることが「まず直す1つ」になっています。</li>
+        <li><b>東京ゲームダンジョン組は申請が全員そろって</b>いて、論点は「出展ビルドと本線を1つに固定すること」に移っています。</li>
+        <li><b>資料不足の作品</b>は、批評の材料自体がありません。まず材料（置き場の共有と通し動画）を出すことが、すべての指摘に先行します。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>作品別チェック（全43作品）<span class="sub">黄色い枠の「まず直す1つ」から読んでください</span></h2>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="グループで絞り込み">
+        <button data-filter="all" aria-pressed="true">すべて</button>
+        <button data-filter="moving" aria-pressed="false">動いている</button>
+        <button data-filter="stopped" aria-pressed="false">止まっている</button>
+        <button data-filter="empty" aria-pressed="false">置き場が空</button>
+        <button data-filter="unknown" aria-pressed="false">未確認・まだない</button>
+        <button data-filter="lack" aria-pressed="false">資料不足</button>
+      </div>
+      <label class="search"><input type="search" id="q" placeholder="名前・作品名・キーワードで探す（例：Steam）" aria-label="作品を検索"></label>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="teams" id="teamList">
+
+    <article class="team" data-class="moving" data-lack="1">
+      <div class="team-head"><h3>土屋『GearAction2D』</h3><span class="genre">2Dアクション</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span><span class="badge grp">動いている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>そろっているもの: 作品名・ジャンル（2Dアクション）、12/2のpush、通し動画1本、東京ゲームダンジョンの申請済み（結果〇）。</p><p>不足しているもの: 「ギア」という仕掛けで具体的に何ができるのか、ゲームの中身の説明が資料にありません。音楽・効果音の状態も資料に記載がありません。ゲーム内容の細部は資料不足です。</p></div></details>
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">企画の核と見せ方を見る人</span><ul><li>「次の一手」が「触ってすぐ分かる見せ方を固める」になっている時点で、見せ方はまだ固まっていないという自己申告です。見せ方まで含めて設計する物差しでは、提出済みの通し動画が「説明なしで分かる」状態に達しているか、ベータ前に必ず検証が要ります。（根拠: packet「次の一手」「状況」）</li><li>「ゲーム性＝リスクを冒してリターンを得る駆け引き」という物差しで見ると、この作品の駆け引きがどこにあるか、資料からは読み取れません。核の言語化がまだです。（根拠: packet「作品名」「ジャンル」のみで仕組みの記述なし）</li></ul></div><div class="vp p-kamiya"><span class="vn">神谷英樹さんのものさし</span><span class="vdesc">その作品にしかない仕組み（発明）を見る人</span><ul><li>タイトルに「Gear」とある以上、ギアの仕掛けがこの作品にしかない発明のはずです。ところが資料には、ギアで何ができるのかが一言も書かれていません。発明が本当に立っているか、資料では判定できません。（根拠: packet「作品名」「ジャンル」）</li><li>クライマックスを「見せる」のではなく「操作させる」設計になっているかも、動画の内容の記述がないため判定できません。（根拠: packet「動画: 提出済み1本」のみ）</li></ul></div><div class="vp p-uematsu"><span class="vn">植松伸夫さんのものさし</span><span class="vdesc">メロディと、繰り返し聴いても飽きないかを見る人</span><ul><li>音楽・効果音について資料に一切記載がないため、この視点では判定できません。音の状態は資料不足です。（根拠: packet 全項目に音の記載なし）</li></ul></div><div class="vp p-feynman"><span class="vn">リチャード・ファインマンさんのものさし</span><span class="vdesc">名前ではなく、物が実際にどう振る舞うかを見る人</span><ul><li>「触ってすぐ分かる」は、まだ言葉の段階です。「初めて触る人が、何秒で、何を理解できれば『分かった』と言えるのか」を実物の場面で言い直せないと、直したかどうかの判定もできません。（根拠: packet「次の一手」の文言）</li><li>リリース先をSteamから東京ゲームダンジョンへ変更した記録はありますが、変更の理由は資料にありません。判断の材料が片側だけだと、自分を騙す点検ができません。（根拠: packet「リリース」）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>桜井・神谷・ファインマンの3人がそろって「核（ギアの仕組み）が、言葉にも資料にもなっていない」と見ています。作る手は動いているのに、「このゲームは何が面白いのか」が外から確認できる形になっていません。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>神谷は「仕組みの発明そのものが立っているか」を先に問いますが、桜井は「今あるものが伝わる形になっているか」を先に問います。ベータまで授業1回しかない今は、新しい仕組みを足すより、伝わる形に締める桜井側が現実的です。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で、提出済みの通し動画の最初の1分だけを見返し、「ギアで何ができるか」が説明文なしで伝わるかを確認してください。伝わらない場合は、ベータ版のタイトル直後に、ギアの仕掛けを実際に動かして見せる場面を1つだけ足してください（新しい仕組みは足さない）。</p><p>---</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/tsuchiya.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving" data-lack="1">
+      <div class="team-head"><h3>大澤『Slime Noob Swing』</h3><span class="genre">アクション</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span><span class="badge grp">動いている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>そろっているもの: 作品名・ジャンル（アクション）、11/30のpush、通し動画1本、Steamの支払い済み・本人確認の書類提出済み（承認待ち）。</p><p>不足しているもの: 「Swing」という仕掛けの中身、敵や倒し方など、ゲーム内容の説明が資料にありません。音楽の状態も不明です。ゲーム内容の細部は資料不足です。</p></div></details>
+      <div class="viewpoints"><div class="vp p-kamiya"><span class="vn">神谷英樹さんのものさし</span><span class="vdesc">その作品にしかない仕組み（発明）を見る人</span><ul><li>タイトルと核が一対一に結びつく形（名前を見れば仕組みが想像できる形）は良い看板です。ただし資料には、Swingで何をして、どう敵を倒すのかが書かれておらず、発明の中身は判定できません。（根拠: packet「作品名」「ジャンル」のみ）</li><li>「どう倒すかで個性を出す」という物差しで見ても、倒し方に関する資料がなく、判定できません。（根拠: packet 全項目）</li></ul></div><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">企画の核と見せ方を見る人</span><ul><li>「ベータで遊べる範囲を先に決めて、それ以外は切る」が次の一手に残っている、つまり範囲の線引きが12/2時点でまだ終わっていません。仕様の優先順位を先に決める物差しでは、ここがベータ前の一番の仕事です。（根拠: packet「次の一手」）</li><li>タイトルに「Noob（初心者）」を掲げるなら、初心者のリスクを下げて入れる設計と、上級者向けの奥行きの二層が要ります。その難易度設計の資料はなく、判定できません。（根拠: packet「作品名」、難易度の記述なし）</li></ul></div><div class="vp p-uematsu"><span class="vn">植松伸夫さんのものさし</span><span class="vdesc">メロディと、繰り返し聴いても飽きないかを見る人</span><ul><li>音楽・効果音について資料に一切記載がないため、判定できません。音の状態は資料不足です。（根拠: packet 全項目に音の記載なし）</li></ul></div><div class="vp p-miyazakihayao"><span class="vn">宮崎駿さんのものさし</span><span class="vdesc">間（ま）と、生活の観察から世界を作ることを見る人</span><ul><li>この視点は映画中心の物差しで、ゲームの仕組みそのものへの言及は薄い領域です。移し替えとして当てるなら、「Swing＝移動そのものが気持ちいいか」で磨く物差しになります。ぶら下がって移動する動き自体が憧れとして心地よいかは、効率や報酬とは別の点検項目です。ただし資料に動きの内容の記述がないため、現状は判定できません。（根拠: packet「作品名」、内容の記述なし）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>神谷・桜井が一致して「核の仕組み（Swing）の面白さが資料で確認できず、ベータの範囲の線引きもこれから」と見ています。植松・宮崎の軸は、資料不足で判定できない部分が多い作品です。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>桜井は「範囲を切って締める」を先に置きますが、神谷は「切る前に、残す核の発明が本当に立っているか」を問います。順番としては、12/4にまず核が通し動画で伝わるかを確認し、そのうえで切る判断をするのが両立する進め方です。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で、「ベータで遊べる範囲」をステージや要素のリストとして紙に書き出し、残すものと切るものを線で引いてください。そのうえで、残した範囲だけで通しプレイを1回録画して、ベータの提出形にしてください（Steamの承認待ちの間にできる作業です）。</p><p>---</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/osawa.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving" data-lack="1">
+      <div class="team-head"><h3>鈴木翔太『マイティー・ショー』</h3><span class="genre">アクション</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span><span class="badge grp">動いている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>そろっているもの: 作品名・ジャンル（アクション）、11/27のpush、通し動画1本、Google Playの登録済み（結果〇）。リリース準備はクラスで一番進んでいます。</p><p>不足しているもの: ゲーム内容の説明が資料にほぼありません（ジャンルが「アクション」とあるだけ）。ストア公開が12/1の計画でしたが、公開できたかどうかも資料に記録がありません。ゲーム内容は資料不足です。</p></div></details>
+      <div class="viewpoints"><div class="vp p-kamiya"><span class="vn">神谷英樹さんのものさし</span><span class="vdesc">その作品にしかない仕組み（発明）を見る人</span><ul><li>リリース準備がクラスで一番進んでいるのに、作品の中身を伝える材料が資料にありません。タイトルからも仕組みが読み取れず、この作品にしかない体験が何かは判定できません。（根拠: packet「作品名」「ジャンル」「状況」）</li></ul></div><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">企画の核と見せ方を見る人</span><ul><li>ストア公開が近いのに、ストアで見せる材料（スクリーンショット・説明文）の状態が資料にありません。「伝わらない企画は未完成」という物差しでは、提出物一式がそろっていない現状が、そのまま弱点です。（根拠: packet「次の一手」に「ベータの提出物一式を先にそろえる」とある）</li></ul></div><div class="vp p-uematsu"><span class="vn">植松伸夫さんのものさし</span><span class="vdesc">メロディと、繰り返し聴いても飽きないかを見る人</span><ul><li>音楽・効果音について資料に一切記載がないため、判定できません。音の状態は資料不足です。（根拠: packet 全項目に音の記載なし）</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の言語化と、信頼を取り戻す手順を見る人</span><ul><li>ストア公開は「12/1計画」でしたが、12/2時点で公開されたかどうかの記録が資料にありません。計画を先に公開するだけでなく、計画と実績の差を自分で言葉にして残すことが、信頼の物差しでは要ります。（根拠: packet「リリース」の「ストア公開は12/1計画」）</li><li>「当たり前を整える」が先という物差しでは、完成度より先に、ベータの提出物一式（ビルド・動画・説明）がそろっている状態を作ることが基礎です。それがまだ次の一手に残っています。（根拠: packet「次の一手」）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>吉田・桜井が一致して「外側の準備（手続き）は進んだが、中身の完成と提出物をそろえる作業が追いついていない」と見ています。本人も次の一手で同じ認識を持っています。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>吉田は「当たり前（提出物と基本の完成）を整える順序」を先に置き、神谷は「核の体験が立っているか」を先に問います。ただし神谷の問いは資料不足で判定できないため、ベータ前は吉田・桜井側の「そろえる作業」が実務上の優先です。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で、ベータの提出物一式（ビルド・通し動画・スクリーンショット・説明文）を1つのフォルダにそろえ、欠けているものをその場でリストにして埋めてください。あわせて、ストア公開（12/1計画）が今どうなっているかを、申告に1行で書いてください。</p><p>---</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/suzuki-shota.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving" data-lack="1">
+      <div class="team-head"><h3>小田切『おしぼり道』</h3><span class="genre">アクション</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span><span class="badge grp">動いている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>そろっているもの: 作品名（11/27に「おしぼり道」で確定）・ジャンル（アクション）、12/2のpush、通し動画1本、Steam登録の申請済み、ストア公開は12/11の計画。</p><p>不足しているもの: 「おしぼりで何をするゲームなのか」の説明が資料にありません。音楽の状態も不明です。ゲーム内容の細部は資料不足です。</p></div></details>
+      <div class="viewpoints"><div class="vp p-kamiya"><span class="vn">神谷英樹さんのものさし</span><span class="vdesc">その作品にしかない仕組み（発明）を見る人</span><ul><li>「おしぼり」という日常の物を看板にした題材の独自性は、資料からもはっきり見えます。この作品にしかない題材であることは強みです。（根拠: packet「作品名」）</li><li>ただし、おしぼりを使って何をするのか、その発明の中身は資料に書かれておらず、判定できません。（根拠: packet 全項目に仕組みの記述なし）</li></ul></div><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">企画の核と見せ方を見る人</span><ul><li>タイトルが確定したのは11/27の大きな更新のときで、核が定まったのは最近です。勢いがある時期ほど、作る前に頭の中で遊んで詰まる場所を先に潰す作業が要ります。（根拠: packet「状況」）</li><li>残作業が「確定させる」段階にあり、まだリストになっていません。仕様の優先順位を決める物差しでは、残作業の確定そのものがベータ前の本体の仕事です。（根拠: packet「次の一手」）</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の言語化と、信頼を取り戻す手順を見る人</span><ul><li>ストア公開12/11という約束の日付は先に出ています。計画を先に公開する姿勢自体はこの物差しに合います。（根拠: packet「リリース」）</li><li>一方で、残作業が未確定のまま日付だけが決まっているのは危ない組み合わせです。「できないことは、理由つきで早めに言う」物差しでは、12/11に間に合わない要素があるなら、今のうちに切る判断を言葉にしておくことが要ります。（根拠: packet「リリース」「次の一手」）</li></ul></div><div class="vp p-uematsu"><span class="vn">植松伸夫さんのものさし</span><span class="vdesc">メロディと、繰り返し聴いても飽きないかを見る人</span><ul><li>音楽・効果音について資料に一切記載がないため、判定できません。音の状態は資料不足です。（根拠: packet 全項目に音の記載なし）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>桜井・吉田が一致して「日付（12/11）と勢いはあるが、残作業の確定＝線引きがまだ終わっていない」と見ています。本人の次の一手（範囲を広げすぎない）とも同じ方向です。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>神谷は題材の発明を伸ばす側、桜井・吉田は広げずに締める側です。ベータ（12/8）とストア公開（12/11）が迫る今は、締める側を優先する局面です。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で、残作業を全部書き出して「12/8のベータに入れる／入れない」の2列に分けてください。入れない側に置いたものは、その場で「ベータには入れない」と凍結を決めて、触らないでください（ストア公開12/11の計画に間に合わせるための線引きです）。</p><p>---</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/otagiri.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving" data-lack="1">
+      <div class="team-head"><h3>小野『PIZZA GO BRRR（仮）』</h3><span class="genre">アクション</span></div>
+      <div class="badges"><span class="badge vp-count">3視点でチェック</span><span class="badge grp">動いている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>そろっているもの: 作品名（ただし「（仮）」つき）・ジャンル（アクション）、11/30のpush、通し動画1本、東京ゲームダンジョンの申請済み（結果〇）。完成度・準備ともクラス上位という評価があります。</p><p>不足しているもの: 何をするゲームなのかの説明が資料にありません。音楽の状態も不明です。ゲーム内容の細部は資料不足です。</p></div></details>
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">企画の核と見せ方を見る人</span><ul><li>出展先（東京ゲームダンジョン）が決まっているのに、タイトルがまだ「（仮）」のままです。「見せ方まで設計する」物差しでは、当日に人を集める看板が仮のままというのは未完成の部分です。（根拠: packet「作品名」の（仮）表記と「リリース」）</li></ul></div><div class="vp p-kamiya"><span class="vn">神谷英樹さんのものさし</span><span class="vdesc">その作品にしかない仕組み（発明）を見る人</span><ul><li>「PIZZA GO BRRR」は勢いのある名前ですが、何をするゲームかは資料から読み取れません。この作品にしかない仕組みが何かは、資料不足で判定できません。（根拠: packet「作品名」「ジャンル」のみ）</li><li>名前の勢い（BRRR）が、実際の操作の手応えにつながっているかも、動画の内容の記述がなく判定できません。（根拠: packet「動画: 提出済み1本」のみ）</li></ul></div><div class="vp p-uematsu"><span class="vn">植松伸夫さんのものさし</span><span class="vdesc">メロディと、繰り返し聴いても飽きないかを見る人</span><ul><li>音楽・効果音について資料に一切記載がありません。タイトルに擬音（BRRR）が入る作品では、音の印象が看板と直結しやすいのに、その状態が資料から確認できません。音は資料不足です。（根拠: packet「作品名」、全項目に音の記載なし）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>桜井・神谷が一致して「中身は上位の評価なのに、外に見せる看板（タイトルの確定）と、核を言葉にする作業が追いついていない」と見ています。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>大きな対立はありません。植松だけが、看板と直結する「音」の不在を別の軸として挙げています。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で、タイトルを正式に決めて「（仮）」を外してください。そのうえで、そのタイトルで出すベータ版のスクリーンショットを3枚撮り、提出物に加えてください。</p><p>---</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/ono.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving" data-lack="1">
+      <div class="team-head"><h3>藤﨑『（仮・無題）』</h3><span class="genre">不明</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span><span class="badge grp">動いている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>そろっているもの: 12/1の夜のpush、通し動画1本、Google Playの登録は「12月中」の計画、立て直しが進んでいるという状況。</p><p>不足しているもの: タイトルがありません。ジャンルも不明です。企画書は作り直し中です。ゲーム内容については資料不足が大きく、この作品は「材料がないこと自体」が批評の対象になります。</p></div></details>
+      <div class="viewpoints"><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の言語化と、立て直しの手順を見る人</span><ul><li>企画書を作り直している最中ですが、「何が失敗だったのか」が資料のどこにも書かれていません。立て直しは失敗の原因を具体的な言葉にできるところから始まる、という物差しでは、原因の言語化がまだ見えません。（根拠: packet「リリース」の「企画書は作り直し中」、「状況」の「立て直しが進んでいる」）</li><li>新しさを狙う前に「当たり前を整える」が先です。タイトルがあり、タイトル画面から終わりまで1周通る形が、まず整えるべき当たり前です。それが本人の次の一手とも一致しています。（根拠: packet「次の一手」）</li></ul></div><div class="vp p-graham"><span class="vn">ポール・グレアムさんのものさし</span><span class="vdesc">自分の問題から始まっているか、言葉に置けているかを見る人</span><ul><li>タイトルもジャンルもない状態は、「誰に何を届けるか」がまだ言葉になっていない状態です。言葉に置けない部分は、まだ考えが形になっていない部分として扱う物差しに、そのまま当たります。（根拠: packet「作品名: （仮・無題）」「ジャンル: 不明」）</li><li>企画書を書き直す作業自体は、この物差しでは無駄ではありません。文章にする最中に穴が見えるのが、書くことの働きです。ただし、書き直しが長引いて触れる試作（1周通る形）が後回しになる順序は逆です。（根拠: packet「リリース」「次の一手」）</li></ul></div><div class="vp p-tufte"><span class="vn">エドワード・タフティさんのものさし</span><span class="vdesc">証拠を、正直に、比較できる形で見せているかを見る人</span><ul><li>通し動画が1本あるので、証拠はゼロではありません。ただし、タイトル・ジャンル・企画書が欠けていて、見る側が「何の証拠なのか」を検証できる形になっていません。証拠は、対象が何であるかの表示とセットで初めて機能します。（根拠: packet「動画: 提出済み1本」に対し「作品名」「ジャンル」「企画書」の欠落）</li></ul></div><div class="vp p-uematsu"><span class="vn">植松伸夫さんのものさし</span><span class="vdesc">メロディと、繰り返し聴いても飽きないかを見る人</span><ul><li>ジャンルすら不明のため、この視点では判定できません。音以前に、作品の形そのものが資料不足です。（根拠: packet「ジャンル: 不明」）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>吉田・グレアム・タフティの3人がそろって「まず言葉と形を取り戻すこと」と見ています。作り直しの理由と、1周遊べる形を、文章と実物で言える状態にすることが先です。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>吉田は「失敗の原因の言語化（過去を見る）」を先に置き、グレアムは「自分の問題から始まっているか（出発点を見る）」を先に置きます。順序の違いはありますが、どちらも「書き直し中の企画書を、短い言葉で言い切れる形にする」点では同じ作業に行き着きます。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業の最初に、タイトル（仮でもよい）と「1周遊べる形＝タイトル画面→遊ぶ→終わる、の3場面」を紙に書き出してください。その後は、その3場面だけを通す作業に絞り、企画書の書き直しはその3場面のメモの範囲までにしてください。</p><p>---</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/fujisaki.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving">
+      <div class="team-head"><h3>田母神『リポジトリ2件が更新中』</h3><span class="genre">3Dパズルアドベンチャー</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">動いている</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>そろっているもの: ジャンル（3Dパズルアドベンチャー）、12/2のpush、動画2本（通し動画＋東京ゲームダンジョン用PV）、東京ゲームダンジョンの出展確定・申請済み（結果〇）。</p><p>不足しているもの: 卒業制作の作品名そのものが資料で確定していません（作品名の欄が「リポジトリ2件が更新中」になっています）。リポジトリが2件あり、どちらが本線か未確定です。音楽の状態も不明です。</p></div></details>
+      <div class="viewpoints"><div class="vp p-tufte"><span class="vn">エドワード・タフティさんのものさし</span><span class="vdesc">証拠を、正直に、比較できる形で見せているかを見る人</span><ul><li>材料の量はクラスでも多い方です（動画2本、リポジトリ2件）。しかし「どれが対象なのか」が定まっていない材料の山は、見る側が検証できる証拠として機能しません。比較の前に、同定（どれが本線か）が済んでいないことが問題です。（根拠: packet「作品名」「状況」「詳細」）</li><li>出展用PVまで作ってあるのに、本体の申告と提出先が一致していないのは、証拠と表示が食い違った状態です。表示（作品名・提出先）を実物に一致させることが、証拠の文書化の基本です。（根拠: packet「状況」「次の一手」）</li></ul></div><div class="vp p-uematsu"><span class="vn">植松伸夫さんのものさし</span><span class="vdesc">メロディと、繰り返し聴いても飽きないかを見る人</span><ul><li>音楽・効果音について資料に記載がなく、判定できません。（根拠: packet 全項目に音の記載なし）</li><li>この物差しを当てはめる前提として、作品の題材と主人公が特定できていません。「台詞と絵から感情を取ってメインテーマ（作品の顔）を書く」手順は、本線が1つに決まらないと始められません。顔になる曲以前に、顔になる作品を決める段階です。（根拠: packet「状況」の「どれが卒業制作か未確定」）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>タフティ・植松の2人がそろって「材料はあるのに、対象が1つに定まっていない」と見ています。量の問題ではなく、決めの問題です。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>大きな対立はありません。タフティは「見る側が検証できる形か」、植松は「作る側の顔（本線と主題）が決まっているか」という、向きの違いだけです。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で、本線のリポジトリを1つ決め、もう一方には「参考資料」と明記してください。そのうえで、ベータの提出先と作品名を、本線に合わせて申告し直してください（提出物のタイトル・提出先を本線で統一する作業です）。</p><p>---</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/tamogami.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving" data-lack="1">
+      <div class="team-head"><h3>茂木『Risk-Runner』</h3><span class="genre">アクション</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span><span class="badge grp">動いている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>そろっているもの: 作品名・ジャンル（アクション）、11/30のpush、通し動画1本、Steam登録の申請済み、ストア公開は12/20の計画。「大規模なコードが動いている」という状況。</p><p>不足しているもの: 「リスクを取る」仕掛けの中身など、ゲーム内容の説明が資料にありません。ベータで通せる範囲も、まだ申告されていません。音楽の状態も不明です。ゲーム内容の細部は資料不足です。</p></div></details>
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">企画の核と見せ方を見る人</span><ul><li>「大規模なコードが動いている」は量の話で、面白さの核の話ではありません。「Risk」を名乗る作品なら、リスクを冒す場面と、それに見合うリターンの置き方が核のはずですが、その設計は資料に書かれていません。（根拠: packet「状況」の「大規模なコード」、「作品名」）</li></ul></div><div class="vp p-kamiya"><span class="vn">神谷英樹さんのものさし</span><span class="vdesc">その作品にしかない仕組み（発明）を見る人</span><ul><li>「Risk-Runner」という名前には、リスクを取って走るという発明の匂いがあります。ただし、どう進み、どう敵と向き合うのかの資料がなく、発明の中身は判定できません。（根拠: packet「作品名」「ジャンル」のみ）</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の言語化と、信頼を取り戻す手順を見る人</span><ul><li>「動く範囲を先に申告する」が、まだ助言の段階に残っています。計画を先に公開して約束にする物差しでは、ストア公開12/20という日付があるのに、ベータで通す範囲が未申告なのは順序が逆です。（根拠: packet「次の一手」「リリース」）</li><li>「当たり前を整える」物差しでは、規模の大きさより先に、申告した範囲が当たり前に最初から最後まで通ることが基礎です。（根拠: packet「状況」「次の一手」）</li></ul></div><div class="vp p-uematsu"><span class="vn">植松伸夫さんのものさし</span><span class="vdesc">メロディと、繰り返し聴いても飽きないかを見る人</span><ul><li>音楽・効果音について資料に一切記載がないため、判定できません。音の状態は資料不足です。（根拠: packet 全項目に音の記載なし）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>桜井・吉田が一致して「規模と日付はあるが、『何が遊べるのか』の確定と申告がまだ」と見ています。本人の次の一手（本線の確定と残作業の洗い直し）とも同じ方向です。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>神谷は核の発明の有無を問いますが、資料不足で判定できません。桜井・吉田は「今ある範囲の確定と申告」を優先します。ベータ前は後者が実務上の優先です。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で、「ベータで通せる範囲」を、ステージ数と「できること」のリストとして書き出して申告してください。その範囲の外側はベータまで触らないと決めることが、この作業の一部です。</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/mogi.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving">
+      <div class="team-head"><h3>菅『Rubik&#x27;s』</h3><span class="genre">パズル（ルービックキューブ）</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">動いている</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>状況・詳細・リリース・動画（1本提出済み）はそろっています。Steamの手続きも、本人確認待ちまで進んでいます。ただし、ゲームの中身（ルール、目的や勝敗がゲームの中でどう示されているか、音の有無）は資料に書かれていません。「次の一手」に「ゲームとしての外側（目的・勝敗・UI）を足す」とあるので、外側がまだ無いことだけは資料から分かります。</p></div></details>
+      <div class="viewpoints"><div class="vp p-toriyama"><span class="vn">鳥山明さんのものさし</span><span class="vdesc">画面の読みやすさと、見た目で伝わる形を見る人</span><ul><li>「見えないものに形を与える」という物差しで見ると、いま足りないのは「何のためにキューブを回すのか」という形です。目的・勝敗がゲームの中で示されていないと、プレイヤーには「揃える」という遊びの輪郭が見えません（根拠：次の一手に「目的・勝敗・UIを足す」と明記）。</li><li>色の見分けやすさや画面の読みやすさは、資料に画面の情報がないため判定不能です。ベータの動画で初めて確認できる部分です（根拠：詳細・動画の項目に画面の記述なし）。</li></ul></div><div class="vp p-uematsu"><span class="vn">植松伸夫さんのものさし</span><span class="vdesc">口ずさめる旋律と、繰り返し聴いても飽きない音を見る人</span><ul><li>資料に音・BGMの記録が一切ありません。パズルは同じ画面を長く見続けるジャンルなので、「ループを飽きさせない工夫」の観点からは、音があるのか・繰り返しに耐えるかを確認したいところですが、現時点では判定不能です（根拠：資料の全項目に音の記述なし）。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>両方の視点とも、「キューブを回す中身は進んでいるのに、それを遊びとして伝える外側が無いと、他の人には届かない」という点でそろっています。継続して作り続ける力（状況に「継続力はクラス一」）は資料上もはっきりしているので、残り時間は中身の追加ではなく外側に使うのが共通の結論です。</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>大きな対立はありません。鳥山は「まず目的と勝敗の形」、植松は「音は後からでも付けられるが、長く見る画面の疲れは先に考える」という順番の違いだけです。資料が薄いため、これ以上は割れようがありません。</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><ul><li>12/4の授業で、クリア判定とクリア画面（「そろった！」の表示＋かかった時間）を入れる。目的・勝敗・結果のうち、まず「終わりが見える」状態にすること。</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/suga.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving">
+      <div class="team-head"><h3>村石裕音『簡単将棋／ARCANA-FOOL』</h3><span class="genre">将棋／2Dアクション</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span><span class="badge grp">動いている</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>2作品分の置き場があり、両方とも11/30に更新されています。通し動画は将棋で1本提出済みです。アラートとして「本線（将棋か2Dアクションか）が決まっていない」「Steamの登録がまだ」が明記されています。両作品とも、ゲームの中身（将棋のルール範囲、アクションの仕掛け）は資料に書かれていないため判定不能です。</p></div></details>
+      <div class="viewpoints"><div class="vp p-kamiya"><span class="vn">神谷英樹さんのものさし</span><span class="vdesc">アクションの手触りと、その作品にしかない仕掛けを見る人</span><ul><li>「その作品にしかないメカニズムを発明する」が持論ですが、ARCANA-FOOLについては資料に仕掛けの記述がなく、その作品だけの核が外から見えません（根拠：ジャンルと作品名のみで、内容の記述なし）。核が見えない作品は、残り1回の授業では立て直しようがありません。</li></ul></div><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">企画の核と、仕様の優先順位を見る人</span><ul><li>「課題を先に立てる」「仕様に優先順位を付ける」という物差しでは、2作品を両方更新し続けている今の状態は、優先順位が付いていない状態です（根拠：状況「11/30に両方の置き場を更新」、アラート「本線が決まっていない」）。</li><li>「見せ方まで設計する」で見ると、見せられているのは将棋だけです（根拠：動画は将棋で提出済み）。出す作品と見せる作品がずれると、評価する側には伝わりません。</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の原因の言い切り方と、立て直しの手順を見る人</span><ul><li>「失敗の原因を名前で言い切る」で見ると、この件の問題は能力ではなく「本線未定」という1点に名前が付いています。直す場所が1つに絞れているのは、むしろ良い状態です（根拠：アラート）。</li><li>「計画を先に公開する」では、Steam登録が「11/21計画のまま未実施」で止まっています。本線が決まらないと計画も動かせないので、順番としては「決める→日付を置き直す」です（根拠：リリース）。</li></ul></div><div class="vp p-uematsu"><span class="vn">植松伸夫さんのものさし</span><span class="vdesc">口ずさめる旋律と、繰り返し聴いても飽きない音を見る人</span><ul><li>両作品とも資料に音の記録がなく、この視点からの指摘はできません（資料不足）。水増しはしません。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>神谷・桜井・吉田の3視点とも、「まず1本に決めること」で一致しています。桜井は優先順位、吉田は計画、神谷は核の見え方と、理由は違っても結論は同じです。</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>「どちらに決めるか」が分かれ目です。神谷の物差しでは「アクション側にしかない仕掛けがあるなら、そちらが核になり得る」となりますが、桜井・吉田の物差しでは「動画と提出物がそろっている将棋で通すのが現実的」となります。仕掛けの中身が資料にない以上、証拠のある将棋で決めるのが安全です。</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><ul><li>12/4の授業ではARCANA-FOOLを開かず、簡単将棋だけを作業する。ベータ提出用のビルドを作り、通し動画を撮り直して提出する（本線の決定と提出物の準備を同じ日に終わらせる）。</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/muraishi-yuto.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving">
+      <div class="team-head"><h3>大庭『RE:TRACE』</h3><span class="genre">アクション／探索</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span><span class="badge grp">動いている</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>8人の中でいちばん資料がそろっています。12/2もpush、通し動画2本、東京ゲームダンジョンの席も確保済みです。ただし、ゲームの中身（探索の仕組み、アクションの内容）は資料に書かれていないため、面白さそのものは判定不能です。指摘は「出展と提出の段取り」に限ります。</p></div></details>
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">企画の核と、仕様の優先順位を見る人</span><ul><li>「見せ方まで設計する」では、出展が決まった作品にとって当日の見せ方（試遊の回し方）は作品の一部です。動画が2本そろっているのは、見せ方の材料がそろっている証拠でもあります（根拠：動画2本、リリース「席の確保まで完了」、次の一手「出展物の準備」）。</li><li>「先に作り切ってから走る」の観点では、「ベータと出展ビルドを同じものに寄せる」という次の一手は正しい方向です。2本のビルドを別々に直すと、残り時間では両方とも中途半端になります（根拠：次の一手）。</li></ul></div><div class="vp p-kamiya"><span class="vn">神谷英樹さんのものさし</span><span class="vdesc">アクションの手触りと、その作品にしかない仕掛けを見る人</span><ul><li>「クライマックスは見せず、操作させる」では、試遊では一番いい場面を説明で見せるのではなく、来場者に触らせる形が正解です（根拠：リリース「出展」、次の一手「試遊の回し方」）。</li><li>アクションの手触りそのものは、動画と文章の資料からは判定しません（判定不能）。</li></ul></div><div class="vp p-howard"><span class="vn">トッド・ハワードさんのものさし</span><span class="vdesc">体験から考える、反応する世界を見る人</span><ul><li>「遊べる形に早く持っていき、遊んで直す」の段階としては、すでに遊べる形と動画2本があるので、残り期間は新要素を足すより「遊んで直す」側に時間を使う時期です（根拠：状況・詳細）。</li><li>探索の「世界の外へ踏み出す瞬間」があるかどうかは、資料に序盤の構成の記述がないため判定不能です。</li></ul></div><div class="vp p-newell"><span class="vn">ゲイブ・ニューウェルさんのものさし</span><span class="vdesc">人のプレイを黙って観察して直す人</span><ul><li>「プレイを黙って観察する」「テストごとに変更リストへ落とす」では、出展の試遊は観察の本番です。本番の前に、クラスの中で1人に黙って遊ばせて、詰まった場所を変更リストに落とす練習ができます（根拠：次の一手「試遊の回し方」）。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>4視点とも「中身を増やす時期は終わっていて、見せ方・観察・直しの時期に入っている」で一致しています。資料がそろっているからこそ、次の問題は制作量ではなく段取りです。</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>ハワードは「遊んで直す」ため小さな変更を歓迎しますが、桜井は「作り切ってから走る」ためビルドを早めに固定する側です。ベータ＝出展ビルドに寄せるなら、12/4で固定を優先し、直しは観察で見つかった致命的なものだけに絞る、というのが分かれ目です。</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><ul><li>12/4の授業で、ベータ提出ビルド＝出展ビルドとして1本に固定し、その場でクラスメイト1人に説明なしで遊ばせて、詰まった場所をメモする。そのメモが、そのまま出展までの直しリストになる。</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/oba.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving">
+      <div class="team-head"><h3>笹尾『Action』</h3><span class="genre">アクション</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span><span class="badge grp">動いている</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>pushは12/2にもあり、コード側の進行は見えています。Steam登録は前期に申請済み・結果〇です。一方で、通し動画が未提出のため、作品の中身（何をするアクションなのか）が資料から一切分かりません。また、ストア公開は「12/1計画」で、今日（12/4）すでに計画日を過ぎています。</p></div></details>
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">企画の核と、仕様の優先順位を見る人</span><ul><li>「見せ方まで設計する」「伝わらない企画は未完成」という物差しでは、動画未提出＝見せ方がゼロの状態です。コードの進行と見せ方の落差が、この作品のいちばん大きな穴です（根拠：状況「通し動画は未提出」、次の一手も動画の提出が主旨）。</li><li>「定義を置き直してから話す」では、作品名が『Action』（ジャンル名そのまま）では、何のゲームかを一言で言えません。タイトルは核を言葉にしたもので、名前が仮のままだと核も外に伝わりません（根拠：作品名）。</li></ul></div><div class="vp p-kamiya"><span class="vn">神谷英樹さんのものさし</span><span class="vdesc">アクションの手触りと、その作品にしかない仕掛けを見る人</span><ul><li>「その作品にしかないメカニズム」が持論ですが、資料にはジャンル名しかなく、その仕掛けが存在するかどうかすら外から確認できません（根拠：ジャンル・動画未提出）。見せていないこと自体が問題で、中身の判定は不能です。</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の原因の言い切り方と、立て直しの手順を見る人</span><ul><li>「計画を先に公開する」では、ストア公開の計画日（12/1）を過ぎても、進み具合が外から見えません。計画は、進みを見せて初めて予定として機能します（根拠：リリース「ストア公開は12/1計画」、動画未提出）。</li><li>「顔を見せて伝え続ける」の観点でも、pushは続いているのに発信（動画）がないため、「続いていること」が周りに伝わっていません（根拠：状況）。</li></ul></div><div class="vp p-uematsu"><span class="vn">植松伸夫さんのものさし</span><span class="vdesc">口ずさめる旋律と、繰り返し聴いても飽きない音を見る人</span><ul><li>動画がないため、音があるのかどうかも含めて確認できません（資料不足）。この視点からの指摘は、動画が出てからになります。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>桜井・神谷・吉田の3視点とも、「作る力はあるのに、見せていないことが唯一の大きな穴」で一致しています。中身の良し悪し以前の段階です。</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>対立はありません。全視点が同じ穴を指しました（植松だけは資料不足で判定不能）。</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><ul><li>12/4の授業で、最初から最後まで通して遊ぶ動画を1本撮って提出する。編集は不要で、通して遊べることが伝われば十分。</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/sasao.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving">
+      <div class="team-head"><h3>小森『NEON BLOCKS』</h3><span class="genre">ブロック崩し</span></div>
+      <div class="badges"><span class="badge vp-count">3視点でチェック</span><span class="badge grp">動いている</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>Steamの素材（カプセル画像・ストアページ文書）は11/27にpush済みです。一方、通し動画は未提出で、Steam登録の申請は「11/30計画のまま」未実施というアラートがあります。最終pushは11/27です。ブロック崩しの中身（アイテム、ステージ構成、音）は資料に書かれていません。</p></div></details>
+      <div class="viewpoints"><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の原因の言い切り方と、立て直しの手順を見る人</span><ul><li>「当たり前を整える」では、順番が逆になっています。ストアの見た目（素材）より先に、プラットフォーム側の当たり前（登録・支払い・本人確認）を整えるのが先です（根拠：リリース、アラート「素材はできているのに、登録の申請がまだ」）。</li><li>「失敗の原因を名前で言い切る」では、原因は「素材は完成、手続きは未着手」と名前が付いています。やることが1つに絞れているので、あとは実行だけです（根拠：アラート）。</li></ul></div><div class="vp p-tufte"><span class="vn">エドワード・タフティさんのものさし</span><span class="vdesc">まず証拠を見せる、情報の見せ方を見る人</span><ul><li>「まず証拠を見せる（show the data）」が原則です。ストアページ文書とカプセル画像という「見せる材料」はあるのに、ゲームそのものの証拠（通し動画）がありません。証拠がないものは、良し悪しの評価ができません（根拠：状況、動画「未提出」）。</li><li>画面の情報量や装飾の過不足（chartjunkの点検）は、画面資料がないため判定不能です。</li></ul></div><div class="vp p-uematsu"><span class="vn">植松伸夫さんのものさし</span><span class="vdesc">口ずさめる旋律と、繰り返し聴いても飽きない音を見る人</span><ul><li>ブロック崩しは同じ画面・同じ展開の繰り返しが長いジャンルなので、「ループを飽きさせない工夫」は本来いちばん効く物差しです。ただし資料に音の記録がなく、動画もないため、現時点では判定不能です（根拠：ジャンル、動画「未提出」）。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>吉田とタフティは「順番の問題」で一致しています。見せる材料を作るより先に、土台（Steam登録）と証拠（通し動画）をそろえること。植松も含め、全視点が「中身の批評に入る前の段階」という点ではそろっています。</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>大きな対立はありません。植松だけが「中身（音とループ）の確認」を残していますが、それも動画が出て初めて可能になります。</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><ul><li>12/4の授業で、Steamの登録申請と支払い・本人確認の提出までをその場で済ませる。素材はもうできているので、手続きが終わればストア公開へ一直線になる。</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/komori.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving">
+      <div class="team-head"><h3>向後『なんでも修理や』</h3><span class="genre">シミュレーション</span></div>
+      <div class="badges"><span class="badge vp-count">3視点でチェック</span><span class="badge grp">動いている</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>pushは12/2未明にもあり活発です。通し動画1本提出済み、東京ゲームダンジョンの申請も結果〇で済んでいます。資料に明記された問題は「置き場（リポジトリ）の名前が『test』のまま」という点です。修理シミュレーションの中身（何を修理し、どう判断するのか）は資料に書かれていません。</p></div></details>
+      <div class="viewpoints"><div class="vp p-matsuno"><span class="vn">松野泰己さんのものさし</span><span class="vdesc">世界設定とシステムを同じ設計として見る人</span><ul><li>「企画書でチームを一枚に揃える」の物差しでは、置き場名が『test』のままというのは、作品の顔がまだ仮のままということです。出展では名前が作品の第一印象を背負います（根拠：次の一手「置き場の名前が『test』のまま」、詳細の置き場名）。</li><li>「市場と商品企画から入る」では、出展が決まっている以上、来場者が「何のお店のゲームか」を一目で分かることが入口の設計です。『なんでも修理や』という作品名自体は伝わる名前なので、あとは置き場と提出物の名前をそろえるだけです（根拠：作品名、リリース）。</li></ul></div><div class="vp p-meier"><span class="vn">シド・マイヤーさんのものさし</span><span class="vdesc">面白い決断ができているかを見る人</span><ul><li>「プレイヤーの椅子に座って、情報の渡り方を点検する」では、修理ゲームの核は「直すか、どう直すか」の決断のはずですが、資料に決断の中身の記述がなく、判定不能です。ベータの動画で「決断する場面が見えるか」が確認点になります（根拠：ジャンル、資料不足）。</li><li>「最初の15分に報酬と予告を詰め込む」では、出展の試遊は数分しかありません。修理1件目で「直った」という報酬がすぐ返る作りかどうかは、資料からは判定不能です（根拠：リリース「出展」、動画の内容の記述なし）。</li></ul></div><div class="vp p-uematsu"><span class="vn">植松伸夫さんのものさし</span><span class="vdesc">口ずさめる旋律と、繰り返し聴いても飽きない音を見る人</span><ul><li>資料に音の記録がなく、この視点からの指摘はできません（資料不足）。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>松野とマイヤーは「外から見たときの分かりやすさ」で一致しています。制作そのものは進んでいる（push活発・動画あり・出展確定）ので、残り時間は中身の追加ではなく、入口と見せ方に使う段階です。</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>松野は「名前と顔を整える」外側を優先し、マイヤーは「決断の中身が見えるか」という内側の点検を残します。残り授業が1回しかない以上、先に終わらせられるのは外側（名前と提出形）で、内側の点検はベータ動画で確認する、という時間配分が分かれ目です。</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><ul><li>12/4の授業で、置き場の名前を『test』から作品名に変え、ベータ提出物（ビルド＋通し動画）をその置き場にそろえる。提出先から見て「作品の置き場だ」と一目で分かる状態にすること。</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/kogo.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving">
+      <div class="team-head"><h3>磯江『魔物ごはんRPG』</h3><span class="genre">RPG</span></div>
+      <div class="badges"><span class="badge vp-count">4視点でチェック</span><span class="badge grp">動いている</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>11/27にpushの詰まりを直して再開した直後です。通し動画は1本提出済み、Google Playの登録は結果〇で、ストア公開は12/10計画です。ただし最終pushは11/27で、その後の更新は資料に見えません。RPGの中身（ごはん要素の仕組み、戦闘、物語）は資料に書かれていません。</p></div></details>
+      <div class="viewpoints"><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">序盤の分かりやすさと、プレイヤーが去らない工夫を見る人</span><ul><li>「名前はダイレクトに、短く」では、『魔物ごはんRPG』は名前だけで「魔物とごはんのRPG」だと想像できる、説明の要らない良い名前です（根拠：作品名、ジャンル）。</li><li>「狭い部屋から始めさせる」「序盤のつまずきを潰す」の観点では、RPGは序盤で覚えることが多いジャンルです。資料に序盤の構成の記述はないため判定不能ですが、次の一手の「遊べる1本の流れを先に通す」は、最初から最後まで迷わず通れる導線を作ることと方向が同じです（根拠：次の一手、ジャンル）。</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の原因の言い切り方と、立て直しの手順を見る人</span><ul><li>「当たり前を整える」では、再開したばかりの今は新しさを狙うより、「タイトル→本編→終わり」の当たり前の流れを通すことが先です（根拠：状況「再開」、次の一手）。</li><li>「フィードバックを取捨選択する」では、残り授業が1回しかない以上、直す場所は全部ではあり得ません。「今やるべきこと」だけに絞る判断が必要です（根拠：次の一手「範囲を絞って」）。</li></ul></div><div class="vp p-tufte"><span class="vn">エドワード・タフティさんのものさし</span><span class="vdesc">まず証拠を見せる、情報の見せ方を見る人</span><ul><li>「まず証拠を見せる」では、動画は1本ありますが、最終pushが11/27で止まって見えるため、「今の状態」の証拠が古くなっています。小さな修正でも毎回pushするという次の一手は、証拠を新しく保ち続けることと同義です（根拠：詳細「最終push：11/27」、次の一手）。</li></ul></div><div class="vp p-uematsu"><span class="vn">植松伸夫さんのものさし</span><span class="vdesc">口ずさめる旋律と、繰り返し聴いても飽きない音を見る人</span><ul><li>資料に音の記録がなく、この視点からの指摘はできません（資料不足）。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>堀井・吉田・タフティの3視点とも、「広げるな。1本の流れを通して、証拠（pushと動画）を新しい状態に保て」で一致しています。再開できたこと自体は資料上もはっきりしているので、あとは勢いを提出物につなげる段階です。</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>堀井は「序盤の分かりやすさ」を最優先に見ますが、吉田は「全体の流れが通ること」を先に置きます。残り時間では、まず全体を通して（吉田）、そのうえで序盤のつまずきを直す（堀井）という順番が現実的です。</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><ul><li>12/4の授業で、タイトルから終わりまで止まらずに通れる状態にして、その場でpushし、通し動画を撮り直す。「今の状態」の証拠を最新にすることが、ストア公開（12/10計画）への準備にもなる。</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/isoe.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving">
+      <div class="team-head"><h3>岩澤『鏡の向こうの君』</h3><span class="genre">アドベンチャー</span></div>
+      <div class="badges"><span class="badge vp-count">3視点でチェック</span><span class="badge grp">動いている</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>12/2もpushがあり、通し動画も提出済みです。Steamの登録申請は11/23に実施済みで、ストア公開は「12月初旬の計画」＝ちょうど今の時期です。アドベンチャーの中身（物語、選択肢、鏡の仕掛け）は資料に書かれていないため、物語の質そのものは判定不能です。</p></div></details>
+      <div class="viewpoints"><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の原因の言い切り方と、立て直しの手順を見る人</span><ul><li>「計画を先に公開する」では、ストア公開の計画が「12月初旬」という幅のある言い方のままです。具体的な日付が決まっていない計画は、作業が後ろへ流れやすくなります（根拠：リリース「ストア公開は12月初旬の計画」）。</li><li>「当たり前を整える」では、進行は順調（12/2もpush）なので、新しいことを足すより、ベータ提出物（ビルド・動画・説明文）の当たり前をそろえる段階です（根拠：状況、次の一手）。</li></ul></div><div class="vp p-tufte"><span class="vn">エドワード・タフティさんのものさし</span><span class="vdesc">まず証拠を見せる、情報の見せ方を見る人</span><ul><li>「まず証拠を見せる」の観点では、次の一手にある「自分の動画を見返して、直す場所を3つだけ選ぶ」という進め方は、証拠（自分のプレイ動画）を見てから直す、正しい順番です。3つに絞るのは、直す場所に優先順位を付ける行為そのものです（根拠：次の一手、動画「提出済み」）。</li></ul></div><div class="vp p-uematsu"><span class="vn">植松伸夫さんのものさし</span><span class="vdesc">口ずさめる旋律と、繰り返し聴いても飽きない音を見る人</span><ul><li>「シナリオと台詞を読み込んでから書く」が持論で、アドベンチャーは台詞と場面で感情を作るジャンルです。ただし資料に物語や台詞の材料がなく、感情の設計ができているかは判定不能です（根拠：ジャンル、資料不足）。ベータの動画で「場面ごとに気持ちが動くか」が確認点になります。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>吉田とタフティは、「順調だからこそ、材料（動画）を見て、直す場所を絞り、提出形を整える」で一致しています。大きく変える時期ではなく、仕上げの時期という点でそろっています。</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>植松は「物語と感情の中身」を確認したい側ですが、資料が無く判定に入れません。吉田・タフティは「提出と公開の段取り」を先に見ます。中身の議論はベータの動画が出てから、という時間軸の分かれ目です。</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><ul><li>12/4の授業で、自分の通し動画を見返して直す場所を3つだけ書き出し、その3つだけを直してベータ提出ビルドを作る。それ以外は触らないこと。</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/iwazawa.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving" data-lack="1">
+      <div class="team-head"><h3>小出『神経衰弱バトル（仮）』</h3><span class="genre">カード／対戦</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">動いている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: 作品名、ジャンル（カード／対戦）、最終push（11/27 12:32）、通し動画（提出済み1本）、リリース記録（Google Play、登録は11/29計画のまま未実施）。</li><li>資料不足: カードのルールや対戦の仕組みの説明が資料にないため、「遊びの中身そのもの」の良し悪しは判定できません。以下の指摘は、核の言語化と提出・手続きの形についてのものです。</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">企画の核を言葉にし、リスクとリターンの駆け引きを見る人</span><ul><li>神経衰弱に「対戦」を足したとき、どこでリスクを冒して何を得るのか、その駆け引きがこの作品の核のはずです。でも資料にはルールの説明がなく、核が読み取れません（根拠： packet の項目にルール説明がない）。タイトルがまだ「（仮）」なのも、核が一言で言い切れていないサインに見えます。</li><li>動画は提出済みですが、ベータの提出形（ビルド＋動画）を通しで確認するところまでは行っていません（根拠： packet の「次の一手」）。伝わる形で通せていないものは、まだ提出の準備が終わっていない状態です。</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の原因を言葉にし、計画と約束で立て直す人</span><ul><li>Google Playの登録は、面白さ以前の「当たり前にやる手続き」です。その計画日（11/29）を過ぎても未実施のままです（根拠： packet のリリース記録）。計画倒れを置いたままにすると、締切の側から崩れます。</li><li>「再開が続いている」とありますが、最終pushは11/27で止まっています（根拠： packet の詳細）。残りの作業を、ベータ（12/8）から逆算して日付つきで並べ直す必要があります。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>中身を増やす話の前に、「形と約束を整える」ことが先だという点で一致しています。提出形を通すことと、遅れている手続きを片付けることです。</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>桜井視点は「核を一言で言えるようにする（内側）」を先に置き、吉田視点は「期限のある手続きと提出形（外側の約束）」を先に置きます。残り1回しかないので、どちらから手を付けるかの判断が分かれます。</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で、ビルドと通し動画を使ってベータの提出形を最初から最後まで1回通し、提出できる状態にすること。</p><p>---</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/koide.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving" data-lack="1">
+      <div class="team-head"><h3>五木田『ElementShift（仮）』</h3><span class="genre">アクション／パズル</span></div>
+      <div class="badges"><span class="badge vp-count">3視点でチェック</span><span class="badge grp">動いている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: 作品名、ジャンル（アクション／パズル）、最終push（11/30 12:39）、通し動画（提出済み1本）、リリース記録（東京ゲームダンジョン、申請は11/20に実施・結果〇）。</li><li>資料不足: 属性の種類や切り替えのルールの説明が資料にないため、仕組みの中身の良し悪しは判定できません。操作の手触りも、動画の有無だけでは判定しません。</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-kamiya"><span class="vn">神谷英樹さんのものさし</span><span class="vdesc">その作品にしかない仕組みの発明と、操作の手触りを見る人</span><ul><li>「属性切替」が、この作品にしかない仕組み（発明）にあたります。資料でも「属性切替の核を磨く」と核が明記されています（根拠： packet の「次の一手」）。残りの期間は新しい要素を足すのではなく、この切り替えの反応の速さと手触りを磨くのが正しい使い方です。</li><li>切り替えの応答がもっさりすると、仕組みが良くても気持ちよさは消えます。ただ、手触りそのものは実プレイなしでは判定できないので、ここは「動画を見返して自分で点検する項目」として挙げます（根拠： 資料は動画提出の有無のみ）。</li></ul></div><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">企画の核を言葉にし、リスクとリターンの駆け引きを見る人</span><ul><li>属性切替は、「切り替えると有利にも不利にもなる」緊張があって初めて駆け引きになります。切り替えることが常に得なら、それは仕組みではなく便利な機能です。資料に属性の内容がないため、緊張があるかどうかは判定できません（資料不足）。</li><li>タイトルが「ElementShift（仮）」のままです。核が定まれば、名前も定まります。</li></ul></div><div class="vp p-miyazakihayao"><span class="vn">宮崎駿さんのものさし</span><span class="vdesc">物語を進めない「間」と、説明せず動きで見せることを見る人</span><ul><li>アクションとパズルを詰め込み続けると、体験ではなく「忙しさ」になります。切り替えの合間に「次はどの属性か」と考える間があるかどうかが点検項目です。ただし資料にプレイ内容の詳細がないため、間があるかどうか自体は判定できません（資料不足）。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>「新しいものを足すな。今ある核（属性切替）を磨け」という点で全員が一致しています。これは packet の「次の一手」とも同じ方向です。</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>磨く方向が分かれます。神谷視点は「反応の速さ（手触り）」、宮崎視点は「考える間を残すこと（余白）」で、速くすることと間を置くことは逆向きになりえます。桜井視点は「切り替えに不利な面も混ぜて緊張を作るか」という、仕組みの側の判断を問います。</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4は新要素を足さず、通し動画を見返して「属性切替の場面で分かりにくい・もっさりする箇所」を1つだけ決め、そこだけを直すこと。</p><p>---</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/gokita.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving" data-lack="1">
+      <div class="team-head"><h3>髙橋輝晃『星空のキャンパス』</h3><span class="genre">不明</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">動いている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: 作品名、最終push（12/2 11:43、今日も更新あり）、リリース記録（東京ゲームダンジョン、申請は11/20に実施・結果〇）。</li><li>資料不足: ジャンルが「不明」と記録されていて、通し動画も未提出です。何をするゲームなのかを示す資料がほぼないため、作品の中身については批評できません。批評の対象は「証拠がないこと」自体になります。</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-tufte"><span class="vn">エドワード・タフティさんのものさし</span><span class="vdesc">まず証拠を、歪めず・比較できる形で見せることを求める人</span><ul><li>この物差しの第一原則は「まず証拠を見せよ」です。pushは今日（12/2）もあるのに、通し動画が未提出では、見る側が作品を確かめる材料がゼロです（根拠： packet の動画＝未提出、詳細＝最終push 12/2 11:43）。作っていることと、証拠があることは別です。</li><li>ジャンルすら「不明」と記録されています（根拠： packet のジャンル）。何のゲームかという一番基本の情報が、証拠として文書化されていません。</li></ul></div><div class="vp p-toriyama"><span class="vn">鳥山明さんのものさし</span><span class="vdesc">一目で伝わる形に翻訳できているかを見る人</span><ul><li>「星空のキャンパス」というタイトルからは、何をするゲームなのかが一目では分かりません。伝わらない表現は、ないのと同じ扱いになります。ただし内容の資料がないため、指摘はタイトルと資料の薄さの範囲に留まります（資料不足）。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>「まず、見せる・伝わる形にすること」で一致しています。作品の証拠（動画）がないことが、今いちばん大きな問題です。</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>力点の違い程度で、大きな対立はありません。タフティ視点は「確かめられる証拠（記録）を出せ」、鳥山視点は「一目で伝わる形にしろ」と、出してほしいものの性質が少し違います。</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で通し動画を撮って提出すること。これが出ないと、作品についての話は始まりません。</p><p>---</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/takahashi-teruaki.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving" data-lack="1">
+      <div class="team-head"><h3>鶴戸『PokerRogue』</h3><span class="genre">ローグライク／カード</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">動いている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: 作品名、ジャンル（ローグライク／カード）、最終push（11/30 12:32）、通し動画（12/2に提出済み1本）、リリース記録（東京ゲームダンジョン、申請は11/20に実施・結果〇）。</li><li>資料不足: ポーカーの役とローグライクの進行をどう組み合わせているか、負けたときの戻り方（罰の設計）などの説明が資料にないため、仕組みの中身は判定できません。</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-mcmillen"><span class="vn">エドマンド・マクミレンさんのものさし</span><span class="vdesc">難しさは「罰の消し方」で作るものだと見る人</span><ul><li>ポーカーという既存の骨格にローグライクを流し込む作り方は、この視点が得意とする組み合わせ方に合っています。ただしローグライクの核は「死ぬ確率 × 死の罰」の設計で、負けたときにどこまで戻されるかが資料にないため、そこは判定できません（資料不足）。</li><li>動画の提出が12/2と遅れましたが、ベータの前に「通しで見せた」こと自体が前進です（根拠： packet の状況）。あとは直しリストの残りを数えて表に出す段階です（根拠： packet の「次の一手」）。</li></ul></div><div class="vp p-tufte"><span class="vn">エドワード・タフティさんのものさし</span><span class="vdesc">まず証拠を、歪めず・比較できる形で見せることを求める人</span><ul><li>「直しリストの残り件数を申告する」がまだ実行されていません（根拠： packet の「次の一手」）。残りを件数で示すことが、ベータまでに何が終わるかを見比べられる証拠になります。</li><li>カードの役や効果の画面表示はこの物差しの本領ですが、画面の資料がないため判定できません（資料不足）。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>「残りを数えて、見える形にすること」で一致しています。マクミレン視点の「外に出して反応を見る」と、タフティ視点の「証拠を数字で示す」が、直しリストの申告という同じ作業に集まります。</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>カードの効果の見せ方で正反対になりえます。マクミレン視点は「効果を全部は説明せず、試して発見する余地（謎）を残す」ことを肯定しますが、タフティ視点は「情報はその場に置いて、行き来させずに読めるようにする」ことを求めます。役や効果をどこまで説明するかは、設計判断の分かれ目です。</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で直しリストの残りを件数で書き出し、ベータに必須のものだけに絞って、提出形（ビルド＋動画）をそろえること。</p><p>---</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/tsuruto.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving" data-lack="1">
+      <div class="team-head"><h3>新山『にじいろ調合室と空白のレシピ』</h3><span class="genre">パズル（調合）</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">動いている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: 作品名、ジャンル（パズル（調合））、最終push（11/29 17:14）、通し動画（提出済み1本）、リリース記録（Steam、12/2に切り替えを確認。登録・支払いは未実施）、アラート（Steamの登録・支払いがまだ）。</li><li>資料不足: 調合の手順や画面の説明が資料にないため、遊びの中身の良し悪しは判定できません。</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-miyazakihayao"><span class="vn">宮崎駿さんのものさし</span><span class="vdesc">物語を進めない「間」と、説明せず動きで見せることを見る人</span><ul><li>「調合」は、手順と手つきの遊びです（この視点のゲームへの移し替えとして見ます）。レシピの「空白」を説明文で埋めるのではなく、混ぜる動きと色の変化で伝わるかどうかが勝負になります。ただし画面の資料がないため、実際にそうなっているかは判定できません（資料不足）。</li><li>調合の合間に「次に何を混ぜようか」と考える間があるかどうかも点検項目ですが、これも資料からは判定できません（資料不足）。</li></ul></div><div class="vp p-toriyama"><span class="vn">鳥山明さんのものさし</span><span class="vdesc">一目で伝わる形に翻訳できているかを見る人</span><ul><li>タイトルは良い形をしています。「にじいろ」「調合室」「空白のレシピ」と、色・場所・やることが言葉だけで伝わります（根拠： packet の作品名）。見えないものを形にする、という物差しに、題名の付け方は合っています。</li><li>ただし今は中身の話より先に、Steamの登録・支払いが未着手という事実が全てに優先します（根拠： packet のアラート）。出せなければ、作品の出来は評価の場に乗りません。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>題材と「色と動きで伝える」方向は合っている、という点では一致しています。そして両視点とも、今は作品の中身の批評より先に「表に出すための手続き」が詰まっていることを重く見ます。</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>調合の結果の見せ方で分かれえます。宮崎視点は「考える間・余白を残す（ゆっくり見せる）」、鳥山視点は「結果を色の変化で一目で示す（即座に伝える）」で、見せ方の速さが逆向きになりえます。</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業の最初に、開発作業より先にSteamの登録と支払いを済ませること。本人確認に数週間かかる時期で、ここが遅れると作品以前に期限へ届きません。</p><p>---</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/niiyama.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving" data-lack="1">
+      <div class="team-head"><h3>柏木『世界一弱いヒーロー』</h3><span class="genre">アクションRPG</span></div>
+      <div class="badges"><span class="badge vp-count">3視点でチェック</span><span class="badge grp">動いている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: 作品名、ジャンル（アクションRPG）、最終push（11/27 11:08、再開のpush）、リリース記録（Google Play、登録は11/19に申請済み）。</li><li>資料不足: 通し動画が未提出で、仕組みの説明も資料にありません。「弱さ」をどう遊びに変えているか、序盤の作りがどうなっているかは、一切判定できません。批評の多くは「証拠がないこと」への指摘になります。</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-kamiya"><span class="vn">神谷英樹さんのものさし</span><span class="vdesc">その作品にしかない仕組みの発明と、操作の手触りを見る人</span><ul><li>「世界一弱いヒーロー」というタイトルは、この作品にしかない逆転の約束を示しています。弱さが「どう倒すか」の発明につながっているかどうかが勝負ですが、資料に仕組みの説明がなく、判定できません（資料不足）。</li><li>歯ごたえは「乗り越える快感」のために置くもので、弱い主人公でそれを作るなら、入り方の補助とセットであるべきです。これも動画がないため確認できません。</li></ul></div><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">企画の核を言葉にし、リスクとリターンの駆け引きを見る人</span><ul><li>「弱い」＝いつも危険な側にいる、というのは、リスクとリターンの駆け引きを言語化しやすい題材です。タイトルがその約束になっています（根拠： packet の作品名）。ただし動画がないので、約束が果たされているか確かめる材料がありません（根拠： packet の動画＝未提出）。</li><li>伝わらない企画は未完成、という物差しで見ると、通し動画の未提出は「見せ方まで設計する」がまだ終わっていない状態です。</li></ul></div><div class="vp p-horii"><span class="vn">堀井雄二さんのものさし</span><span class="vdesc">序盤で文法を覚えさせ、人が静かに去らないようにする思いやりを見る人</span><ul><li>アクションRPGは、序盤の小さな範囲で基本の動きを覚えさせる作りが要ります。でも動画がないため、序盤がどうなっているかは判定できません（資料不足）。</li><li>「去る人は静かに去る」という物差しでは、証拠のない作品は、文句を言われる前に評価の場から静かに落ちます。今の状態がいちばん危ない形です。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>「タイトル（約束）は強い。だが、それを証明する動画がない」で全員が一致しています。</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>動画が出たあとに何を確かめたいかが分かれます。神谷視点は「弱さをどう遊びに変えたか（発明）」、堀井視点は「序盤で迷わず入れるか（分かりやすさ）」、桜井視点は「約束と中身が一致しているか」です。判定の順序の違いで、結論の対立ではありません。</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で通し動画を撮って提出すること。タイトルの約束を確かめる材料は、これが最初の一本です。</p><p>---</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/kashiwagi.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving" data-lack="1">
+      <div class="team-head"><h3>宮原『アビスラッシュ』</h3><span class="genre">ハックアンドスラッシュ</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">動いている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: 作品名、ジャンル（ハックアンドスラッシュ）、最終push（11/27 11:50）、通し動画（提出済み1本）、リリース記録（Steam、登録は11/10に申請済み・結果〇、ストア公開は12/7計画）、完成度はクラス最高という記録。</li><li>資料不足: 戦闘の仕組みや画面の説明が資料にないため、遊びの中身そのものは判定できません。以下の指摘は、手続きと証拠の鮮度についてのものです。</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の原因を言葉にし、計画と約束で立て直す人</span><ul><li>完成度はクラス最高で（根拠： packet の状況）、中身の「当たり前」は整っています。残っているのは手続き側の当たり前です。ストア公開の計画日が12/7なのに、支払いと本人確認がまだ終わっていません（根拠： packet の「次の一手」）。ベータ（12/8）の前日に計画日が来る詰まった並びなので、残りの手続きを今週中に終わらせることが先です。</li><li>計画を先に出し、約束として守る、という物差しでは、12/7という日付が既にあること自体は良い形です。あとは中身の完成度を、その日付に間に合う形へそろえるだけです。</li></ul></div><div class="vp p-tufte"><span class="vn">エドワード・タフティさんのものさし</span><span class="vdesc">まず証拠を、歪めず・比較できる形で見せることを求める人</span><ul><li>動画の提出、申請の結果〇、完成度最高という記録があり、このクラスでは証拠のそろい方が最も良い側です。</li><li>ただし最終pushが11/27で、12/7のストア公開計画との間に5日以上の空白があります（根拠： packet の詳細）。「今の最新状態」が証拠として更新されていません。公開するものと置き場の最新が一致しているか、そこが点検点です。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>「詰まっているのは中身ではなく、最後の手続きと更新だ」という点で一致しています。</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>力点の違い程度で、大きな対立はありません。吉田視点は「12/7の約束を守るための手順の管理」、タフティ視点は「証拠（最新push）の鮮度」を見ています。</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業でSteamの支払いと本人確認を済ませること。完成度がクラス最高でも、手続きが終わらなければ12/7のストア公開には出せません。</p><p>---</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/miyahara.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="moving" data-lack="1">
+      <div class="team-head"><h3>櫻井『STRAW-SHOT』</h3><span class="genre">シューティング</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">動いている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: 作品名、ジャンル（シューティング）、最終push（11/27 22:29、夜に再開のpush）、通し動画（提出済み1本）、リリース記録（Steam、登録は11/28計画のまま未実施、ストア公開は12/11計画）、アラート（Steam登録の予定日を過ぎても未実施）。</li><li>資料不足: 射撃の仕組みや画面の説明が資料にないため、遊びの中身の良し悪しは判定できません。以下の指摘は、手続きの遅れについてのものです。</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の原因を言葉にし、計画と約束で立て直す人</span><ul><li>Steam登録が11/28の計画のまま実施されていません（根拠： packet のアラート）。立て直しの起点は「なぜ止まったのか」を一言で言えるようにすることです。計画倒れを曖昧にしたまま走ると、同じ遅れを繰り返します。</li><li>ストア公開は12/11計画ですが、その前提である登録が終わっていないため、計画の並びが崩れています（根拠： packet のリリース記録）。ベータ（12/8）から逆算して、残作業を並べ直す必要があります（根拠： packet の「次の一手」）。</li></ul></div><div class="vp p-tufte"><span class="vn">エドワード・タフティさんのものさし</span><span class="vdesc">まず証拠を、歪めず・比較できる形で見せることを求める人</span><ul><li>通し動画は提出済みで、作品そのものの証拠はあります（根拠： packet の動画）。</li><li>一方で、手続きの進み具合を示す記録は「11/28計画のまま」で止まっています（根拠： packet のリリース記録）。計画日と実績の差が見える形になっている点では遅れは可視化されていますが、問題はその差を埋める行動がまだないことです。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>「遅れているのは作品の中身ではなく手続きで、まず登録を終わらせること」で一致しています。</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>順序の違いです。吉田視点は「止まった原因を言葉にすること」を先に置き、タフティ視点は「状態を示す証拠を更新すること」を先に置きます。どちらも、登録の実施そのものが要るという結論は同じです。</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業でSteam登録を実施すること。ストア公開（12/11計画）の前提がここで、ベータより先に締切が来ます。</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/sakurai.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="stopped">
+      <div class="team-head"><h3>今泉『宇宙船サバイバル（仮）』</h3><span class="genre">サバイバル</span></div>
+      <div class="badges"><span class="badge vp-count">3視点でチェック</span><span class="badge grp">止まっている</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: 通し動画1本（12/2提出）、置き場の最終push日時、Steam手続きの状況</li><li>不足している資料: ゲームの中身が分かる資料（動画の内容の記録、置き場の最新状態）。置き場は11/24で止まっているため、動画に写っている状態と置き場の中身が一致しているか確認できない</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の原因を言葉にして、立て直しの順番を決める人</span><ul><li>「止まっている」の中身を2つに分けて言い切ること。1つは自分の手で直せること（pushが11/24から止まり、動画の状態が置き場に反映されていない）、もう1つは自分の手の外にあること（Steamの本人確認が保留中）。この2つを混ぜたままだと、手を動かせる方まで止まって見える（根拠： 詳細「最終push：11/24 14:50」、リリース「本人確認は保留中」）</li><li>ストア公開は12/23という計画があるが、本人確認が解けるまでの間に「自分の側で何をどこまで進めるか」の計画が資料に見えない。計画は先に言葉にして置くものだ（根拠： リリース「ストア公開は12/23計画」）</li></ul></div><div class="vp p-mikami"><span class="vn">三上真司さんのものさし</span><span class="vdesc">資源を絞り、生死の不確実さで怖がらせる人</span><ul><li>サバイバルの面白さは「資源を絞る」「切り抜けられるか分からない状態を続ける」で作るが、この作品にその設計があるかは、資料からは判定不能。動画の中身の記録がなく、置き場も11/24の状態では確かめようがない（根拠： 資料の状態のとおり）</li><li>「制約を武器に変える」という見方では、本人確認待ちという制約は、開発を止める理由にはならない。待つ間にできる形（置き場を最新にそろえる）に落として進めるのがこの視点の答えになる（根拠： アラート「pushも11/24から止まっています」）</li></ul></div><div class="vp p-iwata"><span class="vn">岩田聡さんのものさし</span><span class="vdesc">作れる環境と手順を先に整える人</span><ul><li>動画の状態をpushする1コミットは、今の手順の欠けである。特別な技術の問題ではなく、「撮ったら上げる」という手順が1か所で切れているだけなので、そこは自分で直せる（根拠： 次の一手「動画に写っている状態を、そのままpushして再開する。まず1コミット」）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>止まっているのはゲーム作りそのものではなく、「提出の流れ」の方だという点で一致している。実物は動画の形では存在している（根拠： 状況「今日（12/2）、通し動画を提出」）</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>資料の範囲では、視点同士の大きな対立は出なかった。本人確認という外部の待ちが論点の中心で、設計そのものへの指摘は材料不足のため置けていない</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>---</p><ul><li>12/4の授業で、通し動画に写っている状態をそのまま置き場へpushし、動画と置き場の中身を一致させる（1コミットでよい）</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/imaizumi.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="stopped">
+      <div class="team-head"><h3>伊橋『割りばしスワイプ（仮）』</h3><span class="genre">カジュアルアクション</span></div>
+      <div class="badges"><span class="badge vp-count">3視点でチェック</span><span class="badge grp">止まっている</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: 通し動画1本、置き場の最終push日時、Google Play申請の記録</li><li>不足している資料: 作品の実物。置き場は「ほぼ空」で、動画の中身の記録もないため、遊びの核が本当に動く形になっているかは誰も確認できない</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-kamiya"><span class="vn">神谷英樹さんのものさし</span><span class="vdesc">その作品にしかない仕組みと、操作の手触りを見る人</span><ul><li>「割りばしをスワイプで扱う」という発想は、作品名と一対一で結びつく核になりうる。ただし実物が置き場にない以上、その核が遊べる形になっているかは検証できない（根拠： 詳細「置き場：ihasi/chopsticksgame（ほぼ空）」）</li><li>スワイプの応答の良し悪しは、この手のゲームの命だが、録画からは判定しない。判定不能と明記する（根拠： 通し動画は提出済みだが、操作感は資料から読み取れない）</li></ul></div><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">企画の核と、伝わる形までを設計する人</span><ul><li>動画は出したのに、作品本体が誰でも開ける形で残っていない。「伝わる形になっていない企画は未完成」という物差しでは、提出は動画のところで止まっている（根拠： 状況「通し動画は提出済み（実物はある）。置き場はほぼ空のまま」）</li><li>次の課題は新機能ではない。「解くべき課題」は、実物を置き場に上げること、その1点に絞れる（根拠： 次の一手）</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の原因を言葉にして、立て直しの順番を決める人</span><ul><li>Google Playの登録は11/19に申請済みだが「結果は未記入」。手続きの現在地が言葉で残っていないと、次に何をすべきかが自分でも分からなくなる。現在地を1行で言える状態にすること（根拠： リリース「登録は11/19に申請済み（プラン確認表）。結果は未記入」）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>実物を置き場に上げることが、他のすべての作業の前提だという点で一致している</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>資料の範囲では対立は出なかった。割れる以前に、判断の材料（実物）が置き場に存在しないことが問題になっている</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>---</p><ul><li>12/4の授業で、GitPushAppで実物のフォルダを選んでpushし、置き場を開けば遊べる状態にする</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/ihashi.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="stopped" data-lack="1">
+      <div class="team-head"><h3>黒岩『おせんべいクリッカー』</h3><span class="genre">クリッカー</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">止まっている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>資料不足。そろっているのは、置き場の最終push日時（11/20）と、Google Playの申請・公開計画の数字だけ</li><li>通し動画は未提出、置き場はほぼ空。作品の中身を示す材料が何もない。音や画面の出来についての指摘は、材料がないため置いていない（音の視点は資料不足のため外した）</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の原因を言葉にして、立て直しの順番を決める人</span><ul><li>クリッカーというジャンルの「当たり前」は、「押す→増える→買う」が一周すること。その一周すら通った証拠がまだない。新しさを足す前に、当たり前を先に通すのが立て直しの順番だ（根拠： 次の一手「『押す→増える→買う』の核だけ先に通してpushする」）</li><li>11/20から止まっているという事実を、まず自分の言葉で言い切ること。原因に名前が付かないと、直す順番も決まらない（根拠： 状況「11/20から停止。通し動画も未提出」）</li></ul></div><div class="vp p-tufte"><span class="vn">エドワード・タフティさんのものさし</span><span class="vdesc">まず証拠を見せること、数字と実態の比率を見る人</span><ul><li>この作品には今、見せられる証拠がゼロに近い。動画がなく、置き場もほぼ空では、評価する側は「何もない」という事実しか受け取れない（根拠： 詳細「置き場：kuroiwajam/senbei-clicker（ほぼ空）」、動画：未提出）</li><li>ストア公開は12/8という計画の数字だけが立っていて、その裏付けになる実物が見えない。計画の数字と実態の開きが大きい状態は、数字が証拠の代わりになってしまっている状態だ（根拠： リリース「ストア公開は12/8計画」）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>まず「証拠を1つ作ること」で一致している。一周する実物と、その動画があれば、初めて次の話ができる</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>資料の範囲では対立は出なかった。割れる以前に、判断の材料そのものが存在しない</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>---</p><ul><li>12/4の授業で、「押す→増える→買う」が一周する最小の版をpushし、その画面を撮って通し動画を出す</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/kuroiwa.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="stopped">
+      <div class="team-head"><h3>武川『らくがきベーゴマバトル』</h3><span class="genre">対戦アクション</span></div>
+      <div class="badges"><span class="badge vp-count">3視点でチェック</span><span class="badge grp">止まっている</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: 通し動画1本、置き場の最終push日時、Google Play手続きの完了記録</li><li>不足している資料: 現在の実物。置き場は10/21で止まっているため、動画の状態が最新の実物かどうか、手続きが済んだストア側の中身と一致しているかは確認できない</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">企画の核と、伝わる形までを設計する人</span><ul><li>手続きの側（Google Playの登録・ストア公開）は先に走り切っているのに、作品本体の置き場が10/21で止まっている。順番が逆になっている。「先に作り切ってから走る」のがこの視点の型で、今は走る側だけが先行している（根拠： リリース「登録・ストア公開とも結果〇」、詳細「最終push：10/21 12:28」）</li><li>ストアで見る人が触るものと、置き場にある最新のものが別々では、見せ方の設計が途中で切れている（根拠： アラート「置き場の実物が10/21から古いままです」）</li></ul></div><div class="vp p-kamiya"><span class="vn">神谷英樹さんのものさし</span><span class="vdesc">その作品にしかない仕組みと、操作の手触りを見る人</span><ul><li>ベーゴマの対戦は「どう当てるか、どう弾くか」に個性が出るジャンルだ。その個性を磨く作業の痕跡が、10/21以降は置き場に見えない（根拠： 詳細「置き場は10/21から停止」）</li><li>当てたときの手触りや応答は録画からは判定しない。判定不能と明記する（根拠： 動画は提出済みだが、操作感は資料から読み取れない）</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の原因を言葉にして、立て直しの順番を決める人</span><ul><li>ストア公開まで済んでいるのは、遊ぶ人への約束をしたということだ。その中身が10/21の状態のままでは、約束と実態が食い違う。信頼の側から見ると、直す順番は「新しい機能」より「公開しているものと実物をそろえること」が先になる（根拠： リリース、詳細）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>手続きではなく実物を最新にそろえること、で一致している。この作品は「始める」段階ではなく「そろえる」段階にある</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>大きな対立はないが、力点の置き方が少し違う。神谷の視点は「実物の中身（当てる個性）を磨く時間に使え」、吉田の視点は「まず公開物と実物の一致という約束を果たせ」。残り時間が1回しかない以上、先にそろえる作業を済ませてから中身に触る、という順番で読むのが安全だ</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>---</p><ul><li>12/4の授業で、現在の実物をSpinBladeの置き場へpushし、ストアに出す版と置き場の版を一致させる</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/takekawa.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="stopped">
+      <div class="team-head"><h3>三橋『光と鏡のパズル』</h3><span class="genre">パズル（光の反射）</span></div>
+      <div class="badges"><span class="badge vp-count">3視点でチェック</span><span class="badge grp">止まっている</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: 通し動画1本（12/2提出、プロトタイプ）、置き場の最終push日時、東京ゲームダンジョン出展の確定記録</li><li>不足している資料: 実物の最新状態。置き場は11/20で止まっており、動画のプロトタイプが置き場のどこにも残っていない。動画の中身の記録もないため、光の見せ方や解き味の出来は判定できない</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-dejong"><span class="vn">Sjoerd de Jongさんのものさし</span><span class="vdesc">光の出所と、画面の構成・量産の段取りを見る人</span><ul><li>光の反射パズルは、「光がどこから来て、どこへ届くか」がそのままルールになる。光源と届く先が画面で一目で読めることが、この作品の核の条件だ。ただし動画の中身の記録がないため、実際にそう見えるかは判定不能（根拠： ジャンル「パズル（光の反射）」、資料の状態）</li><li>「計画してから置く」という見方では、出展が決まっているのに置き場が11/20で止まっている点が問題になる。当日に持っていく版を、いつ・どの状態で固定するかの計画が資料に見えない（根拠： 詳細「最終push：11/20 11:20」、リリース「申請は11/20に実施・結果〇」）</li></ul></div><div class="vp p-faucher"><span class="vn">William Faucherさんのものさし</span><span class="vdesc">現実の光と、カメラに映る範囲の作り込みを見る人</span><ul><li>「カメラを先に置き、見えるものだけを作る」がこの視点の型だ。出展ブースで来場者が見るのは、限られた画面と短い時間である。プロトタイプの段階なら、見せる範囲を先に決めて、その範囲だけを仕上げるのが残り時間の使い方として合っている（根拠： 状況「通し動画を提出（プロトタイプ）」）</li><li>光の見え方の細部（反射の読みやすさ、明暗の差）は、動画の中身の記録がないため判定不能と明記する</li></ul></div><div class="vp p-graham"><span class="vn">ポール・グレアムさんのものさし</span><span class="vdesc">自分の問題から始め、速く出して作りながら直す人</span><ul><li>「速く出して、作りながら直す」がこの視点の型だが、動画だけ出して実物が置き場にない状態は、「出した」ことになっていない。他の人が触って確かめ、直しが返ってくる形になって初めて、作りながら直す流れが始まる（根拠： 詳細「置き場は11/20から停止したまま」）</li><li>企画の言葉も置き場とそろっていない。NEON-SYNCが旧企画なら、その一言が置き場に書かれていないと、見る人はどちらの企画の材料か判断できない（根拠： 次の一手「NEON-SYNCは旧企画なら、その旨も申告する」）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>実物を置き場に上げて、出展で見せる版を固定すること、で一致している。出展の席は取れているので、残りは「持っていく物」を確定させる作業だけだ</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>Faucherの視点は「見せる範囲を絞って、その中だけ仕上げよ」、グレアムの視点は「まず出して、反応を見ながら直せ」。絞り込みを先にするか、提出を先にするかの順番の違いで、これは設計判断の分かれ目になる。出展までの日数を考えると、「まず実物を上げて版を固定し、その版の中で見せる範囲を絞る」という順が両方を満たす</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>---</p><ul><li>12/4の授業で、動画に写っているプロトタイプの実物をHikari_appの置き場へpushし、出展で見せる版をその版に固定する</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/mitsuhashi.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="stopped" data-lack="1">
+      <div class="team-head"><h3>本吉『異界の校舎（仮）』</h3><span class="genre">ホラー</span></div>
+      <div class="badges"><span class="badge vp-count">3視点でチェック</span><span class="badge grp">止まっている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>資料不足。そろっているのは、置き場が2つあることと最終push日時（11/20）、Google Playの「12月中」という計画だけ</li><li>通し動画は未提出で、作品の中身が分かる材料が何もない。ホラーの出来（怖さ、物語、音）についての指摘は、材料がないため判定不能として扱い、「材料がないこと」自体を指摘の対象にする</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-yokoo"><span class="vn">横尾太郎さんのものさし</span><span class="vdesc">感情のピークから逆算して物語を組む人</span><ul><li>この視点では、まず「プレイヤーの心が一番動く瞬間（残したい光景）」を先に置き、そこへ逆算で組み立てる。だが今は、どんな場面が残る作品なのかを示す材料が1つもない。その言葉が自分の側で言える状態になっていないことが、最初の問題だ（根拠： 動画：未提出、詳細に内容の記録なし）</li><li>分量の設計も同じで、同ジャンルの作例を測って現実的な量に落とすのがこの視点の手順だが、測る対象になる実物が提出されていないため、手順自体が始められていない（根拠： 状況「11/20から停止。通し動画も未提出」）</li></ul></div><div class="vp p-mikami"><span class="vn">三上真司さんのものさし</span><span class="vdesc">資源を絞り、生死の不確実さで怖がらせる人</span><ul><li>ホラーの核になる要素（音を減らして耳を使わせる、資源を絞って身構えさせる）は、すべて資料がなく判定不能。怖がらせる設計があるかどうか以前に、確かめる材料が提出されていない（根拠： 動画：未提出）</li><li>置き場が2つに割れている状態は、「どちらの版で怖がらせるのか」が作り手の側でも定まっていない状態だ。怖さの設計の前に、作る場所を1つに決める必要がある（根拠： 状況「同内容の置き場が2つ」）</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の原因を言葉にして、立て直しの順番を決める人</span><ul><li>止まっている理由を並べると「停止（11/20から）」「置き場の分裂」「動画なし」の3点になる。まずこの3点に名前を付けて並べることが、立て直しの入口だ（根拠： 状況、詳細、アラート）</li><li>Google Playの登録・公開は「12月中」という計画のままで、日付が入っていない。計画は日付を入れて初めて計画になる（根拠： リリース「登録・ストア公開とも『12月中』の計画」）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>作る場所を1つに決めて、証拠（動画）を1本出すこと、で一致している。それが済むまでは、作品の中身の話は誰の視点でも始められない</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>入り口の順番が違う。横尾の視点は「残したい場面の言葉から入れ」、吉田の視点は「置き場の統一と日付の入った計画という事務から入れ」。残り授業が1回しかない現実では、事務を先に済ませ、その場で「一番残したい場面」を1行で言い切る、という合わせ方が現実的だ</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>---</p><ul><li>12/4の授業で、置き場を1つに決め、その版でタイトル画面から少しでも進む様子を通し動画に撮って出す</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/motoyoshi.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="stopped" data-lack="1">
+      <div class="team-head"><h3>松澤『おやすみ』</h3><span class="genre">不明</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">止まっている</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>資料不足が最も強い部類。ジャンルは「不明」で、そろっているのは置き場の最終push日時（11/23）と、Google Play登録が「12月中」の計画という記録だけ</li><li>通し動画は未提出。『おやすみ』という題名以外、作品の中身を示す材料がない。題名からの想像で中身を批評することはしない</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の原因を言葉にして、立て直しの順番を決める人</span><ul><li>ジャンルの「当たり前を整える」がこの視点の型だが、ジャンル自体が資料に無い状態では、整える対象が決まらない。まず「何をするゲームか」を自分の言葉で言える状態にすることが先だ（根拠： ジャンル「不明」）</li><li>11/23に動きがあった後の記録がなく、登録の計画も「12月中」のまま止まっている。止まっているのか、進んでいるのかが資料から読み取れない状態自体が問題だ（根拠： 詳細「最終push：11/23 09:25」、リリース「登録は『12月中』の計画」）</li></ul></div><div class="vp p-tufte"><span class="vn">エドワード・タフティさんのものさし</span><span class="vdesc">まず証拠を見せること、数字と実態の比率を見る人</span><ul><li>評価の材料として残っているのは「最終push 11/23」という1点の記録だけだ。1点の数字は、比較する相手も尺度もないため、作品について何も語らない。証拠とは、見る側が確かめられる形で示されたもののことだ（根拠： 動画：未提出、詳細）</li><li>題名は情報として弱い。『おやすみ』という言葉だけでは、遊びの内容も進み具合も伝わらない。言葉・数字・映像がそろって初めて、見る側は判断できる（根拠： 資料の状態のとおり）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>「作品が何で、今どこまで来ているか」を、確かめられる形で示すこと、で一致している。それが無い現状では、どの視点でも中身の批評は始められない</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>資料の範囲では対立は出なかった。割れる以前に、判断の材料が存在しない</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>---</p><ul><li>12/4の授業で、遊べる範囲を小さく通した通し動画を撮って出し、あわせて「何をするゲームか」を1行で申告する</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/matsuzawa.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="empty">
+      <div class="team-head"><h3>菊地『横スクロールアクション（仮称）』</h3><span class="genre">横スクロールアクション</span></div>
+      <div class="badges"><span class="badge vp-count">3視点でチェック</span><span class="badge grp">置き場が空</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>そろっている資料: 通し動画1本、置き場の状態（0コミットで空）、リリース先が未定であること</li><li>不足している資料: 作品の実物そのもの。動画はあるが中身の記録はなく、アクションの核が何かは誰も確かめられない</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-kamiya"><span class="vn">神谷英樹さんのものさし</span><span class="vdesc">その作品にしかない仕組みと、操作の手触りを見る人</span><ul><li>横スクロールアクションは「この作品にしかない動き」が核になるジャンルだ。動画は提出されているが、その核があるかどうかは、実物が置き場にないため誰も確かめられない（根拠： 詳細「置き場：KikuchiTakuma/Project_factory（0コミットで空）」）</li><li>走る・跳ぶの応答の良し悪しは録画からは判定しない。判定不能と明記する（根拠： 動画は提出済みだが、操作感は資料から読み取れない）</li></ul></div><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">企画の核と、伝わる形までを設計する人</span><ul><li>動画（見せるもの）だけがあって、本体（触れるもの）がない。伝わり方の設計が途中で止まっている状態だ（根拠： 状況「通し動画は提出済み（実物はある）。リポジトリは0コミットで空のまま」）</li><li>「解くべき課題を先に立てる」という見方では、今の課題はアクションの追加ではなく「0コミットを解くこと」だ。課題を1つに絞れる作品である（根拠： 次の一手「動画の実物を今日中に上げる」）</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の原因を言葉にして、立て直しの順番を決める人</span><ul><li>リリース先が未定なのに、申請の日付だけ12/15と入っている。順番が逆の計画だ。行き先を決めてから日付を置くのが、計画の立て方として正しい順序になる（根拠： リリース「行き先は空白。申請の日付だけ12/15で記入あり」）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>0コミットを解くことが、他のすべての話の前提だという点で一致している。実物が上がれば、初めてアクションの中身の話ができる</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>資料の範囲では対立は出なかった。神谷の視点が扱う「核の発明」も、桜井の視点が扱う「伝わる形」も、実物の提出が済んだ後の論点であり、今は順番待ちの状態にある</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>---</p><ul><li>12/4の授業で、動画に写っている実物をProject_factoryの置き場へpushし、0コミットを解消する</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/kikuchi.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="empty" data-lack="1">
+      <div class="team-head"><h3>新田『DreamBoutique』</h3><span class="genre">不明</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">置き場が空</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><ul><li>資料不足がこのバッチで最も強い。置き場は0コミットで空、通し動画は未提出、ジャンルは不明、リリース先は未確認</li><li>作品名「DreamBoutique」以外に、作品の形を示す材料が何もない。名前からの想像で中身を批評することはしない</li></ul></div></details>
+      <div class="viewpoints"><div class="vp p-toriyama"><span class="vn">鳥山明さんのものさし</span><span class="vdesc">一目で伝わる形に翻訳できているかを見る人</span><ul><li>この視点の物差しは「強さも性格も、一目で掴める形に翻訳できているか」だ。だが今は、翻訳の元になる材料が1つも提出されていない。見た目で伝わるものがゼロでは、描き分けも読みやすさも、判定のしようがない（根拠： 詳細「置き場：0706n/Dream-Boutique（0コミットで空）」、動画：未提出）</li><li>名前だけは存在する。「DreamBoutique」という名前から受ける印象と、実物の形が結びつくかどうかも、実物がないため確かめられない（根拠： リリース「未確認」）</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の原因を言葉にして、立て直しの順番を決める人</span><ul><li>立て直しは「失敗の原因に名前を付ける」ことから始まる。今の状態は「置き場0コミット」「動画なし」「行き先未確認」と並べられるが、なぜそうなっているかは、本人が言葉にして出さないと誰にも分からない。その言葉を出すことが入口だ（根拠： アラート「置き場が空で、動画もありません。12/4に状況を聞かせてください」）</li><li>計画を先に置くという型から見ても、今は計画以前の段階にある。まず現状を言葉にして、作る範囲を最小に決め直すところから始める（根拠： 状況「リポジトリは0コミットで空。通し動画も未提出」）</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><ul><li>批評の前に、材料を出すことが必要だという点で一致している。今の状態は「作品の良し悪し」ではなく「作品がまだ誰の目にも触れていない」ことが問題だ</li></ul></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><ul><li>資料の範囲では対立は出なかった。判断の材料が存在しないため、視点の違いが現れる段階にない</li></ul></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><ul><li>12/4の授業で、まず状況を先生に話すこと。手元に動くものがあればその場で置き場へ1コミット入れ、なければ作る範囲を最小に決め直す</li></ul></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/nitta.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="unknown" data-lack="1">
+      <div class="team-head"><h3>石川『ドパミンダンジョン』</h3><span class="genre">ローグライク／ダンジョン探索</span></div>
+      <div class="badges"><span class="badge vp-count">3視点でチェック</span><span class="badge grp">未確認・まだない</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>資料不足。作品名とジャンル（ローグライク／ダンジョン探索）だけは分かります。「完成度は上位」という申告がありますが、リポジトリは未共有、通し動画は未提出で、裏付ける材料がありません。Steamの登録申請日（10/15）もプラン確認表の記録だけで、こちらからは確認できていません。</p></div></details>
+      <div class="viewpoints"><div class="vp p-miyazaki"><span class="vn">宮崎英高さんのものさし</span><span class="vdesc">難易度と達成感の設計を見る人</span><ul><li>ローグライクの面白さの核は「死んでも、もう一回やれば進める」という学習と達成感の設計です。ただ、動画もリポジトリも無いので、その設計ができているかは判定不能です（根拠: 置き場：未確認｜動画：未提出）。</li><li>「完成度は上位」という言葉だけでは、何を乗り越えさせるゲームなのかが伝わりません。達成感は実物を見せて初めて確かめられるものです（根拠: 状況「完成度は上位だが、リポジトリが未確認。通し動画も未提出」）。</li></ul></div><div class="vp p-howard"><span class="vn">トッド・ハワードさんのものさし</span><span class="vdesc">体験から定義し、遊んで直す作り方を見る人</span><ul><li>「優れたゲームは、遊ばれることで生まれる」が持論です。共有されていない今の状態では、作った本人以外は誰も遊べません。前提の間違いに気づく機会そのものが無いのが問題です（根拠: 置き場：未確認）。</li><li>どんな探索体験をさせたいのか、その定義が資料のどこにもありません。機能の前に体験を言葉にする必要があります（根拠: 資料にあるのは作品名とジャンルだけ）。</li></ul></div><div class="vp p-feynman"><span class="vn">リチャード・ファインマンさんのものさし</span><span class="vdesc">名前と実物を分けて見る人</span><ul><li>「完成度は上位」は名前（ラベル）であって、実物の振る舞いではありません。鳥の名前を知っていても鳥を知ったことにはならないのと同じで、実演＝リポジトリと動画で示すことが必要です（根拠: アラート「作品も手続きも確認できていません」）。</li><li>Steam申請日10/15という記録も、検証できる形で出ていません。自分に不利な材料（未共有であること）も含めて出すのが、判断してもらうための誠実さです（根拠: リリース欄「こちらからは確認できていない」）。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>3人とも「まず実物を見せよ」で一致しています。完成度の高さは、共有されて初めて意味を持ちます。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>進め方の順序だけが少し違います。ハワードは「まず遊べる形を出して遊んで直す」、宮崎英高は「手応えの設計が先に言葉になっているか」を問います。ただし今は両方とも「共有」が前提で止まっているので、実質的な対立はありません。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で、GitPushAppでリポジトリを登録・共有し、先生を招待する。あわせて今の状態の通し動画を撮って提出する。</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/ishikawa.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="unknown" data-lack="1">
+      <div class="team-head"><h3>江澤『マイポーカー』</h3><span class="genre">カードゲーム（ポーカー）</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">未確認・まだない</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>資料不足。作品名とジャンル（カードゲーム／ポーカー）だけです。リポジトリ未確認、通し動画未提出、リリース先も未確認です。ポーカーのルールや相手の仕組みについての材料は一切ありません。</p></div></details>
+      <div class="viewpoints"><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の立て直しと信頼を見る人</span><ul><li>立て直しは「何が原因で止まっているか」を言葉にするところから始まります。今の資料では、共有まで進んでいない理由が分かりません。原因を言えないまま12/4を迎えると、同じ状態が繰り返されます（根拠: 状況「リポジトリが未確認。通し動画も未提出」）。</li><li>計画を先に出すことも持論です。ベータ（12/8）までの残り手順——登録、動画、提出——を12/4の授業で決めて、見える形にしてください（根拠: アラート「置き場もリリース先も、まだ決まっていません」）。</li></ul></div><div class="vp p-meier"><span class="vn">シド・マイヤーさんのものさし</span><span class="vdesc">興味深い決断（選択）の設計を見る人</span><ul><li>ポーカーの面白さは、ベット・コール・フォールドの決断が毎回悩ましいことにあります。ただし相手AIやルールの資料が無いので、その決断が面白くなっているかは判定不能です（根拠: 資料にあるのは作品名とジャンルだけ）。</li><li>決断の質を論じる前に、「1局を通して遊べるか」が先です。試作を遊んで面白さを見つけるのが順序で、今はその試作自体が見えていません（根拠: 動画：未提出）。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>2人とも「まず実物を共有できる形にする」で一致しています。中身の批評は、その後です。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>実質的な対立はありません。吉田は原因の言語化と計画を、メイヤーは中身の決断設計を見ますが、今は両方とも入口（共有）で止まっています。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で、GitPushAppでリポジトリを登録・共有する。リリース先もその場で決める。</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/ezawa.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="unknown" data-lack="1">
+      <div class="team-head"><h3>物見『灰の闘技場』</h3><span class="genre">対戦アクション</span></div>
+      <div class="badges"><span class="badge vp-count">3視点でチェック</span><span class="badge grp">未確認・まだない</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>資料不足。作品名とジャンル（対戦アクション）、Google Playへの登録・ストア公開が「12月くらい」という計画だけがあります。リポジトリ未確認、通し動画未提出で、ゲームの中身を示す材料はありません。</p></div></details>
+      <div class="viewpoints"><div class="vp p-sakurai"><span class="vn">桜井政博さんのものさし</span><span class="vdesc">企画の核の言語化と見せ方を見る人</span><ul><li>「伝わらない企画は未完成」という姿勢です。闘技場で何をして、どう勝つのか——核が一言も資料にありません。企画はアイデアからではなく「解くべき課題」から始めるものです（根拠: 資料にあるのは作品名とジャンルだけ）。</li><li>見せ方まで含めて設計です。動画が無いので、対戦の見せ場が存在するのか自体を確認できません（根拠: 動画：未提出）。</li></ul></div><div class="vp p-kamiya"><span class="vn">神谷英樹さんのものさし</span><span class="vdesc">アクションの手触りと、その作品にしかない発明を見る人</span><ul><li>企画は「このゲームでしか体験できない仕組み」から立てるのが持論です。『灰の闘技場』という名前から固有の仕掛けがありそうですが、資料には書かれていません（根拠: 状況「リポジトリが未確認。通し動画も未提出」）。</li><li>一番の見せ場を操作で作れているかも、動画が無いので判定不能です。</li></ul></div><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">ジャンルの「当たり前」を整えることを見る人</span><ul><li>対戦アクションの当たり前は「対戦が1試合、最初から最後まで成立すること」です。その証拠になる動画がまだありません（根拠: 動画：未提出）。</li><li>リリースの計画だけが先行して、本体の証拠が後れています。順序が逆です。まず本体、次に手続きです（根拠: リリース欄に計画がある一方、置き場：未確認）。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>3人とも「核を、言葉と実物の両方で示せ」で一致しています。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>桜井と神谷は「固有の核（その作品にしかないもの）」を求めますが、吉田は「まず当たり前＝1試合通ること」を優先します。ベータまで授業が1回しかない今は、吉田側——まず1試合通すこと——が優先です。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で、対戦を1試合通して遊ぶ通し動画を撮って提出し、あわせてリポジトリを共有する。</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/monomi.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="unknown" data-lack="1">
+      <div class="team-head"><h3>山本『EGG CLICKER』</h3><span class="genre">クリッカー</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">未確認・まだない</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>資料不足。作品名とジャンル（クリッカー）だけです。リポジトリ未確認、通し動画未提出、リリース先も未確認です。</p></div></details>
+      <div class="viewpoints"><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の立て直しと信頼を見る人</span><ul><li>まず、登録まで進まなかった原因を一言で言えるようにしてください。原因を言葉にできない失敗は繰り返します（根拠: 状況「リポジトリが未確認。通し動画も未提出」）。</li><li>クリッカーは小さく作れるジャンルです。12/8までに「クリックする→増える→買う」の最小ループだけに絞る計画を先に出すことが、立て直しの第一歩です（根拠: アラート「置き場もリリース先も、まだ決まっていません」）。</li></ul></div><div class="vp p-feynman"><span class="vn">リチャード・ファインマンさんのものさし</span><span class="vdesc">名前と実物を分けて見る人</span><ul><li>「EGG CLICKER」という名前と「クリッカー」というジャンル名だけでは、実物が何をするゲームかは分かりません。名前を剥がして、実物の振る舞いを見せる必要があります（根拠: 資料にあるのは作品名とジャンルだけ）。</li><li>提出物の体裁（形式）を整える前に、実物が動いている証拠が要ります。形式が揃っていても中身が無ければ意味がありません（根拠: 置き場：未確認｜動画：未提出）。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>2人とも「最小の実物を出せ」で一致しています。クリッカーは最小ループが小さい分、出すまでの距離も短いはずです。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>実質的な対立はありません。吉田は原因と計画を、ファインマンは実物の証拠を求めていますが、行き着く作業は同じです。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で、GitPushAppでリポジトリを登録・共有し、「クリックで増える」最小ループを入れる。</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/yamamoto.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="unknown" data-lack="1">
+      <div class="team-head"><h3>伊藤『作品未確認』</h3><span class="genre">不明</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">未確認・まだない</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>資料不足が最も深刻です。作品名すら未確認です。Steamへ出すという記入はありますが、申請は「年内」という予定だけで、まだ動いていません。リポジトリは無く、通し動画も未提出です。</p></div></details>
+      <div class="viewpoints"><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の立て直しと信頼を見る人</span><ul><li>「年内」は計画の形をしていません。計画を先に公開するのが立て直しの原則で、日付の無い予定は約束になりません。12/4に、残りの手順を日付で言い切ってください（根拠: リリース欄「申請は『年内』の予定で、まだ動いていない」）。</li><li>作品名が未確認ということは、作るもの自体が固まっていない可能性があります。まず失敗の原因——何が決まっていないのか——を名前で言うことが先です（根拠: 作品名「作品未確認」）。</li></ul></div><div class="vp p-iwata"><span class="vn">岩田聡さんのものさし</span><span class="vdesc">作れる環境と、作り直す判断の早さを見る人</span><ul><li>手のつけられない状態では「このまま続けると長くかかる。作り直せば短く済む」と数字で考えて、作り直す判断を早くするのが持論です。残りの授業は1回なので、ベータに出せる最小の形へ絞り込む判断を12/4にしてください（根拠: 状況「リポジトリがまだない」）。</li><li>判断の最後の物差しは「遊ぶ人がどう感じるか」です。まず、自分が遊んで面白いと思える最小の1画面があるかどうかで測ってください。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>2人とも「12/4に、作るものを決めて最小の形を出す」で一致しています。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>順序の違いだけです。吉田は計画と手順を日付で先に示すことを、岩田は作るもの自体の作り直し判断を先に置きます。どちらも12/4の授業の中で終わる話です。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業の最初に、作品名と「ベータで出す最小の形」を決めて申告し、その日のうちにリポジトリを作って最小の動くものを入れる。</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/ito.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="unknown" data-lack="1">
+      <div class="team-head"><h3>門田『作品未確認』</h3><span class="genre">不明</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">未確認・まだない</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>資料不足。作品名は未確認です。Steamへ出すという行き先だけはプラン確認表にありますが、申請の日付は未記入です。リポジトリは無く、通し動画も未提出です。</p></div></details>
+      <div class="viewpoints"><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の立て直しと信頼を見る人</span><ul><li>新しい工夫の前に、ジャンル以前の「当たり前」を整えるのが持論です。リポジトリの登録と共有という提出の土台が、まだできていません（根拠: 状況「リポジトリがまだない。通し動画も未提出」）。</li><li>日付が未記入の計画表は、計画として働きません。12/4に日付を入れて、約束の形にしてください（根拠: リリース欄「申請の日付は未記入」）。</li></ul></div><div class="vp p-iwata"><span class="vn">岩田聡さんのものさし</span><span class="vdesc">作れる環境と、現場で一緒に直すことを見る人</span><ul><li>壁にぶつかったら、現場に入って一緒に直すのが持論です。授業はあと1回しかないので、止まっている箇所は一人で抱えず、その場で先生と一緒に解くのが一番速い進め方です（根拠: 次の一手「リポジトリを作って、最小の動くものを入れる」段階で止まっている）。</li><li>良いものは、不安のない現場からしか出ません。詰まっていることを声に出せる状態を作ること自体が、作れる環境の第一歩です。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>2人とも「12/4に、登録と共有という土台を終わらせる」で一致しています。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>実質的な対立はありません。資料が無いため、ゲームの設計についての議論には入れていません。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で、リポジトリを作って最小の動くものを入れ、作品名を申告する。</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/kadota.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="unknown" data-lack="1">
+      <div class="team-head"><h3>小澤『作品未確認』</h3><span class="genre">不明</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">未確認・まだない</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>資料不足。作品名は未確認です。ただし手続きの計画だけは具体的で、Steam登録は11/26の計画のまま未実施、ストア公開は12/21の計画です。予定が1回崩れた状態にあります。リポジトリは無く、通し動画も未提出です。</p></div></details>
+      <div class="viewpoints"><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の立て直しと信頼を見る人</span><ul><li>計画が崩れたときは、失敗の原因を名前で言い切ってから、計画を組み直して先に出し直すのが手順です。11/26に登録できなかった理由を言葉にしてください（根拠: リリース欄「登録は11/26計画のまま未実施」）。</li><li>12/21のストア公開から逆算すると、登録は今週が限度です。やることと、やらないことを分けて、順番を決め直してください（根拠: アラート「Steam登録の予定日（11/26）を過ぎても、まだ実施されていません」）。</li></ul></div><div class="vp p-iwata"><span class="vn">岩田聡さんのものさし</span><span class="vdesc">作れる環境と、作り直す判断の早さを見る人</span><ul><li>過ぎた予定日にしがみつかず、残り期間でできる形に計画を作り直す判断は、早いほうがいいというのが持論です。12/4がその判断の日です（根拠: 状況「リポジトリがまだない」）。</li><li>手続きの前に、出すゲーム自体が「遊んで面白い最小の形」になっているかを、遊ぶ人の側の物差しで測ってください。今はその実物自体が見えていません。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>2人とも「過ぎた計画を引き直せ」で一致しています。計画は一度崩れたので、直すこと自体が次の仕事です。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>吉田は手続きと計画の出し直しを急ぎますが、岩田は中身の最小形を先に問います。ベータ（12/8）と登録の両方が近いので、12/4は手続きを先に済ませ、中身は最小形に絞るのが現実的な落としどころです。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業でSteam登録をその場で実施し、あわせて組み直した日付（登録→ストア公開）をプラン確認表に書き直す。</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/ozawa.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="unknown" data-lack="1">
+      <div class="team-head"><h3>鈴木里玖斗『ダーツローグライク』</h3><span class="genre">ローグライク（ダーツ）</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">未確認・まだない</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>このバッチで唯一、企画書（5ページ）が届いています。ブレを「減らせるもの」として設計し運ゲーを避ける原則、MVPスコープ（ボード1種・5フロア・敵3種・遺物6個）、検証点2つまで書かれた、具体的な企画書です。一方で、リポジトリはまだ無く、通し動画も未提出です。つまり「設計図はあるが、実物がまだ無い」状態です。</p></div></details>
+      <div class="viewpoints"><div class="vp p-mcmillen"><span class="vn">エドマンド・マクミレンさんのものさし</span><span class="vdesc">小さく早く作って外に出すことを見る人</span><ul><li>小さく早く作って、まず世に出して反応を見るのが持論です。企画書は十分に具体的です。次の仕事は企画をさらに磨くことではなく、「狙って投げる1投」の最小実装を数日で作って、自分で遊んでみることです（根拠: 次の一手「企画の具体化より先に、『狙って投げる1投』の最小実装を作ってリポジトリに登録する」）。</li><li>ローグライクの難しさは「死の罰」の設計で決まります。ダーツのブレを理不尽な運にしないという企画書の原則は、この論点そのものです。ただし実装が無いので、その設計が成り立つかは判定不能です。実装して確かめるしかありません（根拠: 置き場：未確認｜動画：未提出）。</li></ul></div><div class="vp p-graham"><span class="vn">ポール・グレアムさんのものさし</span><span class="vdesc">作る人の進め方を見る人</span><ul><li>「速く出して、作りながら直す」が持論です。最初の版を出すまでは本当の作業は始まっておらず、アイデアは実装の中で育ちます。企画書の検証点2つは、実装して初めて検証できます（根拠: 状況「企画書は受領済み。リポジトリはまだない」）。</li><li>最初のユーザーは自分自身です。「狙って投げる感触が面白いか」は、自分が投げてみるのが一番速い確かめ方です。企画書の言葉の上では、感触は検証できません。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>2人とも「企画の具体化より先に、最小実装を出せ」で一致しています。このバッチで唯一、批評の矛先が「資料が無いこと」ではなく「設計図から実物への移行」に向いています。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>マクミレンは「小さく作って反応を見る速さ」を、グレアムは「作りながら考える中で企画が育つこと」を強調します。方向は同じで、見る場所の違いです。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で、「狙って投げる1投」だけの最小実装を作り、リポジトリに登録してpushする。</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/suzuki-rikuto.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="unknown" data-lack="1">
+      <div class="team-head"><h3>髙橋汰進『作品未確認』</h3><span class="genre">不明</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">未確認・まだない</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>資料不足。作品名は未確認、リリース先も未確認です。リポジトリは無く、通し動画も未提出です。何を作っているのか、どこで止まっているのかが、資料からは分かりません。</p></div></details>
+      <div class="viewpoints"><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の立て直しと信頼を見る人</span><ul><li>立て直しは、失敗の原因を具体的な言葉にできるところから始まります。作るものが決まっていないのか、手が止まっているのか——12/4にまず言葉にしてください。言語化できないと、立て直しは始まりません（根拠: 状況「リポジトリがまだない。通し動画も未提出」）。</li><li>信頼は実績で作るものです。今は提出物がゼロなので、「小さくても出した」という実績を1つ作ることが、何より先です（根拠: アラート「置き場もリリース先も、まだ決まっていません」）。</li></ul></div><div class="vp p-iwata"><span class="vn">岩田聡さんのものさし</span><span class="vdesc">作れる環境と、作り直す判断の早さを見る人</span><ul><li>一人で抱えているなら、状態を話すことが立て直しの入口です。作れる環境は「相談できる状態」から始まります（根拠: 次の一手「リポジトリを作って、最小の動くものを入れる」段階に未到達）。</li><li>ゼロから全部を作る時間はありません。ベータに出せる最小の形に絞る——作り直す判断を早くする——ことが、残り1回の授業の使い方です。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>2人とも「12/4に、状態を言葉にして、最小の形を決める」で一致しています。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>実質的な対立はありません。資料が無いため、ゲームの中身についての議論には入れていません。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で、作るものと「ベータで出す最小の形」を決めて先生に申告し、リポジトリを作って最初の1コミットを入れる。</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/takahashi-taishin.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    <article class="team" data-class="unknown" data-lack="1">
+      <div class="team-head"><h3>村石翼『作品未確認』</h3><span class="genre">不明</span></div>
+      <div class="badges"><span class="badge vp-count">2視点でチェック</span><span class="badge grp">未確認・まだない</span><span class="badge warn">資料不足</span></div>
+      <details><summary>資料の状態（根拠）</summary><div class="evidence"><p>資料不足。作品名は未確認で、企画変更中です。Steam登録は11/19に申請済みで、手続きだけは進んでいます。リポジトリは無く、通し動画も未提出です。変更後の企画が何なのかを示す材料はありません。</p></div></details>
+      <div class="viewpoints"><div class="vp p-yoshida"><span class="vn">吉田直樹さんのものさし</span><span class="vdesc">失敗の立て直しと信頼を見る人</span><ul><li>企画の変更自体は悪くありません。ただし、変更の理由と「新しい企画で何をやらないか」を言葉にしないと、残り期間で同じ迷いを繰り返します。聞くことと切ることを分けるのが、進める側の仕事です（根拠: リリース欄「企画変更中」）。</li><li>Steam登録という手続きは進んでいるのに、本体の証拠がありません。信頼は実物で作るものです。計画を先に出すなら、変更後の計画も出し直してください（根拠: 状況「リポジトリがまだない。通し動画も未提出」）。</li></ul></div><div class="vp p-iwata"><span class="vn">岩田聡さんのものさし</span><span class="vdesc">作れる環境と、作り直す判断の早さを見る人</span><ul><li>作り直す判断は、早さが命です。「作り直せば短く済む」と見切るなら、決めるのは12/4です。授業はあと1回しかありません（根拠: 企画変更中のまま、実物の提出がない）。</li><li>新しい企画が良いかどうかは、「自分が遊びたいものか」で測ってください。手続きの進み具合は、面白さの物差しにはなりません。</li></ul></div></div>
+      <p class="consensus"><b>みんなが同じことを言っている点：</b></p><div class="consensus-body"><p>2人とも「変更を12/4に決め切って、最小の実物を出せ」で一致しています。</p></div>
+      <div class="splitbox"><b>意見が分かれた点：</b><p>吉田は変更後の計画を出し直す手順を、岩田は決断の速さと遊び手としての実感を重視します。両方とも12/4に必要なことですが、まず決める、次に書き出す、の順です。</p></div>
+      <div class="fixbox"><span class="label">★ まず直す1つ</span><p>12/4の授業で、変更後の企画を1つに決めて申告し、その最小の動くものをリポジトリに入れる。</p></div>
+      <p class="dlink">→ <a href="https://chinomasato.github.io/muse-pages-test/sotsugyo-20261127-status/students/muraishi-tsubasa.html">この人の状況ページ（個別ページ）</a></p>
+    </article>
+    </div>
+    <p class="noresult" id="noresult" style="display:none">条件に合う作品がありません。検索語や絞り込みを変えてみてください。</p>
+  </section>
+
+  <section>
+    <h2>このチェックの限界（正直な注記）<span class="sub">鵜呑みにせず、ここを踏まえて使ってください</span></h2>
+    <div class="note limit">
+      <p>・このチェックは資料ベースです。ゲームを実際に遊んだわけではないので、操作感・手触り・面白さそのものは判定していません。動画と記録から分かる範囲の指摘です。<br>
+      ・根拠にした資料は2026-12-02時点のものです。その後にpushや提出があった人は、指摘の一部がすでに解消されている場合があります。<br>
+      ・視点は公開資料から作った模倣フレームワークで、本人の見解ではありません。「あの人ならこう言うはず」という断定には使わないでください。<br>
+      ・資料不足と書かれた人は、作品の出来ではなく「材料が出ていないこと」への指摘です。材料を出せば、次のチェックでは中身の話ができます。</p>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+  var buttons = document.querySelectorAll('.seg button');
+  var input = document.getElementById('q');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.team'));
+  var count = document.getElementById('count');
+  var noresult = document.getElementById('noresult');
+  var filter = 'all';
+  function apply(){
+    var q = (input.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var okFilter = filter === 'all' || (filter === 'lack' ? card.getAttribute('data-lack') === '1' : card.getAttribute('data-class') === filter);
+      var okQuery = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = okFilter && okQuery;
+      card.classList.toggle('hidden', !show);
+      if (show) shown++;
+    });
+    count.textContent = '表示中：' + shown + ' / 43作品';
+    noresult.style.display = shown === 0 ? 'block' : 'none';
+  }
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      filter = btn.getAttribute('data-filter');
+      apply();
+    });
+  });
+  input.addEventListener('input', apply);
+  apply();
+})();
+</script>
+</body>
+</html>
