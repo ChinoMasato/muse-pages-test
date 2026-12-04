@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>修正ループ タイマー｜ゲーム開発</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #05050a; color: #e8e8f0;
+    font-family: 'DotGothic16', sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    min-height: 100vh; padding: 2vh 3vw;
+    transition: background .4s;
+  }
+  body.phase-check { background: #141106; }
+  body.phase-report { background: #160a14; }
+  body.flash { background: #1d3a2f; }
+  body.phase-check.flash { background: #3a2f1d; }
+  body.phase-report.flash { background: #3a1d33; }
+  header { text-align: center; }
+  h1 { font-size: clamp(20px, 3.4vw, 40px); letter-spacing: .06em; }
+  h1 .sub { color: #9a9ab0; font-size: .55em; display: block; margin-top: .3em; letter-spacing: .1em; }
+  #phase {
+    margin-top: 2vh;
+    font-size: clamp(34px, 7vw, 96px); line-height: 1.1; text-align: center;
+    color: #00ffcc; text-shadow: 0 0 24px rgba(0,255,204,.45);
+  }
+  body.phase-check #phase { color: #ffd76a; text-shadow: 0 0 24px rgba(255,215,106,.45); }
+  body.phase-report #phase { color: #ff5fc8; text-shadow: 0 0 24px rgba(255,95,200,.45); }
+  #phase .what { display: block; font-size: .38em; color: #c9c9da; text-shadow: none; margin-top: .4em; letter-spacing: .05em; }
+  #clock {
+    font-size: clamp(90px, 24vw, 340px); line-height: 1; text-align: center;
+    font-variant-numeric: tabular-nums; margin: 1vh 0;
+  }
+  #barwrap { width: min(88vw, 900px); height: 18px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 10px; overflow: hidden; }
+  #bar { height: 100%; width: 100%; background: #00ffcc; transition: width .25s linear; }
+  body.phase-check #bar { background: #ffd76a; }
+  body.phase-report #bar { background: #ff5fc8; }
+  #meta { margin-top: 1.6vh; font-size: clamp(18px, 2.6vw, 32px); color: #c9c9da; text-align: center; line-height: 1.6; }
+  #meta b { color: #ffd76a; font-size: 1.25em; }
+  #next { color: #9a9ab0; font-size: .78em; }
+  .controls { margin-top: 2.4vh; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  button {
+    font-family: inherit; cursor: pointer; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); color: #e8e8f0;
+    font-size: clamp(18px, 2.4vw, 30px); padding: .45em 1.2em;
+  }
+  button:hover { background: rgba(255,255,255,.14); }
+  #btnStart { background: #00ffcc; color: #04241b; border-color: #00ffcc; font-weight: bold; min-width: 7em; }
+  .settings {
+    margin-top: 2.6vh; display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; align-items: center;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 14px 22px;
+    font-size: clamp(15px, 1.8vw, 22px);
+  }
+  .settings label { display: flex; align-items: center; gap: 8px; }
+  .settings input {
+    font-family: inherit; font-size: 1em; width: 3.2em; text-align: center;
+    background: #0b0b14; color: #ffd76a; border: 1px solid rgba(255,255,255,.3); border-radius: 8px; padding: .15em;
+  }
+  .settings .chk { gap: 6px; }
+  .settings input[type="checkbox"] { width: 1.1em; height: 1.1em; accent-color: #00ffcc; }
+  footer { margin-top: auto; padding-top: 2vh; color: #66667c; font-size: clamp(12px, 1.4vw, 17px); text-align: center; line-height: 1.7; }
+</style>
+</head>
+<body>
+<header>
+  <h1>修正ループ タイマー<span class="sub">直す → 遊んで確認 → 報告する → 次のタスクへ</span></h1>
+</header>
+
+<div id="phase">準備中<span class="what">「開始」を押すとループが始まります</span></div>
+<div id="clock">--:--</div>
+<div id="barwrap"><div id="bar"></div></div>
+<div id="meta">回した周回：<b id="cycles">0</b> 周<br><span id="next">次の合図で、フェーズが切り替わります</span></div>
+
+<div class="controls">
+  <button id="btnStart" type="button">▶ 開始</button>
+  <button id="btnReset" type="button">↺ リセット</button>
+  <button id="btnMatome" type="button">まとめタイム（10分）</button>
+</div>
+
+<div class="settings">
+  <label>直す <input id="inFix" type="number" min="1" max="60" value="10"> 分</label>
+  <label>遊んで確認 <input id="inCheck" type="number" min="1" max="30" value="3"> 分</label>
+  <label>報告する <input id="inReport" type="number" min="1" max="30" value="2"> 分</label>
+  <label class="chk"><input id="inSound" type="checkbox" checked> 合図の音を鳴らす</label>
+</div>
+
+<footer>時間になったら音と画面で知らせます。報告は、タスクページのタスク文をコピーして「（タスク文）、直しました」と修正報告スレッドへ。<br>スペースキーでも開始／一時停止できます。</footer>
+
+<script>
+(function () {
+  var PHASES = [
+    { key: 'fix',    name: '直す',       what: 'タスクページの上から順に、タスクを1つ直す（直したらpush）', input: 'inFix' },
+    { key: 'check',  name: '遊んで確認', what: '別のメンバーが遊んで、本当に直ったか確かめる', input: 'inCheck' },
+    { key: 'report', name: '報告する',   what: 'タスク文をコピーして、「（タスク文）、直しました」と修正報告スレッドへ', input: 'inReport' }
+  ];
+  var phaseIdx = 0;        // index into PHASES (loop mode)
+  var mode = 'loop';       // 'loop' | 'matome'
+  var running = false;
+  var endAt = 0;           // ms timestamp when current phase ends
+  var remainMs = 0;        // remaining when paused
+  var phaseTotalMs = 0;
+  var cycles = 0;
+  var timerId = null;
+  var audioCtx = null;
+  var wakeLock = null;
+
+  var elPhase = document.getElementById('phase');
+  var elClock = document.getElementById('clock');
+  var elBar = document.getElementById('bar');
+  var elCycles = document.getElementById('cycles');
+  var elNext = document.getElementById('next');
+  var btnStart = document.getElementById('btnStart');
+
+  function mins(id) {
+    var v = parseInt(document.getElementById(id).value, 10);
+    if (isNaN(v) || v < 1) v = 1;
+    if (v > 120) v = 120;
+    return v;
+  }
+  function fmt(ms) {
+    if (ms < 0) ms = 0;
+    var s = Math.ceil(ms / 1000);
+    var m = Math.floor(s / 60), ss = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+  function beep(times, freq) {
+    if (!document.getElementById('inSound').checked) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      for (var i = 0; i < times; i++) {
+        var t = audioCtx.currentTime + i * 0.28;
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'sine'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.5, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(t); o.stop(t + 0.25);
+      }
+    } catch (e) { /* sound is best-effort */ }
+  }
+  function flash() {
+    document.body.classList.add('flash');
+    setTimeout(function () { document.body.classList.remove('flash'); }, 900);
+  }
+  function setPhaseUI() {
+    document.body.classList.remove('phase-check', 'phase-report');
+    if (mode === 'matome') {
+      elPhase.innerHTML = 'まとめタイム<span class="what">残ったタスクの優先順位を決めて、次に直す順番を確定する</span>';
+      elNext.textContent = '終わったら、次回の修正ループで直す順番が確定します';
+      return;
+    }
+    var p = PHASES[phaseIdx];
+    if (p.key === 'check') document.body.classList.add('phase-check');
+    if (p.key === 'report') document.body.classList.add('phase-report');
+    elPhase.innerHTML = p.name + '<span class="what">' + p.what + '</span>';
+    var np = PHASES[(phaseIdx + 1) % PHASES.length];
+    elNext.textContent = '次は「' + np.name + '」（' + mins(np.input) + '分）';
+  }
+  function startPhase() {
+    var total;
+    if (mode === 'matome') { total = 10 * 60 * 1000; }
+    else { total = mins(PHASES[phaseIdx].input) * 60 * 1000; }
+    phaseTotalMs = total;
+    endAt = Date.now() + total;
+    setPhaseUI();
+    tick();
+  }
+  function advance() {
+    flash();
+    if (mode === 'matome') {
+      beep(4, 660);
+      stopTimer();
+      elPhase.innerHTML = '終了<span class="what">まとめタイムは終わりです</span>';
+      elClock.textContent = '00:00';
+      elBar.style.width = '0%';
+      return;
+    }
+    var doneKey = PHASES[phaseIdx].key;
+    if (doneKey === 'report') {
+      cycles++;
+      elCycles.textContent = cycles;
+      beep(2, 880); // back to fix
+    } else if (doneKey === 'fix') {
+      beep(3, 520); // time to check
+    } else {
+      beep(3, 700); // time to report
+    }
+    phaseIdx = (phaseIdx + 1) % PHASES.length;
+    startPhase();
+  }
+  function tick() {
+    var remain = endAt - Date.now();
+    if (remain <= 0) { advance(); return; }
+    elClock.textContent = fmt(remain);
+    elBar.style.width = (100 * remain / phaseTotalMs) + '%';
+  }
+  function startTimer() {
+    if (timerId) clearInterval(timerId);
+    timerId = setInterval(tick, 200);
+  }
+  function stopTimer() {
+    running = false;
+    if (timerId) clearInterval(timerId);
+    timerId = null;
+    btnStart.textContent = '▶ 開始';
+    if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; }
+  }
+  function requestWake() {
+    if (navigator.wakeLock) {
+      navigator.wakeLock.request('screen').then(function (wl) { wakeLock = wl; }).catch(function () {});
+    }
+  }
+  btnStart.addEventListener('click', function () {
+    if (running) {
+      remainMs = Math.max(0, endAt - Date.now());
+      stopTimer();
+      btnStart.textContent = '▶ 再開';
+    } else {
+      running = true;
+      btnStart.textContent = '⏸ 一時停止';
+      requestWake();
+      if (remainMs > 0) { endAt = Date.now() + remainMs; remainMs = 0; tick(); }
+      else if (!phaseTotalMs) { startPhase(); }
+      else { endAt = Date.now() + (phaseTotalMs - (parseInt(elClock.dataset.done || '0', 10))); startPhase(); }
+      startTimer();
+    }
+  });
+  document.getElementById('btnReset').addEventListener('click', function () {
+    stopTimer();
+    mode = 'loop'; phaseIdx = 0; cycles = 0; remainMs = 0; phaseTotalMs = 0;
+    elCycles.textContent = '0';
+    document.body.classList.remove('phase-check', 'phase-report');
+    elPhase.innerHTML = '準備中<span class="what">「開始」を押すとループが始まります</span>';
+    elClock.textContent = fmt(mins('inFix') * 60 * 1000);
+    elBar.style.width = '100%';
+    elNext.textContent = '次の合図で、フェーズが切り替わります';
+  });
+  document.getElementById('btnMatome').addEventListener('click', function () {
+    stopTimer();
+    mode = 'matome'; remainMs = 0;
+    running = true;
+    btnStart.textContent = '⏸ 一時停止';
+    requestWake();
+    startPhase();
+    startTimer();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); btnStart.click(); }
+  });
+  ['inFix', 'inCheck', 'inReport'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', function () {
+      if (!running && mode === 'loop' && phaseIdx === 0 && !phaseTotalMs) {
+        elClock.textContent = fmt(mins('inFix') * 60 * 1000);
+      }
+    });
+  });
+  elClock.textContent = fmt(mins('inFix') * 60 * 1000);
+})();
+</script>
+</body>
+</html>
