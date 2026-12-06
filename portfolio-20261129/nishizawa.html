@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 西澤怜</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 西澤怜</h1>
+<div class="appeal"><strong>昆虫をファイターにした対戦格闘ゲームを、ブラウザでそのまま遊べる単一のHTMLファイルで実装しました。ファイター5体とアシスト5体を組み合わせ、4つのゲージを管理する対戦の仕組みが特徴です。</strong></div>
+<h2>状態（2026-12-03時点）</h2>
+<ul>
+<li>2026-12-02に報告スレッドへ報告済みです（文面は「中級課題」となっていましたが、2Dクラスのため初級課題として扱います）</li>
+<li>作品名は本人の報告では「未定」です</li>
+<li>素材（動画・スクリーンショット）と補足情報はまだ提出されていません</li>
+</ul>
+<h2>アピールポイント</h2>
+<ul>
+<li>ファイター5体とアシスト5体から1体ずつ選んで、CPUとBO3（3本先取）で対戦する格闘ゲームを、単一のHTMLファイル（約73KB）で実装しました</li>
+<li>3段階攻撃とコンボに加え、体力／必殺／ガード限界／アシストの4つのゲージを管理する仕組みを入れています</li>
+<li>1ラウンド3分で、タイムオーバー判定まで実装しています</li>
+<li>ファイターごとに必殺や特徴（吹っ飛ばし、掴みダメージアップ、毒、怯みなど）、アシストごとに効果（ダメージ＋ノックバック、移動反転、燃焼、拘束、回復）が用意されています</li>
+</ul>
+<h2>代表作品: 昆虫格闘ゲーム（作品名は未定）</h2>
+<ul>
+<li>ジャンル: 対戦格闘ゲーム</li>
+<li>プラットフォーム／使用技術: HTML、JavaScript（単一ファイル。ブラウザでそのまま遊べます）</li>
+<li>リポジトリ: 公開リポジトリで、READMEとindex.htmlが入っています。本人の報告では企画書とプロトタイプが入っています。最終pushは2026-11-23です</li>
+</ul>
+<p>ファイター5体（カブトムシ、クワガタ、スズメバチ、カマキリ、オオエンマハンミョウ）とアシスト5体（アリ、蝶、ミーデラゴミムシ、クモ、ミツバチ）から選んで対戦する格闘ゲームです。必殺ゲージは攻撃を当てると溜まり、ガードでも溜まります。ガード限界ゲージが満タンになるとスタンします。操作はA／Dで移動、左クリックで攻撃、右クリックでガード、Qで掴み、Spaceでジャンプ、Shiftで緊急回避、Eで必殺技、Rでアシスト、VでULTです（以上はリポジトリのREADMEに基づきます）。</p>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/rei120845-wq/musi-is-available</li>
+</ul>
+<h2>先生からのアドバイス</h2>
+<ul>
+<li>READMEがしっかり書けているのは強みです。次は作品名を決めてください。「未定」のままだと、提出物の印象が弱くなります</li>
+<li>補足情報の7項目（一言アピール／一番見てほしい工夫／試行錯誤と失敗／検証の結果／AIとの役割分担／作品の基本情報／志望職種と入社後に活かしたいこと）を、補足情報スレッドへ投稿してください。4ゲージの管理やスタンの仕組みなど、工夫はすでに作品の中にあります</li>
+<li>タイトル画面と対戦画面のスクリーンショット、短い対戦動画を素材フォルダへ提出してください。ブラウザで開ける作品なので、遊んでもらえるリンクの案内もあわせて書くと伝わります</li>
+<li>リポジトリの最終pushは2026-11-23です。いまの状態（完成か、まだ作るか）を、READMEか補足情報に一言書いておいてください</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>
