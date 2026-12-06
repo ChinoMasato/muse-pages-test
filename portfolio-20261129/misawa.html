@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 三沢晃史</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 三沢晃史</h1>
+<h2>代表作品: ROBOT MAZE（仮）</h2>
+<ul>
+<li>ジャンル: 3D迷路探索アクション（プロトタイプ）</li>
+<li>プラットフォーム／使用技術: Unity（6000.0.47f1）、C#</li>
+<li>開発: 2026-12-02にリポジトリを作成し、2026-12-03まで11回のコミットを重ねました</li>
+</ul>
+<p>Unityで制作した『ROBOT MAZE（仮）』です。スマホを傾けて（ジャイロ操作で）小型の探索ロボットを操作し、3D迷路を探索するアクションゲームのプロトタイプです。報告の際の作品名は「PICO ADVENTURE」とされていましたが、リポジトリ名とREADMEのタイトルは「ROBOT MAZE（仮）」です。</p>
+<h2>アピールポイント</h2>
+<ul>
+<li>ジャイロによる移動、タッチでのジャンプ、スワイプでのダッシュと、スマートフォン向けの操作系を実装範囲に含めました</li>
+<li>迷路の生成（MazeBuilder）、ロボットの制御（RobotController）、三人称カメラ（ThirdPersonCamera）など、役割ごとの自作スクリプト10件で構成しました</li>
+<li>敵の巡回（EnemyPatrol）やドアの制御（DoorController）、ゴール判定やアイテム取得まで、ゲームの流れに必要な要素をそろえました</li>
+<li>リポジトリのREADMEに、企画（対象年齢：幼稚園年中〜小学2年生）、操作、プロトタイプの実装範囲、ブランチ運用のルールまで整理しました</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>3D迷路ステージと小型ロボットのプレイヤーモデル</li>
+<li>ジャイロによる移動（カメラ方向を基準とした移動制御）</li>
+<li>ジャンプ操作、スワイプによるダッシュ</li>
+<li>敵の巡回、ドアの開閉、ゴール判定、アイテム・星の取得</li>
+<li>シーンは3件（プロトタイプ用ステージ、迷路ステージなど）</li>
+</ul>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/ai-mooboo/ROBOT-MAZE</li>
+</ul>
+<h2>状態（2026-12-03時点）</h2>
+<ul>
+<li>報告：2026-12-03に報告スレッドへ投稿し、報告が確認できています</li>
+<li>素材（プレイ動画・スクリーンショット）：未提出です</li>
+<li>補足情報（7項目）：未提出です</li>
+</ul>
+<h2>先生からのアドバイス</h2>
+<ul>
+<li>素材がまだ提出されていません。スマホを傾けてロボットが迷路を進む場面の動画とスクリーンショットを素材フォルダへ提出してください。ジャイロ操作の作品は、動画で見せると伝わり方が大きく変わります</li>
+<li>報告時の作品名「PICO ADVENTURE」と、リポジトリ・READMEの「ROBOT MAZE（仮）」で名前が食い違っています。どちらかにそろえてください</li>
+<li>補足情報の7項目（一言アピール／一番見てほしい工夫／試行錯誤と失敗／検証の結果／AIとの役割分担／作品の基本情報／志望職種と入社後に活かしたいこと）を、補足情報スレッドへ投稿してください。分からない項目は「未計測」「なし」で大丈夫です</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>
