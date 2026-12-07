@@ -37,21 +37,65 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <a class="back" href="index.html">← 一覧へ戻る</a>
 <h1>ポートフォリオ — 宍倉佑都</h1>
 <div class="appeal"><strong>2026-12-02にリポジトリの報告がありました。作品の説明はまだ届いていないため、このページはリポジトリから読み取れた事実だけを載せています。</strong></div>
+<h2>アピールポイント</h2>
+<ul>
+<li>自作コードは29ファイル・5,425行です。代表的な自作クラスは、シーン自動構築のエディタ拡張（SceneAutoBuilder、661行）、犬の操作（DogController、604行）、コース生成（TrackGenerator、476行）、キャラクター選択（CharacterSelectManager、431行）です</li>
+<li>レースの進行管理（RaceManager）、レース用HUD（RaceHUD）、ミニマップ（MinimapManager）、アイテム管理（ItemManager）、ライバル犬のAI（RivalDogAI）まで、レース形式のゲームに必要な要素を役割ごとに分けて実装しています</li>
+<li>音をプログラムで生成するProceduralSoundGenerator（282行）を実装し、音源ファイルに頼らない効果音の仕組みも自作しています。リポジトリ内の音源は1点です</li>
+<li>プロジェクトはファイル数286点、シーン2点、Prefab 5点で構成されています。リポジトリへの登録は12月2日、1回のコミットです</li>
+</ul>
+<h2>ここが強み</h2>
+<ul>
+<li>コースを自動生成するTrackGenerator、シーンの組み立てを自動化するSceneAutoBuilder、音を手続き的に生成するProceduralSoundGeneratorと、「手作業を仕組みに置き換える」実装を複数持っている点が強みです</li>
+<li>DogController、RaceManager、RaceHUD、MinimapManager、ItemManager、RivalDogAIと、操作・進行・表示・対戦相手をクラス単位で分けた構成になっています</li>
+<li>自作コード29ファイル・5,425行の規模で、キャラクター選択からレースのHUDまで一連の画面と仕組みを実装しています</li>
+</ul>
+<h2>入社後に役立つこと</h2>
+<ul>
+<li>コース生成やシーン自動構築のように、制作の手作業を自動化する仕組みを作る進め方を活かせます</li>
+<li>手続き的な音生成のように、素材に頼らずプログラムで表現を作る実装経験を活かせます</li>
+<li>操作・進行・表示・AIを役割ごとに分ける構成の作り方を活かせます</li>
+</ul>
+<h2>他の学生との違い</h2>
+<p>コース生成（TrackGenerator）、シーン自動構築（SceneAutoBuilder）、手続き的な音生成（ProceduralSoundGenerator）という3つの「自動で作る仕組み」を1つのレース作品の中に実装した点が私の特徴です。遊ぶ部分だけでなく、コースやシーンや音といった素材側までプログラムで生成する構成になっています。なお、作品の説明や補足情報は本人から未提出のため、この特徴はリポジトリのクラス構成から読み取れる範囲で述べています。</p>
+<h2>代表作品</h2>
+<h2>作品: Wangan</h2>
+<ul>
+<li>ジャンル: 未確認（本人からの作品説明が未提出です。リポジトリのクラス構成からは、犬を操作するレース形式の実装が読み取れます）</li>
+<li>プラットフォーム／使用技術: Unity、C#</li>
+<li>開発: 12月2日、1回のコミットでリポジトリに登録。ファイル数286点、シーン2点、Prefab 5点。自作コード29ファイル・5,425行</li>
+</ul>
+<p>リポジトリ名を作品名とした『Wangan』です。Assets／Packages／ProjectSettingsを含むUnityプロジェクトの構成で、規模は約45MBです。リポジトリのクラス構成からは、DogControllerによる犬の操作、TrackGeneratorによるコース生成、RaceManagerによるレース進行、CharacterSelectManagerによるキャラクター選択、RaceHUDとMinimapManagerによる表示、RivalDogAIによる対戦相手の実装が確認できます。</p>
+<p>作品のジャンル、遊び方、工夫した点の本人による説明は、リポジトリからは読み取れませんでした（READMEもありません）。ここは<strong>未確認</strong>です。本人からの作品説明と補足情報が届き次第、このページに追記します。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：コース生成・シーン自動構築・手続き的な音生成を含む、レース形式の仕組みをクラスごとに分けて実装すること</p>
+<ul>
+<li>課題：開発記録（リポジトリ・提出資料）からは確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは確認できませんでした</li>
+<li>仕組み：コースはTrackGenerator、シーンの組み立てはSceneAutoBuilder、音はProceduralSoundGeneratorが担い、レースの進行（RaceManager）、操作（DogController）、表示（RaceHUD／MinimapManager）、対戦相手（RivalDogAI）を役割ごとに分けた構成になっています</li>
+<li>検証結果：検証結果は未確認です</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<p>以下はリポジトリのクラス構成から確認できるものです。</p>
+<ul>
+<li>犬の操作（DogController）とライバル犬のAI（RivalDogAI）</li>
+<li>コースの自動生成（TrackGenerator）</li>
+<li>レースの進行管理（RaceManager）とアイテム管理（ItemManager）</li>
+<li>キャラクター選択（CharacterSelectManager）</li>
+<li>レース用HUD（RaceHUD）とミニマップ（MinimapManager）</li>
+<li>手続き的な音生成（ProceduralSoundGenerator）</li>
+<li>シーン自動構築のエディタ拡張（SceneAutoBuilder）</li>
+</ul>
+<h2>開発で学んだこと</h2>
+<p>本人からの補足情報がないため、学びの内容は未確認です。実装内容から言える範囲では、コース生成・シーン自動構築・音生成といった自動化の仕組みと、レース本体の仕組みを分けて作る構成がリポジトリに残っています。</p>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/shishiyuto2006-lang/Wangan</li>
+</ul>
 <h2>状態（2026-12-03時点）</h2>
 <ul>
 <li>2026-12-02に報告スレッドへリポジトリのURLのみで報告がありました（作品説明や補足情報は未提出です）</li>
 <li>素材（動画・スクリーンショット）はまだ提出されていません</li>
-</ul>
-<h2>代表作品: Wangan</h2>
-<ul>
-<li>作品名: Wangan（リポジトリ名より）</li>
-<li>プラットフォーム／使用技術: Unity、C#</li>
-<li>リポジトリ: 2026-12-02に作成され、同日09:58（JST）にpushされています。Assets／Packages／ProjectSettingsを含むUnityプロジェクトの構成で、規模は約45MBです</li>
-</ul>
-<p>作品のジャンル、遊び方、工夫した点は、リポジトリからは読み取れませんでした（READMEもありません）。ここは<strong>未確認</strong>です。本人からの作品説明と補足情報が届き次第、このページに追記します。</p>
-<h2>リポジトリ</h2>
-<ul>
-<li>https://github.com/shishiyuto2006-lang/Wangan</li>
 </ul>
 <h2>先生からのアドバイス</h2>
 <ul>
