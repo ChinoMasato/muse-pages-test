@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 塙瑛太</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 塙瑛太</h1>
+<figure><img src="images/hanawa_screenshot.png" alt="ライトニングバイクのプレイ画面。ステージ1「嵐の平原」で、現在速度・目標速度・エンジン温度の表示とドット絵のバイクが写っている（2026-12-04に提出されたスクリーンショット）"><figcaption>ライトニングバイクのプレイ画面。ステージ1「嵐の平原」で、現在速度・目標速度・エンジン温度の表示とドット絵のバイクが写っている（2026-12-04に提出されたスクリーンショット）</figcaption></figure>
+<h2>代表作品: ライトニングバイク</h2>
+<ul>
+<li>ジャンル: デッキ構築型ローグライクカードゲーム</li>
+<li>プラットフォーム／使用技術: Godot 4.3、GDScript</li>
+<li>配布: Windows版はGitHub Releasesで配布（セーブ対応）。Web版はセーブなしの体験版という位置づけです</li>
+</ul>
+<p>Godot 4.3で制作している『ライトニングバイク』です。手札のカードを使って「速度」を稼ぎ、目標速度を超えればステージクリア、全8ステージ突破でゲームクリアになるデッキ構築型ローグライクです。カードを使うとエンジン温度が上がり、オーバーヒートにも気を配る必要があります。使用したカードはそのステージ中は再使用できないため、限られた手札でコンボを組む設計になっています。</p>
+<figure><img src="images/hanawa_cards.png" alt="手札のカード一覧。カードごとに効果・発熱・使用条件が書かれている（2026-12-04に提出されたスクリーンショット）"><figcaption>手札のカード一覧。カードごとに効果・発熱・使用条件が書かれている（2026-12-04に提出されたスクリーンショット）</figcaption></figure>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>デッキ構築：カードプール62種（v1.2.8でWeb版と統一）。おすすめ編成プリセットと、名前付きデッキプリセットの保存／読込／削除に対応しています</li>
+<li>バイク選択：性能の異なる4台（ライトニング／フレイム／フロスト／ホーリー）から選択でき、クリア状況で解放されます</li>
+<li>アセンション（難易度）：A1〜A5。目標上昇、開始速度低下、カード喪失など複合的に難しくなります</li>
+<li>ステージ：全8ステージに加え、条件を満たすと突入する隠しステージ9「天災の真核」があります。ステージ2→3ではルート分岐（山岳／旧市街）も入ります</li>
+<li>コンボとレリック：3枚使うごとのコンボボーナスや、直前カードを参照する連携効果、ステージ4クリア後に獲得するレリックでランが変化します</li>
+<li>イベント：ステージ間に有利イベント（3択）と不利イベントが発生します</li>
+<li>セーブとアップデート通知（Windows版）：アセンション解放状況やランの再開データを保存し、タイトル画面でGitHub Releasesの最新版をチェックして通知します</li>
+<li>素材生成：ドット絵のライダー／バイクとステージ背景は、Pythonスクリプト（gen_assets.py）で生成・加工しています</li>
+</ul>
+<h2>開発の進め方（リポジトリから確認できること）</h2>
+<ul>
+<li>リポジトリは2026-12-02に作成され、2026-12-04までに12件のコミットがあります。v1.1.0からv1.2.10まで、すべてのコミットにバージョン番号と変更内容が付けられています</li>
+<li>GitHub Releasesも12件あり、各バージョンのWindows版zipが配布されています</li>
+<li>ゲーム本体はmain.gd（約164KB）1ファイルとmain.tscnで構成されています</li>
+<li>バランス検証として、ランダムプレイの自動シミュレーション（3ラン）で平均到達ステージ3.7だったことがREADMEに記録されています</li>
+</ul>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/hachiEtia/lightning-bike</li>
+</ul>
+<h2>状態（2026-12-07時点）</h2>
+<ul>
+<li>提出：2026-12-04にDMで提出が届いています（11:35にリポジトリのURL、12:19に配布用ページのHTMLファイル）。報告スレッドへの投稿はまだありません</li>
+<li>素材：2026-12-04にスクリーンショット2枚とプレイ動画1本を提出しています（動画の内容確認は未実施です）</li>
+<li>補足情報（7項目）：未提出です。志望職種も未確認です</li>
+</ul>
+<h2>先生からのアドバイス</h2>
+<ul>
+<li>提出ありがとうございます。提出はDMで届いていますが、クラス全体の記録として残すため、報告スレッドにもリポジトリのURLと作品名を投稿してください</li>
+<li>残っているのは補足情報です。補足情報の7項目（一言アピール／一番見てほしい工夫／試行錯誤と失敗／検証の結果／AIとの役割分担／作品の基本情報／志望職種と入社後に活かしたいこと）を、補足情報スレッドへ投稿してください。分からない項目は「未計測」「なし」で大丈夫です</li>
+<li>バージョンを付けて細かくコミットし、Releasesで実際に遊べる形まで配布できているのは、作品として強い点です。READMEにある自動シミュレーションの結果（平均到達ステージ3.7）のような数値は、補足情報の「検証の結果」に書くと面接でも伝わりやすくなります</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>
