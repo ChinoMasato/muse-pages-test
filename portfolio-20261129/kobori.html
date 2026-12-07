@@ -40,14 +40,14 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <figure><img src="images/kobori_editor.png" alt="エディタ画面（Unity。EmoteRecordSceneと、JoyconInputManegerのインスペクターに左右のJoy-Conの値が表示されている。2026-12-03に提出されたスクリーンショット）"><figcaption>エディタ画面（Unity。EmoteRecordSceneと、JoyconInputManegerのインスペクターに左右のJoy-Conの値が表示されている。2026-12-03に提出されたスクリーンショット）</figcaption></figure>
 <h2>アピールポイント</h2>
 <ul>
-<li>Joy-Con入力の管理（JoyconInputManeger）を自作し、接続から入力取得までを扱えるようにしました。JoyconInputManegerは427行で、自作コード全体では23ファイル・2,430行です</li>
+<li>Joy-Con入力の管理（JoyconInputManeger、427行）を自作し、接続から入力取得までを扱えるようにしました。自作コード全体では19ファイル・1,511行です（Joy-Conとの低レイヤー通信には、オープンソースのライブラリJoyconLib＝4ファイル・919行を利用しています）</li>
 <li>入力ログをCSVに記録する仕組みを用意し、操作の挙動を後から検証できる形にしました</li>
 <li>Joy-Conテスト、センサーテスト、ゲームシステムテストなど、確認したい対象ごとにテストシーンを分けました。プロジェクトはファイル数542点、シーン10点、Prefab 70点で構成されています</li>
 <li>10月13日〜12月3日、12回のコミットを重ねて開発しました。エモートの記録・管理（EmoteRecorder／EmoteManeger）や空中機動のキャラクター制御（GlimmerController）も実装しています</li>
 </ul>
 <h2>ここが強み</h2>
 <ul>
-<li>Nintendo SwitchのJoy-Conという特殊な入力デバイスについて、接続管理から入力取得までを自作しました。中心スクリプトのJoyconInputManegerは427行、自作コード全体では23ファイル・2,430行を実装しています</li>
+<li>Nintendo SwitchのJoy-Conという特殊な入力デバイスについて、接続管理から入力取得までを扱う仕組みを作りました。中心スクリプトのJoyconInputManegerは427行、自作コード全体では19ファイル・1,511行を実装しています（通信ライブラリJoyconLibの上に自作の管理層を実装した構成です）</li>
 <li>入力ログをCSVに記録する仕組みを用意し、操作の挙動を後から検証できる形にしました</li>
 <li>Joy-Conテスト、センサーテスト、ゲームシステムテストなど、確認したい対象ごとにテストシーンを分け、問題を切り分けて確かめられる構成にしました（シーン10点、Prefab 70点で構成）</li>
 </ul>
