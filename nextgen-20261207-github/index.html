@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>次世代ゲーム制作手法 ─ MuseにGitHubを繋いで、ゲームを改良する 2026.12.07</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main-color:#00ffcc;--accent-color:#ff00ff;--yellow:#ffea00;--bg-color:#05050a;--card-bg:rgba(15,15,30,.7);--border-color:#22223b}
+.reveal{background-color:var(--bg-color);background-image:radial-gradient(at 0% 0%,rgba(255,0,255,.08) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.08) 0px,transparent 50%);color:#f0f0f5;font-family:'Inter',"Yu Gothic","Meiryo",sans-serif}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'DotGothic16',sans-serif;text-transform:none;letter-spacing:.05em}
+.reveal h1{color:var(--accent-color);text-shadow:0 0 20px rgba(255,0,255,.6);font-size:2.3em!important;line-height:1.25}
+.reveal h2{color:var(--main-color);text-shadow:0 0 15px rgba(0,255,204,.5);font-size:1.45em!important;margin:0 0 .35em!important;line-height:1.3}
+.reveal h3{font-size:1.02em!important;margin:0 0 .35em!important}
+.reveal p,.reveal li{line-height:1.55}
+.glass-card{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.7em .9em!important;box-shadow:0 8px 32px 0 rgba(0,0,0,.37);margin:.25em 0;text-align:left;width:100%;box-sizing:border-box}
+.glass-card.mint{border-color:var(--main-color);background:rgba(0,255,204,.03)}
+.glass-card.pink{border-color:var(--accent-color);background:rgba(255,0,85,.03)}
+.glass-card.yel{border-color:var(--yellow);background:rgba(255,234,0,.03)}
+.glass-card .t{font-weight:bold;font-size:1.05em;display:block;margin-bottom:.2em}
+.mint .t,.hl{color:var(--main-color);font-weight:bold}
+.pink .t,.ac{color:var(--accent-color);font-weight:bold}
+.yel .t,.yl{color:var(--yellow);font-weight:bold}
+.glass-card p{margin:.2em 0 0;color:#ddd}
+.glass-card ul,.glass-card ol{margin:.2em 0 0 1.1em;color:#ddd}
+.glass-card li{margin:.12em 0}
+.kicker{font-family:'DotGothic16',sans-serif;font-size:.78em;color:var(--accent-color);letter-spacing:.12em;margin-bottom:.3em;align-self:flex-start}
+.kicker .no{display:inline-block;background:var(--accent-color);color:#05050a;padding:0 .45em;border-radius:4px;margin-right:.5em;font-weight:bold}
+.lead{font-size:1.02em;color:#ddd;margin:0 0 .55em!important;align-self:flex-start;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;width:100%}
+.banner{width:100%;box-sizing:border-box;border-radius:8px;padding:.55em .9em;font-weight:bold;color:#fff;margin-top:.55em;text-align:center;line-height:1.55}
+.banner.mint{background:rgba(0,255,204,.08);border:1px solid rgba(0,255,204,.35)}
+.banner.pink{background:rgba(255,0,85,.08);border:1px solid rgba(255,0,85,.35)}
+.banner.yel{background:rgba(255,234,0,.07);border:1px solid rgba(255,234,0,.35)}
+.small{font-size:.88em;color:#aab}
+.reveal table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:.92em;margin:.2em 0;background:rgba(0,0,0,.35);border:1px solid var(--border-color);border-radius:10px;overflow:hidden}
+.reveal table.gt th,.reveal table.gt td{border:none;border-bottom:1px solid var(--border-color);padding:.42em .7em;text-align:left;vertical-align:top;line-height:1.5}
+.reveal table.gt th{background:rgba(0,255,204,.1);color:var(--main-color);font-family:'DotGothic16',sans-serif;font-weight:normal}
+.reveal table.gt tr:last-child td{border-bottom:none}
+.reveal table.gt td:first-child{white-space:nowrap;color:var(--yellow);font-weight:bold}
+.reveal table.gt td.wrap{white-space:normal}
+.tag{display:inline-block;font-family:'DotGothic16',sans-serif;background:rgba(255,234,0,.15);border:1px solid var(--yellow);color:var(--yellow);border-radius:4px;padding:0 .35em;margin-right:.35em;font-size:.95em}
+.timeline-bar{display:flex;justify-content:space-between;align-items:stretch;margin:.3em 0 .5em;background:rgba(255,255,255,.02);padding:.45em;border-radius:10px;border:1px solid var(--border-color);width:100%;box-sizing:border-box}
+.timeline-step{text-align:center;padding:.35em;border-radius:6px;background:rgba(0,0,0,.5);border:1px solid var(--border-color);flex:1;display:flex;flex-direction:column;justify-content:center}
+.step-time{font-size:.85em;color:var(--accent-color);font-weight:bold;margin-bottom:2px;font-family:'DotGothic16',sans-serif}
+.step-name{font-size:.82em;font-weight:bold;line-height:1.35}
+.timeline-arrow{color:var(--main-color);font-weight:bold;font-size:1.2em;display:flex;align-items:center;justify-content:center;padding:0 .2em}
+.prompt{font-family:'Inter',"Yu Gothic",sans-serif;background:rgba(0,0,0,.55);border:1px dashed var(--main-color);border-radius:8px;padding:.5em .8em;color:#e8fffa;margin:.25em 0 0;line-height:1.6;font-size:.92em}
+.prompt::before{content:'▶ COPY';display:block;font-family:'DotGothic16',sans-serif;font-size:.72em;color:var(--main-color);letter-spacing:.15em;margin-bottom:.15em}
+.checks{list-style:none!important;margin:.2em 0 0!important;padding:0}
+.checks li{position:relative;padding-left:1.4em!important}
+.checks li::before{content:'□';position:absolute;left:0;color:var(--main-color)}
+.checks.ng li::before{content:none}
+.steps li::marker{color:var(--main-color);font-weight:bold}
+.jump{display:inline-block;font-family:'DotGothic16',sans-serif;font-size:.72em;font-weight:normal;color:#05050a!important;background:var(--main-color);border-radius:999px;padding:.05em .7em;margin:.1em .15em;text-decoration:none!important;white-space:nowrap;box-shadow:0 0 8px rgba(0,255,204,.45);vertical-align:middle;letter-spacing:.03em}
+.jump:hover{background:#fff;box-shadow:0 0 14px rgba(0,255,204,.9)}
+.backline{margin-top:.5em!important;text-align:center}.backline .jump{background:var(--accent-color);box-shadow:0 0 8px rgba(255,0,255,.45);font-size:.85em}
+.quicknav{position:fixed;top:10px;right:14px;z-index:50;display:flex;gap:8px}
+.quicknav a{font-family:'DotGothic16',sans-serif;font-size:clamp(12px,1vw,18px);color:#fff!important;text-decoration:none;background:rgba(15,15,30,.85);border:1px solid var(--accent-color);border-radius:6px;padding:4px 10px;box-shadow:0 0 8px rgba(255,0,255,.35)}
+.quicknav a:hover{background:var(--accent-color);color:#05050a!important}
+.backbtn{position:fixed;left:14px;bottom:14px;z-index:60;font-family:'DotGothic16',sans-serif;font-size:clamp(14px,1.25vw,24px);color:#05050a;background:var(--yellow);border:none;border-radius:8px;padding:.35em .9em;cursor:pointer;box-shadow:0 0 14px rgba(255,234,0,.6);max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:backPulse 1.6s ease-in-out 2}
+.backbtn:hover{background:#fff}
+.backbtn[hidden]{display:none}
+@keyframes backPulse{50%{box-shadow:0 0 26px rgba(255,234,0,1)}}
+.slack{background:#1a1d21;border:1px solid #3a3f45;border-radius:10px;text-align:left;overflow:hidden;font-family:"Yu Gothic","Meiryo",sans-serif;width:100%;box-sizing:border-box}
+.slack-h{background:#2c2f33;color:#d1d2d3;font-weight:bold;padding:.3em .7em;font-size:.82em}
+.slack-m{padding:.4em .8em;font-size:.8em;color:#d1d2d3;line-height:1.55;border-top:1px solid #2c2f33}
+.slack-name{display:block;font-weight:bold;color:#fff;margin-bottom:.1em}
+.slack .lnk{color:#1d9bd1;text-decoration:underline}
+.reveal-viewport{max-width:100%!important;max-height:100%!important}
+.reveal .slides{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;inset:0!important;margin:0!important;transform:none!important}
+.reveal .slides section{width:100%!important;height:100%!important;max-width:100%!important;max-height:96vh!important;box-sizing:border-box!important;padding:2.2vh 3.2vw!important;min-height:100%!important;top:0!important;left:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:clamp(16px,min(2.15vw,3.9vh),46px)}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.timeline-bar{flex-wrap:wrap}.timeline-arrow{display:none}.reveal .slides section{justify-content:flex-start!important;font-size:15px}.reveal table.gt td:first-child{white-space:normal}.quicknav{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}.reveal .slides section#title{padding-top:64px!important;justify-content:flex-start!important}}
+</style>
+
+</head>
+<body>
+<button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
+<nav class="quicknav"><a href="#/mechanism">🔗 仕組み</a><a href="#/connect">✅ 接続</a><a href="#/verify">🔍 確認</a><a href="#/loop">🔁 改良ループ</a><a href="#/exercise">⏱ 演習</a><a href="#/template">📋 発注文</a><a href="#/submit">📤 提出</a></nav>
+<div class="reveal">
+<div class="slides">
+
+<section id="title">
+<p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:.85em;letter-spacing:.12em;margin:0 0.4em;width:100%;box-sizing:border-box;padding-right:min(38vw,17em);text-align:center">2026.12.07（月）2限　次世代ゲーム制作手法<br>3Dクラス・624教室</p>
+<div style="max-width:46em;width:100%">
+<p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:1.55em;letter-spacing:.08em;margin:0 0 .15em;line-height:1.2">次世代ゲーム制作手法</p>
+<h1 style="margin-bottom:.25em!important">MuseにGitHubを繋いで、<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">ゲームを改良する</span></h1>
+<div class="glass-card mint"><span class="t">今日の到達点</span><p>前回、音のフロー2本（BGM＋SE）をつないだゲームを、<b>毎回ZIPで渡し直さなくても Muse が最新版を読んで直せる</b>状態にする。その上で、改良を1件だけ実際に入れて、自分で遊んで確認する。</p></div>
+<div class="banner pink">最大のメリットは「先生が見るため」ではない。自分の Muse と、自分のコードを共有できること。</div>
+</div>
+<aside class="notes">次世代ゲーム制作手法。2026.12.07（月）2限・3Dクラス・624教室。テーマは千野指定「MuseにGitHubを繋いでゲームを改良する」。核は2026-11-23確定事項：メリットは先生が見るためではなく、学生本人のClaudeと自分のコードを共有できること。</aside>
+</section>
+
+<section id="review">
+<div class="kicker"><span class="no">01</span>復習 ― 前回 11/30</div>
+<h2>どこまで自動化できるか、<br>音のフロー2本をつないだ</h2>
+<p class="lead">前回はBGMとSEの2本を、自分のゲームにその場でつないだ。今日はそのゲームを土台にする。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">前回やったこと</span><ul><li>「どこまで自動化できるか」を問い、自動化マップで工程ごとの実証状況を確認した</li><li>音のフロー2本（BGM＋SE）を、その場で自分のゲームにつないだ</li><li>完成条件は「素材ができた」ではなく「ゲームの中で実際に鳴った」</li></ul></div>
+<div class="glass-card yel"><span class="t">今日の出発点</span><ul><li>今日は前回の課題の回収から始める</li><li>前回つないだ音のフローのゲームを「渡し直さずに直せる」状態にするのが今日の前半</li><li>後半は、その状態で改良を1件入れる</li></ul></div>
+</div>
+<div class="banner mint">前回つないだゲームが手元にある人ほど、今日の効果が大きい。無い人は、作りかけでもよいので一番新しい版を用意する。</div>
+<aside class="notes">前回の提出件数など未確認の数字は書かない。回収から始めるとだけ伝える。前回デッキは2026.11.30次世代、テーマはどこまで自動化できるか／音のフロー2本（BGM＋SE）をつなぐ。前回つないだ音のフローのゲームを、今日は渡し直さずに直せる状態にする、という接続で話す。</aside>
+</section>
+
+<section id="question">
+<div class="kicker"><span class="no">02</span>問い</div>
+<h2>なぜ毎回ZIPで<br>渡しているのか</h2>
+<p class="lead">直してほしいのに、肝心のコードを Muse が見ていない。見ていない直しは、勘になる。</p>
+<div class="grid3">
+<div class="glass-card pink"><span class="t">渡す側の手間</span><p>直すたびにフォルダを固めて送る。送った版が最新かどうかも、自分で管理するしかない。</p></div>
+<div class="glass-card pink"><span class="t">受ける側の限界</span><p>コード全体を見ていない Muse は、ファイルのつながりも、直した履歴も分からない。当てずっぽうの修正になる。</p></div>
+<div class="glass-card mint"><span class="t">今日の答え</span><p>リポジトリを1回繋げば、Muse が常に最新版を直接読む。渡し直しは要らない。</p></div>
+</div>
+<aside class="notes">ZIP／ドライブで渡すのは初回取り込み時だけ、というのが2026-11-20／23の確定事項。接続後は再送不要になる、という対比で話す。</aside>
+</section>
+
+<section id="beforeafter">
+<div class="kicker"><span class="no">03</span>Before / After</div>
+<h2>ZIP渡し vs<br>GitHub接続</h2>
+<p class="lead">同じ「Museに直してもらう」でも、土台が違うと事故の起き方が変わる。</p>
+<table class="gt"><tr><th>比べる点</th><th>ZIP渡し</th><th>GitHub接続</th></tr>
+<tr><td>渡し方</td><td class="wrap">直すたびに毎回送る</td><td class="wrap">1回繋げば、後は直接読む</td></tr>
+<tr><td>見る版</td><td class="wrap">送った時点の版だけ。古い版を直す事故が起きる</td><td class="wrap">常に最新版を読む</td></tr>
+<tr><td>履歴</td><td class="wrap">何を直したか残らない</td><td class="wrap">commitで履歴が残り、戻れる</td></tr>
+<tr><td>共有</td><td class="wrap">送った人だけ</td><td class="wrap">自分のClaudeとコードを共有し続けられる</td></tr></table>
+<aside class="notes">Before/After表。ZIPは初回取り込みには使えるが、繰り返しの改良には向かない。GitHub接続後はMuseがリポジトリを直接読み書きするので再送不要。</aside>
+</section>
+
+<section id="mechanism">
+<div class="kicker"><span class="no">04</span>仕組み</div>
+<h2>繋ぐのは<br>3ステップだけ</h2>
+<p class="lead">仕組みは難しくない。自分のアカウントで許可して、対象のリポジトリを選ぶ。それだけ。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">STEP 1</div><div class="step-name">リポジトリ<br>ゲームの置き場</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">STEP 2</div><div class="step-name">接続許可<br>自分のGitHubで許可</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">STEP 3</div><div class="step-name">対象を選ぶ<br>Select repositories</div></div>
+</div>
+<div class="glass-card mint"><span class="t">届く範囲は「重なり」だけ</span><p>アクセスできるのは、<b>本人のGitHub権限 × Muse GitHub Appの権限 × 選んだリポジトリ</b> の重なりだけ。選んでいないリポジトリには届かない。</p></div>
+<aside class="notes">GitHubコネクタの実仕様：①自分のGitHubアカウントでMuseに接続を許可 ②Muse GitHub Appのインストールで対象リポジトリを選ぶ ③アクセスは3つの重なりだけ。トークンやパスワードをチャットに貼らないこともここで先に言う。</aside>
+</section>
+
+<section id="connect">
+<div class="kicker"><span class="no">05</span>接続手順 ― 学生用チェックリスト</div>
+<h2>自分のゲームのrepoだけを<br>選ぶ</h2>
+<p class="lead">手順通りに進める。迷ったら「全部許可」ではなく「自分のゲームだけ」で止める。</p>
+<div class="glass-card mint"><ul class="checks">
+<li>Muse の Connectors を開く</li>
+<li>GitHub を選び、自分のGitHubアカウントで接続を許可する</li>
+<li>Muse GitHub App のインストール画面で <b>Select repositories</b> を選ぶ</li>
+<li>自分のゲームのリポジトリだけを選ぶ（推奨）</li>
+<li>リポジトリがまだ無い人は、先に作る（12枚目）</li>
+</ul></div>
+<div class="banner yel">パスワードやトークンを、チャットに貼らない。許可はGitHub側の画面で自分で行う。</div>
+<aside class="notes">接続手順のチェックリスト。Select repositoriesで自分のゲームのrepoだけ選ぶのが推奨。全リポジトリ許可にしない理由は次のスライドの安全につながる。</aside>
+</section>
+
+<section id="safety">
+<div class="kicker"><span class="no">06</span>権限と安全</div>
+<h2>選んだrepoだけ、<br>という線引き</h2>
+<p class="lead">便利さと安全は、選ぶ範囲で決まる。最初は狭く始めるのが正解。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">守ること</span><ul><li>リポジトリは <b>private</b> 推奨</li><li>届くのは選んだrepoだけ</li><li>「読む」と「書く」は違う権限。何を許可したか自分で把握する</li></ul></div>
+<div class="glass-card pink"><span class="t">絶対にしないこと</span><ul><li>トークンやパスワードをチャットに貼らない</li><li>分からないまま全部のリポジトリを許可しない</li><li>公開・課金は Muse 任せにしない。最後は人が決める</li></ul></div>
+</div>
+<aside class="notes">権限と安全。private推奨、選んだrepoだけ、読む／書くの違い、トークンは貼らない、公開・課金は人、という既存の分担ルールをGitHub接続に当てたもの。</aside>
+</section>
+
+<section id="verify">
+<div class="kicker"><span class="no">07</span>確認方法</div>
+<h2>繋がったかは、<br>説明させて確かめる</h2>
+<p class="lead">「接続できました」という報告だけでは、証拠にならない。自分のゲームと合っているかで判定する。</p>
+<div class="glass-card mint"><span class="t">確認の頼み方（そのまま使う）</span><p class="prompt">このリポジトリを読んで、ゲームの構成と遊び方を説明して。ファイル名も挙げて。</p></div>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">合っていればOK</span><p>ゲーム名・主なファイル・遊び方が自分のゲームと一致する。それが「読めた」証拠。</p></div>
+<div class="glass-card pink"><span class="t">合っていなければ切り分け</span><p>選んだrepoが違う／まだ許可が届いていない／別の版を見ている。手順を1つずつ戻って確かめる。</p></div>
+</div>
+<aside class="notes">検証主義：AIの成功報告は画面／実物で確かめるまで信じない、という千野の原則を接続確認に適用。構成説明が自分のゲームと合うかが判定基準。</aside>
+</section>
+
+<section id="order">
+<div class="kicker"><span class="no">08</span>改良の頼み方</div>
+<h2>良い発注文は<br>5点セット</h2>
+<p class="lead">「面白くして」では直せない。現象と範囲と確認方法まで書くと、直せる依頼になる。</p>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">悪い例</span><ul><li>「面白くして」</li><li>「直して」</li><li>「なんかおかしい」</li></ul><p>何が・どこで・どうなってほしいかが無いので、Museも勘で動くしかない。</p></div>
+<div class="glass-card mint"><span class="t">良い発注文の型 ＝ 5点</span><ol class="steps"><li><b>現状</b> ― いまどうなっているか</li><li><b>起きている問題</b> ― 動画・スクショで示す</li><li><b>変えてほしいこと</b> ― 1件に絞る</li><li><b>変えないこと</b> ― 触らない範囲</li><li><b>確認方法</b> ― 遊んで何が見えればOKか</li></ol></div>
+</div>
+<aside class="notes">発注文の型は前回までの授業と同型：現状＋問題＋変えること＋変えないこと＋確認方法。悪い例は短く、良い例は型として覚えさせる。</aside>
+</section>
+
+<section id="loop">
+<div class="kicker"><span class="no">09</span>改良ループ</div>
+<h2>commitが<br>「戻れる点」になる</h2>
+<p class="lead">直す→遊ぶ→戻すか次へ。この1周を、今日は1件だけでも最後まで回す。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">1</div><div class="step-name">読む</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">2</div><div class="step-name">原因箇所の特定</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">3</div><div class="step-name">直す案 → 承認</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">4</div><div class="step-name">変更（commit）</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">5</div><div class="step-name">自分で遊んで確認</div></div>
+</div>
+<div class="banner mint">確認してダメなら、commit単位で戻れる。だから小さく直すことが、安全になる。</div>
+<aside class="notes">改良ループ：読む→原因特定→案→承認→commit→自分で遊んで確認→戻す or 次へ。承認を挟むことと、commitが戻れる点になることが肝。</aside>
+</section>
+
+<section id="examples">
+<div class="kicker"><span class="no">10</span>実例 ― 起きがちな3件</div>
+<h2>前回のゲームで<br>起きがちな直し</h2>
+<p class="lead">どれも「現象＋場所」が言えれば、Museへの1文にできる。</p>
+<div class="grid3">
+<div class="glass-card pink"><span class="t">① 起動しない</span><p>頼み方：「起動すると真っ黒で止まる。エラーの出ているファイルと原因を特定して、最小の直し案を出して」</p></div>
+<div class="glass-card yel"><span class="t">② 音が鳴らない・止まらない</span><p>頼み方：「タイトルでBGMが鳴らない／場面を移っても止まらない。再生と停止の経路を読んで、直して」</p></div>
+<div class="glass-card mint"><span class="t">③ UI文字が小さい・重なる</span><p>頼み方：「結果画面の文字が小さくて重なる。レイアウトだけ直して、ゲームの仕組みは変えないで」</p></div>
+</div>
+<aside class="notes">実例3件は前回のゲームで起きがちなものに絞った。音の止まらない問題は、BGMライフサイクルの既存の教訓（再生経路を洗う／入場と再生を分ける）にもつながる。</aside>
+</section>
+
+<section id="safefix">
+<div class="kicker"><span class="no">11</span>安全な直し方</div>
+<h2>小さく直して、<br>戻れるようにする</h2>
+<p class="lead">大きく直すほど、壊れた時に戻れない。今日の直しは1件・小さく・分けて。</p>
+<div class="glass-card mint"><ul class="checks">
+<li>改良は1件ずつ小さく頼む</li>
+<li>commitを分ける（1件＝1つの戻れる点）</li>
+<li>動いた版にはいつでも戻れる状態を保つ</li>
+<li>100MB超の大きなファイルはリポジトリに入れにくい。置き場所を分ける</li>
+<li>素材のライセンスに注意する。他人の素材を勝手に入れない</li>
+</ul></div>
+<aside class="notes">安全な直し方。1件ずつ／commitを分ける／動いた版に戻れる、が3原則。大きなファイルと素材ライセンスは公開時にも効く注意として入れる。</aside>
+</section>
+
+<section id="gitpush">
+<div class="kicker"><span class="no">12</span>住み分け</div>
+<h2>GitPushAppと<br>Muse接続の役割</h2>
+<p class="lead">リポジトリが無い人は、まず作る。ある人は、そのまま繋ぐ。</p>
+<table class="gt"><tr><th>場面</th><th>使うもの</th><th>やること</th></tr>
+<tr><td>repoが無い</td><td class="wrap">GitPushApp</td><td class="wrap">フォルダ選択 → 名前入力 → pushボタンでリポジトリを作る</td></tr>
+<tr><td>repoはある</td><td class="wrap">Muse × GitHub接続</td><td class="wrap">対象repoを選んで繋ぎ、読ませて改良する</td></tr>
+<tr><td>Muse中心で制作</td><td class="wrap">Muse</td><td class="wrap">Museにリポジトリ作成を頼んでもよい。その場合も公開の最終判断は人</td></tr></table>
+<div class="banner mint">GitPushAppは「作る」道具、GitHub接続は「直し続ける」仕組み。順番は 作る → 繋ぐ → 直す。</div>
+<aside class="notes">GitPushAppは2026-11-30確定：学生がGitHubリポジトリの作成と登録を簡単に行えるツール。フォルダ選択→名前入力→pushボタンが手順。Muse中心で作っている人はClaudeに作成を頼んでもよい、と住み分けを明記。</aside>
+</section>
+
+<section id="exercise">
+<div class="kicker"><span class="no">13</span>今日の演習 ― 75分</div>
+<h2>接続 → 改良1件 →<br>遊んで確認</h2>
+<p class="lead">今日のゴールは「改良を何件入れたか」ではなく「ループを1周回せたか」。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">〜15分</div><div class="step-name">接続と<br>読み取り確認</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">〜40分</div><div class="step-name">改良1件の<br>発注文を書いて頼む</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">〜65分</div><div class="step-name">遊んで確認<br>ダメなら切り分けメモ</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">〜75分</div><div class="step-name">提出</div></div>
+</div>
+<div class="glass-card yel"><span class="t">詰まったら</span><p>止まった場所をそのままメモする。「どこで・何が出て・何を試したか」が書ければ、それ自体が今日の成果になる。</p></div>
+<aside class="notes">演習75分の配分は指定通り。詰まった場合の切り分けメモを成果として認めるのは、提出率が低かった過去回への対策でもある。</aside>
+</section>
+
+<section id="criteria">
+<div class="kicker"><span class="no">14</span>完成条件 ― 2段階</div>
+<h2>前半は「読めた」、<br>後半は「直って遊べた」</h2>
+<p class="lead">2段階で数える。前半だけでも、今日の前進として認める。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">前半 ― 接続できた</span><p>Museが自分のrepoを読めた。構成と遊び方の説明が、自分のゲームと合った。</p></div>
+<div class="glass-card yel"><span class="t">後半 ― 改良が入った</span><p>改良が1件入って、自分で遊んで確認できた。Before／Afterで違いが言える。</p></div>
+</div>
+<aside class="notes">完成条件2段階は指定通り。前半＝読み取り確認、後半＝改良＋遊んで確認＋Before/After。</aside>
+</section>
+
+<section id="template">
+<div class="kicker"><span class="no">15</span>発注文テンプレート</div>
+<h2>全文コピーして、<br>中身を書き換える</h2>
+<p class="lead">この型で書けば、Museがコードを読んだ上で直せる。</p>
+<div class="glass-card mint"><p class="prompt">私のゲームのリポジトリを読んでください。<br>現状：（いまどうなっているか）<br>起きている問題：（動画・スクショを添える。何をしたら、どうなるか）<br>変えてほしいこと：（1件だけ書く）<br>変えないこと：（触らないファイル・仕組み）<br>進め方：まず原因の場所と直す案を出して。私が承認したら直して、commitしてください。<br>確認方法：直したら、私が遊んで（何が見えればOKか）で確認します。</p></div>
+<aside class="notes">発注文テンプレートは全文コピー形式で1枚。08枚目の5点セット＋承認→commitの進め方を1つにまとめたもの。そのまま自分のClaudeに貼らせる。</aside>
+</section>
+
+<section id="roles">
+<div class="kicker"><span class="no">16</span>分担ルール</div>
+<h2>人は判断、<br>Claudeは作業</h2>
+<p class="lead">接続の許可も、面白さの判定も、最後は人の仕事として残る。</p>
+<div class="grid3">
+<div class="glass-card pink"><span class="t">人 ― 判断</span><p>ログイン・接続許可・公開の最終判断は人。</p></div>
+<div class="glass-card mint"><span class="t">Muse ― 作業</span><p>コードを読む・原因を特定する・直す・commitする。</p></div>
+<div class="glass-card yel"><span class="t">人 ― 最終確認</span><p>面白さの判定と、遊んで確かめる最終確認は人。</p></div>
+</div>
+<div class="banner pink">AIの「直しました」は報告であって証拠ではない。証拠は、自分で遊んだ結果。</div>
+<aside class="notes">分担ルールは指定通り：ログイン・接続許可・公開は人／コードを読む・直す・commitはClaude／面白さと最終確認は人。</aside>
+</section>
+
+<section id="submit">
+<div class="kicker"><span class="no">17</span>提出</div>
+<h2>#3dチャンネル へ、<br>4点を出す</h2>
+<p class="lead">提出先は #3dチャンネル のスレッド。リンクで出せる形にする。</p>
+<div class="glass-card mint"><ol class="steps">
+<li><b>repo URL</b> ― 自分のゲームのリポジトリ</li>
+<li><b>読み取り確認の結果</b> ― Claudeの構成説明が合っていたか</li>
+<li><b>改良1件のBefore／After ＋ commitリンク</b></li>
+<li><b>詰まった場所</b> ― 無ければ「無し」と書く</li>
+</ol></div>
+<div class="banner yel">後半まで行かなかった人も、前半＋詰まった場所までで提出する。途中でも切り分けが書ければ提出になる。</div>
+<aside class="notes">提出物は指定の4点。提出先は#3dチャンネル のスレッド。途中提出を認める一文を入れて提出のハードルを下げる。</aside>
+</section>
+
+<section id="next">
+<div class="kicker"><span class="no">18</span>次回予告</div>
+<h2>改良を積んだ版を、<br>「公開できる形」へ</h2>
+<p class="lead">今日繋いだリポジトリが、次回の土台になる。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">次回やること</span><p>改良を積んだ版を、他人が遊べる「公開できる形」に仕上げる。exe化／Web公開／説明と動画の用意まで。</p></div>
+<div class="glass-card yel"><span class="t">今日のうちに</span><p>改良したい点を、もう1件だけメモしておく。次回はそのメモから始める。</p></div>
+</div>
+<div class="banner mint">繋ぐ（今日）→ 直す（今日〜次回）→ 公開できる形にする（次回）。この順で卒業制作を前に進める。</div>
+<aside class="notes">次回予告は指定通り「改良を積んだ版を公開できる形へ」。今日の接続が次回の前提になることを明示して終わる。</aside>
+</section>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>14&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+const backStack=[];const backBtn=document.getElementById('backbtn');
+function slideName(sec){const k=sec&&sec.querySelector('.kicker');if(!k)return 'タイトル';const no=k.querySelector('.no');return (no?no.textContent+' ':'')+k.textContent.replace(no?no.textContent:'','').trim().split(' ─ ')[0].slice(0,18)}
+function updateBack(){if(!backStack.length){backBtn.hidden=true;return}const t=backStack[backStack.length-1];backBtn.hidden=false;backBtn.textContent='◀ 戻る（'+t.name+'）'+(backStack.length>1?' ×'+backStack.length:'')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a)return;const cur=Reveal.getCurrentSlide();if('#/'+cur.id===a.getAttribute('href'))return;backStack.push({idx:Reveal.getIndices(),name:slideName(cur)});if(backStack.length>20)backStack.shift();updateBack()},true);
+function goBack(){const t=backStack.pop();if(!t)return;Reveal.slide(t.idx.h,t.idx.v);updateBack()}
+backBtn.addEventListener('click',goBack);
+addEventListener('keydown',e=>{if(e.key==='Backspace'&&backStack.length){e.preventDefault();goBack()}});
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
+</body>
+</html>
