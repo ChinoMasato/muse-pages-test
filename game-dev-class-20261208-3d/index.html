@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ゲーム開発（3Dクラス）｜2026.12.08｜数字で見る現在地と、今日やること</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main-color:#00ffcc;--accent-color:#ff00ff;--yellow:#ffea00;--bg-color:#05050a;--card-bg:rgba(15,15,30,.7);--border-color:#22223b}
+.reveal{background-color:var(--bg-color);background-image:radial-gradient(at 0% 0%,rgba(255,0,255,.08) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.08) 0px,transparent 50%);color:#f0f0f5;font-family:'Inter',"Yu Gothic","Meiryo",sans-serif}
+.reveal section.ch-pink{background-image:radial-gradient(at 100% 0%,rgba(255,0,255,.13) 0px,transparent 55%),radial-gradient(at 0% 100%,rgba(255,0,85,.07) 0px,transparent 50%)}
+.reveal section.ch-yel{background-image:radial-gradient(at 0% 0%,rgba(255,234,0,.09) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.06) 0px,transparent 50%)}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'DotGothic16',sans-serif;text-transform:none;letter-spacing:.05em}
+.reveal h1{color:var(--accent-color);text-shadow:0 0 20px rgba(255,0,255,.6);font-size:2.3em!important;line-height:1.25}
+.reveal h2{color:var(--main-color);text-shadow:0 0 15px rgba(0,255,204,.5);font-size:1.45em!important;margin:0 0 .35em!important;line-height:1.3}
+.reveal h3{font-size:1.02em!important;margin:0 0 .35em!important}
+.reveal p,.reveal li{line-height:1.55}
+.glass-card{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.7em .9em!important;box-shadow:0 8px 32px 0 rgba(0,0,0,.37);margin:.25em 0;text-align:left;width:100%;box-sizing:border-box}
+.glass-card.mint{border-color:var(--main-color);background:rgba(0,255,204,.03)}
+.glass-card.pink{border-color:var(--accent-color);background:rgba(255,0,85,.03)}
+.glass-card.yel{border-color:var(--yellow);background:rgba(255,234,0,.03)}
+.glass-card .t{font-weight:bold;font-size:1.05em;display:block;margin-bottom:.2em}
+.mint .t,.hl{color:var(--main-color);font-weight:bold}
+.pink .t,.ac{color:var(--accent-color);font-weight:bold}
+.yel .t,.yl{color:var(--yellow);font-weight:bold}
+.glass-card p{margin:.2em 0 0;color:#ddd}
+.glass-card ul,.glass-card ol{margin:.2em 0 0 1.1em;color:#ddd}
+.glass-card li{margin:.12em 0}
+.kicker{font-family:'DotGothic16',sans-serif;font-size:.78em;color:var(--accent-color);letter-spacing:.12em;margin-bottom:.3em;align-self:flex-start}
+.kicker .no{display:inline-block;background:var(--accent-color);color:#05050a;padding:0 .45em;border-radius:4px;margin-right:.5em;font-weight:bold}
+.lead{font-size:1.02em;color:#ddd;margin:0 0 .55em!important;align-self:flex-start;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;width:100%}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.7em;width:100%}
+.banner{width:100%;box-sizing:border-box;border-radius:8px;padding:.55em .9em;font-weight:bold;color:#fff;margin-top:.55em;text-align:center;line-height:1.55}
+.banner.mint{background:rgba(0,255,204,.08);border:1px solid rgba(0,255,204,.35)}
+.banner.pink{background:rgba(255,0,85,.08);border:1px solid rgba(255,0,85,.35)}
+.banner.yel{background:rgba(255,234,0,.07);border:1px solid rgba(255,234,0,.35)}
+.small{font-size:.88em;color:#aab}
+.stat{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.55em .4em;text-align:center;box-shadow:0 8px 32px 0 rgba(0,0,0,.37)}
+.stat .num{font-family:'DotGothic16',sans-serif;font-size:2.1em;line-height:1.1;color:var(--main-color);text-shadow:0 0 14px rgba(0,255,204,.45)}
+.stat.pk .num{color:var(--accent-color);text-shadow:0 0 14px rgba(255,0,255,.45)}
+.stat.yl .num{color:var(--yellow);text-shadow:0 0 14px rgba(255,234,0,.4)}
+.stat .cap{font-size:.82em;color:#ccc;margin-top:.25em;line-height:1.45}
+.reveal table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:.8em;margin:.2em 0;background:rgba(0,0,0,.35);border:1px solid var(--border-color);border-radius:10px;overflow:hidden}
+.reveal table.gt th,.reveal table.gt td{border:none;border-bottom:1px solid var(--border-color);padding:.3em .6em;text-align:left;vertical-align:top;line-height:1.45}
+.reveal table.gt th{background:rgba(0,255,204,.1);color:var(--main-color);font-family:'DotGothic16',sans-serif;font-weight:normal}
+.reveal table.gt tr:last-child td{border-bottom:none}
+.reveal table.gt td.id{white-space:nowrap;color:var(--yellow);font-weight:bold}
+.reveal table.gt td.num{text-align:right;white-space:nowrap}
+.checks{list-style:none!important;margin:.2em 0 0!important;padding:0}
+.checks li{position:relative;padding-left:1.4em!important;margin:.3em 0!important}
+.checks li::before{content:'□';position:absolute;left:0;color:var(--main-color)}
+.steps li::marker{color:var(--main-color);font-weight:bold}
+.bigurl{font-size:1.28em!important;word-break:break-all;line-height:1.5!important}
+.quicknav{position:fixed;top:10px;right:14px;z-index:50;display:flex;gap:8px}
+.quicknav a{font-family:'DotGothic16',sans-serif;font-size:clamp(12px,1vw,18px);color:#fff!important;text-decoration:none;background:rgba(15,15,30,.85);border:1px solid var(--accent-color);border-radius:6px;padding:4px 10px;box-shadow:0 0 8px rgba(255,0,255,.35)}
+.quicknav a:hover{background:var(--accent-color);color:#05050a!important}
+.reveal-viewport{max-width:100%!important;max-height:100%!important}
+.reveal .slides{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;inset:0!important;margin:0!important;transform:none!important}
+.reveal .slides section{width:100%!important;height:100%!important;max-width:100%!important;max-height:96vh!important;box-sizing:border-box!important;padding:2.2vh 3.2vw!important;min-height:100%!important;top:0!important;left:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:clamp(16px,min(2.15vw,3.9vh),46px)}
+@media (max-width:760px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.reveal .slides section{justify-content:flex-start!important;font-size:15px}.quicknav{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}.reveal .slides section#title{padding-top:64px!important;justify-content:flex-start!important}}
+</style>
+</head>
+<body>
+<nav class="quicknav"><a href="#/summary">📊 全体状況</a><a href="#/legend">🎓 レジェンドの見方</a><a href="#/next1">🔧 次にやること</a><a href="#/detail">📖 詳細ページ</a></nav>
+<div class="reveal">
+<div class="slides">
+
+<section id="title">
+<p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:.85em;letter-spacing:.12em;margin:0 0 .4em;width:100%;text-align:center">2026.12.08（火）　ゲーム開発（3Dクラス）　担当：千野正登</p>
+<div style="max-width:46em;width:100%">
+<p style="color:#aab;margin:0 0 .2em">ゲーム開発（チーム制作）</p>
+<h1 style="margin-bottom:.25em!important">更新はクラス全体で活発。<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">残るは「止まった2チーム」と、動画1件。</span></h1>
+<div class="glass-card mint"><span class="t">今日のテーマ</span><p>12/7時点の実測で現在地を確認し、自チームの<b>「次にやること」</b>を決めて、今日の授業の中で着手する。数字はGitHub・動画・Slackの実物から数えたもの。</p></div>
+<div class="banner pink">3Dクラスは11/27以降のコミットが374件と活発な一方、3D-11の通し動画だけが全26チームで唯一、まだ提出されていない。</div>
+</div>
+<aside class="notes">今日のゴールを最初に宣言する。3Dは全体の更新量が多いことを認めたうえで、止まっている3D-01と、動画未提出の3D-11を今日の焦点として示す。実測時点は2026-12-07。</aside>
+</section>
+
+<section id="summary">
+<div class="kicker"><span class="no">01</span>全体状況（2026-12-07 実測）</div>
+<h2>3Dクラス 11チームの現在地</h2>
+<p class="lead">GitHub・提出動画・Slack報告を実物で数えた数字。申告ではなく実測。</p>
+<div class="grid4">
+<div class="stat"><div class="num">374</div><div class="cap">11/27以降のコミット総数<br>（11チーム合計、12/4以降も105件）</div></div>
+<div class="stat pk"><div class="num">10/11</div><div class="cap">通し動画を提出した<br>チーム<br>未提出は 3D-11 のみ</div></div>
+<div class="stat"><div class="num">23</div><div class="cap">ダメ出しに<br>対応済みの件数<br>（全68件中。2Dクラスの6件と対照的）</div></div>
+<div class="stat yl"><div class="num">6.7</div><div class="cap">1周の要素の平均<br>（9項目中）<br>9/9そろったチームは3つ</div></div>
+</div>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">良い流れ</span><p>更新量は多く、ダメ出しへの対応も進んでいる。仕様の成立度Aが4チーム（3D-06・08・09・10）ある。</p></div>
+<div class="glass-card pink"><span class="t">残っている課題</span><p>3D-01は11/20から更新なし・要素1/9。3D-11は動画未提出。動いているチームと止まったチームの差が開いている。</p></div>
+</div>
+<aside class="notes">数字の出典はGitHub・Drive・Slackの実測（2026-12-07）。「要素」はタイトル・スコア・タイマー・ゲームオーバー・クリア・リトライ・セーブ・サウンド・遊び方の9項目をコードとファイル名から自動検出したもの。</aside>
+</section>
+
+<section id="all">
+<div class="kicker"><span class="no">02</span>全チーム一覧（1/2）</div>
+<h2>11チームの実測 ― 3D-01〜3D-06</h2>
+<table class='gt'><tr><th>チーム</th><th>作品</th><th>最終更新</th><th>コミット<br>(11/27以降)</th><th>1周の要素</th><th>通し動画</th><th>ダメ出し</th></tr><tr><td class='id'>3D-01</td><td>億万長者宇宙船</td><td class='num'>11/20</td><td class='num'>0</td><td class='num'>1 / 9</td><td>提出</td><td class='num'>投稿なし</td></tr><tr><td class='id'>3D-02</td><td>いつかの足場</td><td class='num'>12/07</td><td class='num'>182</td><td class='num'>8 / 9</td><td>提出</td><td class='num'>2 / 6 件対応</td></tr><tr><td class='id'>3D-03</td><td>ReflectShadow</td><td class='num'>12/04</td><td class='num'>20</td><td class='num'>6 / 9</td><td>提出</td><td class='num'>0 / 9 件対応</td></tr><tr><td class='id'>3D-04</td><td>G「重力レース」</td><td class='num'>12/04</td><td class='num'>29</td><td class='num'>5 / 9</td><td>提出</td><td class='num'>0 / 8 件対応</td></tr><tr><td class='id'>3D-05</td><td>単語ノベル</td><td class='num'>12/04</td><td class='num'>51</td><td class='num'>7 / 9</td><td>提出</td><td class='num'>0 / 5 件対応</td></tr><tr><td class='id'>3D-06</td><td>GolfBlackhole（VAMOS）</td><td class='num'>12/04</td><td class='num'>20</td><td class='num'>9 / 9</td><td>提出</td><td class='num'>6 / 6 件対応</td></tr></table>
+<aside class="notes">自チームの行を確認させる。3D-02の182件、3D-06のダメ出し全件対応、3D-01の停止を後のスライドで取り上げる。</aside>
+</section>
+
+<section id="all2">
+<div class="kicker"><span class="no">02</span>全チーム一覧（2/2）</div>
+<h2>11チームの実測 ― 3D-07〜3D-11</h2>
+<table class='gt'><tr><th>チーム</th><th>作品</th><th>最終更新</th><th>コミット<br>(11/27以降)</th><th>1周の要素</th><th>通し動画</th><th>ダメ出し</th></tr><tr><td class='id'>3D-07</td><td>Traitor Cooking</td><td class='num'>12/04</td><td class='num'>5</td><td class='num'>6 / 9</td><td>提出</td><td class='num'>2 / 3 件対応</td></tr><tr><td class='id'>3D-08</td><td>SHOGI BLINK</td><td class='num'>12/07</td><td class='num'>21</td><td class='num'>9 / 9</td><td>提出</td><td class='num'>10 / 18 件対応</td></tr><tr><td class='id'>3D-09</td><td>MATCH♡UNKNOWN</td><td class='num'>12/07</td><td class='num'>37</td><td class='num'>8 / 9</td><td>提出</td><td class='num'>3 / 12 件対応</td></tr><tr><td class='id'>3D-10</td><td>Smashbump</td><td class='num'>12/03</td><td class='num'>3</td><td class='num'>9 / 9</td><td>提出</td><td class='num'>0 / 1 件対応</td></tr><tr><td class='id'>3D-11</td><td>REBOOT OF HUMANITY</td><td class='num'>12/02</td><td class='num'>6</td><td class='num'>6 / 9</td><td><b style="color:var(--accent-color)">未提出</b></td><td class='num'>投稿なし</td></tr></table>
+<p class="small">ダメ出しは「対応済みと報告があった件数 / 出た件数」。「投稿なし」は、12/2のダメ出しスレッドに自チームへのダメ出し投稿が見当たらなかったもの（3D-01・3D-11）。</p>
+<aside class="notes">後半5チーム。3D-08の対応済み10件と、3D-11の動画「未提出」の行を確認させる。</aside>
+</section>
+
+<section id="progress" class="ch-pink">
+<div class="kicker"><span class="no">03</span>進んだチーム</div>
+<h2>更新と「直して報告する」が回っているチーム</h2>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">3D-02『いつかの足場』― 更新量は全26チームで最多級</span><p>11/27以降<b>182件</b>のコミット、12/4以降も44件。ただし売りの「時間差」の仕掛けが、文章資料からは確認できない。量は十分。次は「何が面白いのか」を言葉にすること。</p></div>
+<div class="glass-card mint"><span class="t">3D-05『単語ノベル』／3D-09『MATCH♡UNKNOWN』― 継続して前進</span><p>3D-05は51件（12/4以降27件）、3D-09は37件と、直近も止まっていない。3D-09はダメ出しにも3件対応済み。どちらも残る論点は「終わり方・結果の見せ方」。</p></div>
+<div class="glass-card mint"><span class="t">3D-06『GolfBlackhole』― ダメ出し6件すべて対応済み</span><p>出たダメ出し<b>6件全て</b>に対応済みと報告できた、全26チームで唯一のチーム。「直して、報告する」の輪が回っている見本。</p></div>
+<div class="glass-card mint"><span class="t">3D-08『SHOGI BLINK』― 18件中10件対応</span><p>ダメ出し対応が最も多いチームで、自分たちで対応状況を集計して報告している。残る本丸は、将棋を知らない人にも伝わるチュートリアル。</p></div>
+</div>
+<aside class="notes">進んだチームを数字でほめる。3D-06は「全件対応」の見本、3D-08は自己集計までしている点を評価する。3D-02は量と引き換えに言語化が課題、と接続する。</aside>
+</section>
+
+<section id="stalled" class="ch-pink">
+<div class="kicker"><span class="no">04</span>止まっているチーム</div>
+<h2>3D-01 と 3D-11 ― 状態が外から見えない</h2>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">3D-01『億万長者宇宙船』― 11/20から更新なし</span><p>最終更新は2026-11-20、11/27以降のコミットは<b>0件</b>、1周の要素は1/9、仕様の成立度は区分C。リポジトリはモデル中心で、ゲームのコードがほぼ無い。動画は12/2に出たが、中身の更新が止まっている。</p></div>
+<div class="glass-card pink"><span class="t">3D-11『REBOOT OF HUMANITY』― 動画が全チームで唯一未提出</span><p>作品名を『ELDEN MINI』から改名し、要素6/9の実装はあるのに、通し動画だけが無い。本人は「プレイヤーを動かせて、敵と戦える」と報告している。その状態を動画で見せるところまでが提出。</p></div>
+<div class="glass-card yel"><span class="t">この2チームの「まず直す1つ」は、作ることではない</span><p>3D-01は「今のビルドがどこにあり、どこまでできているか」を報告スレッドに1件書くこと。3D-11は「今のまま」の通し動画を撮って出すこと。どちらも、現状を全員が見られる状態にするのが先。</p></div>
+<div class="glass-card"><span class="t" style="color:var(--yellow)">他のチームへ</span><p>この2チームの状態が見えないのは、材料が出ていないから。自分のチームは、コード・動画・報告の3点がそろっているか、今日のうちに確認すること。</p></div>
+</div>
+<aside class="notes">責めるのではなく、「見えないこと自体が課題」という整理で話す。3D-01は報告、3D-11は動画という、今日中に完了できる一手を示す。</aside>
+</section>
+
+<section id="legend">
+<div class="kicker"><span class="no">05</span>レジェンドクリエイターの見方</div>
+<h2>プロの「考え方のクセ」を物差しにしたチェック</h2>
+<p class="lead">今回の見直しでは、各チームの仕様と実測を、ゲームクリエイターの物差しで読み直した。まず、この見方の約束をはっきりさせる。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">物差しは「考え方のクセ」</span><p>桜井政博・宮本茂・宮崎英高・小島秀夫など、レジェンドクリエイターの著作・講演・インタビューといった<b>公開資料</b>から、「何を大事にし、何を嫌うか」を読み取って物差しにした。</p></div>
+<div class="glass-card pink"><span class="t">本人の発言ではない</span><p>本人がこのクラスのために言ったことではない。「その人の考え方で見ると、ここが引っかかる」という<b>見方の再現</b>として読むこと。</p></div>
+<div class="glass-card yel"><span class="t">資料ベースの判定</span><p>材料はリポジトリ・通し動画・ダメ出し・Slack報告。<b>実際に遊んだ感触そのものは判定していない</b>。材料が無い所は「分からない」と書いてある。</p></div>
+</div>
+<div class="banner mint">各チーム3〜4の物差しで見て、「みんなが同じことを言っている点」と「まず直す1つ」まで落としてある。それが次の「次にやること」。</div>
+<aside class="notes">本人の発言ではないこと、実プレイの感触は判定していないことは、誤解防止のため口頭でも必ず言う。物差しが複数一致した所が、そのチームの最優先課題になる、と接続する。</aside>
+</section>
+
+<section id="common">
+<div class="kicker"><span class="no">06</span>クラス共通の頻出問題</div>
+<h2>レジェンドの見方で、何度も出た指摘</h2>
+<p class="lead">26チーム全体の集計で多かった問題のうち、3Dクラスに当てはまるもの。</p>
+<div class="grid3">
+<div class="glass-card pink"><span class="t">① 1周のループが閉じていない</span><p>全体で<b>10チーム</b>（3Dでは 3D-04・05・07・09・11）。負け方・結果表示・終わり方が無く、「始まって、終わる」が外から確認できない。</p></div>
+<div class="glass-card pink"><span class="t">② 仕様が文章になっていない</span><p>全体で<b>7チーム</b>（3Dでは 3D-02・05・07）。3D-02は最多級のコミット数がありながら、売りの「時間差」が文章で確認できなかった。</p></div>
+<div class="glass-card yel"><span class="t">③ 確かめた記録がない</span><p>全体で<b>10チーム</b>（3Dでは 3D-01・02・04・07・10・11）。仕様と実装がそろった3D-10でも、残る論点はこれだった。</p></div>
+</div>
+<div class="banner yel">音の欠けも全体で5チーム（3Dでは 3D-05・07・11）。特に3D-07はリズム要素があるのに無音で、核の一部が欠けた状態になっている。</div>
+<aside class="notes">頻出問題は26チーム全体の集計（team_legend_review_20261207.md）。3Dは②と③の重なり（3D-02・3D-07）が特徴。自チームの該当は詳細ページで確認させる。</aside>
+</section>
+
+<section id="next1" class="ch-yel">
+<div class="kicker"><span class="no">07</span>チーム別「次にやること」(1)</div>
+<h2>まず直す1つ ― 量と継続のチーム編</h2>
+<div class="grid3">
+<div class='glass-card mint'><span class='t'>3D-02『いつかの足場』</span><p>「時間差」の仕掛けがどのステージのどこにあるかを、READMEか報告スレッドに文章で書いてください（例: ○面で、○秒前の自分の動きが○○する、のように）。書けない場合は、その仕組みがまだ入っていないということです。</p></div><div class='glass-card mint'><span class='t'>3D-05『単語ノベル』</span><p>1話分を通してプレイし、終了画面まで到達できるかを確認して、その結果を報告してください。届かない場合は、届かない場所がそのまま次に直す場所です。</p></div><div class='glass-card mint'><span class='t'>3D-09『MATCH♡UNKNOWN』</span><p>ダメ出しの要望リストを報告し直すこと。各項目に「直した／まだ」を付け、特に「時間切れのときにどうなるか」については、直す・直さないの判断まで書いてください。仕様書「分析」の次の一手と同じです。</p></div>
+</div>
+<p class="small">各チームの詳細ページには、このほかに「次にやること」が最大3件まで書いてある。</p>
+<aside class="notes">レジェンド視点の「まず直す1つ」。3D-02は文章化、3D-05は1話分の通し確認、3D-09はダメ出しの棚卸しと、作業の種類が違うことを示す。</aside>
+</section>
+
+<section id="next2" class="ch-yel">
+<div class="kicker"><span class="no">07</span>チーム別「次にやること」(2)</div>
+<h2>まず直す1つ ― 1周を閉じる編</h2>
+<div class="grid3">
+<div class='glass-card mint'><span class='t'>3D-04『G「重力レース」』</span><p>ゴールしたときに、タイムと評価（GoalTimeEvaluatorの結果）を画面に表示する処理を入れてください。それだけでレースとして1周が閉じます。</p></div><div class='glass-card mint'><span class='t'>3D-08『SHOGI BLINK』</span><p>瞬撃を押さざるを得ない場面から始まるチュートリアルを作り直し、将棋を知らない初見の人に遊んでもらって、伝わったかどうかを記録すること。仕様書「分析」の次の一手と同じです。</p></div><div class='glass-card mint'><span class='t'>3D-10『Smashbump』</span><p>チーム外の1人に遊んでもらい、詰まった点と分からなかった点を記録して、ダメ出し観点の自己レビューとして報告スレッドに1件残すこと。仕様書「分析」の次の一手と同じです。</p></div>
+</div>
+<p class="small">3D-04は「評価の仕組みはあるのに見せる画面がない」、3D-10は「チーム外の人に遊んでもらう」が課題という、段階の違う3チーム。</p>
+<aside class="notes">3D-10のように仕様・実装がそろったチームは、残る作業が「他者に確かめてもらうこと」になる。それも開発の工程だと伝える。</aside>
+</section>
+
+<section id="dame" class="ch-pink">
+<div class="kicker"><span class="no">08</span>ダメ出し未対応の棚卸し</div>
+<h2>出たダメ出し 68件、対応済み 23件</h2>
+<div class="grid4">
+<div class="stat"><div class="num">23</div><div class="cap">対応済みになった件数<br>（3D-06は6件全て対応）</div></div>
+<div class="stat pk"><div class="num">45</div><div class="cap">未対応のまま残っている<br>ダメ出し（件）</div></div>
+<div class="stat yl"><div class="num">10</div><div class="cap">3D-08 の対応済み件数<br>（18件中、全チーム最多）</div></div>
+<div class="stat pk"><div class="num">9</div><div class="cap">未対応が多いのは<br>3D-03・3D-09 の各9件</div></div>
+</div>
+<table class="gt"><tr><th>チーム</th><th>対応済み / 全件</th><th>未対応</th><th>チーム</th><th>対応済み / 全件</th><th>未対応</th></tr>
+<tr><td class="id">3D-06</td><td class="num">6 / 6</td><td class="num">0件</td><td class="id">3D-03</td><td class="num">0 / 9</td><td class="num">9件</td></tr>
+<tr><td class="id">3D-08</td><td class="num">10 / 18</td><td class="num">8件</td><td class="id">3D-09</td><td class="num">3 / 12</td><td class="num">9件</td></tr>
+<tr><td class="id">3D-02</td><td class="num">2 / 6</td><td class="num">4件</td><td class="id">3D-04</td><td class="num">0 / 8</td><td class="num">8件</td></tr>
+</table>
+<div class="banner mint">3Dクラスは「直して報告する」が回り始めている。その輪を、まだ報告が無いチーム（3D-01・3D-11はダメ出し投稿自体なし）にも広げることが次の一歩。</div>
+<aside class="notes">判定基準は厳しめで、「直しました」という明言がある報告に対応するものだけを対応済みとした。3D-04は現象の再報告はあるが修正の明言が無いため未対応として数えている。</aside>
+</section>
+
+<section id="detail" class="ch-yel">
+<div class="kicker"><span class="no">09</span>詳細ページの案内</div>
+<h2>全チーム分の詳細が、ここに全部ある</h2>
+<p class="lead">今日のスライドは要点だけ。全チームの実測・ダメ出しの対応状況・レジェンドの見方・「次にやること」は、詳細ページにチームごとにまとめてある。</p>
+<div class="glass-card mint"><span class="t">状況ページ（全チーム一覧＋チーム別詳細）</span>
+<p class="bigurl"><a href="https://chinomasato.github.io/muse-pages-test/game-dev-status-20261207/" target="_blank" rel="noopener" style="color:var(--main-color);text-decoration:underline">https://chinomasato.github.io/muse-pages-test/game-dev-status-20261207/</a></p>
+<p>一覧の各チームから、そのチームの詳細ページ（team-○○-○○）へ進める。自分のチームのページを、今日中に必ず開くこと。</p></div>
+<div class="grid2">
+<div class="glass-card"><span class="t" style="color:var(--yellow)">詳細ページに書いてあること</span><p>実測（最終更新・コミット数・1周の要素9項目）、最新の通し動画、自分たちに出たダメ出しと対応状況、レジェンドクリエイターのダメ出し、「次にやること」最大3件。</p></div>
+<div class="glass-card"><span class="t" style="color:var(--yellow)">授業中は開きっぱなしでよい</span><p>作業しながら、自分のチームの「次にやること」とダメ出し未対応リストを見返すためのページ。スマホでも開ける。</p></div>
+</div>
+<aside class="notes">URLを読み上げ、全員が開けたか確認する。自チームの詳細ページまでたどり着けたかを、近くの席同士で確認させる。</aside>
+</section>
+
+<section id="close">
+<div class="kicker"><span class="no">10</span>今日の授業でやること</div>
+<h2>今日の終わりまでに、ここまで</h2>
+<div class="glass-card mint"><ul class="checks">
+<li>自チームの詳細ページを開き、「次にやること」を確認する</li>
+<li>「まず直す1つ」に今日の授業の中で着手する（決める・書く作業でもよい）</li>
+<li>ダメ出し未対応リストから、今日直せるものを1件選んで直す</li>
+<li>直したら、修正報告スレッドに「直した」と報告する</li>
+<li>3D-11は通し動画を提出する。3D-01は現状を報告スレッドに書く</li>
+</ul></div>
+<div class="banner mint">「作る」だけが前進ではない。<br>決める・直す・確かめる・報告するまでが、ゲーム開発の1周。</div>
+<aside class="notes">締め。今日の提出物は「着手した証拠（push か報告）」。3D-01と3D-11については個別の提出物（報告1件・動画1件）を明示した。授業の最後に確認する。</aside>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>14&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
+
+</body>
+</html>

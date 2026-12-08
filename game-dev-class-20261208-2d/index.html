@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ゲーム開発（2Dクラス）｜2026.12.08｜数字で見る現在地と、今日やること</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main-color:#00ffcc;--accent-color:#ff00ff;--yellow:#ffea00;--bg-color:#05050a;--card-bg:rgba(15,15,30,.7);--border-color:#22223b}
+.reveal{background-color:var(--bg-color);background-image:radial-gradient(at 0% 0%,rgba(255,0,255,.08) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.08) 0px,transparent 50%);color:#f0f0f5;font-family:'Inter',"Yu Gothic","Meiryo",sans-serif}
+.reveal section.ch-pink{background-image:radial-gradient(at 100% 0%,rgba(255,0,255,.13) 0px,transparent 55%),radial-gradient(at 0% 100%,rgba(255,0,85,.07) 0px,transparent 50%)}
+.reveal section.ch-yel{background-image:radial-gradient(at 0% 0%,rgba(255,234,0,.09) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.06) 0px,transparent 50%)}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'DotGothic16',sans-serif;text-transform:none;letter-spacing:.05em}
+.reveal h1{color:var(--accent-color);text-shadow:0 0 20px rgba(255,0,255,.6);font-size:2.3em!important;line-height:1.25}
+.reveal h2{color:var(--main-color);text-shadow:0 0 15px rgba(0,255,204,.5);font-size:1.45em!important;margin:0 0 .35em!important;line-height:1.3}
+.reveal h3{font-size:1.02em!important;margin:0 0 .35em!important}
+.reveal p,.reveal li{line-height:1.55}
+.glass-card{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.7em .9em!important;box-shadow:0 8px 32px 0 rgba(0,0,0,.37);margin:.25em 0;text-align:left;width:100%;box-sizing:border-box}
+.glass-card.mint{border-color:var(--main-color);background:rgba(0,255,204,.03)}
+.glass-card.pink{border-color:var(--accent-color);background:rgba(255,0,85,.03)}
+.glass-card.yel{border-color:var(--yellow);background:rgba(255,234,0,.03)}
+.glass-card .t{font-weight:bold;font-size:1.05em;display:block;margin-bottom:.2em}
+.mint .t,.hl{color:var(--main-color);font-weight:bold}
+.pink .t,.ac{color:var(--accent-color);font-weight:bold}
+.yel .t,.yl{color:var(--yellow);font-weight:bold}
+.glass-card p{margin:.2em 0 0;color:#ddd}
+.glass-card ul,.glass-card ol{margin:.2em 0 0 1.1em;color:#ddd}
+.glass-card li{margin:.12em 0}
+.kicker{font-family:'DotGothic16',sans-serif;font-size:.78em;color:var(--accent-color);letter-spacing:.12em;margin-bottom:.3em;align-self:flex-start}
+.kicker .no{display:inline-block;background:var(--accent-color);color:#05050a;padding:0 .45em;border-radius:4px;margin-right:.5em;font-weight:bold}
+.lead{font-size:1.02em;color:#ddd;margin:0 0 .55em!important;align-self:flex-start;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;width:100%}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.7em;width:100%}
+.banner{width:100%;box-sizing:border-box;border-radius:8px;padding:.55em .9em;font-weight:bold;color:#fff;margin-top:.55em;text-align:center;line-height:1.55}
+.banner.mint{background:rgba(0,255,204,.08);border:1px solid rgba(0,255,204,.35)}
+.banner.pink{background:rgba(255,0,85,.08);border:1px solid rgba(255,0,85,.35)}
+.banner.yel{background:rgba(255,234,0,.07);border:1px solid rgba(255,234,0,.35)}
+.small{font-size:.88em;color:#aab}
+.stat{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.55em .4em;text-align:center;box-shadow:0 8px 32px 0 rgba(0,0,0,.37)}
+.stat .num{font-family:'DotGothic16',sans-serif;font-size:2.1em;line-height:1.1;color:var(--main-color);text-shadow:0 0 14px rgba(0,255,204,.45)}
+.stat.pk .num{color:var(--accent-color);text-shadow:0 0 14px rgba(255,0,255,.45)}
+.stat.yl .num{color:var(--yellow);text-shadow:0 0 14px rgba(255,234,0,.4)}
+.stat .cap{font-size:.82em;color:#ccc;margin-top:.25em;line-height:1.45}
+.reveal table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:.8em;margin:.2em 0;background:rgba(0,0,0,.35);border:1px solid var(--border-color);border-radius:10px;overflow:hidden}
+.reveal table.gt th,.reveal table.gt td{border:none;border-bottom:1px solid var(--border-color);padding:.3em .6em;text-align:left;vertical-align:top;line-height:1.45}
+.reveal table.gt th{background:rgba(0,255,204,.1);color:var(--main-color);font-family:'DotGothic16',sans-serif;font-weight:normal}
+.reveal table.gt tr:last-child td{border-bottom:none}
+.reveal table.gt td.id{white-space:nowrap;color:var(--yellow);font-weight:bold}
+.reveal table.gt td.num{text-align:right;white-space:nowrap}
+.checks{list-style:none!important;margin:.2em 0 0!important;padding:0}
+.checks li{position:relative;padding-left:1.4em!important;margin:.3em 0!important}
+.checks li::before{content:'□';position:absolute;left:0;color:var(--main-color)}
+.steps li::marker{color:var(--main-color);font-weight:bold}
+.bigurl{font-size:1.28em!important;word-break:break-all;line-height:1.5!important}
+.quicknav{position:fixed;top:10px;right:14px;z-index:50;display:flex;gap:8px}
+.quicknav a{font-family:'DotGothic16',sans-serif;font-size:clamp(12px,1vw,18px);color:#fff!important;text-decoration:none;background:rgba(15,15,30,.85);border:1px solid var(--accent-color);border-radius:6px;padding:4px 10px;box-shadow:0 0 8px rgba(255,0,255,.35)}
+.quicknav a:hover{background:var(--accent-color);color:#05050a!important}
+.reveal-viewport{max-width:100%!important;max-height:100%!important}
+.reveal .slides{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;inset:0!important;margin:0!important;transform:none!important}
+.reveal .slides section{width:100%!important;height:100%!important;max-width:100%!important;max-height:96vh!important;box-sizing:border-box!important;padding:2.2vh 3.2vw!important;min-height:100%!important;top:0!important;left:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:clamp(16px,min(2.15vw,3.9vh),46px)}
+@media (max-width:760px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.reveal .slides section{justify-content:flex-start!important;font-size:15px}.quicknav{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}.reveal .slides section#title{padding-top:64px!important;justify-content:flex-start!important}}
+</style>
+</head>
+<body>
+<nav class="quicknav"><a href="#/summary">📊 全体状況</a><a href="#/legend">🎓 レジェンドの見方</a><a href="#/next1">🔧 次にやること</a><a href="#/detail">📖 詳細ページ</a></nav>
+<div class="reveal">
+<div class="slides">
+
+<section id="title">
+<p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:.85em;letter-spacing:.12em;margin:0 0 .4em;width:100%;text-align:center">2026.12.08（火）　ゲーム開発（2Dクラス）　担当：千野正登</p>
+<div style="max-width:46em;width:100%">
+<p style="color:#aab;margin:0 0 .2em">ゲーム開発（チーム制作）</p>
+<h1 style="margin-bottom:.25em!important">動画は全チームそろった。<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">次は「直した」と言える状態にすること。</span></h1>
+<div class="glass-card mint"><span class="t">今日のテーマ</span><p>12/7時点の実測で現在地を確認し、自チームの<b>「次にやること」</b>を決めて、今日の授業の中で着手する。数字はGitHub・動画・Slackの実物から数えたもの。</p></div>
+<div class="banner pink">2Dクラスは通し動画 15/15チーム提出済み。残っているのは、ダメ出しへの対応と、止まったままのリポジトリ。</div>
+</div>
+<aside class="notes">今日のゴールを最初に宣言する。2Dは動画提出が全チーム完了したことをまず認め、そのうえで「次は中身の直しと報告」という今日の主題につなげる。実測時点は2026-12-07。</aside>
+</section>
+
+<section id="summary">
+<div class="kicker"><span class="no">01</span>全体状況（2026-12-07 実測）</div>
+<h2>2Dクラス 15チームの現在地</h2>
+<p class="lead">GitHub・提出動画・Slack報告を実物で数えた数字。申告ではなく実測。</p>
+<div class="grid4">
+<div class="stat"><div class="num">15/15</div><div class="cap">通し動画を提出した<br>チーム<br>（2D-01が12/4に初提出し全チーム完了）</div></div>
+<div class="stat"><div class="num">194</div><div class="cap">11/27以降のコミット総数<br>（15チーム合計）</div></div>
+<div class="stat yl"><div class="num">4</div><div class="cap">12/4以降もコミットが<br>続いているチーム</div></div>
+<div class="stat pk"><div class="num">7.9</div><div class="cap">1周の要素の平均<br>（9項目中）<br>9/9そろったチームは7つ</div></div>
+</div>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">良い流れ</span><p>動画は全チームそろい、要素9/9のチームが7つある。土台ができているチームが過半数になった。</p></div>
+<div class="glass-card pink"><span class="t">残っている課題</span><p>ダメ出し全180件のうち、対応済みと報告できたのは<b>6件だけ</b>。リポジトリの最終更新が11/27で止まったチームも4つある。</p></div>
+</div>
+<aside class="notes">数字の出典はGitHub・Drive・Slackの実測（2026-12-07）。「要素」はタイトル・スコア・タイマー・ゲームオーバー・クリア・リトライ・セーブ・サウンド・遊び方の9項目をコードとファイル名から自動検出したもの。</aside>
+</section>
+
+<section id="all">
+<div class="kicker"><span class="no">02</span>全チーム一覧（1/2）</div>
+<h2>15チームの実測 ― 2D-01〜2D-08</h2>
+<table class='gt'><tr><th>チーム</th><th>作品</th><th>最終更新</th><th>コミット<br>(11/27以降)</th><th>1周の要素</th><th>通し動画</th><th>ダメ出し</th></tr><tr><td class='id'>2D-01</td><td>ローグライターズ「形容の塔」</td><td class='num'>12/04</td><td class='num'>9</td><td class='num'>7 / 9</td><td>提出</td><td class='num'>投稿なし</td></tr><tr><td class='id'>2D-02</td><td>ペンギンのせかい大冒険</td><td class='num'>12/07</td><td class='num'>9</td><td class='num'>4 / 9</td><td>提出</td><td class='num'>0 / 17 件対応</td></tr><tr><td class='id'>2D-03</td><td>Nade♡Me（なでなでし隊）</td><td class='num'>11/27</td><td class='num'>2</td><td class='num'>6 / 9</td><td>提出</td><td class='num'>0 / 5 件対応</td></tr><tr><td class='id'>2D-04</td><td>貯めて解放</td><td class='num'>12/04</td><td class='num'>21</td><td class='num'>9 / 9</td><td>提出</td><td class='num'>0 / 20 件対応</td></tr><tr><td class='id'>2D-05</td><td>見越し入道ホラー</td><td class='num'>12/04</td><td class='num'>0</td><td class='num'>7 / 9</td><td>提出</td><td class='num'>0 / 6 件対応</td></tr><tr><td class='id'>2D-06</td><td>Steel Waltz</td><td class='num'>12/04</td><td class='num'>7</td><td class='num'>8 / 9</td><td>提出</td><td class='num'>1 / 18 件対応</td></tr><tr><td class='id'>2D-07</td><td>KINETIC BREAK</td><td class='num'>12/04</td><td class='num'>7</td><td class='num'>9 / 9</td><td>提出</td><td class='num'>0 / 18 件対応</td></tr><tr><td class='id'>2D-08</td><td>ドパっとNOW</td><td class='num'>11/27</td><td class='num'>5</td><td class='num'>9 / 9</td><td>提出</td><td class='num'>投稿なし</td></tr></table>
+<aside class="notes">自チームの行を確認させる。最終更新が11/27のチーム（2D-03・08・12・14）と、ダメ出し未対応が多いチームは後のスライドで取り上げる。</aside>
+</section>
+
+<section id="all2">
+<div class="kicker"><span class="no">02</span>全チーム一覧（2/2）</div>
+<h2>15チームの実測 ― 2D-09〜2D-15</h2>
+<table class='gt'><tr><th>チーム</th><th>作品</th><th>最終更新</th><th>コミット<br>(11/27以降)</th><th>1周の要素</th><th>通し動画</th><th>ダメ出し</th></tr><tr><td class='id'>2D-09</td><td>走れマンボウ!!!</td><td class='num'>12/04</td><td class='num'>0</td><td class='num'>7 / 9</td><td>提出</td><td class='num'>1 / 8 件対応</td></tr><tr><td class='id'>2D-10</td><td>ころころ障害物レース</td><td class='num'>12/07</td><td class='num'>89</td><td class='num'>8 / 9</td><td>提出</td><td class='num'>1 / 6 件対応</td></tr><tr><td class='id'>2D-11</td><td>深淵の錬金探査</td><td class='num'>12/04</td><td class='num'>12</td><td class='num'>8 / 9</td><td>提出</td><td class='num'>0 / 11 件対応</td></tr><tr><td class='id'>2D-12</td><td>おぎゃあ</td><td class='num'>11/27</td><td class='num'>1</td><td class='num'>9 / 9</td><td>提出</td><td class='num'>0 / 24 件対応</td></tr><tr><td class='id'>2D-13</td><td>人生建国記</td><td class='num'>12/07</td><td class='num'>9</td><td class='num'>9 / 9</td><td>提出</td><td class='num'>3 / 17 件対応</td></tr><tr><td class='id'>2D-14</td><td>横スクSTG</td><td class='num'>11/27</td><td class='num'>4</td><td class='num'>9 / 9</td><td>提出</td><td class='num'>0 / 8 件対応</td></tr><tr><td class='id'>2D-15</td><td>PUZZLE SHIFT KNIGHT</td><td class='num'>12/04</td><td class='num'>19</td><td class='num'>9 / 9</td><td>提出</td><td class='num'>0 / 22 件対応</td></tr></table>
+<p class="small">ダメ出しは「対応済みと報告があった件数 / 出た件数」。「投稿なし」は、12/2のダメ出しスレッドに自チームへのダメ出し投稿が見当たらなかったもの。</p>
+<aside class="notes">後半7チーム。2D-10の89件、2D-13の対応済み3件が目立つ行。2D-12の未対応24件は後の棚卸しスライドで取り上げる。</aside>
+</section>
+
+<section id="progress" class="ch-pink">
+<div class="kicker"><span class="no">03</span>進んだチーム</div>
+<h2>この1週間で、はっきり前に進んだチーム</h2>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">2D-10『ころころ障害物レース』― いちばん動いている</span><p>11/27以降<b>89件</b>のコミット、12/4以降も44件と継続中。ダメ出しにも1件対応済み。残る論点は「ゴール時の順位・タイム表示」で、レースとして結果を閉じること。</p></div>
+<div class="glass-card mint"><span class="t">2D-04『貯めて解放』― 要素9/9＋更新継続</span><p>11/27以降21件、要素は9/9そろっている。ただしダメ出し20件が未対応のまま。仕組みはあるので、直しの報告まで進めたいチーム。</p></div>
+<div class="glass-card mint"><span class="t">2D-15『PUZZLE SHIFT KNIGHT』― 要素9/9</span><p>11/27以降19件、要素9/9。ステージ3に到達できないエリアがあることが分かっているので、まずそこを通れるように直すのが先。</p></div>
+<div class="glass-card yel"><span class="t">2D-01『ローグライターズ「形容の塔」』― 設計図状態から前進</span><p>12/2の時点では本人も「設計図状態」と申告していたが、<b>12/4に通し動画を初提出</b>し、要素も7/9まで来た。止まっていたチームが動き出すと、ここまで変わるという実例。</p></div>
+</div>
+<aside class="notes">進んだチームを具体的な数字でほめる。2D-01は「設計図状態」からの前進として特に取り上げる。2D-04と2D-15は、進んでいるからこそ次はダメ出し対応が課題、と接続する。</aside>
+</section>
+
+<section id="stalled" class="ch-pink">
+<div class="kicker"><span class="no">04</span>止まっているチーム</div>
+<h2>リポジトリが 11/27 から動いていない 4チーム</h2>
+<p class="lead">最終更新が2026-11-27のままの4チーム。撮り直しの通し動画は12/4に出ているので、止まっているのはコードの方。</p>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">2D-12『おぎゃあ』― ダメ出し24件が全部未対応</span><p>要素は9/9あるのに、ダメ出し24件すべて未対応で、クラス最多。まず『おぎゃあ』単体の遊び方をREADMEに切り出すところから。</p></div>
+<div class="glass-card pink"><span class="t">2D-08『ドパっとNOW』― 仕様は完成度が高いのに停止</span><p>仕様の成立度はクラスで2つしかないA評価。なのに更新が止まり、自己点検の記録もない。残りの仕事は「直して・確かめて・報告する」の輪を回すこと。</p></div>
+<div class="glass-card"><span class="t" style="color:var(--yellow)">2D-03『Nade♡Me』／2D-14『横スクSTG』</span><p>2D-03は「好感度が満タンになったら何が起きるか」が未決定で、ループの終わりがない。2D-14は「普通のSTG」から抜ける核がまだない。どちらも、作る量ではなく<b>決めること</b>が止まっている。</p></div>
+<div class="glass-card yel"><span class="t">止まっているチームへの今日の指示</span><p>新しいものを作り足す前に、今日はまず1件だけ「直して、報告する」を完了させること。輪が1周回れば、次が動き出す。</p></div>
+</div>
+<aside class="notes">責める場面ではなく、止まっている理由がチームごとに違うことを示す。2D-12は量（未対応24件）、2D-08は検証の輪、2D-03と2D-14は「決めること」が課題。</aside>
+</section>
+
+<section id="legend">
+<div class="kicker"><span class="no">05</span>レジェンドクリエイターの見方</div>
+<h2>プロの「考え方のクセ」を物差しにしたチェック</h2>
+<p class="lead">今回の見直しでは、各チームの仕様と実測を、ゲームクリエイターの物差しで読み直した。まず、この見方の約束をはっきりさせる。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">物差しは「考え方のクセ」</span><p>桜井政博・宮本茂・宮崎英高・小島秀夫など、レジェンドクリエイターの著作・講演・インタビューといった<b>公開資料</b>から、「何を大事にし、何を嫌うか」を読み取って物差しにした。</p></div>
+<div class="glass-card pink"><span class="t">本人の発言ではない</span><p>本人がこのクラスのために言ったことではない。「その人の考え方で見ると、ここが引っかかる」という<b>見方の再現</b>として読むこと。</p></div>
+<div class="glass-card yel"><span class="t">資料ベースの判定</span><p>材料はリポジトリ・通し動画・ダメ出し・Slack報告。<b>実際に遊んだ感触そのものは判定していない</b>。材料が無い所は「分からない」と書いてある。</p></div>
+</div>
+<div class="banner mint">各チーム3〜4の物差しで見て、「みんなが同じことを言っている点」と「まず直す1つ」まで落としてある。それが次の「次にやること」。</div>
+<aside class="notes">本人の発言ではないこと、実プレイの感触は判定していないことは、誤解防止のため口頭でも必ず言う。物差しが複数一致した所が、そのチームの最優先課題になる、と接続する。</aside>
+</section>
+
+<section id="common">
+<div class="kicker"><span class="no">06</span>クラス共通の頻出問題</div>
+<h2>レジェンドの見方で、何度も出た指摘</h2>
+<p class="lead">26チーム全体の集計で多かった問題のうち、2Dクラスに当てはまるもの。</p>
+<div class="grid3">
+<div class="glass-card pink"><span class="t">① 1周のループが閉じていない</span><p>全体で<b>10チーム</b>（2Dでは 2D-02・03・05・06・10）。始まっても、負け方・結果表示・終わり方が無い。部品はあっても「1周」が外から確認できない。</p></div>
+<div class="glass-card pink"><span class="t">② 仕様が文章になっていない</span><p>全体で<b>7チーム</b>（2Dでは 2D-04・07・11・12）。要素がそろっていても、READMEが空や1行では、外の人には「何のゲームか」が伝わらない。</p></div>
+<div class="glass-card yel"><span class="t">③ 確かめた記録がない</span><p>全体で<b>10チーム</b>（2Dでは 2D-01・07・08・12）。自分たちでダメ出し観点の点検をしたり、他の人に遊んでもらったりした記録が残っていない。</p></div>
+</div>
+<div class="banner yel">音が無いチームも全体で5つ（2Dでは 2D-02・2D-10）。当たった・取った・終わったが音で分からないと、手応えも弱くなる。</div>
+<aside class="notes">頻出問題は26チーム全体の集計（team_legend_review_20261207.md）。自チームがどれに当てはまるか、詳細ページで確認させる。</aside>
+</section>
+
+<section id="next1" class="ch-yel">
+<div class="kicker"><span class="no">07</span>チーム別「次にやること」(1)</div>
+<h2>まず直す1つ ― 進んでいるチーム編</h2>
+<div class="grid3">
+<div class='glass-card mint'><span class='t'>2D-10『ころころ障害物レース』</span><p>ゴール時の順位・タイム表示を入れて、レースとしての結果を閉じること。仕様書「分析」の次の一手と同じです。</p></div><div class='glass-card mint'><span class='t'>2D-04『貯めて解放』</span><p>ポーズを閉じた瞬間から無敵時間をカウントダウンで戻す形に直し、開閉を繰り返しても無敵が続かないことを自分で試して確認すること。</p></div><div class='glass-card mint'><span class='t'>2D-15『PUZZLE SHIFT KNIGHT』</span><p>ステージ3の到達不能エリアを塞ぐか意図したルートに直し、全エリアに到達できることを通しプレイで確認すること。仕様書「分析」の次の一手と同じです。</p></div>
+</div>
+<p class="small">各チームの詳細ページには、このほかに「次にやること」が最大3件まで書いてある。</p>
+<aside class="notes">ここはレジェンド視点の「まず直す1つ」。進んでいるチームほど、直す場所が1点に絞れていることを示す。</aside>
+</section>
+
+<section id="next2" class="ch-yel">
+<div class="kicker"><span class="no">07</span>チーム別「次にやること」(2)</div>
+<h2>まず直す1つ ― 決める・書き出す編</h2>
+<div class="grid3">
+<div class='glass-card mint'><span class='t'>2D-13『人生建国記』</span><p>チュートリアル直後に、最初の目標を1つだけ画面に出し続けること。仕様書「分析」の次の一手と同じです。</p></div><div class='glass-card mint'><span class='t'>2D-02『ペンギンのせかい大冒険』</span><p>大きさ変更を「カメラを構えている間だけ可能」に戻し、構えたときに対象が分かる表示を付けること。仕様書「分析」の次の一手と同じです。</p></div><div class='glass-card mint'><span class='t'>2D-12『おぎゃあ』</span><p>『おぎゃあ』単体のフォルダ構成と遊び方（操作・終了条件）をREADMEに切り出して書くこと。仕様書「分析」の次の一手と同じです。</p></div>
+</div>
+<p class="small">2D-13はダメ出し対応が3件進んでいるチーム。2D-02と2D-12は、コードを書く前に「決める・文章にする」が先に来ている例。</p>
+<aside class="notes">「次にやること」は必ずしもコードとは限らない。核を決める、仕様を書く、という作業も立派な前進だと伝える。</aside>
+</section>
+
+<section id="dame" class="ch-pink">
+<div class="kicker"><span class="no">08</span>ダメ出し未対応の棚卸し</div>
+<h2>出たダメ出し 180件、対応済みは 6件</h2>
+<div class="grid4">
+<div class="stat pk"><div class="num">174</div><div class="cap">未対応のまま残っている<br>ダメ出し（件）</div></div>
+<div class="stat"><div class="num">6</div><div class="cap">「直した」と報告があり<br>対応済みになった件数</div></div>
+<div class="stat yl"><div class="num">24</div><div class="cap">最多は 2D-12 の24件<br>（全件未対応）</div></div>
+<div class="stat"><div class="num">3</div><div class="cap">対応が進んだ 2D-13 は3件<br>2D-06・09・10 は各1件</div></div>
+</div>
+<table class="gt"><tr><th>チーム</th><th>未対応</th><th>チーム</th><th>未対応</th><th>チーム</th><th>未対応</th></tr>
+<tr><td class="id">2D-12</td><td class="num">24件</td><td class="id">2D-15</td><td class="num">22件</td><td class="id">2D-04</td><td class="num">20件</td></tr>
+<tr><td class="id">2D-07</td><td class="num">18件</td><td class="id">2D-02</td><td class="num">17件</td><td class="id">2D-06</td><td class="num">17件</td></tr>
+</table>
+<div class="banner pink">ダメ出しは「もらった宿題」。直したら、修正報告スレッドに「直した」と書くまでが1件分。報告が無いと、直っていても未対応のまま数えられる。</div>
+<aside class="notes">判定基準は厳しめで、「直しました」という明言がある報告に対応するものだけを対応済みとした。方針・予定だけのものは未対応側に入れている。だからこそ、直したら必ず報告することが大事。</aside>
+</section>
+
+<section id="detail" class="ch-yel">
+<div class="kicker"><span class="no">09</span>詳細ページの案内</div>
+<h2>全チーム分の詳細が、ここに全部ある</h2>
+<p class="lead">今日のスライドは要点だけ。全チームの実測・ダメ出しの対応状況・レジェンドの見方・「次にやること」は、詳細ページにチームごとにまとめてある。</p>
+<div class="glass-card mint"><span class="t">状況ページ（全チーム一覧＋チーム別詳細）</span>
+<p class="bigurl"><a href="https://chinomasato.github.io/muse-pages-test/game-dev-status-20261207/" target="_blank" rel="noopener" style="color:var(--main-color);text-decoration:underline">https://chinomasato.github.io/muse-pages-test/game-dev-status-20261207/</a></p>
+<p>一覧の各チームから、そのチームの詳細ページ（team-○○-○○）へ進める。自分のチームのページを、今日中に必ず開くこと。</p></div>
+<div class="grid2">
+<div class="glass-card"><span class="t" style="color:var(--yellow)">詳細ページに書いてあること</span><p>実測（最終更新・コミット数・1周の要素9項目）、最新の通し動画、自分たちに出たダメ出しと対応状況、レジェンドクリエイターのダメ出し、「次にやること」最大3件。</p></div>
+<div class="glass-card"><span class="t" style="color:var(--yellow)">授業中は開きっぱなしでよい</span><p>作業しながら、自分のチームの「次にやること」とダメ出し未対応リストを見返すためのページ。スマホでも開ける。</p></div>
+</div>
+<aside class="notes">URLを読み上げ、全員が開けたか確認する。自チームの詳細ページまでたどり着けたかを、近くの席同士で確認させる。</aside>
+</section>
+
+<section id="close">
+<div class="kicker"><span class="no">10</span>今日の授業でやること</div>
+<h2>今日の終わりまでに、ここまで</h2>
+<div class="glass-card mint"><ul class="checks">
+<li>自チームの詳細ページを開き、「次にやること」を確認する</li>
+<li>「まず直す1つ」に今日の授業の中で着手する（決める・書く作業でもよい）</li>
+<li>ダメ出し未対応リストから、今日直せるものを1件選んで直す</li>
+<li>直したら、修正報告スレッドに「直した」と報告する</li>
+<li>リポジトリに push して、更新が止まったままにしない</li>
+</ul></div>
+<div class="banner mint">「作る」だけが前進ではない。<br>決める・直す・確かめる・報告するまでが、ゲーム開発の1周。</div>
+<aside class="notes">締め。今日の提出物は「着手した証拠（push か報告）」。授業の最後に、各チームの push と報告を確認する。</aside>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>14&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
+
+</body>
+</html>
