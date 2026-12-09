@@ -91,7 +91,7 @@
 <div style="max-width:46em;width:100%">
 <p style="color:#aab;margin:0 0 .2em">即戦力ゲームプログラミング</p>
 <h1 style="margin-bottom:.25em!important">MuseからPillowfortを操作して、<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">ELDERVALEをリミックス改良</span></h1>
-<div class="glass-card mint"><span class="t">今日の課題</span><p>Google Labsのゲーム生成AI <b>Pillowfort</b> を Muse から操作して、先生の試作 <b>『ELDERVALE CHRONICLES』をリミックス</b>し、<b>チープな点を1つ選んで改良する</b>のが主課題。ゼロから作ると1パス25〜34分で1コマに収まらない。土台があるリミックスだから「改良1点」に集中できる。<b>分解して指示し、Before／Afterで比べる</b> ― Pillowfortの限界にチャレンジする。</p></div>
+<div class="glass-card mint"><span class="t">今日の課題</span><p>Google Labsのゲーム生成AI <b>Pillowfort</b> を Muse から操作して、先生の試作 <b>『ELDERVALE CHRONICLES』をリミックス</b>し、<b>チープな点を1つ選んで改良する</b>のが主課題。<b>リミックス＝元のゲームを引き継いで（自分の側にコピーして）修正すること</b>。元のゲーム自体は変わらない。ゼロから作ると1パス25〜34分で1コマに収まらない。土台があるリミックスだから「改良1点」に集中できる。<b>分解して指示し、Before／Afterで比べる</b> ― Pillowfortの限界にチャレンジする。</p></div>
 <div class="banner pink">今日は自習。このスライドを順に読めば、一人で最後まで進められる。</div>
 </div>
 <aside class="notes">学生への補足：今日は自習です。先生の講義はありません。このスライドが説明と課題指示を兼ねています。表紙から順に読み、21〜22枚目の進め方と時間の目安に沿って進めてください。詰まった場合の扱いは24枚目、提出は26枚目にあります。</aside>
@@ -115,9 +115,9 @@
 <p class="lead">言葉やスケッチから、ブラウザで遊べるゲームをその場で作る道具。2026年12月3日に公開されたばかり。</p>
 <div class="grid2">
 <div class="glass-card mint"><span class="t">基本情報</span><ul><li>作っているのは <b>Google Labs</b>、基盤は Gemini 4 系</li><li>公開は <b>2026年12月3日</b>。無料プレビュー</li><li>言葉・スケッチ・他人の作品のリミックスから、2D／3Dゲームを作れる</li><li>対象は日本を含む7か国、18歳以上</li></ul></div>
-<div class="glass-card yel"><span class="t">入口と成果物</span><ul><li>入口：<b>labs.google.com/pillowfort/</b></li><li>作ったゲームはブラウザでそのまま遊べる</li><li>プロジェクトは <b>ZIPでダウンロードでき、中にソースと素材が入る</b></li></ul></div>
+<div class="glass-card yel"><span class="t">入口と成果物</span><ul><li>入口：<a href="https://labs.google.com/pillowfort/" target="_blank" rel="noopener"><b>labs.google.com/pillowfort/</b></a></li><li>作ったゲームはブラウザでそのまま遊べる</li><li>プロジェクトは <b>ZIPでダウンロードでき、中にソースと素材が入る</b></li></ul></div>
 </div>
-<aside class="notes">学生への補足：PillowfortはGoogle Labsの実験的なゲーム生成AIです。入口は labs.google.com/pillowfort/ 。利用にはGoogleアカウントでのサインインが必要です（ログインは自分でやること、25枚目）。プロジェクトのZIPダウンロードは、作ったものを外に持ち出す手段として覚えておいてください。</aside>
+<aside class="notes">学生への補足：PillowfortはGoogle Labsの実験的なゲーム生成AIです。入口は <a href='https://labs.google.com/pillowfort/' target='_blank' rel='noopener'>labs.google.com/pillowfort/</a> 。利用にはGoogleアカウントでのサインインが必要です（ログインは自分でやること、25枚目）。プロジェクトのZIPダウンロードは、作ったものを外に持ち出す手段として覚えておいてください。</aside>
 </section>
 
 <section id="new">
@@ -149,13 +149,13 @@
 
 <section id="limits">
 <div class="kicker"><span class="no">05</span>判明している限界</div>
-<h2>外部モデルは<br>持ち込めない</h2>
-<p class="lead">12月9日に実際に試した結果。外部で作った3Dモデルを Pillowfort の中に入れる経路は、3つとも閉じていた。</p>
+<h2>外部3Dモデルは<br>持ち込めない</h2>
+<p class="lead">前提として明記する：外部3Dモデルは持ち込めない。12月9日に実際に試した結果、入れる経路は3つとも閉じていた。</p>
 <table class="gt"><tr><th>試した経路</th><th>結果</th><th>理由</th></tr>
 <tr><td>ファイルを添付する</td><td class="wrap">× 読み取り却下</td><td class="wrap">添付できるのは画像・動画・PDF・テキストのみ。GLBは読み取れない</td></tr>
 <tr><td>Webに置いたモデルを<br>起動時に読み込ませる</td><td class="wrap">× 通信ブロック</td><td class="wrap">GitHub Pagesに置いても、実行環境のCSPが外部通信を止める</td></tr>
 <tr><td>素材パネル／コードから入れる</td><td class="wrap">× 入口自体が無い</td><td class="wrap">アセット管理パネルもコードエディタも無い。編集は基本プロンプトと丸直し</td></tr></table>
-<aside class="notes">学生への補足：これは2026年12月9日に千野側で実測した限界です。今日の課題で同じ壁に当たったら、それは失敗ではなく実測の再確認です。どの経路で・どう止まったかを記録に書いてください。</aside>
+<aside class="notes">学生への補足：外部3Dモデルは持ち込めない、が前提です。これは2026年12月9日に千野側で実測した限界です。今日の課題で同じ壁に当たったら、それは失敗ではなく実測の再確認です。どの経路で・どう止まったかを記録に書いてください。</aside>
 </section>
 
 <section id="challenge">
@@ -163,7 +163,7 @@
 <h2>持ち込めないからこそ、<br>挑戦する</h2>
 <p class="lead">道具の限界は、避けるものではなく測るもの。今日測るのは「中だけで、どこまで上げられるか」。</p>
 <div class="grid2">
-<div class="glass-card pink"><span class="t">できないこと（前提）</span><p>外部モデル・外部素材の持ち込み。凝ったアセットを外で作って入れる作戦は、今日は封印する。</p></div>
+<div class="glass-card pink"><span class="t">できないこと（前提）</span><p>外部3Dモデルは持ち込めない。凝ったアセットを外で作って入れる作戦は、今日は封印する。</p></div>
 <div class="glass-card mint"><span class="t">挑戦すること（本題）</span><p>Pillowfort の中だけで、既にあるゲームをリミックスして<b>品質をどこまで上げられるか</b>。上げる手段は、次の「分解して指示する」方法と丸直しだけ。</p></div>
 </div>
 <div class="banner yel">限界に当たったら、そこで止まらず「どこまで行けたか」を記録する。それが今日の成果になる。</div>
@@ -176,8 +176,8 @@
 <p class="lead">先生が試作したオープンワールドRPG。何パスも重ねて、この到達点。</p>
 <p style="margin:0 0 .5em"><a href="https://labs.google.com/pillowfort/play/8969aeb6-8153-452c-8607-b78ac3b776ff" target="_blank" rel="noopener">▶ 遊んでみる：ELDERVALE CHRONICLES（Pillowfort）</a>　／　<a href="https://labs.google.com/pillowfort/title/8969aeb6-8153-452c-8607-b78ac3b776ff" target="_blank" rel="noopener">リミックスはタイトルページから入る</a></p>
 <div class="grid2">
-<div class="glass-card mint"><span class="t">できたこと</span><ul><li>タイトル画面から開始、三人称で<b>赤マントの騎士</b>を操作</li><li>村Oakhaven（噴水・家・門、PBRの質感、窓と松明のブルーム、夕刻のゴールデンアワー）</li><li>HUD（体力／マナ／スタミナ、レベル、ゴールド、ミニマップ）、クエスト受注と追跡（ミラの銀のロケット）</li><li>首都＋6地域＋湖まで歩いて移動でき、見えない壁なし。木・噴水の当たり判定、地下墓地のスケルトン、剣でスライムを倒してXP／ゴールド</li></ul></div>
-<div class="glass-card pink"><span class="t">最後まで残った「チープ」さ</span><ul><li><b>空</b>がチープ、<b>木</b>がチープ</li><li>スライムは2回指示しても色・目・潰れ伸びが直らず、体に重なる</li><li>噴水の水しぶきは細い水流止まり</li><li>HD-2D風ティルトシフト被写界深度は確認できず</li></ul></div>
+<div class="glass-card mint"><span class="t">できたこと</span><ul><li>タイトル画面から開始、三人称で<b>赤マントの騎士</b>を操作</li><li>村Oakhaven（噴水・家・門、PBRの質感、窓と松明のブルーム、夕刻のゴールデンアワー）</li><li>HUD（体力／マナ／スタミナ、レベル、ゴールド、ミニマップ）、クエスト受注と追跡（ミラの銀のロケット）</li><li>首都＋6地域＋湖まで歩いて移動でき、見えない壁なし。木・噴水の当たり判定、地下墓地のスケルトン、剣でスライムを倒してXP／ゴールド</li><li>遠景がピンボケしている（HD-2D風ティルトシフト被写界深度が効いている）</li></ul></div>
+<div class="glass-card pink"><span class="t">最後まで残った「チープ」さ</span><ul><li><b>空</b>がチープ、<b>木</b>がチープ</li><li>スライムは2回指示しても色・目・潰れ伸びが直らず、体に重なる</li><li>噴水の水しぶきは細い水流止まり</li></ul></div>
 </div>
 <div class="banner yel">今日の主課題は、このリミックス改良。1回の生成／編集パスで約25〜34分、何パスもかけてこの到達点 ― ゼロからは1コマに収まらない。だから土台を使い、チープな点を1つ減らすことに集中する。</div>
 <aside class="notes">学生への補足：先生の試作『ELDERVALE CHRONICLES』です。リンクから実際に遊べます。先生本人の自己評価は「この程度」ですが、注目すべきは到達点の大きさより、1パスに約25〜34分かかり、何パス重ねてもスライムのような小さな点が直らなかった、という事実です。今日の主課題がリミックス改良なのはこのためです（ゼロからだと1パスだけで時間切れになる）。皆さんの挑戦は規模ではなく、分解指示でチープな点を1つ減らせるかです。リミックスはタイトルページから入ります。リミックスボタンが出ない場合は先生に知らせてください（代替課題は18枚目）。</aside>
@@ -245,8 +245,8 @@
 <div class="glass-card pink"><span class="t">エフェクト</span><p>炎・水しぶき・粒子など、動く見た目</p></div>
 <div class="glass-card mint"><span class="t">ポストエフェクト</span><p>ブルーム・ビネット・フォグ・ティルトシフトなど、最後にかける処理</p></div>
 </div>
-<div class="banner pink">「きれいにして」では動かない。ただしティルトシフト等は、指定しても画面で確認できないものもあった ＝ 指定と実現は別（13枚目）。</div>
-<aside class="notes">学生への補足：「きれいにして」は指示ではなく願望です。素材・光・エフェクト・後処理の4つに分けて、それぞれ何をしてほしいかを書くと動きます。ただし、書けば必ず実現するわけではありません。指定したのに確認できなかった項目は、記録に「指定したが未確認」と正直に残してください。それも提出物⑤の材料になります。</aside>
+<div class="banner pink">「きれいにして」では動かない。ただし噴水の水しぶき等は、指定しても細い水流止まりで実現しきれないものもあった ＝ 指定と実現は別（13枚目）。</div>
+<aside class="notes">学生への補足：「きれいにして」は指示ではなく願望です。素材・光・エフェクト・後処理の4つに分けて、それぞれ何をしてほしいかを書くと動きます。ただし、書けば必ず実現するわけではありません。指定したのに実現しなかった項目は、記録に「指定したが未達」と正直に残してください。それも提出物⑤の材料になります。</aside>
 </section>
 
 <section id="kh6">
@@ -335,7 +335,7 @@
 <h2>チープな点を<br>1つだけ選ぶ</h2>
 <p class="lead">候補は、検証で最後まで残った弱点から選ぶ。今日の決まりは、1つに絞ること。</p>
 <div class="grid2">
-<div class="glass-card pink"><span class="t">候補（検証済みの弱点）</span><ul><li><b>空</b> ― チープな空を、色・雲・夕刻の光で</li><li><b>木</b> ― チープな木を、形・葉・質感で</li><li><b>スライム</b> ― 色・目・潰れ伸び・体との重なり（2回指示しても直らなかった点）</li><li><b>噴水の水しぶき</b> ― 細い水流から、粒と広がりへ</li><li><b>ティルトシフト</b> ― HD-2D風の被写界深度（確認できなかった点）</li><li><b>当たり判定</b> など、遊んで見つけた検証済みの弱点</li></ul></div>
+<div class="glass-card pink"><span class="t">候補（検証済みの弱点）</span><ul><li><b>空</b> ― チープな空を、色・雲・夕刻の光で</li><li><b>木</b> ― チープな木を、形・葉・質感で</li><li><b>スライム</b> ― 色・目・潰れ伸び・体との重なり（2回指示しても直らなかった点）</li><li><b>噴水の水しぶき</b> ― 細い水流から、粒と広がりへ</li><li><b>ティルトシフト</b> ― 遠景がピンボケして既に効いているので、改良点には選ばない</li><li><b>当たり判定</b> など、遊んで見つけた検証済みの弱点</li></ul></div>
 <div class="glass-card mint"><span class="t">選び方</span><ul><li>画面で見て、Before／Afterが比べられる点</li><li>改良前のスクショが撮れる点</li><li>その点だけを変えて、他を変えずに済む点</li></ul><p>選んだら記録の最初に書く：「私の改良点は ○○。理由は ○○」</p></div>
 </div>
 <aside class="notes">学生への補足：改良点は1つだけです。全部直そうとすると一括指示と同じ失敗になります（15枚目）。スライムは先生が2回指示しても直らなかった最難関で、直らなくても「直らなかった＋理由の推測」が提出物⑤として成立します。無難に比べやすいのは空・木・水しぶきです。</aside>
@@ -429,7 +429,7 @@
 <li><b>結果</b> ― 直った／直らなかった＋理由の推測</li>
 </ol></div>
 <div class="banner yel">直らなかった場合も提出になる。記録とBefore／Afterがあれば、結果の理由を推測して出す。</div>
-<aside class="notes">学生への補足：提出先は #4dプログラマ、締切は自習時間の終わりまでです。提出物①は元のELDERVALEのリンクではなく、自分のリミックスのリンクです。開いて遊べるかを、提出前に自分で1回確認してください。代替課題に切り替えた人は、そのことを明記し、リンクは自分が作ったゲームのものにしてください。</aside>
+<aside class="notes">学生への補足：提出先は #4dプログラマ、締切は自習時間の終わりまでです。提出物①は元のELDERVALEのリンクではなく、自分のリミックス（引き継いで自分の側で直したもの）のリンクです。元のゲーム自体は変わっていません。開いて遊べるかを、提出前に自分で1回確認してください。代替課題に切り替えた人は、そのことを明記し、リンクは自分が作ったゲームのものにしてください。</aside>
 </section>
 </div>
 </div>
