@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>即戦力ゲームプログラミング ─ MuseからPillowfortを操作して、目標のゲームを作る 2026.12.10</title>
+<title>即戦力ゲームプログラミング ─ MuseからPillowfortを操作して、ELDERVALEをリミックスして改良する 2026.12.10</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:,">
@@ -82,7 +82,7 @@
 </head>
 <body>
 <button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
-<nav class="quicknav"><a href="#/what">🎮 Pillowfortとは</a><a href="#/limits">🚧 限界</a><a href="#/decompose">🧩 分解マップ</a><a href="#/target">🎯 目標ゲーム</a><a href="#/askmuse">📋 頼み方</a><a href="#/schedule">⏱ 進め方</a><a href="#/submit">📤 提出</a></nav>
+<nav class="quicknav"><a href="#/what">🎮 Pillowfortとは</a><a href="#/limits">🚧 限界</a><a href="#/decompose">🧩 分解マップ</a><a href="#/target">🎯 代替課題</a><a href="#/askmuse">📋 頼み方</a><a href="#/schedule">⏱ 進め方</a><a href="#/submit">📤 提出</a></nav>
 <div class="reveal">
 <div class="slides">
 
@@ -90,23 +90,23 @@
 <p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:.85em;letter-spacing:.12em;margin:0 0 .4em;width:100%;box-sizing:border-box;padding-right:min(38vw,17em);text-align:center">2026.12.10（木）1限　即戦力ゲームプログラミング<br>4Dクラス・626教室 ― 自習課題</p>
 <div style="max-width:46em;width:100%">
 <p style="color:#aab;margin:0 0 .2em">即戦力ゲームプログラミング</p>
-<h1 style="margin-bottom:.25em!important">MuseからPillowfortを操作して、<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">目標のゲームを作る</span></h1>
-<div class="glass-card mint"><span class="t">今日の課題</span><p>Google Labsのゲーム生成AI <b>Pillowfort</b> を Muse から操作して、<b>共通の目標ゲーム</b>を作る。外部モデルを持ち込めないと分かっている場所で、<b>フローを細かく分けて指示して、どこまで品質を上げられるか</b> ― Pillowfortの限界にチャレンジする。</p></div>
+<h1 style="margin-bottom:.25em!important">MuseからPillowfortを操作して、<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">ELDERVALEをリミックス改良</span></h1>
+<div class="glass-card mint"><span class="t">今日の課題</span><p>Google Labsのゲーム生成AI <b>Pillowfort</b> を Muse から操作して、先生の試作 <b>『ELDERVALE CHRONICLES』をリミックス</b>し、<b>チープな点を1つ選んで改良する</b>のが主課題。ゼロから作ると1パス25〜34分で1コマに収まらない。土台があるリミックスだから「改良1点」に集中できる。<b>分解して指示し、Before／Afterで比べる</b> ― Pillowfortの限界にチャレンジする。</p></div>
 <div class="banner pink">今日は自習。このスライドを順に読めば、一人で最後まで進められる。</div>
 </div>
-<aside class="notes">学生への補足：今日は自習です。先生の講義はありません。このスライドが説明と課題指示を兼ねています。表紙から順に読み、13〜14枚目の進め方と時間の目安に沿って進めてください。詰まった場合の扱いは16枚目、提出は18枚目にあります。</aside>
+<aside class="notes">学生への補足：今日は自習です。先生の講義はありません。このスライドが説明と課題指示を兼ねています。表紙から順に読み、14〜15枚目の進め方と時間の目安に沿って進めてください。詰まった場合の扱いは17枚目、提出は19枚目にあります。</aside>
 </section>
 
 <section id="jishu">
 <div class="kicker"><span class="no">01</span>今日は自習</div>
 <h2>講義なし。<br>このスライドが指示書</h2>
-<p class="lead">順に読んで、そのまま手を動かす。進め方は14枚目に時間の目安つきでまとめてある。</p>
+<p class="lead">順に読んで、そのまま手を動かす。進め方は15枚目に時間の目安つきでまとめてある。</p>
 <div class="grid3">
-<div class="glass-card mint"><span class="t">進め方</span><p>02〜06で Pillowfort を知る → 07〜09で方法を掴む → 10〜13で目標ゲームを作る → 14〜18で仕上げて提出する。</p></div>
+<div class="glass-card mint"><span class="t">進め方</span><p>02〜07で Pillowfort と実例を知る → 08〜10で方法を掴む → 11〜14で改良点を選んでリミックスする → 15〜19で確認して提出する。</p></div>
 <div class="glass-card yel"><span class="t">一人で進める前提</span><p>分からない所は、まずこのスライドの該当ページを読み直す。それでも止まったら、止まった場所をメモする。</p></div>
-<div class="glass-card pink"><span class="t">詰まりも提出物になる</span><p>「詰まった場所メモ」は提出の一部（18枚目）。途中で止まっても、記録があれば提出になる。</p></div>
+<div class="glass-card pink"><span class="t">詰まりも提出物になる</span><p>「詰まった場所メモ」は提出の一部（19枚目）。途中で止まっても、記録があれば提出になる。</p></div>
 </div>
-<aside class="notes">学生への補足：自習の進め方の全体像です。時間配分は14枚目が正です。最初に最後まで目を通してから手を動かすと、提出物（記録・スクショ）を撮り忘れません。特に丸直しのスクショは作業中にしか撮れません。</aside>
+<aside class="notes">学生への補足：自習の進め方の全体像です。時間配分は15枚目が正です。最初に最後まで目を通してから手を動かすと、提出物（記録・スクショ）を撮り忘れません。特に改良前（Before）のスクショは、リミックスする前にしか撮れません。</aside>
 </section>
 
 <section id="what">
@@ -117,7 +117,7 @@
 <div class="glass-card mint"><span class="t">基本情報</span><ul><li>作っているのは <b>Google Labs</b>、基盤は Gemini 4 系</li><li>公開は <b>2026年12月3日</b>。無料プレビュー</li><li>言葉・スケッチ・他人の作品のリミックスから、2D／3Dゲームを作れる</li><li>対象は日本を含む7か国、18歳以上</li></ul></div>
 <div class="glass-card yel"><span class="t">入口と成果物</span><ul><li>入口：<b>labs.google.com/pillowfort/</b></li><li>作ったゲームはブラウザでそのまま遊べる</li><li>プロジェクトは <b>ZIPでダウンロードでき、中にソースと素材が入る</b></li></ul></div>
 </div>
-<aside class="notes">学生への補足：PillowfortはGoogle Labsの実験的なゲーム生成AIです。入口は labs.google.com/pillowfort/ 。利用にはGoogleアカウントでのサインインが必要です（ログインは自分でやること、17枚目）。プロジェクトのZIPダウンロードは、作ったものを外に持ち出す手段として覚えておいてください。</aside>
+<aside class="notes">学生への補足：PillowfortはGoogle Labsの実験的なゲーム生成AIです。入口は labs.google.com/pillowfort/ 。利用にはGoogleアカウントでのサインインが必要です（ログインは自分でやること、18枚目）。プロジェクトのZIPダウンロードは、作ったものを外に持ち出す手段として覚えておいてください。</aside>
 </section>
 
 <section id="new">
@@ -131,8 +131,8 @@
 <div class="timeline-step"><div class="step-time">4</div><div class="step-name">一言添える</div></div><div class="timeline-arrow">→</div>
 <div class="timeline-step"><div class="step-time">5</div><div class="step-name">直って<br>また遊べる</div></div>
 </div>
-<div class="glass-card mint"><span class="t">なぜ効くか</span><p>「ここの、この部分」と場所で示せるので、言葉の言い回しで迷わない。今日の課題でも、修正の主役はこの丸直し（13枚目）。</p></div>
-<aside class="notes">学生への補足：丸直しは今日必ず1回以上使います（完成条件の後半）。手順の詳細は13枚目にあります。丸を描く前にスクショの撮り方を確認しておくと、提出物の「丸直しのスクショ」を撮り忘れません。</aside>
+<div class="glass-card mint"><span class="t">なぜ効くか</span><p>「ここの、この部分」と場所で示せるので、言葉の言い回しで迷わない。今日の課題でも、修正の主役はこの丸直し（14枚目）。</p></div>
+<aside class="notes">学生への補足：丸直しは、選んだ改良点が画面の場所で示せる場合の強い手段です。手順の詳細は14枚目にあります。改良の前後で同じ場所のスクショを残すと、提出物④のBefore／Afterがそのまま作れます。</aside>
 </section>
 
 <section id="window">
@@ -141,10 +141,10 @@
 <p class="lead">公開直後の期間は、試行回数を稼げる見込み。回数を打てる時期に、打つ。</p>
 <div class="grid2">
 <div class="glass-card mint"><span class="t">この14日間</span><p>公開直後の <b>14日間は、使い放題の見込み</b>です（確定情報ではありません）。生成を何度も試せる今が、失敗を量産して学べる時期。</p></div>
-<div class="glass-card yel"><span class="t">だから今日が1日目に最適</span><p>自習の今日、まず1本作って型を掴む。この先の期間も、卒業制作の実験に使い続けられる。</p></div>
+<div class="glass-card yel"><span class="t">だから今日が1日目に最適</span><p>自習の今日、リミックスで改良の型を掴む。この先の期間も、卒業制作の実験に使い続けられる。</p></div>
 </div>
 <div class="banner mint">上限を気にして1回で決めようとしない。今日は「何回試したか」が経験になる。</div>
-<aside class="notes">学生への補足：「14日間使い放題」は見込みの話で、確定した仕様ではありません。もし上限らしき表示が出たら、16枚目の通り、そこまでの版と記録で提出できます。焦らず、まず早めに1版を作ることが大事です。</aside>
+<aside class="notes">学生への補足：「14日間使い放題」は見込みの話で、確定した仕様ではありません。もし上限らしき表示が出たら、17枚目の通り、そこまでの版と記録で提出できます。焦らず、まず早めに元ゲームを遊んでBeforeを残すことが大事です。</aside>
 </section>
 
 <section id="limits">
@@ -155,7 +155,7 @@
 <tr><td>ファイルを添付する</td><td class="wrap">× 読み取り却下</td><td class="wrap">添付できるのは画像・動画・PDF・テキストのみ。GLBは読み取れない</td></tr>
 <tr><td>Webに置いたモデルを<br>起動時に読み込ませる</td><td class="wrap">× 通信ブロック</td><td class="wrap">GitHub Pagesに置いても、実行環境のCSPが外部通信を止める</td></tr>
 <tr><td>素材パネル／コードから入れる</td><td class="wrap">× 入口自体が無い</td><td class="wrap">アセット管理パネルもコードエディタも無い。編集は基本プロンプトと丸直し</td></tr></table>
-<aside class="notes">学生への補足：これは2026年12月9日に千野側で実測した限界です。今日の課題で同じ壁に当たったら、それは失敗ではなく実測の再確認です。どの経路で・どう止まったかを差分メモに書いてください（提出物③）。</aside>
+<aside class="notes">学生への補足：これは2026年12月9日に千野側で実測した限界です。今日の課題で同じ壁に当たったら、それは失敗ではなく実測の再確認です。どの経路で・どう止まったかを記録に書いてください。</aside>
 </section>
 
 <section id="challenge">
@@ -164,92 +164,104 @@
 <p class="lead">道具の限界は、避けるものではなく測るもの。今日測るのは「中だけで、どこまで上げられるか」。</p>
 <div class="grid2">
 <div class="glass-card pink"><span class="t">できないこと（前提）</span><p>外部モデル・外部素材の持ち込み。凝ったアセットを外で作って入れる作戦は、今日は封印する。</p></div>
-<div class="glass-card mint"><span class="t">挑戦すること（本題）</span><p>Pillowfort の中だけで生成と修正を繰り返して、<b>品質をどこまで上げられるか</b>。上げる手段は、次の「分解して指示する」方法だけ。</p></div>
+<div class="glass-card mint"><span class="t">挑戦すること（本題）</span><p>Pillowfort の中だけで、既にあるゲームをリミックスして<b>品質をどこまで上げられるか</b>。上げる手段は、次の「分解して指示する」方法と丸直しだけ。</p></div>
 </div>
 <div class="banner yel">限界に当たったら、そこで止まらず「どこまで行けたか」を記録する。それが今日の成果になる。</div>
-<aside class="notes">学生への補足：この課題の評価は、完成度だけでは見ません。限界に当たった場所と、そこまでの進め方が記録できていれば、それ自体が成果です。11枚目の「自分の限界チャレンジ」も、この考え方の延長です。</aside>
+<aside class="notes">学生への補足：この課題の評価は、完成度だけでは見ません。限界に当たった場所と、そこまでの進め方が記録できていれば、それ自体が成果です。12枚目の改良点選びが、今日の挑戦の入口です。</aside>
+</section>
+
+<section id="example">
+<div class="kicker"><span class="no">07</span>実例 ― 先生の試作</div>
+<h2>実例『ELDERVALE<br>CHRONICLES』</h2>
+<p class="lead">先生が試作したオープンワールドRPG。何パスも重ねて、この到達点。</p>
+<p style="margin:0 0 .5em"><a href="https://labs.google.com/pillowfort/play/8969aeb6-8153-452c-8607-b78ac3b776ff" target="_blank" rel="noopener">▶ 遊んでみる：ELDERVALE CHRONICLES（Pillowfort）</a>　／　<a href="https://labs.google.com/pillowfort/title/8969aeb6-8153-452c-8607-b78ac3b776ff" target="_blank" rel="noopener">リミックスはタイトルページから入る</a></p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">できたこと</span><ul><li>タイトル画面から開始、三人称で<b>赤マントの騎士</b>を操作</li><li>村Oakhaven（噴水・家・門、PBRの質感、窓と松明のブルーム、夕刻のゴールデンアワー）</li><li>HUD（体力／マナ／スタミナ、レベル、ゴールド、ミニマップ）、クエスト受注と追跡（ミラの銀のロケット）</li><li>首都＋6地域＋湖まで歩いて移動でき、見えない壁なし。木・噴水の当たり判定、地下墓地のスケルトン、剣でスライムを倒してXP／ゴールド</li></ul></div>
+<div class="glass-card pink"><span class="t">最後まで残った「チープ」さ</span><ul><li><b>空</b>がチープ、<b>木</b>がチープ</li><li>スライムは2回指示しても色・目・潰れ伸びが直らず、体に重なる</li><li>噴水の水しぶきは細い水流止まり</li><li>HD-2D風ティルトシフト被写界深度は確認できず</li></ul></div>
+</div>
+<div class="banner yel">今日の主課題は、このリミックス改良。1回の生成／編集パスで約25〜34分、何パスもかけてこの到達点 ― ゼロからは1コマに収まらない。だから土台を使い、チープな点を1つ減らすことに集中する。</div>
+<aside class="notes">学生への補足：先生の試作『ELDERVALE CHRONICLES』です。リンクから実際に遊べます。先生本人の自己評価は「この程度」ですが、注目すべきは到達点の大きさより、1パスに約25〜34分かかり、何パス重ねてもスライムのような小さな点が直らなかった、という事実です。今日の主課題がリミックス改良なのはこのためです（ゼロからだと1パスだけで時間切れになる）。皆さんの挑戦は規模ではなく、分解指示でチープな点を1つ減らせるかです。リミックスはタイトルページから入ります。リミックスボタンが出ない場合は先生に知らせてください（代替課題は11枚目）。</aside>
 </section>
 
 <section id="bulk">
-<div class="kicker"><span class="no">07</span>失敗の型</div>
+<div class="kicker"><span class="no">08</span>失敗の型</div>
 <h2>一括指示では<br>上がらない</h2>
 <p class="lead">大きく頼むほど、中身は浅くなる。これは大きな一括指示の実験で、実際に起きたこと。</p>
 <div class="grid2">
 <div class="glass-card pink"><span class="t">起きたこと</span><p>「AAA級のオープンワールドRPGを作って」のような大きな一括指示では、見た目だけそれらしい、浅いローポリ版止まりになった。要素を全部まとめて頼むと、1つ1つが薄くなる。</p></div>
 <div class="glass-card mint"><span class="t">学べること</span><p>生成AIは「全部入り」を頼まれるほど、判断を省略する。品質は、指示の大きさではなく <b>指示の細かさと順番</b> で上がる。</p></div>
 </div>
-<aside class="notes">学生への補足：これは実在の実験（大きな一括指示で大作RPGを頼んだ件）を一般化した教訓です。自分の指示が一括になっていないか、迷ったら08枚目の分解マップと比べてください。</aside>
+<aside class="notes">学生への補足：これは実在の実験（大きな一括指示で大作RPGを頼んだ件）を一般化した教訓です。自分の指示が一括になっていないか、迷ったら09枚目の分解マップと比べてください。</aside>
 </section>
 
 <section id="decompose">
-<div class="kicker"><span class="no">08</span>方法 ― 分解する</div>
+<div class="kicker"><span class="no">09</span>方法 ― 分解する</div>
 <h2>フローを細かい単位に<br>分けて指示する</h2>
-<p class="lead">ゲーム開発の工程を10の単位に割る。今日の指示は、この単位を1つずつ進める形で出す。</p>
+<p class="lead">改良したい点を、細かい単位に割る。今日の指示は、選んだ1点を単位ごとに進める形で出す。</p>
 <table class="gt"><tr><th>単位</th><th>作るもの</th><th>単位</th><th>作るもの</th></tr>
 <tr><td>1 企画</td><td class="wrap">何のゲームか、1文で決める</td><td>6 勝敗</td><td class="wrap">クリア／失敗の条件と表示</td></tr>
 <tr><td>2 世界</td><td class="wrap">村の広さ・建物・地面</td><td>7 UI</td><td class="wrap">タイトル・案内・リトライ</td></tr>
 <tr><td>3 操作</td><td class="wrap">歩く・見る・話しかける</td><td>8 音</td><td class="wrap">BGMと効果音</td></tr>
 <tr><td>4 NPC／会話</td><td class="wrap">住民とセリフ</td><td>9 テスト</td><td class="wrap">最初から最後まで遊ぶ</td></tr>
 <tr><td>5 目的</td><td class="wrap">集めるもの・ゴール</td><td>10 丸直し</td><td class="wrap">差分を丸で直す</td></tr></table>
-<div class="banner mint">単位の一覧が、そのまま提出物の「分解した単位の一覧」になる。作業しながら記録する。</div>
-<aside class="notes">学生への補足：この10単位は目安です。目標ゲームに無い単位（例：音が付かない）は「付かなかった」と記録して飛ばして構いません。単位をさらに細かく割るのは自由で、割った方が品質が上がりやすいです（16枚目）。</aside>
+<div class="banner mint">選んだ改良点を割った単位の一覧が、そのまま提出物③「分解指示の記録」になる。作業しながら記録する。</div>
+<aside class="notes">学生への補足：この10単位は分解の物差しです。例えば空なら「色・雲・光」、スライムなら「色・目・潰れ伸び・地面との重なり」のように、選んだ点を要素に割ります。割った単位が提出物③です。他の場所は「変えない」と明示してください（13枚目）。</aside>
 </section>
 
 <section id="unitloop">
-<div class="kicker"><span class="no">09</span>方法 ― 1単位の回し方</div>
+<div class="kicker"><span class="no">10</span>方法 ― 1単位の回し方</div>
 <h2>OKが出るまで<br>次へ進まない</h2>
 <p class="lead">1単位ごとに、小さな完成を積む。段階確定の型。</p>
 <div class="timeline-bar">
 <div class="timeline-step"><div class="step-time">1</div><div class="step-name">指示は<br>1単位だけ</div></div><div class="timeline-arrow">→</div>
 <div class="timeline-step"><div class="step-time">2</div><div class="step-name">生成</div></div><div class="timeline-arrow">→</div>
 <div class="timeline-step"><div class="step-time">3</div><div class="step-name">遊ぶ</div></div><div class="timeline-arrow">→</div>
-<div class="timeline-step"><div class="step-time">4</div><div class="step-name">目標と比べる</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">4</div><div class="step-name">Beforeと比べる</div></div><div class="timeline-arrow">→</div>
 <div class="timeline-step"><div class="step-time">5</div><div class="step-name">直す／<br>OKなら次へ</div></div>
 </div>
 <div class="glass-card yel"><span class="t">大事な決まり</span><p>前の単位が目標に届いていないのに次へ進むと、ズレが積み重なって後で直せなくなる。<b>比べる→直すまでが1単位</b>。</p></div>
-<aside class="notes">学生への補足：各単位で「指示した文」と「比べてどうだったか」を1行ずつ記録してください。それが提出物②です。記録は立派な文章でなくて構いません。箇条書きで十分です。</aside>
+<aside class="notes">学生への補足：各単位で「指示した文」と「比べてどうだったか」を1行ずつ記録してください。それが提出物③（分解指示の記録）です。記録は箇条書きで十分です。最後に、クエスト等が壊れていないかの確認も1単位として記録してください。</aside>
 </section>
 
 <section id="target">
-<div class="kicker"><span class="no">10</span>目標ゲーム ― 共通</div>
-<h2>3Dの小さな村の<br>冒険</h2>
-<p class="lead">全員、まずこの共通目標を作る。要素が数えられる形にしてあるので、「できた／できない」が自分で判定できる。</p>
+<div class="kicker"><span class="no">11</span>代替課題 ― リミックスできない場合</div>
+<h2>フォールバック：<br>小さな村の冒険</h2>
+<p class="lead">リミックスボタンが出ない・リミックスが始まらない場合だけ、この代替課題に切り替える。通常は主課題（リミックス改良）が正。</p>
 <div class="glass-card mint"><ul class="checks">
 <li><b>歩ける</b> ― 3Dの小さな村の中を、自分のキャラで歩ける</li>
 <li><b>住民3人に話せる</b> ― 近づいて話しかけると、セリフが出る住民が3人いる</li>
 <li><b>コイン5枚でクリア表示</b> ― 村のコインを5枚集めると、クリアと分かる表示が出る</li>
 <li><b>タイトルとリトライ</b> ― 始める画面があり、終わった後にもう一度遊べる</li>
 </ul></div>
-<div class="banner mint">この4点が全部入った版が「目標ゲームの1版」。まずここを目指す。</div>
-<aside class="notes">学生への補足：共通目標は全員同じです。住民の数（3人）とコインの数（5枚）は数値で決めてあります。指示のときも「住民を増やして」ではなく「住民を3人、各1文のセリフつきで」と数値で言うのがコツです（12枚目）。</aside>
+<div class="banner mint">この4点が全部入った版が代替課題の1版。切り替えた場合は、そのことを提出に明記する。</div>
+<aside class="notes">学生への補足：これは代替（フォールバック）課題です。リミックスできる人は主課題を続けてください。切り替えた場合も進め方は同じで、単位に分解して1つずつ指示し、数値は住民3人・コイン5枚と具体的に言います（13枚目）。提出物は主課題と同じ5点で、リンクは自分が作ったゲームのものになります。</aside>
 </section>
 
 <section id="mychallenge">
-<div class="kicker"><span class="no">11</span>挑戦目標</div>
-<h2>自分の限界チャレンジを<br>1つ宣言する</h2>
-<p class="lead">共通目標ができたら、その先は自分の戦場を選ぶ。始める前に、宣言をメモに書く。</p>
+<div class="kicker"><span class="no">12</span>主課題 ― 改良点を選ぶ</div>
+<h2>チープな点を<br>1つだけ選ぶ</h2>
+<p class="lead">候補は、検証で最後まで残った弱点から選ぶ。今日の決まりは、1つに絞ること。</p>
 <div class="grid2">
-<div class="glass-card mint"><span class="t">例 ― 卒業制作の再現</span><p>自分の卒業制作の1場面を Pillowfort で再現してみる。どこまで寄せられるか、寄せられないのはどこかが、そのまま分かる。</p></div>
-<div class="glass-card yel"><span class="t">例 ― 限界の一点突破</span><p>「建物を○軒まで増やす」「会話を分岐させる」「夜の村にする」など、1点だけを限界まで押す。</p></div>
+<div class="glass-card pink"><span class="t">候補（検証済みの弱点）</span><ul><li><b>空</b> ― チープな空を、色・雲・夕刻の光で</li><li><b>木</b> ― チープな木を、形・葉・質感で</li><li><b>スライム</b> ― 色・目・潰れ伸び・体との重なり（2回指示しても直らなかった点）</li><li><b>噴水の水しぶき</b> ― 細い水流から、粒と広がりへ</li><li><b>ティルトシフト</b> ― HD-2D風の被写界深度（確認できなかった点）</li><li><b>当たり判定</b> など、遊んで見つけた検証済みの弱点</li></ul></div>
+<div class="glass-card mint"><span class="t">選び方</span><ul><li>画面で見て、Before／Afterが比べられる点</li><li>改良前のスクショが撮れる点</li><li>その点だけを変えて、他を変えずに済む点</li></ul><p>選んだら記録の最初に書く：「私の改良点は ○○。理由は ○○」</p></div>
 </div>
-<div class="glass-card"><span class="t" style="color:var(--yellow)">宣言の形</span><p>「私は ○○ に挑戦する。理由は ○○」を、記録の最初に書く。結果は成功・失敗どちらでも提出になる（18枚目⑤）。</p></div>
-<aside class="notes">学生への補足：挑戦目標は共通目標の後にやる発展です。時間が足りなければ、宣言と途中経過だけでも記録して提出してください。卒業制作の1場面の再現は、自分の作品の要素を言葉で分解する練習にもなります。</aside>
+<aside class="notes">学生への補足：改良点は1つだけです。全部直そうとすると一括指示と同じ失敗になります（08枚目）。スライムは先生が2回指示しても直らなかった最難関で、直らなくても「直らなかった＋理由の推測」が提出物⑤として成立します。無難に比べやすいのは空・木・水しぶきです。</aside>
 </section>
 
 <section id="askmuse">
-<div class="kicker"><span class="no">12</span>Museへの頼み方</div>
-<h2>操作はClaude、<br>指示は単位ごとに</h2>
-<p class="lead">Muse にブラウザで Pillowfort を開かせて操作させる。自分は単位ごとの指示文を渡す役。</p>
+<div class="kicker"><span class="no">13</span>Museへの頼み方</div>
+<h2>操作はClaude、<br>指示は1点だけ</h2>
+<p class="lead">Muse にブラウザで Pillowfort のリミックスを開かせて操作させる。自分は改良1点の指示文を渡す役。</p>
 <div class="grid2">
-<div class="glass-card pink"><span class="t">自分がやること</span><ul><li>Googleへのログイン（自分だけ）</li><li>単位ごとの指示文を書いて渡す</li><li>出来た版を遊んで、目標と比べる判定</li></ul></div>
-<div class="glass-card mint"><span class="t">指示文テンプレート</span><p class="prompt">単位：（単位名）<br>作る要素：（この単位で作るもの）<br>数値・個数：（人数・枚数・広さなど）<br>変えないこと：（前の単位で出来たもの）<br>確認方法：（遊んで何が見えればOKか）</p></div>
+<div class="glass-card pink"><span class="t">自分がやること</span><ul><li>Googleへのログイン（自分だけ）</li><li>リミックス元のBeforeスクショとリンクを残す</li><li>改良1点の指示文を書いて渡す</li><li>出来た版を遊んでBeforeと比べ、クエスト等が壊れていないか判定</li></ul></div>
+<div class="glass-card mint"><span class="t">指示文テンプレート</span><p class="prompt">改良点：（選んだ1点）<br>分ける要素：（この回で変える要素1つ）<br>数値・状態：（どうなればOKか）<br>変えないこと：（改良点以外は全部変えない。クエスト・操作・HUDも含む）<br>確認方法：（Beforeと見比べる場所＋壊れていないかの確認）</p></div>
 </div>
-<div class="banner yel">Pillowfort側への生成指示も、同じ形で1単位ずつ。テンプレートごと Muse に渡してよい。</div>
-<aside class="notes">学生への補足：ログイン画面が出たら、そこだけ自分で操作して、終わったら Muse に戻してください（今までの授業と同じ分担）。指示文は短くて構いません。数値・個数が入っているかが一番の分かれ目です。</aside>
+<div class="banner yel">リミックス側への指示も、同じ形で1点だけ。テンプレートごと Muse に渡してよい。</div>
+<aside class="notes">学生への補足：ログイン画面が出たら、そこだけ自分で操作して、終わったら Muse に戻してください（今までの授業と同じ分担）。一番の分かれ目は「変えないこと」が書いてあるかです。リミックスは元を壊しやすいので、改良点以外を固定する指示が品質を守ります。</aside>
 </section>
 
 <section id="maru">
-<div class="kicker"><span class="no">13</span>丸直しの使い方</div>
+<div class="kicker"><span class="no">14</span>丸直しの使い方</div>
 <h2>遊ぶ → 止める →<br>丸 → 一言</h2>
 <p class="lead">丸直しは、言葉で説明しにくい「場所の直し」のための道具。使い方にも分解の型が効く。</p>
 <div class="glass-card mint"><ol class="steps">
@@ -260,71 +272,71 @@
 <li><b>直ったら、また遊んで確かめる</b></li>
 </ol></div>
 <div class="banner pink">丸直しも1か所ずつ。何か所も一度に囲むと、どれが効いたか分からなくなる。スクショを撮ってから直す（提出物④）。</div>
-<aside class="notes">学生への補足：丸直しのスクショは、丸を描いた状態で撮ってください。直った後の画面だけでは、丸直しを使った証拠になりません。1回直すごとに「何がどう変わったか」を記録に1行足すと、提出物③の差分メモがそのまま書けます。</aside>
+<aside class="notes">学生への補足：丸直しのスクショは、丸を描いた状態で撮ってください。直った後の画面だけでは、丸直しを使った証拠になりません。1回直すごとに「何がどう変わったか」を記録に1行足すと、提出物⑤（結果）の材料になります。改良前（Before）の画面も必ず残してください。</aside>
 </section>
 
 <section id="schedule">
-<div class="kicker"><span class="no">14</span>進め方 ― 自習時間の目安</div>
-<h2>読む → 作る →<br>丸直し → 提出準備</h2>
-<p class="lead">時間は目安。単位の進み具合に合わせて前後してよいが、提出準備の時間は必ず残す。</p>
+<div class="kicker"><span class="no">15</span>進め方 ― 自習時間の目安</div>
+<h2>読む → 元を遊ぶ →<br>改良 → 提出準備</h2>
+<p class="lead">時間は目安。生成の待ち時間に、記録とBefore／Afterの整理を進める。</p>
 <div class="timeline-bar">
-<div class="timeline-step"><div class="step-time">〜10分</div><div class="step-name">スライドを読む<br>目標を確認</div></div><div class="timeline-arrow">→</div>
-<div class="timeline-step"><div class="step-time">〜25分</div><div class="step-name">単位1〜3<br>世界・操作・NPC</div></div><div class="timeline-arrow">→</div>
-<div class="timeline-step"><div class="step-time">〜45分</div><div class="step-name">単位4〜6<br>目的・勝敗・UI<br>＋丸直し1回以上</div></div><div class="timeline-arrow">→</div>
-<div class="timeline-step"><div class="step-time">残り</div><div class="step-name">挑戦目標<br>または仕上げ<br>＋提出準備</div></div>
+<div class="timeline-step"><div class="step-time">〜10分</div><div class="step-name">スライドを読む<br>元ゲームを遊ぶ<br>（Before撮影）</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">〜20分</div><div class="step-name">改良点を1つ選ぶ<br>分解して指示文</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">〜45分</div><div class="step-name">リミックス指示<br>→生成<br>遊んで確認<br>＋丸直し</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">残り</div><div class="step-name">壊れていないか確認<br>＋提出準備</div></div>
 </div>
-<aside class="notes">学生への補足：単位番号は08枚目の分解マップと対応しています（ここでの単位4〜6は、NPCの次に来る目的・勝敗・UIのまとまりとして進めてください）。音（単位8）やテスト（単位9）は、残り時間で回す想定です。</aside>
+<aside class="notes">学生への補足：生成／編集には時間がかかります（実例では1パス約25〜34分）。待ち時間に指示の記録とBefore／Afterの整理を進めてください。リミックスができない場合は11枚目の代替課題に切り替え、この時間配分でそのまま進めます。</aside>
 </section>
 
 <section id="criteria">
-<div class="kicker"><span class="no">15</span>完成条件 ― 2段階</div>
-<h2>前半は「遊べる1版」、<br>後半は「差分が減った」</h2>
+<div class="kicker"><span class="no">16</span>完成条件 ― 2段階</div>
+<h2>前半は「リミックスが動いた」、<br>後半は「1点が良くなった」</h2>
 <p class="lead">2段階で数える。前半だけでも提出になる。</p>
 <div class="grid2">
-<div class="glass-card mint"><span class="t">前半 ― 1版ができた</span><p>目標ゲーム（10枚目の4点）が遊べる1版がある。あわせて、分解した単位と各回の指示の記録がある。</p></div>
-<div class="glass-card yel"><span class="t">後半 ― 直して近づけた</span><p>丸直しを1回以上回して、目標との差分が減った。何が減ったかが差分メモで言える。</p></div>
+<div class="glass-card mint"><span class="t">前半 ― 1版ができた</span><p>自分のリミックス版があり、遊べる。選んだ改良点1つと、分解指示の記録がある。</p></div>
+<div class="glass-card yel"><span class="t">後半 ― 直して近づけた</span><p>Before／Afterで差が言える。直ったか直らなかったか＋理由の推測があり、クエスト等が壊れていないか確認済み。</p></div>
 </div>
-<aside class="notes">学生への補足：前半の条件には「記録がある」も含まれます。ゲームだけ作って記録が無いと、前半の完成になりません。作業と記録はセットで進めてください。</aside>
+<aside class="notes">学生への補足：前半の条件には「記録がある」も含まれます。リミックスだけ作って記録が無いと、前半の完成になりません。作業と記録はセットで進めてください。直らなかった場合も、後半の「理由の推測」まで書ければ提出として成立します。</aside>
 </section>
 
 <section id="stuck">
-<div class="kicker"><span class="no">16</span>詰まったとき</div>
+<div class="kicker"><span class="no">17</span>詰まったとき</div>
 <h2>止まったら、<br>割る・言い直す・出す</h2>
 <p class="lead">詰まりは3種類。対処も3つで足りる。</p>
 <div class="grid3">
-<div class="glass-card pink"><span class="t">生成が止まる／進まない</span><p>単位をさらに割る。今の単位を半分にして、片方だけ頼み直す。</p></div>
+<div class="glass-card pink"><span class="t">リミックスボタンが出ない</span><p>先生に知らせる。それでも始まらない場合は、11枚目の代替課題（小さな村の冒険）に切り替える。切り替えたことを提出に書く。</p></div>
 <div class="glass-card yel"><span class="t">思った形にならない</span><p>丸直しを使う。それでもズレるなら、言葉を数値で言い直す（「広く」→「建物5軒ぶんの広さ」）。</p></div>
-<div class="glass-card mint"><span class="t">上限らしき表示が出た</span><p>慌てない。そこまでの版と記録で提出できる。表示の文面をメモに残す。</p></div>
+<div class="glass-card mint"><span class="t">生成が止まる／上限らしき表示</span><p>慌てない。単位をさらに割って片方だけ頼み直す。それでも止まれば、そこまでの版と記録で提出できる。表示の文面をメモに残す。</p></div>
 </div>
 <div class="banner mint">どの詰まりでも、「どこで・何が出て・何を試したか」のメモが提出物になる。</div>
-<aside class="notes">学生への補足：上限らしき表示は、04枚目で触れた「使い放題は見込み」の話とつながっています。表示が出たこと自体を隠さず、そのまま記録してください。それも Pillowfort の限界の実測です。</aside>
+<aside class="notes">学生への補足：リミックスボタンが出ないのは、共有設定側の可能性があります。自分の操作ミスと決めつけず、先生に知らせてください。上限らしき表示（04枚目）も含め、起きたことは隠さずそのまま記録してください。それも限界の実測です。</aside>
 </section>
 
 <section id="roles">
-<div class="kicker"><span class="no">17</span>分担ルール</div>
+<div class="kicker"><span class="no">18</span>分担ルール</div>
 <h2>ログインと判定は人、<br>操作と生成はMuse</h2>
 <p class="lead">今日の分担は、いつもの型と同じ。</p>
 <div class="grid3">
 <div class="glass-card pink"><span class="t">人 ― 入口と出口</span><p>ログインは自分。作ったゲームを公開するかどうかの判断も人。</p></div>
 <div class="glass-card mint"><span class="t">Muse ― 操作と生成</span><p>ブラウザで Pillowfort を操作し、単位ごとの指示で生成・修正を進める。</p></div>
-<div class="glass-card yel"><span class="t">人 ― 判定</span><p>面白さと「目標に近いか」の判定は人。AIの「できました」は報告であって証拠ではない。</p></div>
+<div class="glass-card yel"><span class="t">人 ― 判定</span><p>面白さと「改良できたか／壊れていないか」の判定は人。AIの「できました」は報告であって証拠ではない。</p></div>
 </div>
-<aside class="notes">学生への補足：判定は必ず自分で遊んで行ってください。Muse や Pillowfort が「完成しました」と言っても、10枚目の4点が実際に遊んで確かめられるまでは完成ではありません。</aside>
+<aside class="notes">学生への補足：判定は必ず自分で遊んで行ってください。Muse や Pillowfort が「完成しました」と言っても、改良がBeforeと比べて言え、クエスト等が壊れていないか遊んで確かめられるまでは完成ではありません。</aside>
 </section>
 
 <section id="submit">
-<div class="kicker"><span class="no">18</span>提出</div>
+<div class="kicker"><span class="no">19</span>提出</div>
 <h2>#4dプログラマ へ、<br>自習時間の終わりまで</h2>
 <p class="lead">提出は5点。リンクと記録で、今日の挑戦が全部たどれる形にする。</p>
 <div class="glass-card mint"><ol class="steps">
-<li><b>遊べるリンク</b> ― 作ったゲームのリンク</li>
-<li><b>分解した単位の一覧と各回の指示</b> ― 単位ごとの記録</li>
-<li><b>目標との差分メモ</b> ― できた／できなかった</li>
-<li><b>丸直しのスクショ</b> ― 丸を描いた画面</li>
-<li><b>自分の限界チャレンジの結果</b> ― 宣言と結果（途中経過でも可）</li>
+<li><b>自分のリミックスのリンク</b> ― 元のリンクではない</li>
+<li><b>選んだ改良点1つ</b> ― 何を、なぜ選んだか</li>
+<li><b>分解指示の記録</b> ― 単位ごとの指示と結果</li>
+<li><b>Before／Afterのスクショまたは動画</b> ― 同じ場所で比べる</li>
+<li><b>結果</b> ― 直った／直らなかった＋理由の推測</li>
 </ol></div>
-<div class="banner yel">前半まででも提出する。記録とメモがあれば、途中の版でも提出になる。</div>
-<aside class="notes">学生への補足：提出先は #4dプログラマ、締切は自習時間の終わりまでです。リンクを開いて遊べるかを、提出前に自分で1回確認してください（別ウィンドウで開き直すのが確実）。</aside>
+<div class="banner yel">直らなかった場合も提出になる。記録とBefore／Afterがあれば、結果の理由を推測して出す。</div>
+<aside class="notes">学生への補足：提出先は #4dプログラマ、締切は自習時間の終わりまでです。提出物①は元のELDERVALEのリンクではなく、自分のリミックスのリンクです。開いて遊べるかを、提出前に自分で1回確認してください。代替課題に切り替えた人は、そのことを明記し、リンクは自分が作ったゲームのものにしてください。</aside>
 </section>
 </div>
 </div>
