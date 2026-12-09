@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ゲーム開発｜2026.12.10｜目標の商品に合わせる（3D）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main-color:#00ffcc;--accent-color:#ff00ff;--yellow:#ffea00;--bg-color:#05050a;--card-bg:rgba(15,15,30,.7);--border-color:#22223b}
+.reveal{background-color:var(--bg-color);background-image:radial-gradient(at 0% 0%,rgba(255,0,255,.08) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.08) 0px,transparent 50%);color:#f0f0f5;font-family:'Inter',"Yu Gothic","Meiryo",sans-serif}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'DotGothic16',sans-serif;text-transform:none;letter-spacing:.05em}
+.reveal h1{color:var(--accent-color);text-shadow:0 0 20px rgba(255,0,255,.6);font-size:2.3em!important;line-height:1.25}
+.reveal h2{color:var(--main-color);text-shadow:0 0 15px rgba(0,255,204,.5);font-size:1.45em!important;margin:0 0 .35em!important;line-height:1.3}
+.reveal h3{font-size:1.02em!important;margin:0 0 .35em!important}
+.reveal p,.reveal li{line-height:1.55}
+.glass-card{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.7em .9em!important;box-shadow:0 8px 32px 0 rgba(0,0,0,.37);margin:.25em 0;text-align:left;width:100%;box-sizing:border-box}
+.glass-card.mint{border-color:var(--main-color);background:rgba(0,255,204,.03)}
+.glass-card.pink{border-color:var(--accent-color);background:rgba(255,0,85,.03)}
+.glass-card.yel{border-color:var(--yellow);background:rgba(255,234,0,.03)}
+.glass-card .t{font-weight:bold;font-size:1.05em;display:block;margin-bottom:.2em}
+.mint .t,.hl{color:var(--main-color);font-weight:bold}
+.pink .t,.ac{color:var(--accent-color);font-weight:bold}
+.yel .t,.yl{color:var(--yellow);font-weight:bold}
+.glass-card p{margin:.2em 0 0;color:#ddd}
+.glass-card ul,.glass-card ol{margin:.2em 0 0 1.1em;color:#ddd}
+.glass-card li{margin:.12em 0}
+.kicker{font-family:'DotGothic16',sans-serif;font-size:.78em;color:var(--accent-color);letter-spacing:.12em;margin-bottom:.3em;align-self:flex-start}
+.kicker .no{display:inline-block;background:var(--accent-color);color:#05050a;padding:0 .45em;border-radius:4px;margin-right:.5em;font-weight:bold}
+.lead{font-size:1.02em;color:#ddd;margin:0 0 .55em!important;align-self:flex-start;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;width:100%}
+.banner{width:100%;box-sizing:border-box;border-radius:8px;padding:.55em .9em;font-weight:bold;color:#fff;margin-top:.55em;text-align:center;line-height:1.55}
+.banner.mint{background:rgba(0,255,204,.08);border:1px solid rgba(0,255,204,.35)}
+.banner.pink{background:rgba(255,0,85,.08);border:1px solid rgba(255,0,85,.35)}
+.banner.yel{background:rgba(255,234,0,.07);border:1px solid rgba(255,234,0,.35)}
+.small{font-size:.88em;color:#aab}
+.reveal table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:.92em;margin:.2em 0;background:rgba(0,0,0,.35);border:1px solid var(--border-color);border-radius:10px;overflow:hidden}
+.reveal table.gt th,.reveal table.gt td{border:none;border-bottom:1px solid var(--border-color);padding:.42em .7em;text-align:left;vertical-align:top;line-height:1.5}
+.reveal table.gt th{background:rgba(0,255,204,.1);color:var(--main-color);font-family:'DotGothic16',sans-serif;font-weight:normal}
+.reveal table.gt tr:last-child td{border-bottom:none}
+.reveal table.gt td:first-child{white-space:nowrap;color:var(--yellow);font-weight:bold}
+.reveal table.gt td.wrap{white-space:normal}
+.tag{display:inline-block;font-family:'DotGothic16',sans-serif;background:rgba(255,234,0,.15);border:1px solid var(--yellow);color:var(--yellow);border-radius:4px;padding:0 .35em;margin-right:.35em;font-size:.95em}
+.timeline-bar{display:flex;justify-content:space-between;align-items:stretch;margin:.3em 0 .5em;background:rgba(255,255,255,.02);padding:.45em;border-radius:10px;border:1px solid var(--border-color);width:100%;box-sizing:border-box}
+.timeline-step{text-align:center;padding:.35em;border-radius:6px;background:rgba(0,0,0,.5);border:1px solid var(--border-color);flex:1;display:flex;flex-direction:column;justify-content:center}
+.step-time{font-size:.85em;color:var(--accent-color);font-weight:bold;margin-bottom:2px;font-family:'DotGothic16',sans-serif}
+.step-name{font-size:.82em;font-weight:bold;line-height:1.35}
+.timeline-arrow{color:var(--main-color);font-weight:bold;font-size:1.2em;display:flex;align-items:center;justify-content:center;padding:0 .2em}
+.prompt{font-family:'Inter',"Yu Gothic",sans-serif;background:rgba(0,0,0,.55);border:1px dashed var(--main-color);border-radius:8px;padding:.5em .8em;color:#e8fffa;margin:.25em 0 0;line-height:1.6;font-size:.92em}
+.prompt::before{content:'▶ COPY';display:block;font-family:'DotGothic16',sans-serif;font-size:.72em;color:var(--main-color);letter-spacing:.15em;margin-bottom:.15em}
+.checks{list-style:none!important;margin:.2em 0 0!important;padding:0}
+.checks li{position:relative;padding-left:1.4em!important}
+.checks li::before{content:'□';position:absolute;left:0;color:var(--main-color)}
+.checks.ng li::before{content:none}
+.steps li::marker{color:var(--main-color);font-weight:bold}
+.jump{display:inline-block;font-family:'DotGothic16',sans-serif;font-size:.72em;font-weight:normal;color:#05050a!important;background:var(--main-color);border-radius:999px;padding:.05em .7em;margin:.1em .15em;text-decoration:none!important;white-space:nowrap;box-shadow:0 0 8px rgba(0,255,204,.45);vertical-align:middle;letter-spacing:.03em}
+.jump:hover{background:#fff;box-shadow:0 0 14px rgba(0,255,204,.9)}
+.backline{margin-top:.5em!important;text-align:center}.backline .jump{background:var(--accent-color);box-shadow:0 0 8px rgba(255,0,255,.45);font-size:.85em}
+.quicknav{position:fixed;top:10px;right:14px;z-index:50;display:flex;gap:8px}
+.quicknav a{font-family:'DotGothic16',sans-serif;font-size:clamp(12px,1vw,18px);color:#fff!important;text-decoration:none;background:rgba(15,15,30,.85);border:1px solid var(--accent-color);border-radius:6px;padding:4px 10px;box-shadow:0 0 8px rgba(255,0,255,.35)}
+.quicknav a:hover{background:var(--accent-color);color:#05050a!important}
+.backbtn{position:fixed;left:14px;bottom:14px;z-index:60;font-family:'DotGothic16',sans-serif;font-size:clamp(14px,1.25vw,24px);color:#05050a;background:var(--yellow);border:none;border-radius:8px;padding:.35em .9em;cursor:pointer;box-shadow:0 0 14px rgba(255,234,0,.6);max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:backPulse 1.6s ease-in-out 2}
+.backbtn:hover{background:#fff}
+.backbtn[hidden]{display:none}
+@keyframes backPulse{50%{box-shadow:0 0 26px rgba(255,234,0,1)}}
+.slack{background:#1a1d21;border:1px solid #3a3f45;border-radius:10px;text-align:left;overflow:hidden;font-family:"Yu Gothic","Meiryo",sans-serif;width:100%;box-sizing:border-box}
+.slack-h{background:#2c2f33;color:#d1d2d3;font-weight:bold;padding:.3em .7em;font-size:.82em}
+.slack-m{padding:.4em .8em;font-size:.8em;color:#d1d2d3;line-height:1.55;border-top:1px solid #2c2f33}
+.slack-name{display:block;font-weight:bold;color:#fff;margin-bottom:.1em}
+.slack .lnk{color:#1d9bd1;text-decoration:underline}
+.reveal-viewport{max-width:100%!important;max-height:100%!important}
+.reveal .slides{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;inset:0!important;margin:0!important;transform:none!important}
+.reveal .slides section{width:100%!important;height:100%!important;max-width:100%!important;max-height:96vh!important;box-sizing:border-box!important;padding:2.2vh 3.2vw!important;min-height:100%!important;top:0!important;left:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:clamp(16px,min(2.15vw,3.9vh),46px)}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.timeline-bar{flex-wrap:wrap}.timeline-arrow{display:none}.reveal .slides section{justify-content:flex-start!important;font-size:15px}.reveal table.gt td:first-child{white-space:normal}.quicknav{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}.reveal .slides section#title{padding-top:64px!important;justify-content:flex-start!important}}
+</style>
+
+</head>
+<body>
+<button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
+<nav class="quicknav"><a href="#/goal">🎯 今日のゴール</a><a href="#/teams1">📋 全チーム一覧</a><a href="#/method">🎮 方法</a><a href="#/schedule">📅 日程</a><a href="#/close">✅ 終了チェック</a></nav>
+<div class="reveal">
+<div class="slides">
+
+<section id="title">
+<p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:.85em;letter-spacing:.12em;margin:0 0 .4em;width:100%;box-sizing:border-box;padding-right:min(38vw,17em);text-align:center">2026.12.10（木）　ゲーム開発（3Dクラス）　担当：千野正登</p>
+<div style="max-width:46em;width:100%">
+<p style="color:#aab;margin:0 0 .2em">ゲーム開発（チーム制作）</p>
+<h1 style="margin-bottom:.25em!important">目標の商品に、<br>見た目を合わせに行く。<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">基準は、売っているゲーム。どこまで近づけられるか。</span></h1>
+<div class="glass-card mint"><span class="t">今日の到達点</span><p>各チームが<b>目標タイトルを1本</b>決めて、画面を並べて<b>差分リスト</b>を作る。そこから<b>最低1つを直して報告</b>する。今日から、直す対象に「見た目」が入る。</p></div>
+<div class="banner pink">機能の直しは回り始めた。でも今の画面は、まだ「チープ」。<br>今日は見た目の基準そのものを変える。</div>
+</div>
+<aside class="notes">今日のテーマは「目標の商品に、見た目を合わせに行く」。機能の修正ループは回り始めたが、見た目は手つかずで、作品がチープなままになっている。今日から基準を実在の商品に置く。</aside>
+</section>
+
+<section id="goal">
+<div class="kicker"><span class="no">01</span>今日のゴール</div>
+<h2>目標を1本決めて、差分を1つ直す</h2>
+<p class="lead">今日のゴールは3つ。全部、授業の中で終わらせる。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">① 目標タイトルを決める</span><p>チームで1本、<br>手本にする商品を決める。<br>選び方は7枚目。</p></div>
+<div class="glass-card mint"><span class="t">② 並べて差分リスト</span><p>目標と自作の画面を並べ、<br>違いを書き出す。<br>書き出した違いが、<br>新しいタスクになる。</p></div>
+<div class="glass-card pink"><span class="t">③ 差分を1つ直して報告</span><p>影響の大きい差分から<br>1つ直し、<br>before/after の<br>スクショ付きで報告する。</p></div>
+</div>
+<div class="banner mint">「見た目を良くする」という曖昧な課題は、今日で終わり。比べる相手と、直す項目が、名前を持って決まる。</div>
+<aside class="notes">今日のゴール3点。目標決定、差分リスト、修正1件と報告までを授業内で終わらせる。</aside>
+</section>
+
+<section id="fact">
+<div class="kicker"><span class="no">02</span>実測 ― なぜ見た目なのか</div>
+<h2>機能は直ってきた。見た目は、置いたまま</h2>
+<p class="lead">実測で見る現在地。直す力はついてきたのに、画面は変わっていない。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">機能は進んでいる</span><p>仕様が成立しているのは<br>3D-06・3D-08・<br>3D-09・3D-10。<br>3D-06 はダメ出し6件を<br>全部対応済みにした。</p></div>
+<div class="glass-card pink"><span class="t">見た目の指摘は出ている</span><p>生徒同士のダメ出しに、<br>「UIが仮で置いたまま」<br>「全体的にUIが見づらい」<br>「音なしでさみしい」。<br>大半は未対応のまま。</p></div>
+<div class="glass-card pink"><span class="t">未対応は 45件</span><p>3D全体のダメ出し68件のうち、<br>対応済みは23件。<br>（12/7時点）<br>見た目までは、<br>手が回っていない。</p></div>
+</div>
+<div class="banner pink">先生の判定は「チープで、遊ぶ気が起きない」。3D-11 は見た目の前に、通し動画が先（全26チームで唯一の未提出）。</div>
+<aside class="notes">3Dの現在地。機能面は仕様Aのチームが4つあり、3D-06はダメ出しを全件対応済みにした。一方、生徒同士のダメ出しには既に「UIが仮」「UIが見づらい」「音なしでさみしい」という見た目の指摘が出ていて、大半が未対応のまま残っている。3D-11は通し動画が全26チームで唯一未提出で、リポジトリも12/2から止まっている。</aside>
+</section>
+
+<section id="teams1">
+<div class="kicker"><span class="no">03</span>全チーム一覧 ― 1/2</div>
+<h2>3Dクラス の現在地（前半）</h2>
+<p class="lead">「最終更新」はGitHubの実測（12/9 18:15）。「未対応」は12/7棚卸し時点の、機能側のダメ出し件数。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th style="white-space:nowrap">最終更新</th><th>未対応（12/7）</th></tr><tr><td>3D-01『億万長者宇宙船』</td><td class="wrap"><span style="white-space:nowrap">山川</span>・<span style="white-space:nowrap">吉原</span>・<span style="white-space:nowrap">龍元</span></td><td>12/08</td><td style="white-space:nowrap">ダメ出し投稿なし</td></tr><tr><td>3D-02『いつかの足場』</td><td class="wrap"><span style="white-space:nowrap">三沢</span>・<span style="white-space:nowrap">南</span>・<span style="white-space:nowrap">花島</span></td><td>12/09</td><td style="white-space:nowrap">4件</td></tr><tr><td>3D-03『ReflectShadow』</td><td class="wrap"><span style="white-space:nowrap">菊地</span>・<span style="white-space:nowrap">大田</span>・<span style="white-space:nowrap">上田</span></td><td>12/04</td><td style="white-space:nowrap">9件</td></tr><tr><td>3D-04『G「重力レース」』</td><td class="wrap"><span style="white-space:nowrap">遠藤</span>・<span style="white-space:nowrap">塙</span>・<span style="white-space:nowrap">土田</span>・<span style="white-space:nowrap">工藤</span></td><td>12/08</td><td style="white-space:nowrap">8件</td></tr><tr><td>3D-05『単語ノベル』</td><td class="wrap"><span style="white-space:nowrap">菅野</span>・<span style="white-space:nowrap">永野</span>・<span style="white-space:nowrap">西山</span></td><td>12/08</td><td style="white-space:nowrap">5件</td></tr><tr><td>3D-06『GolfBlackhole』</td><td class="wrap"><span style="white-space:nowrap">尾﨑</span>・<span style="white-space:nowrap">齋藤結翔</span>・<span style="white-space:nowrap">松井</span></td><td>12/08</td><td style="white-space:nowrap">0件（全て対応済み）</td></tr></table>
+<aside class="notes">3D-06は未対応0件で、機能面は一区切り。見た目の差分リスト作りでは、クラスの手本になれる位置にいる。</aside>
+</section>
+
+<section id="teams2">
+<div class="kicker"><span class="no">04</span>全チーム一覧 ― 2/2</div>
+<h2>3Dクラス の現在地（後半）</h2>
+<p class="lead">見た目の直しは、今日から全チーム共通の新しい課題。機能の未対応と並行して進める。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th style="white-space:nowrap">最終更新</th><th>未対応（12/7）</th></tr><tr><td>3D-07『Traitor Cooking』</td><td class="wrap"><span style="white-space:nowrap">深栖</span>・<span style="white-space:nowrap">髙品</span>・<span style="white-space:nowrap">人見</span></td><td>12/08</td><td style="white-space:nowrap">1件</td></tr><tr><td>3D-08『SHOGI BLINK』</td><td class="wrap"><span style="white-space:nowrap">五十嵐</span>・<span style="white-space:nowrap">飛留間</span>・<span style="white-space:nowrap">渡邉岳斗</span></td><td>12/09</td><td style="white-space:nowrap">8件</td></tr><tr><td>3D-09『MATCH♡UNKNOWN』</td><td class="wrap"><span style="white-space:nowrap">渡部</span>・<span style="white-space:nowrap">井出</span>・<span style="white-space:nowrap">テチュンウィ</span>・<span style="white-space:nowrap">粂内</span></td><td>12/08</td><td style="white-space:nowrap">9件</td></tr><tr><td>3D-10『Smashbump』</td><td class="wrap"><span style="white-space:nowrap">小堀</span>・<span style="white-space:nowrap">井澤</span>・<span style="white-space:nowrap">齊藤滉人</span></td><td>12/09</td><td style="white-space:nowrap">1件</td></tr><tr><td>3D-11『REBOOT OF HUMANITY』</td><td class="wrap"><span style="white-space:nowrap">岩村</span>・<span style="white-space:nowrap">能崎</span>・<span style="white-space:nowrap">後藤</span></td><td>12/02</td><td style="white-space:nowrap">ダメ出し投稿なし</td></tr></table>
+<aside class="notes">3D-11は最終更新が12/2で、通し動画も未提出。今日のゴールは、まず動画を出すことと、目標タイトルを決めること。</aside>
+</section>
+
+<section id="method">
+<div class="kicker"><span class="no">05</span>今日の方法</div>
+<h2>目標の商品に、見た目を合わせに行く</h2>
+<p class="lead">やり方は4ステップ。今日は①〜③を全チームが終わらせ、④に入る。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">STEP 1</div><div class="step-name">決める<br>目標タイトル1本</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">STEP 2</div><div class="step-name">並べる<br>スクショで比較</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">STEP 3</div><div class="step-name">差分リスト<br>違いをタスク化</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">STEP 4</div><div class="step-name">直す<br>修正ループで潰す</div></div>
+</div>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">基準が具体物になる</span><p>「見た目を良くしろ」では動けない。<br>でも目標の画面が目の前にあれば、<br>「何が違うか」は誰でも言える。</p></div>
+<div class="glass-card mint"><span class="t">差分が、そのままタスクになる</span><p>比べた違いを書き出したものが、<br>そのまま修正ループのタスクになる。<br>直し方は今まで通りでいい。</p></div>
+</div>
+<aside class="notes">方法の全体像。今日の授業では、目標決定と比較と差分リストまでを全チーム終わらせることが最低ラインで、その先の修正は修正ループで継続する。</aside>
+</section>
+
+<section id="choose">
+<div class="kicker"><span class="no">06</span>目標の選び方</div>
+<h2>「作り方」が真似できる商品を選ぶ</h2>
+<p class="lead">目標は、憧れの表明ではない。近づくための手本として選ぶ。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">選んでいい目標</span><ul>
+<li>同ジャンル・同視点の作品（2Dは2Dの、3Dは3Dの商品）</li>
+<li>絵の作り方が見える作品（近づけ方が想像できる）</li>
+<li>規模が現実的な作品（少人数の名作も多い）</li>
+</ul></div>
+<div class="glass-card pink"><span class="t">選んではいけない目標</span><ul>
+<li>映画級CGの大作（作り方自体が別世界で、差分が測れない）</li>
+<li>ジャンルも視点も違う作品（比べる画面が対応しない）</li>
+<li>雰囲気だけで選んだ、画面を比べられない作品</li>
+</ul></div>
+</div>
+<div class="banner mint">迷ったら、自分のゲームの画面と並べて比べられるかどうかで判断する。比べられない目標は、目標にならない。</div>
+<aside class="notes">選び方の基準。ポイントは「作り方が真似できるか」。大作を挙げたチームには、同じジャンルの小規模な作品に置き換えるよう声をかける。</aside>
+</section>
+
+<section id="compare">
+<div class="kicker"><span class="no">07</span>並べて比べる</div>
+<h2>同じ場面同士を並べると、違いは一目で分かる</h2>
+<p class="lead">比べる画面は3つ。差分は7つの軸で書き出す。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">① タイトル画面</span><p>ロゴ・フォント・<br>背景・色。<br>第一印象はここで決まる。</p></div>
+<div class="glass-card mint"><span class="t">② プレイ画面</span><p>キャラ・背景・地面・空。<br>一番長く見る画面。</p></div>
+<div class="glass-card mint"><span class="t">③ UI・結果画面</span><p>ボタン・枠・<br>数字の出し方。<br>仮置きが一番残る場所。</p></div>
+</div>
+<div class="glass-card yel"><span class="t">差分を書き出す7つの軸</span><p>配色（色の数とトーン）／ フォント ／ UIの枠とボタン ／ 背景 ／ キャラと物の描き込み ／ エフェクトと動き ／ 音（BGM・効果音）。<br>軸ごとに「目標はこうなっている／自分たちはこうなっている」を1行ずつ書く。</p></div>
+<aside class="notes">比較の手順。タイトル・プレイ・UIの3画面を並べ、7つの軸で差分を書き出す。書けた差分が、そのまま修正タスクになる。</aside>
+</section>
+
+<section id="rules">
+<div class="kicker"><span class="no">08</span>ルール ― 真似るのは水準と作り方</div>
+<h2>目標タイトルの素材を、そのまま使ってはいけない</h2>
+<p class="lead">近づけるのは「絵の水準」と「作り方」。素材のコピーは、作ったことにならない。</p>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">禁止</span><ul>
+<li>目標タイトルの素材を切り取って使う</li>
+<li>他人のフリー素材を、出典も分からず使う</li>
+</ul></div>
+<div class="glass-card mint"><span class="t">使える道具</span><ul>
+<li>AssetDB（手元の素材データベース）から探す</li>
+<li>AIで生成する（画像・テクスチャ・BGM）</li>
+<li>自分で描く・作る</li>
+<li>使った素材は、作者・出典・ライセンスを記録する</li>
+</ul></div>
+</div>
+<div class="banner mint">「この商品みたいな画面にしたい」は正解。「この商品の絵を持ってくる」は不正解。<br>作り直す過程が、力になる。</div>
+<aside class="notes">著作権と素材のルール。目標に近づける行為と、素材のコピーは別物だという線引きを最初に共有する。使った素材の出典記録も徹底する。</aside>
+</section>
+
+<section id="flow">
+<div class="kicker"><span class="no">09</span>今日の進め方</div>
+<h2>前半で「決めて、並べて、書き出す」。後半で直し始める</h2>
+<p class="lead">タイマーは目安。区切りで止まらず、終わったチームから次へ進む。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">15分</div><div class="step-name">目標を決める<br>1チーム1本</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">20分</div><div class="step-name">並べて差分リスト<br>7つの軸で書く</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">くり返し</div><div class="step-name">直す<br>修正ループ 10+3+2</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">最後</div><div class="step-name">報告する<br>リストと修正を出す</div></div>
+</div>
+<div class="grid2">
+<div class="glass-card yel"><span class="t">目標が決まらないチーム</span><p>同ジャンルの商品を先生と一緒に探す。<br>時間を使い切る前に、早めに声をかけること。</p></div>
+<div class="glass-card mint"><span class="t">差分リストの並び順</span><p>書けたら「画面への影響が大きい順」に<br>並べ替える。<br>今日直すのは、その1番目から。</p></div>
+</div>
+<aside class="notes">今日の時間配分。前半35分で目標決定と比較と差分リストを終わらせ、後半は通常の修正ループで差分を直す。</aside>
+</section>
+
+<section id="report">
+<div class="kicker"><span class="no">10</span>報告の形</div>
+<h2>最初に「目標と差分リスト」、直したら「直しました」</h2>
+<p class="lead">今日のスレッドへの報告は、2種類ある。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">① 最初に1回（チームで1投稿）</span><ul>
+<li>目標タイトルの名前</li>
+<li>差分リスト（7つの軸で書いたもの）</li>
+<li>今日直す1つは、どれか</li>
+</ul></div>
+<div class="glass-card mint"><span class="t">② 直したら（1件1返信）</span><ul>
+<li>「（差分リストの項目）、直しました」と報告する</li>
+<li>pushまで済ませてから報告する</li>
+<li>直す前と後のスクショを、並べて貼る</li>
+</ul></div>
+</div>
+<div class="banner mint">before/after のスクショが、「どこまで近づけたか」の証拠になる。直す前の画面は、消す前に必ず撮っておくこと。</div>
+<aside class="notes">報告の形式。最初に目標と差分リストをチームで1回投稿し、修正は従来通り1件1返信。beforeのスクショを先に撮ることを徹底する。</aside>
+</section>
+
+<section id="detail">
+<div class="kicker"><span class="no">11</span>詳細ページの案内</div>
+<h2>各チームの現在地と未対応は、ここにある</h2>
+<p class="lead">今日のスライドは要点だけ。チーム別の実測と未対応リストは詳細ページにまとめてある。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">状況ページ（全チーム）</span><p>chinomasato.github.io/muse-pages-test/game-dev-status-20261127/<br>通し動画と全チームの現在地。</p></div>
+<div class="glass-card mint"><span class="t">チーム別 詳細ページ</span><p>状況ページから各チームの詳細へ進める。<br>未対応のダメ出し一覧と「次にやること」は、<br>見た目の差分リストと合わせて使うこと。</p></div>
+</div>
+<div class="banner mint">機能の未対応と、見た目の差分。両方のリストから、影響の大きい順に直していく。</div>
+<aside class="notes">詳細ページの案内。従来の未対応リストは捨てず、見た目の差分リストと並行して使う。</aside>
+</section>
+
+<section id="schedule">
+<div class="kicker"><span class="no">12</span>日程 ― 応募開始まで あと5日</div>
+<h2>提出と応募は、2段階ある</h2>
+<p class="lead">来週から、コンテストの応募ができるようになる。応募作の第一印象は、見た目で決まる。</p>
+<div class="grid3">
+<div class="glass-card yel"><span class="t">12/15（火）― あと5日</span><p>コンテスト応募の<br>受付開始。<br>ここから応募できる。</p></div>
+<div class="glass-card mint"><span class="t">2/15（月）― あと67日</span><p>クラス提出の期限。<br>この日までに、<br>授業としての最終版を<br>そろえる。</p></div>
+<div class="glass-card pink"><span class="t">3/15（月）― あと95日</span><p>コンテスト応募の締切<br>（23:59）。<br>最終版は、応募と一緒に<br>出し直す。</p></div>
+</div>
+<div class="banner mint">応募の画面で最初に見られるのは、タイトル画面とプレイ画面の絵。今日からの「見た目」の直しは、そのまま応募作の第一印象になる。</div>
+<aside class="notes">日程の確認。応募開始まで5日。見た目の改善は、応募作の第一印象に直結することを伝える。</aside>
+</section>
+
+<section id="close">
+<div class="kicker"><span class="no">13</span>終了チェック</div>
+<h2>授業の終わりに、全チームで確認する</h2>
+<p class="lead">今日の成果は、「目標」と「差分リスト」が残ったかどうかで測る。</p>
+<div class="glass-card mint"><ul class="checks">
+<li>目標タイトルが決まった</li><li>差分リストを、今日のスレッドに投稿した</li><li>差分を最低1つ直して、before/after 付きで報告した</li><li>次に直す差分が、チームで決まっている</li><li>3D-11 は、通し動画を提出した</li>
+</ul></div>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">目標が決まらなかったチーム</span><p>候補の作品名だけでも、<br>スレッドに残すこと。<br>次回の最初に、<br>一緒に決める。</p></div>
+<div class="glass-card yel"><span class="t">次回以降</span><p>差分リストの残りを、修正ループで上から潰していく。目標の画面と並べた before/after で、近づき具合を確認する。</p></div>
+</div>
+<aside class="notes">終了チェック。目標と差分リストが残ることが今日の成果。次回以降は差分リストを修正ループで潰していく。</aside>
+</section>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>14&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+const backStack=[];const backBtn=document.getElementById('backbtn');
+function slideName(sec){const k=sec&&sec.querySelector('.kicker');if(!k)return 'タイトル';const no=k.querySelector('.no');return (no?no.textContent+' ':'')+k.textContent.replace(no?no.textContent:'','').trim().split(' ─ ')[0].slice(0,18)}
+function updateBack(){if(!backStack.length){backBtn.hidden=true;return}const t=backStack[backStack.length-1];backBtn.hidden=false;backBtn.textContent='◀ 戻る（'+t.name+'）'+(backStack.length>1?' ×'+backStack.length:'')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a)return;const cur=Reveal.getCurrentSlide();if('#/'+cur.id===a.getAttribute('href'))return;backStack.push({idx:Reveal.getIndices(),name:slideName(cur)});if(backStack.length>20)backStack.shift();updateBack()},true);
+function goBack(){const t=backStack.pop();if(!t)return;Reveal.slide(t.idx.h,t.idx.v);updateBack()}
+backBtn.addEventListener('click',goBack);
+addEventListener('keydown',e=>{if(e.key==='Backspace'&&backStack.length){e.preventDefault();goBack()}});
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
+</body>
+</html>
