@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>即戦力ゲームプログラミング ─ MuseからPillowfortを操作して、目標のゲームを作る 2026.12.10</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main-color:#00ffcc;--accent-color:#ff00ff;--yellow:#ffea00;--bg-color:#05050a;--card-bg:rgba(15,15,30,.7);--border-color:#22223b}
+.reveal{background-color:var(--bg-color);background-image:radial-gradient(at 0% 0%,rgba(255,0,255,.08) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.08) 0px,transparent 50%);color:#f0f0f5;font-family:'Inter',"Yu Gothic","Meiryo",sans-serif}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'DotGothic16',sans-serif;text-transform:none;letter-spacing:.05em}
+.reveal h1{color:var(--accent-color);text-shadow:0 0 20px rgba(255,0,255,.6);font-size:2.3em!important;line-height:1.25}
+.reveal h2{color:var(--main-color);text-shadow:0 0 15px rgba(0,255,204,.5);font-size:1.45em!important;margin:0 0 .35em!important;line-height:1.3}
+.reveal h3{font-size:1.02em!important;margin:0 0 .35em!important}
+.reveal p,.reveal li{line-height:1.55}
+.glass-card{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.7em .9em!important;box-shadow:0 8px 32px 0 rgba(0,0,0,.37);margin:.25em 0;text-align:left;width:100%;box-sizing:border-box}
+.glass-card.mint{border-color:var(--main-color);background:rgba(0,255,204,.03)}
+.glass-card.pink{border-color:var(--accent-color);background:rgba(255,0,85,.03)}
+.glass-card.yel{border-color:var(--yellow);background:rgba(255,234,0,.03)}
+.glass-card .t{font-weight:bold;font-size:1.05em;display:block;margin-bottom:.2em}
+.mint .t,.hl{color:var(--main-color);font-weight:bold}
+.pink .t,.ac{color:var(--accent-color);font-weight:bold}
+.yel .t,.yl{color:var(--yellow);font-weight:bold}
+.glass-card p{margin:.2em 0 0;color:#ddd}
+.glass-card ul,.glass-card ol{margin:.2em 0 0 1.1em;color:#ddd}
+.glass-card li{margin:.12em 0}
+.kicker{font-family:'DotGothic16',sans-serif;font-size:.78em;color:var(--accent-color);letter-spacing:.12em;margin-bottom:.3em;align-self:flex-start}
+.kicker .no{display:inline-block;background:var(--accent-color);color:#05050a;padding:0 .45em;border-radius:4px;margin-right:.5em;font-weight:bold}
+.lead{font-size:1.02em;color:#ddd;margin:0 0 .55em!important;align-self:flex-start;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;width:100%}
+.banner{width:100%;box-sizing:border-box;border-radius:8px;padding:.55em .9em;font-weight:bold;color:#fff;margin-top:.55em;text-align:center;line-height:1.55}
+.banner.mint{background:rgba(0,255,204,.08);border:1px solid rgba(0,255,204,.35)}
+.banner.pink{background:rgba(255,0,85,.08);border:1px solid rgba(255,0,85,.35)}
+.banner.yel{background:rgba(255,234,0,.07);border:1px solid rgba(255,234,0,.35)}
+.small{font-size:.88em;color:#aab}
+.reveal table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:.92em;margin:.2em 0;background:rgba(0,0,0,.35);border:1px solid var(--border-color);border-radius:10px;overflow:hidden}
+.reveal table.gt th,.reveal table.gt td{border:none;border-bottom:1px solid var(--border-color);padding:.42em .7em;text-align:left;vertical-align:top;line-height:1.5}
+.reveal table.gt th{background:rgba(0,255,204,.1);color:var(--main-color);font-family:'DotGothic16',sans-serif;font-weight:normal}
+.reveal table.gt tr:last-child td{border-bottom:none}
+.reveal table.gt td:first-child{white-space:nowrap;color:var(--yellow);font-weight:bold}
+.reveal table.gt td.wrap{white-space:normal}
+.tag{display:inline-block;font-family:'DotGothic16',sans-serif;background:rgba(255,234,0,.15);border:1px solid var(--yellow);color:var(--yellow);border-radius:4px;padding:0 .35em;margin-right:.35em;font-size:.95em}
+.timeline-bar{display:flex;justify-content:space-between;align-items:stretch;margin:.3em 0 .5em;background:rgba(255,255,255,.02);padding:.45em;border-radius:10px;border:1px solid var(--border-color);width:100%;box-sizing:border-box}
+.timeline-step{text-align:center;padding:.35em;border-radius:6px;background:rgba(0,0,0,.5);border:1px solid var(--border-color);flex:1;display:flex;flex-direction:column;justify-content:center}
+.step-time{font-size:.85em;color:var(--accent-color);font-weight:bold;margin-bottom:2px;font-family:'DotGothic16',sans-serif}
+.step-name{font-size:.82em;font-weight:bold;line-height:1.35}
+.timeline-arrow{color:var(--main-color);font-weight:bold;font-size:1.2em;display:flex;align-items:center;justify-content:center;padding:0 .2em}
+.prompt{font-family:'Inter',"Yu Gothic",sans-serif;background:rgba(0,0,0,.55);border:1px dashed var(--main-color);border-radius:8px;padding:.5em .8em;color:#e8fffa;margin:.25em 0 0;line-height:1.6;font-size:.92em}
+.prompt::before{content:'▶ COPY';display:block;font-family:'DotGothic16',sans-serif;font-size:.72em;color:var(--main-color);letter-spacing:.15em;margin-bottom:.15em}
+.checks{list-style:none!important;margin:.2em 0 0!important;padding:0}
+.checks li{position:relative;padding-left:1.4em!important}
+.checks li::before{content:'□';position:absolute;left:0;color:var(--main-color)}
+.checks.ng li::before{content:none}
+.steps li::marker{color:var(--main-color);font-weight:bold}
+.jump{display:inline-block;font-family:'DotGothic16',sans-serif;font-size:.72em;font-weight:normal;color:#05050a!important;background:var(--main-color);border-radius:999px;padding:.05em .7em;margin:.1em .15em;text-decoration:none!important;white-space:nowrap;box-shadow:0 0 8px rgba(0,255,204,.45);vertical-align:middle;letter-spacing:.03em}
+.jump:hover{background:#fff;box-shadow:0 0 14px rgba(0,255,204,.9)}
+.backline{margin-top:.5em!important;text-align:center}.backline .jump{background:var(--accent-color);box-shadow:0 0 8px rgba(255,0,255,.45);font-size:.85em}
+.quicknav{position:fixed;top:10px;right:14px;z-index:50;display:flex;gap:8px}
+.quicknav a{font-family:'DotGothic16',sans-serif;font-size:clamp(12px,1vw,18px);color:#fff!important;text-decoration:none;background:rgba(15,15,30,.85);border:1px solid var(--accent-color);border-radius:6px;padding:4px 10px;box-shadow:0 0 8px rgba(255,0,255,.35)}
+.quicknav a:hover{background:var(--accent-color);color:#05050a!important}
+.backbtn{position:fixed;left:14px;bottom:14px;z-index:60;font-family:'DotGothic16',sans-serif;font-size:clamp(14px,1.25vw,24px);color:#05050a;background:var(--yellow);border:none;border-radius:8px;padding:.35em .9em;cursor:pointer;box-shadow:0 0 14px rgba(255,234,0,.6);max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:backPulse 1.6s ease-in-out 2}
+.backbtn:hover{background:#fff}
+.backbtn[hidden]{display:none}
+@keyframes backPulse{50%{box-shadow:0 0 26px rgba(255,234,0,1)}}
+.slack{background:#1a1d21;border:1px solid #3a3f45;border-radius:10px;text-align:left;overflow:hidden;font-family:"Yu Gothic","Meiryo",sans-serif;width:100%;box-sizing:border-box}
+.slack-h{background:#2c2f33;color:#d1d2d3;font-weight:bold;padding:.3em .7em;font-size:.82em}
+.slack-m{padding:.4em .8em;font-size:.8em;color:#d1d2d3;line-height:1.55;border-top:1px solid #2c2f33}
+.slack-name{display:block;font-weight:bold;color:#fff;margin-bottom:.1em}
+.slack .lnk{color:#1d9bd1;text-decoration:underline}
+.reveal-viewport{max-width:100%!important;max-height:100%!important}
+.reveal .slides{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;inset:0!important;margin:0!important;transform:none!important}
+.reveal .slides section{width:100%!important;height:100%!important;max-width:100%!important;max-height:96vh!important;box-sizing:border-box!important;padding:2.2vh 3.2vw!important;min-height:100%!important;top:0!important;left:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:clamp(16px,min(2.15vw,3.9vh),46px)}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.timeline-bar{flex-wrap:wrap}.timeline-arrow{display:none}.reveal .slides section{justify-content:flex-start!important;font-size:15px}.reveal table.gt td:first-child{white-space:normal}.quicknav{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}.reveal .slides section#title{padding-top:64px!important;justify-content:flex-start!important}}
+</style>
+
+</head>
+<body>
+<button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
+<nav class="quicknav"><a href="#/what">🎮 Pillowfortとは</a><a href="#/limits">🚧 限界</a><a href="#/decompose">🧩 分解マップ</a><a href="#/target">🎯 目標ゲーム</a><a href="#/askmuse">📋 頼み方</a><a href="#/schedule">⏱ 進め方</a><a href="#/submit">📤 提出</a></nav>
+<div class="reveal">
+<div class="slides">
+
+<section id="title">
+<p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:.85em;letter-spacing:.12em;margin:0 0 .4em;width:100%;box-sizing:border-box;padding-right:min(38vw,17em);text-align:center">2026.12.10（木）1限　即戦力ゲームプログラミング<br>4Dクラス・626教室 ― 自習課題</p>
+<div style="max-width:46em;width:100%">
+<p style="color:#aab;margin:0 0 .2em">即戦力ゲームプログラミング</p>
+<h1 style="margin-bottom:.25em!important">MuseからPillowfortを操作して、<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">目標のゲームを作る</span></h1>
+<div class="glass-card mint"><span class="t">今日の課題</span><p>Google Labsのゲーム生成AI <b>Pillowfort</b> を Muse から操作して、<b>共通の目標ゲーム</b>を作る。外部モデルを持ち込めないと分かっている場所で、<b>フローを細かく分けて指示して、どこまで品質を上げられるか</b> ― Pillowfortの限界にチャレンジする。</p></div>
+<div class="banner pink">今日は自習。このスライドを順に読めば、一人で最後まで進められる。</div>
+</div>
+<aside class="notes">学生への補足：今日は自習です。先生の講義はありません。このスライドが説明と課題指示を兼ねています。表紙から順に読み、13〜14枚目の進め方と時間の目安に沿って進めてください。詰まった場合の扱いは16枚目、提出は18枚目にあります。</aside>
+</section>
+
+<section id="jishu">
+<div class="kicker"><span class="no">01</span>今日は自習</div>
+<h2>講義なし。<br>このスライドが指示書</h2>
+<p class="lead">順に読んで、そのまま手を動かす。進め方は14枚目に時間の目安つきでまとめてある。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">進め方</span><p>02〜06で Pillowfort を知る → 07〜09で方法を掴む → 10〜13で目標ゲームを作る → 14〜18で仕上げて提出する。</p></div>
+<div class="glass-card yel"><span class="t">一人で進める前提</span><p>分からない所は、まずこのスライドの該当ページを読み直す。それでも止まったら、止まった場所をメモする。</p></div>
+<div class="glass-card pink"><span class="t">詰まりも提出物になる</span><p>「詰まった場所メモ」は提出の一部（18枚目）。途中で止まっても、記録があれば提出になる。</p></div>
+</div>
+<aside class="notes">学生への補足：自習の進め方の全体像です。時間配分は14枚目が正です。最初に最後まで目を通してから手を動かすと、提出物（記録・スクショ）を撮り忘れません。特に丸直しのスクショは作業中にしか撮れません。</aside>
+</section>
+
+<section id="what">
+<div class="kicker"><span class="no">02</span>紹介 ― Pillowfortとは</div>
+<h2>Google Labsの<br>ゲーム生成AI</h2>
+<p class="lead">言葉やスケッチから、ブラウザで遊べるゲームをその場で作る道具。2026年12月3日に公開されたばかり。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">基本情報</span><ul><li>作っているのは <b>Google Labs</b>、基盤は Gemini 4 系</li><li>公開は <b>2026年12月3日</b>。無料プレビュー</li><li>言葉・スケッチ・他人の作品のリミックスから、2D／3Dゲームを作れる</li><li>対象は日本を含む7か国、18歳以上</li></ul></div>
+<div class="glass-card yel"><span class="t">入口と成果物</span><ul><li>入口：<b>labs.google.com/pillowfort/</b></li><li>作ったゲームはブラウザでそのまま遊べる</li><li>プロジェクトは <b>ZIPでダウンロードでき、中にソースと素材が入る</b></li></ul></div>
+</div>
+<aside class="notes">学生への補足：PillowfortはGoogle Labsの実験的なゲーム生成AIです。入口は labs.google.com/pillowfort/ 。利用にはGoogleアカウントでのサインインが必要です（ログインは自分でやること、17枚目）。プロジェクトのZIPダウンロードは、作ったものを外に持ち出す手段として覚えておいてください。</aside>
+</section>
+
+<section id="new">
+<div class="kicker"><span class="no">03</span>紹介 ― 何が新しいか</div>
+<h2>「丸で囲んで<br>直す」こと</h2>
+<p class="lead">いままでの生成AIへの修正は、言葉で説明し直すしかなかった。Pillowfortは、画面そのものに印を付けられる。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">1</div><div class="step-name">遊ぶ</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">2</div><div class="step-name">止める</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">3</div><div class="step-name">気になる場所を<br>丸で囲む</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">4</div><div class="step-name">一言添える</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">5</div><div class="step-name">直って<br>また遊べる</div></div>
+</div>
+<div class="glass-card mint"><span class="t">なぜ効くか</span><p>「ここの、この部分」と場所で示せるので、言葉の言い回しで迷わない。今日の課題でも、修正の主役はこの丸直し（13枚目）。</p></div>
+<aside class="notes">学生への補足：丸直しは今日必ず1回以上使います（完成条件の後半）。手順の詳細は13枚目にあります。丸を描く前にスクショの撮り方を確認しておくと、提出物の「丸直しのスクショ」を撮り忘れません。</aside>
+</section>
+
+<section id="window">
+<div class="kicker"><span class="no">04</span>紹介 ― 14日間の窓</div>
+<h2>いまは<br>試しどき</h2>
+<p class="lead">公開直後の期間は、試行回数を稼げる見込み。回数を打てる時期に、打つ。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">この14日間</span><p>公開直後の <b>14日間は、使い放題の見込み</b>です（確定情報ではありません）。生成を何度も試せる今が、失敗を量産して学べる時期。</p></div>
+<div class="glass-card yel"><span class="t">だから今日が1日目に最適</span><p>自習の今日、まず1本作って型を掴む。この先の期間も、卒業制作の実験に使い続けられる。</p></div>
+</div>
+<div class="banner mint">上限を気にして1回で決めようとしない。今日は「何回試したか」が経験になる。</div>
+<aside class="notes">学生への補足：「14日間使い放題」は見込みの話で、確定した仕様ではありません。もし上限らしき表示が出たら、16枚目の通り、そこまでの版と記録で提出できます。焦らず、まず早めに1版を作ることが大事です。</aside>
+</section>
+
+<section id="limits">
+<div class="kicker"><span class="no">05</span>判明している限界</div>
+<h2>外部モデルは<br>持ち込めない</h2>
+<p class="lead">12月9日に実際に試した結果。外部で作った3Dモデルを Pillowfort の中に入れる経路は、3つとも閉じていた。</p>
+<table class="gt"><tr><th>試した経路</th><th>結果</th><th>理由</th></tr>
+<tr><td>ファイルを添付する</td><td class="wrap">× 読み取り却下</td><td class="wrap">添付できるのは画像・動画・PDF・テキストのみ。GLBは読み取れない</td></tr>
+<tr><td>Webに置いたモデルを<br>起動時に読み込ませる</td><td class="wrap">× 通信ブロック</td><td class="wrap">GitHub Pagesに置いても、実行環境のCSPが外部通信を止める</td></tr>
+<tr><td>素材パネル／コードから入れる</td><td class="wrap">× 入口自体が無い</td><td class="wrap">アセット管理パネルもコードエディタも無い。編集は基本プロンプトと丸直し</td></tr></table>
+<aside class="notes">学生への補足：これは2026年12月9日に千野側で実測した限界です。今日の課題で同じ壁に当たったら、それは失敗ではなく実測の再確認です。どの経路で・どう止まったかを差分メモに書いてください（提出物③）。</aside>
+</section>
+
+<section id="challenge">
+<div class="kicker"><span class="no">06</span>課題の本題</div>
+<h2>持ち込めないからこそ、<br>挑戦する</h2>
+<p class="lead">道具の限界は、避けるものではなく測るもの。今日測るのは「中だけで、どこまで上げられるか」。</p>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">できないこと（前提）</span><p>外部モデル・外部素材の持ち込み。凝ったアセットを外で作って入れる作戦は、今日は封印する。</p></div>
+<div class="glass-card mint"><span class="t">挑戦すること（本題）</span><p>Pillowfort の中だけで生成と修正を繰り返して、<b>品質をどこまで上げられるか</b>。上げる手段は、次の「分解して指示する」方法だけ。</p></div>
+</div>
+<div class="banner yel">限界に当たったら、そこで止まらず「どこまで行けたか」を記録する。それが今日の成果になる。</div>
+<aside class="notes">学生への補足：この課題の評価は、完成度だけでは見ません。限界に当たった場所と、そこまでの進め方が記録できていれば、それ自体が成果です。11枚目の「自分の限界チャレンジ」も、この考え方の延長です。</aside>
+</section>
+
+<section id="bulk">
+<div class="kicker"><span class="no">07</span>失敗の型</div>
+<h2>一括指示では<br>上がらない</h2>
+<p class="lead">大きく頼むほど、中身は浅くなる。これは大きな一括指示の実験で、実際に起きたこと。</p>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">起きたこと</span><p>「AAA級のオープンワールドRPGを作って」のような大きな一括指示では、見た目だけそれらしい、浅いローポリ版止まりになった。要素を全部まとめて頼むと、1つ1つが薄くなる。</p></div>
+<div class="glass-card mint"><span class="t">学べること</span><p>生成AIは「全部入り」を頼まれるほど、判断を省略する。品質は、指示の大きさではなく <b>指示の細かさと順番</b> で上がる。</p></div>
+</div>
+<aside class="notes">学生への補足：これは実在の実験（大きな一括指示で大作RPGを頼んだ件）を一般化した教訓です。自分の指示が一括になっていないか、迷ったら08枚目の分解マップと比べてください。</aside>
+</section>
+
+<section id="decompose">
+<div class="kicker"><span class="no">08</span>方法 ― 分解する</div>
+<h2>フローを細かい単位に<br>分けて指示する</h2>
+<p class="lead">ゲーム開発の工程を10の単位に割る。今日の指示は、この単位を1つずつ進める形で出す。</p>
+<table class="gt"><tr><th>単位</th><th>作るもの</th><th>単位</th><th>作るもの</th></tr>
+<tr><td>1 企画</td><td class="wrap">何のゲームか、1文で決める</td><td>6 勝敗</td><td class="wrap">クリア／失敗の条件と表示</td></tr>
+<tr><td>2 世界</td><td class="wrap">村の広さ・建物・地面</td><td>7 UI</td><td class="wrap">タイトル・案内・リトライ</td></tr>
+<tr><td>3 操作</td><td class="wrap">歩く・見る・話しかける</td><td>8 音</td><td class="wrap">BGMと効果音</td></tr>
+<tr><td>4 NPC／会話</td><td class="wrap">住民とセリフ</td><td>9 テスト</td><td class="wrap">最初から最後まで遊ぶ</td></tr>
+<tr><td>5 目的</td><td class="wrap">集めるもの・ゴール</td><td>10 丸直し</td><td class="wrap">差分を丸で直す</td></tr></table>
+<div class="banner mint">単位の一覧が、そのまま提出物の「分解した単位の一覧」になる。作業しながら記録する。</div>
+<aside class="notes">学生への補足：この10単位は目安です。目標ゲームに無い単位（例：音が付かない）は「付かなかった」と記録して飛ばして構いません。単位をさらに細かく割るのは自由で、割った方が品質が上がりやすいです（16枚目）。</aside>
+</section>
+
+<section id="unitloop">
+<div class="kicker"><span class="no">09</span>方法 ― 1単位の回し方</div>
+<h2>OKが出るまで<br>次へ進まない</h2>
+<p class="lead">1単位ごとに、小さな完成を積む。段階確定の型。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">1</div><div class="step-name">指示は<br>1単位だけ</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">2</div><div class="step-name">生成</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">3</div><div class="step-name">遊ぶ</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">4</div><div class="step-name">目標と比べる</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">5</div><div class="step-name">直す／<br>OKなら次へ</div></div>
+</div>
+<div class="glass-card yel"><span class="t">大事な決まり</span><p>前の単位が目標に届いていないのに次へ進むと、ズレが積み重なって後で直せなくなる。<b>比べる→直すまでが1単位</b>。</p></div>
+<aside class="notes">学生への補足：各単位で「指示した文」と「比べてどうだったか」を1行ずつ記録してください。それが提出物②です。記録は立派な文章でなくて構いません。箇条書きで十分です。</aside>
+</section>
+
+<section id="target">
+<div class="kicker"><span class="no">10</span>目標ゲーム ― 共通</div>
+<h2>3Dの小さな村の<br>冒険</h2>
+<p class="lead">全員、まずこの共通目標を作る。要素が数えられる形にしてあるので、「できた／できない」が自分で判定できる。</p>
+<div class="glass-card mint"><ul class="checks">
+<li><b>歩ける</b> ― 3Dの小さな村の中を、自分のキャラで歩ける</li>
+<li><b>住民3人に話せる</b> ― 近づいて話しかけると、セリフが出る住民が3人いる</li>
+<li><b>コイン5枚でクリア表示</b> ― 村のコインを5枚集めると、クリアと分かる表示が出る</li>
+<li><b>タイトルとリトライ</b> ― 始める画面があり、終わった後にもう一度遊べる</li>
+</ul></div>
+<div class="banner mint">この4点が全部入った版が「目標ゲームの1版」。まずここを目指す。</div>
+<aside class="notes">学生への補足：共通目標は全員同じです。住民の数（3人）とコインの数（5枚）は数値で決めてあります。指示のときも「住民を増やして」ではなく「住民を3人、各1文のセリフつきで」と数値で言うのがコツです（12枚目）。</aside>
+</section>
+
+<section id="mychallenge">
+<div class="kicker"><span class="no">11</span>挑戦目標</div>
+<h2>自分の限界チャレンジを<br>1つ宣言する</h2>
+<p class="lead">共通目標ができたら、その先は自分の戦場を選ぶ。始める前に、宣言をメモに書く。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">例 ― 卒業制作の再現</span><p>自分の卒業制作の1場面を Pillowfort で再現してみる。どこまで寄せられるか、寄せられないのはどこかが、そのまま分かる。</p></div>
+<div class="glass-card yel"><span class="t">例 ― 限界の一点突破</span><p>「建物を○軒まで増やす」「会話を分岐させる」「夜の村にする」など、1点だけを限界まで押す。</p></div>
+</div>
+<div class="glass-card"><span class="t" style="color:var(--yellow)">宣言の形</span><p>「私は ○○ に挑戦する。理由は ○○」を、記録の最初に書く。結果は成功・失敗どちらでも提出になる（18枚目⑤）。</p></div>
+<aside class="notes">学生への補足：挑戦目標は共通目標の後にやる発展です。時間が足りなければ、宣言と途中経過だけでも記録して提出してください。卒業制作の1場面の再現は、自分の作品の要素を言葉で分解する練習にもなります。</aside>
+</section>
+
+<section id="askmuse">
+<div class="kicker"><span class="no">12</span>Museへの頼み方</div>
+<h2>操作はClaude、<br>指示は単位ごとに</h2>
+<p class="lead">Muse にブラウザで Pillowfort を開かせて操作させる。自分は単位ごとの指示文を渡す役。</p>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">自分がやること</span><ul><li>Googleへのログイン（自分だけ）</li><li>単位ごとの指示文を書いて渡す</li><li>出来た版を遊んで、目標と比べる判定</li></ul></div>
+<div class="glass-card mint"><span class="t">指示文テンプレート</span><p class="prompt">単位：（単位名）<br>作る要素：（この単位で作るもの）<br>数値・個数：（人数・枚数・広さなど）<br>変えないこと：（前の単位で出来たもの）<br>確認方法：（遊んで何が見えればOKか）</p></div>
+</div>
+<div class="banner yel">Pillowfort側への生成指示も、同じ形で1単位ずつ。テンプレートごと Muse に渡してよい。</div>
+<aside class="notes">学生への補足：ログイン画面が出たら、そこだけ自分で操作して、終わったら Muse に戻してください（今までの授業と同じ分担）。指示文は短くて構いません。数値・個数が入っているかが一番の分かれ目です。</aside>
+</section>
+
+<section id="maru">
+<div class="kicker"><span class="no">13</span>丸直しの使い方</div>
+<h2>遊ぶ → 止める →<br>丸 → 一言</h2>
+<p class="lead">丸直しは、言葉で説明しにくい「場所の直し」のための道具。使い方にも分解の型が効く。</p>
+<div class="glass-card mint"><ol class="steps">
+<li><b>遊ぶ</b> ― 気になる場所まで実際に遊ぶ</li>
+<li><b>止める</b> ― その画面で止める</li>
+<li><b>丸で囲む</b> ― 直したい場所だけを囲む（画面全体を囲まない）</li>
+<li><b>一言添える</b> ― 「ここを ○○ に」と短く書く</li>
+<li><b>直ったら、また遊んで確かめる</b></li>
+</ol></div>
+<div class="banner pink">丸直しも1か所ずつ。何か所も一度に囲むと、どれが効いたか分からなくなる。スクショを撮ってから直す（提出物④）。</div>
+<aside class="notes">学生への補足：丸直しのスクショは、丸を描いた状態で撮ってください。直った後の画面だけでは、丸直しを使った証拠になりません。1回直すごとに「何がどう変わったか」を記録に1行足すと、提出物③の差分メモがそのまま書けます。</aside>
+</section>
+
+<section id="schedule">
+<div class="kicker"><span class="no">14</span>進め方 ― 自習時間の目安</div>
+<h2>読む → 作る →<br>丸直し → 提出準備</h2>
+<p class="lead">時間は目安。単位の進み具合に合わせて前後してよいが、提出準備の時間は必ず残す。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">〜10分</div><div class="step-name">スライドを読む<br>目標を確認</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">〜25分</div><div class="step-name">単位1〜3<br>世界・操作・NPC</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">〜45分</div><div class="step-name">単位4〜6<br>目的・勝敗・UI<br>＋丸直し1回以上</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">残り</div><div class="step-name">挑戦目標<br>または仕上げ<br>＋提出準備</div></div>
+</div>
+<aside class="notes">学生への補足：単位番号は08枚目の分解マップと対応しています（ここでの単位4〜6は、NPCの次に来る目的・勝敗・UIのまとまりとして進めてください）。音（単位8）やテスト（単位9）は、残り時間で回す想定です。</aside>
+</section>
+
+<section id="criteria">
+<div class="kicker"><span class="no">15</span>完成条件 ― 2段階</div>
+<h2>前半は「遊べる1版」、<br>後半は「差分が減った」</h2>
+<p class="lead">2段階で数える。前半だけでも提出になる。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">前半 ― 1版ができた</span><p>目標ゲーム（10枚目の4点）が遊べる1版がある。あわせて、分解した単位と各回の指示の記録がある。</p></div>
+<div class="glass-card yel"><span class="t">後半 ― 直して近づけた</span><p>丸直しを1回以上回して、目標との差分が減った。何が減ったかが差分メモで言える。</p></div>
+</div>
+<aside class="notes">学生への補足：前半の条件には「記録がある」も含まれます。ゲームだけ作って記録が無いと、前半の完成になりません。作業と記録はセットで進めてください。</aside>
+</section>
+
+<section id="stuck">
+<div class="kicker"><span class="no">16</span>詰まったとき</div>
+<h2>止まったら、<br>割る・言い直す・出す</h2>
+<p class="lead">詰まりは3種類。対処も3つで足りる。</p>
+<div class="grid3">
+<div class="glass-card pink"><span class="t">生成が止まる／進まない</span><p>単位をさらに割る。今の単位を半分にして、片方だけ頼み直す。</p></div>
+<div class="glass-card yel"><span class="t">思った形にならない</span><p>丸直しを使う。それでもズレるなら、言葉を数値で言い直す（「広く」→「建物5軒ぶんの広さ」）。</p></div>
+<div class="glass-card mint"><span class="t">上限らしき表示が出た</span><p>慌てない。そこまでの版と記録で提出できる。表示の文面をメモに残す。</p></div>
+</div>
+<div class="banner mint">どの詰まりでも、「どこで・何が出て・何を試したか」のメモが提出物になる。</div>
+<aside class="notes">学生への補足：上限らしき表示は、04枚目で触れた「使い放題は見込み」の話とつながっています。表示が出たこと自体を隠さず、そのまま記録してください。それも Pillowfort の限界の実測です。</aside>
+</section>
+
+<section id="roles">
+<div class="kicker"><span class="no">17</span>分担ルール</div>
+<h2>ログインと判定は人、<br>操作と生成はMuse</h2>
+<p class="lead">今日の分担は、いつもの型と同じ。</p>
+<div class="grid3">
+<div class="glass-card pink"><span class="t">人 ― 入口と出口</span><p>ログインは自分。作ったゲームを公開するかどうかの判断も人。</p></div>
+<div class="glass-card mint"><span class="t">Muse ― 操作と生成</span><p>ブラウザで Pillowfort を操作し、単位ごとの指示で生成・修正を進める。</p></div>
+<div class="glass-card yel"><span class="t">人 ― 判定</span><p>面白さと「目標に近いか」の判定は人。AIの「できました」は報告であって証拠ではない。</p></div>
+</div>
+<aside class="notes">学生への補足：判定は必ず自分で遊んで行ってください。Muse や Pillowfort が「完成しました」と言っても、10枚目の4点が実際に遊んで確かめられるまでは完成ではありません。</aside>
+</section>
+
+<section id="submit">
+<div class="kicker"><span class="no">18</span>提出</div>
+<h2>#4dプログラマ へ、<br>自習時間の終わりまで</h2>
+<p class="lead">提出は5点。リンクと記録で、今日の挑戦が全部たどれる形にする。</p>
+<div class="glass-card mint"><ol class="steps">
+<li><b>遊べるリンク</b> ― 作ったゲームのリンク</li>
+<li><b>分解した単位の一覧と各回の指示</b> ― 単位ごとの記録</li>
+<li><b>目標との差分メモ</b> ― できた／できなかった</li>
+<li><b>丸直しのスクショ</b> ― 丸を描いた画面</li>
+<li><b>自分の限界チャレンジの結果</b> ― 宣言と結果（途中経過でも可）</li>
+</ol></div>
+<div class="banner yel">前半まででも提出する。記録とメモがあれば、途中の版でも提出になる。</div>
+<aside class="notes">学生への補足：提出先は #4dプログラマ、締切は自習時間の終わりまでです。リンクを開いて遊べるかを、提出前に自分で1回確認してください（別ウィンドウで開き直すのが確実）。</aside>
+</section>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>14&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+const backStack=[];const backBtn=document.getElementById('backbtn');
+function slideName(sec){const k=sec&&sec.querySelector('.kicker');if(!k)return 'タイトル';const no=k.querySelector('.no');return (no?no.textContent+' ':'')+k.textContent.replace(no?no.textContent:'','').trim().split(' ─ ')[0].slice(0,18)}
+function updateBack(){if(!backStack.length){backBtn.hidden=true;return}const t=backStack[backStack.length-1];backBtn.hidden=false;backBtn.textContent='◀ 戻る（'+t.name+'）'+(backStack.length>1?' ×'+backStack.length:'')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a)return;const cur=Reveal.getCurrentSlide();if('#/'+cur.id===a.getAttribute('href'))return;backStack.push({idx:Reveal.getIndices(),name:slideName(cur)});if(backStack.length>20)backStack.shift();updateBack()},true);
+function goBack(){const t=backStack.pop();if(!t)return;Reveal.slide(t.idx.h,t.idx.v);updateBack()}
+backBtn.addEventListener('click',goBack);
+addEventListener('keydown',e=>{if(e.key==='Backspace'&&backStack.length){e.preventDefault();goBack()}});
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
+</body>
+</html>
