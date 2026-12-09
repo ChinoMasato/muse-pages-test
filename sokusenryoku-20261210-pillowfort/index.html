@@ -102,7 +102,7 @@
 <h2>このスライドが<br>指示書です</h2>
 <p class="lead">このスライドが指示書です。書いてある順に進めてください。進め方は21枚目に時間の目安つきでまとめてある。</p>
 <div class="grid3">
-<div class="glass-card mint"><span class="t">進め方</span><p>02〜07で Pillowfort と実例を知る → 08〜14で先生のノウハウを学ぶ → 15〜17で方法を掴む → 18〜20で改良点を選んでリミックスする → 21〜25で確認して提出する。課題2（26〜29）は、Pillowfortの生成待ちの時間に進める。</p></div>
+<div class="glass-card mint"><span class="t">進め方</span><p>02〜07で Pillowfort と実例を知る → 08〜14で先生のノウハウを学ぶ → 15〜17で方法を掴む → 18〜20で改良点を選んでリミックスする → 21〜25で確認して提出する。課題2（26〜34）は、Pillowfortの生成待ちの時間に進める。</p></div>
 <div class="glass-card yel"><span class="t">一人で進める前提</span><p>分からない所は、まずこのスライドの該当ページを読み直す。それでも止まったら、止まった場所をメモする。</p></div>
 <div class="glass-card pink"><span class="t">詰まりも提出物になる</span><p>「詰まった場所メモ」は提出の一部（25枚目）。途中で止まっても、記録があれば提出になる。</p></div>
 </div>
@@ -366,7 +366,7 @@
 <div class="timeline-step"><div class="step-time">残り</div><div class="step-name">壊れていないか確認<br>＋最後のまとめ投稿</div></div>
 </div>
 <div class="banner mint">進め方は目安。Museから操作するのがオススメの進め方だが、直接Pillowfort上で修正しても良い。どちらの方法でも、反復ログの記録は必須。</div>
-<aside class="notes">学生への補足：生成／編集には時間がかかります（実例では1パス約25〜34分）。待ち時間に指示の記録とBefore／Afterの整理を進めてください。生成の待ち時間は、課題2（26〜29枚目）に切り替えてNano Banana 3のテストを進めるのが時間設計です。待ち時間を空けないでください。</aside>
+<aside class="notes">学生への補足：生成／編集には時間がかかります（実例では1パス約25〜34分）。待ち時間に指示の記録とBefore／Afterの整理を進めてください。生成の待ち時間は、課題2（26〜34枚目）に切り替えてNano Banana 3のテストを進めるのが時間設計です。待ち時間を空けないでください。</aside>
 </section>
 
 <section id="criteria">
@@ -436,47 +436,96 @@
 <p class="lead">Pillowfortが修正・生成している間は、待ち時間が発生する。その時間に、画像生成AI「Nano Banana 3」の性能を実測する。先生が実際にやったテストを、全員で試し直す。</p>
 <div class="grid2">
 <div class="glass-card mint"><span class="t">時間設計</span><p>Pillowfortの生成ボタンを押したら、課題2へ切り替える。生成が終わったら課題1へ戻る。<b>待ち時間を空けない</b>のが、この授業の時間設計。</p></div>
-<div class="glass-card yel"><span class="t">入口と進め方</span><p>入口は <b>Gemini の画像生成</b>（先生の試行はGeminiアプリの自動モード）。テストは全7つ（27〜29枚目）。1つ試すごとに投稿して、クラスで実測結果を貯めていく。</p></div>
+<div class="glass-card yel"><span class="t">入口と進め方</span><p>入口は <b>Gemini の画像生成</b>（先生の試行はGeminiアプリの自動モード）。テストは全7つ（27〜33枚目）。各テストには先生が実際に生成した画像（実物）を付けてある。1つ試すごとに投稿して、クラスで実測結果を貯めていく。</p></div>
 </div>
 <div class="banner mint">先生の結果は各テストに付けてある。同じ結果になるか、違う結果になるか ― それを確かめるのが課題2。</div>
-<aside class="notes">学生への補足：課題2は、課題1の待ち時間に進める課題です。Geminiの画像生成では、モデル名の表示が出ない場合があります（自動モードのため）。表示が出なくても、そのまま進めて構いません。テストごとの投稿の形は29枚目にあります。</aside>
+<aside class="notes">学生への補足：課題2は、課題1の待ち時間に進める課題です。Geminiの画像生成では、モデル名の表示が出ない場合があります（自動モードのため）。表示が出なくても、そのまま進めて構いません。テストごとの投稿の形は34枚目にあります。</aside>
 </section>
 
-<section id="task2a">
-<div class="kicker"><span class="no">27</span>課題2 ― テスト一覧（前半）</div>
-<h2>テスト1〜3<br>透過・シート・分離</h2>
-<p class="lead">まずは素材づくりの基本性能から。先生の結果と、自分の結果を比べる。</p>
-<div class="grid3">
-<div class="glass-card mint"><span class="t">1 透過テスト</span><p>スライム等のスプライトを「完全な透過背景・市松模様なし」で生成し、本当に透過か確かめる。</p><p>先生の結果：本物のRGBA透過だった。画面では白背景に見えても、実ファイルは透過のことがある → <b>ダウンロードして確かめる</b>。</p></div>
-<div class="glass-card yel"><span class="t">2 モーションシート（スライム）</span><p>1プロンプトで、4×2＝8コマのホップ歩行シートを作る。コマの揃い・キャラの崩壊を見る。</p><p>先生の結果：スライム級なら実用。</p></div>
-<div class="glass-card pink"><span class="t">3 レイヤー分離</span><p>1枚のシーン画像を、背景／キャラ／文字のレイヤーに分けさせる。同じサイズ・座標が揃って出るか、重ね直すと元に戻るか。</p><p>先生の結果：PASS。消えた物があった場所は、自然に補完された。</p></div>
-</div>
-<aside class="notes">学生への補足：透過テストは、画面の見た目で判定しないでください。必ずダウンロードした実ファイルで確かめるのが、先生の試行で得た教訓です。各テストの投稿の形は29枚目です。</aside>
-</section>
-
-<section id="task2b">
-<div class="kicker"><span class="no">28</span>課題2 ― テスト一覧（後半）</div>
-<h2>テスト4〜6<br>色・領域・文字</h2>
-<p class="lead">細かい指定に、どこまで従えるかを見る3つ。</p>
-<div class="grid3">
-<div class="glass-card mint"><span class="t">4 HEX指定</span><p>色をHEXコードで指定して、その色で出るか確かめる。指定したコードと、出た色を見比べる。</p></div>
-<div class="glass-card yel"><span class="t">5 領域編集</span><p>画像の一部だけを指定して直させる。指定した場所以外が、変わっていないか確かめる。</p></div>
-<div class="glass-card pink"><span class="t">6 文字</span><p>文字入りの画像を作らせ、文字が崩れずシャープに出るか確かめる。長い文字ほど崩れやすい。</p></div>
-</div>
-<aside class="notes">学生への補足：どのテストも、判定は「できた／できなかった＋どこでそう判断したか」をセットで書いてください（投稿の形は29枚目）。</aside>
-</section>
-
-<section id="task2c">
-<div class="kicker"><span class="no">29</span>課題2 ― 本命と投稿の形</div>
-<h2>一番難しい本命<br>人型の歩行シート</h2>
-<p class="lead">テスト7は人型の歩行。先生の試行でも、一番手強かった。</p>
+<section id="task2t1">
+<div class="kicker"><span class="no">27</span>課題2 ― テスト1（実物つき）</div>
+<h2>テスト1<br>透過テスト</h2>
+<p class="lead">スライムのスプライトを「完全な透過背景・市松模様なし」で生成し、本当に透過か確かめる。下の画像は、先生が実際に生成したファイルそのもの（縮小コピー）。</p>
 <div class="grid2">
-<div class="glass-card pink"><span class="t">試す方法は3つ</span><p>①シート一括生成（1プロンプトで歩行シート全体）<br>②ポーズ列挙レシピ（各コマのポーズを名前で順に指定）<br>③1コマずつテキスト指定</p><p>見る点は、<b>脚が反転するか</b>（脚の前後が入れ替わるか）。</p></div>
-<div class="glass-card mint"><span class="t">先生の結果</span><p>3つともダメだった。最後に効いたのは<b>「ポーズガイド画像を渡す」方法だけ</b>。棒人間のガイドで、「奥脚前」のポーズが描けた。</p></div>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><div style="background:repeating-conic-gradient(#d9dee3 0% 25%, #f8fafb 0% 50%) 0 0/26px 26px;border-radius:10px;padding:.45em"><img src="assets/nb3/t1_slime.png" alt="先生が生成した透過スライム" style="width:100%;height:auto;display:block;border-radius:8px"></div><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">実物：透過テストの生成画像を、市松模様の上に置いたところ。スライムの外側は市松が見える＝背景は塗られていない。先生の結果：本物のRGBA透過（四隅のalpha=0、透過75.4%）。</p></div>
+<div class="glass-card mint"><span class="t">確かめ方</span><p>画面では白背景に見えても、実ファイルは透過のことがある。判定は見た目ではなく、<b>ダウンロードした実ファイル</b>で確かめる。</p><p>市松模様が「絵として描かれている」だけの偽透過もあるので、市松の上に置いて境目を見るのが早い。</p></div>
 </div>
+<aside class="notes">学生への補足：透過テストは、画面の見た目で判定しないでください。必ずダウンロードした実ファイルで確かめるのが、先生の試行で得た教訓です。この画像は先生の生成ファイル test1_slime_transparent.png（1024×1024・RGBA）の縮小コピーです。各テストの投稿の形は34枚目です。</aside>
+</section>
+
+<section id="task2t2">
+<div class="kicker"><span class="no">28</span>課題2 ― テスト2（実物つき）</div>
+<h2>テスト2<br>モーションシート</h2>
+<p class="lead">1プロンプトで、4×2＝8コマのホップ歩行シートを作る。コマの揃い・キャラの崩壊を見る。</p>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><div style="background:repeating-conic-gradient(#d9dee3 0% 25%, #f8fafb 0% 50%) 0 0/26px 26px;border-radius:10px;padding:.45em"><img src="assets/nb3/t2_sheet.png" alt="先生が生成したスライムのモーションシート" style="width:100%;height:auto;display:block;border-radius:8px;max-height:330px;object-fit:contain"></div><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">実物：1プロンプトで生成した8コマのシート（透過背景を市松で表示）。先生の結果：全コマ中心が±2px以内、デザインも維持され、スライム級なら実用。</p></div>
+<div class="glass-card yel" style="margin-top:.5em"><span class="t">切り出すと動く</span><p><img src="assets/nb3/t2_anim.gif" alt="シートを切り出したアニメーション" style="height:110px;width:auto;border-radius:8px;vertical-align:middle;margin-right:.6em">シートを切り出して繋いだGIFでも、破綻なく再生できた。単純なキャラほど、シート一括生成が効く。</p></div>
+<aside class="notes">学生への補足：スライムのような単純なキャラでは、1プロンプトのシート生成が成立しました。人型では話が変わります（32〜33枚目）。このシートは先生の生成ファイル test2_sprite_sheet.png（1408×704・RGBA）の縮小コピー、GIFは切り出し実物です。</aside>
+</section>
+
+<section id="task2t3">
+<div class="kicker"><span class="no">29</span>課題2 ― テスト3（実物つき）</div>
+<h2>テスト3<br>レイヤー分離</h2>
+<p class="lead">1枚のシーン画像を、背景／キャラ／文字のレイヤーに分けさせる。同じサイズ・座標が揃って出るか、重ね直すと元に戻るか。</p>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><img src="assets/nb3/t3_scene.jpg" alt="元のシーン（再合成したもの）" style="width:100%;height:auto;display:block;border-radius:8px;max-height:250px;object-fit:contain"><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">元のシーン（3レイヤーを重ね直した再合成図）。タイトル＋城の背景＋中央のスライム。</p></div>
+<div class="grid3" style="margin-top:.5em">
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><img src="assets/nb3/t3_layer_bg.jpg" alt="背景レイヤー" style="width:100%;height:auto;display:block;border-radius:8px"><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">①背景レイヤー：スライムとタイトルが消え、あった場所は自然に補完された。</p></div>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><div style="background:repeating-conic-gradient(#d9dee3 0% 25%, #f8fafb 0% 50%) 0 0/26px 26px;border-radius:10px;padding:.45em"><img src="assets/nb3/t3_layer_chara.png" alt="キャラレイヤー" style="width:100%;height:auto;display:block;border-radius:8px"></div><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">②キャラレイヤー（市松で表示）：96.8%が透過、スライムだけが元の位置に残る。</p></div>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><div style="background:repeating-conic-gradient(#d9dee3 0% 25%, #f8fafb 0% 50%) 0 0/26px 26px;border-radius:10px;padding:.45em"><img src="assets/nb3/t3_layer_title.png" alt="文字レイヤー" style="width:100%;height:auto;display:block;border-radius:8px"></div><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">③文字レイヤー（市松で表示）：88.7%が透過、タイトルだけが上部の元の位置に。</p></div>
+</div>
+<div class="banner mint">先生の結果：PASS。3枚とも元と同じ1344×756で座標が揃い、重ね直すと元のシーンに戻った。</div>
+<aside class="notes">学生への補足：レイヤー分離は、3枚ともフルキャンバスのまま返ってきたのが要点です。バラバラの切り抜きではなく、座標が揃ったレイヤーなので、そのまま重ねて編集できます。画像は先生の生成ファイル test6_layer1〜3 と再合成図の縮小コピーです。</aside>
+</section>
+
+<section id="task2t45">
+<div class="kicker"><span class="no">30</span>課題2 ― テスト4・5（実物つき）</div>
+<h2>テスト4・5<br>HEX指定と領域編集</h2>
+<p class="lead">細かい指定に、どこまで従えるか。同じ盾で2つのテストを続けて行った実物。</p>
+<div class="grid2">
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><img src="assets/nb3/t4_shield_ff5733.jpg" alt="HEX指定で生成した盾" style="width:100%;height:auto;display:block;border-radius:8px;max-height:300px;object-fit:contain"><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">テスト4 HEX指定の実物：本体の色を #FF5733 で指定 → 実測の中央値は #FF5732（ほぼ完全一致）。</p></div>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><img src="assets/nb3/t5_shield_0057ff.jpg" alt="領域編集後の盾" style="width:100%;height:auto;display:block;border-radius:8px;max-height:300px;object-fit:contain"><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">テスト5 領域編集の実物：同じ盾の本体だけを #0057FF に → 実測 #0054FF。銀の縁はほぼ無変化（平均色差0.8）で、全面描き直しではなかった。</p></div>
+</div>
+<div class="glass-card mint" style="margin-top:.5em"><span class="t">見る点</span><p>HEX指定は「指定したコードと、出た色を見比べる」。領域編集は「指定した場所以外が変わっていないか」。どちらも、目で見るだけでなく色を測ると判定が固くなる。</p></div>
+<aside class="notes">学生への補足：テスト4と5は同じ盾の実物です（先生の生成ファイル test3_shield_hex_ff5733.png と test5_shield_hex_0057ff.png の縮小コピー）。領域編集の判定では、輪郭の一致度（IoU 0.9999）まで測ってあります。自分の試行でも、編集前後の2枚を並べて比べるのが確実です。</aside>
+</section>
+
+<section id="task2t6">
+<div class="kicker"><span class="no">31</span>課題2 ― テスト6（実物つき）</div>
+<h2>テスト6<br>文字を描かせる</h2>
+<p class="lead">文字入りの画像を作らせ、文字が崩れずシャープに出るか確かめる。長い文字ほど崩れやすい。</p>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><img src="assets/nb3/t6_logo.jpg" alt="先生が生成したSTAR QUESTロゴ" style="width:100%;height:auto;display:block;border-radius:8px;max-height:330px;object-fit:contain"><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">実物：「STAR QUEST」のロゴをフォント指定（Cinzel風）で生成。先生の結果：文字は正確に読め、金色メタリックのローマン体大文字で出た。本物のフォントそのものかは断定できない。</p></div>
+<div class="glass-card yel" style="margin-top:.5em"><span class="t">確かめ方</span><p>文字は1文字ずつ読み直す。似た形の別字・欠け・余分な装飾が混ざりやすいので、拡大して確認する。</p></div>
+<aside class="notes">学生への補足：このロゴは先生の生成ファイル test4_star_quest_logo.png の縮小コピーです。ゲームのタイトルロゴのような短い大文字は得意でも、長い文章や日本語では崩れる場合があります。自分の試行では、文字数や言語を変えて限界も試してください。</aside>
+</section>
+
+<section id="task2t7f">
+<div class="kicker"><span class="no">32</span>課題2 ― テスト7・失敗（実物つき）</div>
+<h2>テスト7 ― まず失敗<br>人型の歩行シート</h2>
+<p class="lead">テスト7は人型の歩行。先生の試行でも一番手強かった。まず、うまくいかなかった実物から。</p>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><div style="background:repeating-conic-gradient(#d9dee3 0% 25%, #f8fafb 0% 50%) 0 0/26px 26px;border-radius:10px;padding:.45em"><img src="assets/nb3/t7_fail_sheet.png" alt="失敗した歩行シート" style="width:min(500px,92%);height:auto;display:block;border-radius:8px;margin:0 auto"></div><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">実物：基準キャラを参照させ、4コマのポーズを全部列挙したレシピで生成したシート（市松で表示）。左上の1コマ目と左下の3コマ目が、ほぼ同じポーズ＝脚が反転していない。</p></div>
+<div class="glass-card pink" style="margin-top:.5em"><span class="t">試してダメだった方法</span><p>①シート一括生成 ②ポーズ列挙レシピ（参照画像ありでも） ③1コマずつテキスト指定（「左脚を前に」と書いても、手前脚が前のポーズしか出ない）。モデルには「歩行＝手前脚が前」という強い既定ポーズがある。</p></div>
+<aside class="notes">学生への補足：この失敗シートは先生の生成ファイル test9_recipe_ref_walk_2x2.png の縮小コピーです。数値でも、1コマ目と3コマ目は足の位置と明るさパターンがほぼ一致していました。失敗を『なんとなくダメ』で終わらせず、どのコマとどのコマが同じかを見つけるのが実測です。次（33枚目）が成功した方法です。</aside>
+</section>
+
+<section id="task2t7s">
+<div class="kicker"><span class="no">33</span>課題2 ― テスト7・成功（実物つき）</div>
+<h2>テスト7 ― 成功<br>ポーズガイドを渡す</h2>
+<p class="lead">最後に効いたのは、ポーズそのものを画像で渡す方法だった。</p>
+<div class="grid2">
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><img src="assets/nb3/t7_guide.png" alt="ポーズガイド画像" style="width:100%;height:auto;display:block;border-radius:8px;max-height:260px;object-fit:contain"><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">渡したポーズガイド：濃淡2色の棒人間。奥脚＝濃色で前に、手前脚＝淡色で後ろに。</p></div>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><div style="background:repeating-conic-gradient(#d9dee3 0% 25%, #f8fafb 0% 50%) 0 0/26px 26px;border-radius:10px;padding:.45em"><img src="assets/nb3/t7_guided.png" alt="ガイドで生成した奥脚前のポーズ" style="width:100%;height:auto;display:block;border-radius:8px;max-height:260px;object-fit:contain"></div><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">実物：ガイド＋キャラ参照で生成した1コマ。今まで出なかった「奥脚が前」のストライドが描けた（市松で表示）。</p></div>
+</div>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em;margin-top:.5em"><div style="background:repeating-conic-gradient(#d9dee3 0% 25%, #f8fafb 0% 50%) 0 0/26px 26px;border-radius:10px;padding:.45em"><img src="assets/nb3/t7_assembled.png" alt="合成した歩行シート" style="width:100%;height:auto;display:block;border-radius:8px;max-height:170px;object-fit:contain"></div><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">成果物：成功したコマと既存コマを高さ・地面ラインで揃えて合成した、脚が交互になる4コマ周期シート。<img src="assets/nb3/t7_walk.gif" alt="合成した歩行アニメーション" style="height:64px;width:auto;vertical-align:middle;border-radius:6px;margin-left:.5em">（右は繋いだGIF）</p></div>
+<aside class="notes">学生への補足：成功の手順は『①基準キャラを1枚作る ②ポーズガイド画像（棒人間でよい）を用意する ③キャラ参照＋ガイドを渡して1コマずつ生成 ④外部で高さと地面を揃えて合成』です。画像は先生の実ファイル（ポーズガイド／生成コマ／合成シート／GIF）の縮小コピーです。シート一括生成にこだわらないのが教訓です。</aside>
+</section>
+
+<section id="task2post">
+<div class="kicker"><span class="no">34</span>課題2 ― 投稿の形</div>
+<h2>テストごとに投稿<br>実測を貯める</h2>
+<p class="lead">課題2の成果は、投稿の積み重ねそのもの。テストを1つ試すごとに投稿する。</p>
 <div class="glass-card yel"><span class="t">投稿の形 ― テストごとに投稿</span><p>テストごとに、<b>#4dプログラマの課題提出スレッド</b> へ「使ったプロンプト／結果の画像／できた・できなかったの判定」をセットで投稿する。結果は投稿して貯めていく ― クラスで実測結果の蓄積を作る。</p></div>
+<div class="glass-card mint"><span class="t">判定の書き方</span><p>「できた／できなかった＋どこでそう判断したか」をセットで書く。先生の実物（27〜33枚目）と自分の結果を見比べると、違いが書きやすい。</p></div>
 <div class="banner pink">注意：文言によって生成を断られることがある。断られた場合も、それが結果。文言を変えて試し、断られた文言も記録する。</div>
-<aside class="notes">学生への補足：人型歩行は、先生でも3つの方法がダメだった本命です。ガイド画像を渡す方法まで試して、初めて描けました。自分も同じ順で試し、どこで何が起きたかを投稿してください。生成を断られた場合も、隠さず記録してください。</aside>
+<aside class="notes">学生への補足：人型歩行は、先生でも方法を変えて何度も試した本命です（32〜33枚目）。自分も同じ順で試し、どこで何が起きたかを投稿してください。生成を断られた場合も、隠さず記録してください。</aside>
 </section>
 </div>
 </div>
