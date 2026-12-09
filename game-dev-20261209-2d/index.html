@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ゲーム開発｜2026.12.09｜未対応を潰す日（2D）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main-color:#00ffcc;--accent-color:#ff00ff;--yellow:#ffea00;--bg-color:#05050a;--card-bg:rgba(15,15,30,.7);--border-color:#22223b}
+.reveal{background-color:var(--bg-color);background-image:radial-gradient(at 0% 0%,rgba(255,0,255,.08) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.08) 0px,transparent 50%);color:#f0f0f5;font-family:'Inter',"Yu Gothic","Meiryo",sans-serif}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'DotGothic16',sans-serif;text-transform:none;letter-spacing:.05em}
+.reveal h1{color:var(--accent-color);text-shadow:0 0 20px rgba(255,0,255,.6);font-size:2.3em!important;line-height:1.25}
+.reveal h2{color:var(--main-color);text-shadow:0 0 15px rgba(0,255,204,.5);font-size:1.45em!important;margin:0 0 .35em!important;line-height:1.3}
+.reveal h3{font-size:1.02em!important;margin:0 0 .35em!important}
+.reveal p,.reveal li{line-height:1.55}
+.glass-card{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.7em .9em!important;box-shadow:0 8px 32px 0 rgba(0,0,0,.37);margin:.25em 0;text-align:left;width:100%;box-sizing:border-box}
+.glass-card.mint{border-color:var(--main-color);background:rgba(0,255,204,.03)}
+.glass-card.pink{border-color:var(--accent-color);background:rgba(255,0,85,.03)}
+.glass-card.yel{border-color:var(--yellow);background:rgba(255,234,0,.03)}
+.glass-card .t{font-weight:bold;font-size:1.05em;display:block;margin-bottom:.2em}
+.mint .t,.hl{color:var(--main-color);font-weight:bold}
+.pink .t,.ac{color:var(--accent-color);font-weight:bold}
+.yel .t,.yl{color:var(--yellow);font-weight:bold}
+.glass-card p{margin:.2em 0 0;color:#ddd}
+.glass-card ul,.glass-card ol{margin:.2em 0 0 1.1em;color:#ddd}
+.glass-card li{margin:.12em 0}
+.kicker{font-family:'DotGothic16',sans-serif;font-size:.78em;color:var(--accent-color);letter-spacing:.12em;margin-bottom:.3em;align-self:flex-start}
+.kicker .no{display:inline-block;background:var(--accent-color);color:#05050a;padding:0 .45em;border-radius:4px;margin-right:.5em;font-weight:bold}
+.lead{font-size:1.02em;color:#ddd;margin:0 0 .55em!important;align-self:flex-start;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;width:100%}
+.banner{width:100%;box-sizing:border-box;border-radius:8px;padding:.55em .9em;font-weight:bold;color:#fff;margin-top:.55em;text-align:center;line-height:1.55}
+.banner.mint{background:rgba(0,255,204,.08);border:1px solid rgba(0,255,204,.35)}
+.banner.pink{background:rgba(255,0,85,.08);border:1px solid rgba(255,0,85,.35)}
+.banner.yel{background:rgba(255,234,0,.07);border:1px solid rgba(255,234,0,.35)}
+.small{font-size:.88em;color:#aab}
+.reveal table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:.92em;margin:.2em 0;background:rgba(0,0,0,.35);border:1px solid var(--border-color);border-radius:10px;overflow:hidden}
+.reveal table.gt th,.reveal table.gt td{border:none;border-bottom:1px solid var(--border-color);padding:.42em .7em;text-align:left;vertical-align:top;line-height:1.5}
+.reveal table.gt th{background:rgba(0,255,204,.1);color:var(--main-color);font-family:'DotGothic16',sans-serif;font-weight:normal}
+.reveal table.gt tr:last-child td{border-bottom:none}
+.reveal table.gt td:first-child{white-space:nowrap;color:var(--yellow);font-weight:bold}
+.reveal table.gt td.wrap{white-space:normal}
+.tag{display:inline-block;font-family:'DotGothic16',sans-serif;background:rgba(255,234,0,.15);border:1px solid var(--yellow);color:var(--yellow);border-radius:4px;padding:0 .35em;margin-right:.35em;font-size:.95em}
+.timeline-bar{display:flex;justify-content:space-between;align-items:stretch;margin:.3em 0 .5em;background:rgba(255,255,255,.02);padding:.45em;border-radius:10px;border:1px solid var(--border-color);width:100%;box-sizing:border-box}
+.timeline-step{text-align:center;padding:.35em;border-radius:6px;background:rgba(0,0,0,.5);border:1px solid var(--border-color);flex:1;display:flex;flex-direction:column;justify-content:center}
+.step-time{font-size:.85em;color:var(--accent-color);font-weight:bold;margin-bottom:2px;font-family:'DotGothic16',sans-serif}
+.step-name{font-size:.82em;font-weight:bold;line-height:1.35}
+.timeline-arrow{color:var(--main-color);font-weight:bold;font-size:1.2em;display:flex;align-items:center;justify-content:center;padding:0 .2em}
+.prompt{font-family:'Inter',"Yu Gothic",sans-serif;background:rgba(0,0,0,.55);border:1px dashed var(--main-color);border-radius:8px;padding:.5em .8em;color:#e8fffa;margin:.25em 0 0;line-height:1.6;font-size:.92em}
+.prompt::before{content:'▶ COPY';display:block;font-family:'DotGothic16',sans-serif;font-size:.72em;color:var(--main-color);letter-spacing:.15em;margin-bottom:.15em}
+.checks{list-style:none!important;margin:.2em 0 0!important;padding:0}
+.checks li{position:relative;padding-left:1.4em!important}
+.checks li::before{content:'□';position:absolute;left:0;color:var(--main-color)}
+.checks.ng li::before{content:none}
+.steps li::marker{color:var(--main-color);font-weight:bold}
+.jump{display:inline-block;font-family:'DotGothic16',sans-serif;font-size:.72em;font-weight:normal;color:#05050a!important;background:var(--main-color);border-radius:999px;padding:.05em .7em;margin:.1em .15em;text-decoration:none!important;white-space:nowrap;box-shadow:0 0 8px rgba(0,255,204,.45);vertical-align:middle;letter-spacing:.03em}
+.jump:hover{background:#fff;box-shadow:0 0 14px rgba(0,255,204,.9)}
+.backline{margin-top:.5em!important;text-align:center}.backline .jump{background:var(--accent-color);box-shadow:0 0 8px rgba(255,0,255,.45);font-size:.85em}
+.quicknav{position:fixed;top:10px;right:14px;z-index:50;display:flex;gap:8px}
+.quicknav a{font-family:'DotGothic16',sans-serif;font-size:clamp(12px,1vw,18px);color:#fff!important;text-decoration:none;background:rgba(15,15,30,.85);border:1px solid var(--accent-color);border-radius:6px;padding:4px 10px;box-shadow:0 0 8px rgba(255,0,255,.35)}
+.quicknav a:hover{background:var(--accent-color);color:#05050a!important}
+.backbtn{position:fixed;left:14px;bottom:14px;z-index:60;font-family:'DotGothic16',sans-serif;font-size:clamp(14px,1.25vw,24px);color:#05050a;background:var(--yellow);border:none;border-radius:8px;padding:.35em .9em;cursor:pointer;box-shadow:0 0 14px rgba(255,234,0,.6);max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:backPulse 1.6s ease-in-out 2}
+.backbtn:hover{background:#fff}
+.backbtn[hidden]{display:none}
+@keyframes backPulse{50%{box-shadow:0 0 26px rgba(255,234,0,1)}}
+.slack{background:#1a1d21;border:1px solid #3a3f45;border-radius:10px;text-align:left;overflow:hidden;font-family:"Yu Gothic","Meiryo",sans-serif;width:100%;box-sizing:border-box}
+.slack-h{background:#2c2f33;color:#d1d2d3;font-weight:bold;padding:.3em .7em;font-size:.82em}
+.slack-m{padding:.4em .8em;font-size:.8em;color:#d1d2d3;line-height:1.55;border-top:1px solid #2c2f33}
+.slack-name{display:block;font-weight:bold;color:#fff;margin-bottom:.1em}
+.slack .lnk{color:#1d9bd1;text-decoration:underline}
+.reveal-viewport{max-width:100%!important;max-height:100%!important}
+.reveal .slides{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;inset:0!important;margin:0!important;transform:none!important}
+.reveal .slides section{width:100%!important;height:100%!important;max-width:100%!important;max-height:96vh!important;box-sizing:border-box!important;padding:2.2vh 3.2vw!important;min-height:100%!important;top:0!important;left:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:clamp(16px,min(2.15vw,3.9vh),46px)}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.timeline-bar{flex-wrap:wrap}.timeline-arrow{display:none}.reveal .slides section{justify-content:flex-start!important;font-size:15px}.reveal table.gt td:first-child{white-space:normal}.quicknav{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}.reveal .slides section#title{padding-top:64px!important;justify-content:flex-start!important}}
+</style>
+
+</head>
+<body>
+<button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
+<nav class="quicknav"><a href="#/goal">🎯 今日のゴール</a><a href="#/teams1">📋 全チーム一覧</a><a href="#/method">🕐 進め方</a><a href="#/schedule">📅 日程</a><a href="#/close">✅ 終了チェック</a></nav>
+<div class="reveal">
+<div class="slides">
+
+<section id="title">
+<p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:.85em;letter-spacing:.12em;margin:0 0 .4em;width:100%;box-sizing:border-box;padding-right:min(38vw,17em);text-align:center">2026.12.09（水）2限　ゲーム開発（2Dクラス）　担当：千野正登</p>
+<div style="max-width:46em;width:100%">
+<p style="color:#aab;margin:0 0 .2em">ゲーム開発（チーム制作）</p>
+<h1 style="margin-bottom:.25em!important">今日は「未対応を潰す」日。<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">昨日の報告は7チームだけ。今日は全チームが報告する。</span></h1>
+<div class="glass-card mint"><span class="t">今日の到達点</span><p>やることは昨日と同じ、<b>修正ループ</b>。ただし今日の最低ラインは<b>全チームが「直しました」の報告を最低1件</b>出すこと。直すだけでは数えない。<b>報告までが修正</b>。</p></div>
+<div class="banner pink">コンテスト応募の受付開始（12/15）まで、あと6日。<br>未対応の山は、今週のうちに崩し始める。</div>
+</div>
+<aside class="notes">今日のテーマは「未対応を潰す日」。昨日の修正ループで報告があったのは15チーム中7チームだけだった。今日は全チーム報告を最低ラインに置く。応募開始まで6日という締切も最初に共有する。</aside>
+</section>
+
+<section id="goal">
+<div class="kicker"><span class="no">01</span>今日のゴール</div>
+<h2>全チームが、最低1件は「直しました」を報告する</h2>
+<p class="lead">昨日の到達点はチームでばらついた。今日は進み方の差ではなく、「全チームが報告する」ことをそろえる。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">① 未対応から選んで直す</span><p>詳細ページの未対応リストと「次にやること」から、<br>今日直すものを決める。<br>優先は「1周を止めるもの」から。</p></div>
+<div class="glass-card mint"><span class="t">② 直したら、その場で<br>報告する</span><p>タスクの文をコピーして、<br>「〜、直しました」と<br>今日のスレッドに1件1返信。<br>まとめて後で、は無し。</p></div>
+<div class="glass-card pink"><span class="t">③ 報告ゼロをなくす</span><p>昨日、報告が無かったのは<br>7チーム。<br>今日は最低1件、<br>全チームが出す。</p></div>
+</div>
+<div class="banner mint">進め方は修正ループ：直す（10分）→ 遊んで確認（3分）→ 報告する（2分）を回し続ける。</div>
+<aside class="notes">ゴールの3点を確認する。特に「報告までが修正」という約束を強調する。昨日の実例として、pushはあったのに報告が無く、未対応のまま数えられたチームがある（9枚目で詳しく扱う）。</aside>
+</section>
+
+<section id="fact">
+<div class="kicker"><span class="no">02</span>実測 ― 昨日からの動き</div>
+<h2>報告は7チーム・40件。今朝も2チームが動いた</h2>
+<p class="lead">GitHubとSlackの実測（12/9 09:20時点）。申告ではなく実物で数えた数字。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">通し動画 ― 15／15チーム<br>提出済み</span><p>全チーム提出済みのまま、変化なし。<br>土台は全チームそろっている。<br>あとは中身を直す段階。</p></div>
+<div class="glass-card mint"><span class="t">昨日の修正報告 ― 7チーム・40件</span><p>2D-04 が19件で最多、<br>2D-13 が11件、2D-06 が4件。<br>報告したチームは、はっきり前に進んだ。</p></div>
+<div class="glass-card pink"><span class="t">報告ゼロ ― 7チーム</span><p>2D-01・02・05・08・09・<br>11・12 は<br>昨日の報告なし<br>（2D-14 は作業報告のみ）。<br>この差が、今日そろえる所。</p></div>
+</div>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">今朝の動き ― 2チーム</span><p>2D-02 が今朝（8:43）にpush。2D-12 は昨日の授業の後（15:04）に、11/27以来のコミットがあった。止まっていたチームが動き始めている。</p></div>
+<div class="glass-card yel"><span class="t">pushしたのに報告なし ― 2チーム</span><p>2D-05・2D-11 は昨日の授業中にpushしていた。でも報告が無いので、記録の上では「未対応」のまま。直した証拠は、報告で残す（10枚目）。</p></div>
+</div>
+<aside class="notes">数字の出典はGitHubとSlackの実測。2D-02の今朝のpushと、2D-12の授業後のコミットは「動き始めた」好例として触れる。2D-05・2D-11の件は責めるためではなく、「報告が無いと記録に残らない」という仕組みの説明として使う。</aside>
+</section>
+
+<section id="teams1">
+<div class="kicker"><span class="no">03</span>全チーム一覧 ― 1/2</div>
+<h2>2D-01〜2D-08 の現在地</h2>
+<p class="lead">「最終更新」はGitHubの実測（12/9 09:20）。「未対応」は12/7棚卸し時点の件数。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th>最終更新</th><th>12/8の報告</th><th>未対応（12/7棚卸し）</th></tr><tr><td>2D-01『ローグライターズ「形容の塔」』</td><td class="wrap"><span style="white-space:nowrap">一丸</span>・<span style="white-space:nowrap">小林</span>・<span style="white-space:nowrap">西</span>・<span style="white-space:nowrap">石𣘺</span></td><td>12/04</td><td>0件</td><td class="wrap">ダメ出し投稿なし</td></tr><tr><td>2D-02『ペンギンのせかい大冒険』</td><td class="wrap"><span style="white-space:nowrap">内田</span>・<span style="white-space:nowrap">髙𣘺</span>・<span style="white-space:nowrap">織本</span></td><td>12/09（今朝）</td><td>0件</td><td class="wrap">17件</td></tr><tr><td>2D-03『Nade♡Me』（なでなでし隊）</td><td class="wrap"><span style="white-space:nowrap">香月</span>・<span style="white-space:nowrap">角</span>・<span style="white-space:nowrap">植田</span></td><td>11/27</td><td>1件</td><td class="wrap">5件</td></tr><tr><td>2D-04『貯めて解放』</td><td class="wrap"><span style="white-space:nowrap">中村</span>・<span style="white-space:nowrap">比連﨑</span>・<span style="white-space:nowrap">日笠</span>・<span style="white-space:nowrap">池永</span></td><td>12/08</td><td>19件</td><td class="wrap">20件</td></tr><tr><td>2D-05『見越し入道ホラー』</td><td class="wrap"><span style="white-space:nowrap">舘﨑</span>・<span style="white-space:nowrap">早川</span>・<span style="white-space:nowrap">藤澤</span></td><td>12/08</td><td>0件</td><td class="wrap">6件</td></tr><tr><td>2D-06『Steel Waltz』</td><td class="wrap"><span style="white-space:nowrap">黒澤大輝</span>・<span style="white-space:nowrap">星野</span>・<span style="white-space:nowrap">棕澤</span></td><td>12/08</td><td>4件</td><td class="wrap">17件</td></tr><tr><td>2D-07『KINETIC BREAK』</td><td class="wrap"><span style="white-space:nowrap">荒巻</span>・<span style="white-space:nowrap">根本</span>・<span style="white-space:nowrap">西澤</span></td><td>12/04</td><td>1件</td><td class="wrap">18件</td></tr><tr><td>2D-08『ドパっとNOW』</td><td class="wrap"><span style="white-space:nowrap">中山</span>・<span style="white-space:nowrap">清水</span>・<span style="white-space:nowrap">及川</span></td><td>12/08</td><td>0件</td><td class="wrap">ダメ出し投稿なし</td></tr></table>
+<aside class="notes">表の読み方を説明する。未対応の件数は12/7時点の棚卸しで、昨日の報告40件はまだ差し引いていない。2D-01と2D-08は、そもそもダメ出しの投稿が無かったチームで、未対応は0件と表示される。</aside>
+</section>
+
+<section id="teams2">
+<div class="kicker"><span class="no">04</span>全チーム一覧 ― 2/2</div>
+<h2>2D-09〜2D-15 の現在地</h2>
+<p class="lead">2D-12 は未対応24件でクラス最多。ただし昨日、11/27以来のコミットがあった。ここからが本番。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th>最終更新</th><th>12/8の報告</th><th>未対応（12/7棚卸し）</th></tr><tr><td>2D-09『走れマンボウ!!!』</td><td class="wrap"><span style="white-space:nowrap">久保</span>・<span style="white-space:nowrap">黒澤大雅</span>・<span style="white-space:nowrap">森</span></td><td>12/04</td><td>0件</td><td class="wrap">7件</td></tr><tr><td>2D-10『ころころ障害物レース』</td><td class="wrap"><span style="white-space:nowrap">染谷</span>・<span style="white-space:nowrap">湯田</span>・<span style="white-space:nowrap">城之内</span></td><td>12/08</td><td>2件</td><td class="wrap">5件</td></tr><tr><td>2D-11『深淵の錬金探査』</td><td class="wrap"><span style="white-space:nowrap">鷲見</span>・<span style="white-space:nowrap">大井</span>・<span style="white-space:nowrap">髙木</span>・<span style="white-space:nowrap">櫻井</span></td><td>12/08</td><td>0件</td><td class="wrap">11件</td></tr><tr><td>2D-12『おぎゃあ』</td><td class="wrap"><span style="white-space:nowrap">髙橋</span>・<span style="white-space:nowrap">茂木</span>・<span style="white-space:nowrap">吉田</span></td><td>12/08</td><td>0件</td><td class="wrap">24件</td></tr><tr><td>2D-13『人生建国記』</td><td class="wrap"><span style="white-space:nowrap">川野</span>・<span style="white-space:nowrap">原田</span>・<span style="white-space:nowrap">宍倉</span></td><td>12/08</td><td>11件</td><td class="wrap">14件</td></tr><tr><td>2D-14『横スクSTG』</td><td class="wrap"><span style="white-space:nowrap">ラモス</span>・<span style="white-space:nowrap">藤井</span>・<span style="white-space:nowrap">石橋</span></td><td>11/27</td><td>作業報告のみ</td><td class="wrap">8件</td></tr><tr><td>2D-15『PUZZLE SHIFT KNIGHT』</td><td class="wrap"><span style="white-space:nowrap">芳村</span>・<span style="white-space:nowrap">前田</span>・<span style="white-space:nowrap">菅谷</span></td><td>12/08</td><td>2件</td><td class="wrap">22件</td></tr></table>
+<aside class="notes">2D-12は未対応が最多だが、昨日ようやくリポジトリが動いた。今日はその勢いで報告まで出すことが目標。2D-15も未対応22件と多い。</aside>
+</section>
+
+<section id="moved">
+<div class="kicker"><span class="no">05</span>進んだチーム</div>
+<h2>昨日、はっきり前に進んだ4チーム</h2>
+<p class="lead">報告の件数とリポジトリの動き、両方で確認できたチーム。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">2D-04『貯めて解放』― 報告19件</span><p>クラス最多の報告。中村・日笠・比連﨑の3人で19件を出し、コミットも5件。未対応20件の山が、1日でほぼ崩れた計算になる。</p></div>
+<div class="glass-card mint"><span class="t">2D-13『人生建国記』― 報告11件</span><p>原田の1投稿に11項目をまとめて報告。報告の形は1件1返信が基本だが、中身のある報告として前に進んだことは確か。</p></div>
+<div class="glass-card mint"><span class="t">2D-12『おぎゃあ』―<br>11/27以来のコミット</span><p>昨日の授業の後（15:04）にコミット。12日間止まっていたリポジトリが動いた。あとは報告を出すだけ。</p></div>
+<div class="glass-card mint"><span class="t">2D-02『ペンギンのせかい大冒険』<br>― 今朝push</span><p>今朝8:43にpushがあった。授業の前から動いている。この動きを、今日の報告につなげること。</p></div>
+</div>
+<aside class="notes">進んだチームを具体的に認める。2D-04は報告19件とコミット5件の両方があった。2D-13の報告は1投稿に11項目の形式だったので、今日からは1件1返信の形にそろえるよう軽く触れる。</aside>
+</section>
+
+<section id="stalled">
+<div class="kicker"><span class="no">06</span>止まっているチーム</div>
+<h2>報告ゼロが7チーム。リポジトリ不動が2チーム</h2>
+<p class="lead">今日いちばん声をかけるのは、このチームたち。</p>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">昨日の報告が無かった ― 7チーム</span><p>2D-01・2D-02・2D-05・<br>2D-08・2D-09・2D-11・<br>2D-12。<br>（2D-14 は作業報告のみで、修正の報告は無し。）<br>今日の最低ラインは、この全チームが1件出すこと。</p></div>
+<div class="glass-card pink"><span class="t">リポジトリが 11/27 から不動 ― 2チーム</span><p>2D-03・2D-14 は、リポジトリの最終更新が11/27のまま。<br>2D-03 は昨日、報告1件はあった。pushまで行けば記録がつながる。</p></div>
+</div>
+<div class="banner pink">止まっている理由が分からないチームは、授業の最初に声をかけること。「何から直すか」は詳細ページの「次にやること」に書いてある。</div>
+<aside class="notes">報告ゼロの7チームと、リポジトリが11/27から動いていない2チームを明示する。2D-12は昨日動いたので、この一覧からは外れた。詰まっているチームは早めに声をかけるよう促す。</aside>
+</section>
+
+<section id="dame">
+<div class="kicker"><span class="no">07</span>ダメ出し未対応の棚卸し</div>
+<h2>出たダメ出し 180件、対応済みは 6件（12/7時点）</h2>
+<p class="lead">12/2のダメ出しで出た項目の棚卸し。昨日の報告40件で減り始めているが、山はまだ大きい。</p>
+<div class="grid3">
+<div class="glass-card pink"><span class="t">180件</span><p>2Dクラスに出た<br>ダメ出しの総数<br>（12/7棚卸し）</p></div>
+<div class="glass-card mint"><span class="t">対応済み 6件</span><p>「直しました」の<br>明言があった件数<br>（12/7時点）</p></div>
+<div class="glass-card yel"><span class="t">昨日の報告 40件</span><p>12/8の修正報告スレッドに<br>出た報告の総数。<br>ここから対応済みが<br>増えていく</p></div>
+</div>
+<div class="glass-card pink"><span class="t">未対応が多いチーム（12/7時点）</span><p>2D-12『おぎゃあ』24件 ／ 2D-15『PUZZLE SHIFT KNIGHT』22件<br>2D-04『貯めて解放』20件 ／ 2D-07『KINETIC BREAK』18件<br>2D-02『ペンギンのせかい大冒険』17件 ／ 2D-06『Steel Waltz』17件<br>2D-04 は昨日19件の報告を出したので、残りはわずかのはず。</p></div>
+<aside class="notes">棚卸しの数字は12/7時点のもの。対応済みの確定には報告文との照合が要るため、昨日の40件を単純に差し引いた数字は出していない。2D-04のように大きく減ったチームと、まだ手つかずのチームの差を見せる。</aside>
+</section>
+
+<section id="method">
+<div class="kicker"><span class="no">08</span>今日の進め方</div>
+<h2>修正ループ ― AIエージェントに直させる</h2>
+<p class="lead">進め方は昨日と同じ。タイマーに合わせて、止まらずに回す。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">10分</div><div class="step-name">直す<br>AIに直させる</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">3分</div><div class="step-name">遊んで確認<br>直ったか自分で触る</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">2分</div><div class="step-name">報告する<br>今日のスレッドへ</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">くり返し</div><div class="step-name">次の未対応へ<br>止まらずに回す</div></div>
+</div>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">直し方 ― AIエージェントを使う</span><p>Claude Code などのAIエージェントを自分のリポジトリにつないで、詳細ページの「次にやること」と未対応リストを渡して直させる。人は、指示と確認と判断に集中する。</p></div>
+<div class="glass-card yel"><span class="t">タイマーを使う</span><p>修正ループタイマー：<br>chinomasato.github.io/muse-pages-test/fix-loop-timer/<br>直す10分 → 確認3分 → 報告2分が自動で切り替わる。</p></div>
+</div>
+<aside class="notes">修正ループの回し方を確認する。AIエージェントに直させる方法は昨日の授業の続き。タイマーのURLは画面に出ているので、各自で開いてもらう。</aside>
+</section>
+
+<section id="report">
+<div class="kicker"><span class="no">09</span>報告の形</div>
+<h2>「直しました」だけの報告は、数えない</h2>
+<p class="lead">報告は、後から誰が見ても「何を直したか」が分かる形で出す。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">正しい形</span><ul>
+<li>タスクページの文をコピーして、<br>「（タスク文）、直しました」と報告する</li>
+<li>1件につき1返信。今日の「ダメ出し修正報告」スレッドへ</li>
+<li>直したものはpushまで済ませてから報告する</li>
+</ul></div>
+<div class="glass-card pink"><span class="t">数えない形</span><ul>
+<li>「直しました」だけ（何を直したか分からない）</li>
+<li>pushしただけで報告が無い<br>（昨日の2D-05・2D-11が、これで未対応のまま数えられた）</li>
+<li>「直す予定です」「作業中です」の報告</li>
+</ul></div>
+</div>
+<div class="banner mint">直している途中で新しいダメを見つけたら、ダメ出しのスレッドに「チーム名（ゲーム名）＋場所＋現象」で報告する。直すかどうかはチームで決めてよい。</div>
+<aside class="notes">報告の形式を再確認する。昨日の2D-05・2D-11はpushがあったのに報告が無く、未対応のまま数えられた実例として示す。報告はチームの記録そのものだという意識を持たせる。</aside>
+</section>
+
+<section id="detail">
+<div class="kicker"><span class="no">10</span>詳細ページの案内</div>
+<h2>全チーム分の詳細が、ここに全部ある</h2>
+<p class="lead">今日のスライドは要点だけ。各チームの実測・未対応リスト・「次にやること」は、詳細ページにまとめてある。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">状況ページ（全チーム）</span><p>chinomasato.github.io/muse-pages-test/game-dev-status-20261127/<br>通し動画と全チームの現在地。</p></div>
+<div class="glass-card mint"><span class="t">チーム別 詳細ページ</span><p>状況ページから各チームの詳細へ進める。<br>未対応のダメ出し一覧と「次にやること」（最大3つ）を確認して、今日直すものを選ぶこと。</p></div>
+</div>
+<div class="banner mint">今日直すものに迷ったら、詳細ページの「次にやること」の1番目から始める。</div>
+<aside class="notes">詳細ページの場所を案内する。今日直す項目は、詳細ページの未対応一覧と「次にやること」から選ぶのが基本線。</aside>
+</section>
+
+<section id="schedule">
+<div class="kicker"><span class="no">11</span>日程 ― 応募開始まで あと6日</div>
+<h2>提出と応募は、2段階ある</h2>
+<p class="lead">来週から、コンテストの応募ができるようになる。応募は要件。最終版は、応募と一緒に出し直す。</p>
+<div class="grid3">
+<div class="glass-card yel"><span class="t">12/15（火）― あと6日</span><p>コンテスト応募の<br>受付開始。<br>ここから応募できる。<br>今週の直しが、そのまま<br>応募作の質になる。</p></div>
+<div class="glass-card mint"><span class="t">2/15（月）― あと68日</span><p>クラス提出の期限。<br>この日までに、<br>授業としての最終版を<br>そろえる。</p></div>
+<div class="glass-card pink"><span class="t">3/15（月）― あと96日</span><p>コンテスト応募の締切（23:59）。<br>最終版は、応募と一緒に<br>出し直す。</p></div>
+</div>
+<div class="banner mint">残りの授業1回1回が、そのまま仕上げの回数になる。今日の1件が、応募作の1件になる。</div>
+<aside class="notes">日程の確認。応募開始が12/15で、あと6日。クラス提出は2/15、応募締切は3/15。応募は要件で、最終版は応募と一緒に出し直す決まりになっている。</aside>
+</section>
+
+<section id="close">
+<div class="kicker"><span class="no">12</span>終了チェック</div>
+<h2>授業の終わりに、全チームで確認する</h2>
+<p class="lead">今日の成果は、報告の件数と中身で測る。</p>
+<div class="glass-card mint"><ul class="checks">
+<li>全チームが、「直しました」の報告を最低1件出した</li>
+<li>報告した分は、pushまで済んでいる</li>
+<li>報告とpushが対応している（報告だけ・pushだけ、になっていない）</li>
+<li>次に直す1つが、チームで決まっている</li>
+</ul></div>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">報告が出せなかったチーム</span><p>何に詰まっているかを、スレッドに1行でよいので残すこと。詰まりが見えれば、次回の最初に一緒に解ける。</p></div>
+<div class="glass-card yel"><span class="t">次回</span><p>未対応の棚卸しを更新して出す。昨日と今日の報告で、対応済みが何件まで増えたかを確認する。</p></div>
+</div>
+<aside class="notes">終了チェック。最低ラインは全チーム1件の報告。報告が出せなかったチームには、詰まっている内容を1行残すよう求める。次回は棚卸しの更新版を出す予定。</aside>
+</section>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>14&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+const backStack=[];const backBtn=document.getElementById('backbtn');
+function slideName(sec){const k=sec&&sec.querySelector('.kicker');if(!k)return 'タイトル';const no=k.querySelector('.no');return (no?no.textContent+' ':'')+k.textContent.replace(no?no.textContent:'','').trim().split(' ─ ')[0].slice(0,18)}
+function updateBack(){if(!backStack.length){backBtn.hidden=true;return}const t=backStack[backStack.length-1];backBtn.hidden=false;backBtn.textContent='◀ 戻る（'+t.name+'）'+(backStack.length>1?' ×'+backStack.length:'')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a)return;const cur=Reveal.getCurrentSlide();if('#/'+cur.id===a.getAttribute('href'))return;backStack.push({idx:Reveal.getIndices(),name:slideName(cur)});if(backStack.length>20)backStack.shift();updateBack()},true);
+function goBack(){const t=backStack.pop();if(!t)return;Reveal.slide(t.idx.h,t.idx.v);updateBack()}
+backBtn.addEventListener('click',goBack);
+addEventListener('keydown',e=>{if(e.key==='Backspace'&&backStack.length){e.preventDefault();goBack()}});
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
+</body>
+</html>
