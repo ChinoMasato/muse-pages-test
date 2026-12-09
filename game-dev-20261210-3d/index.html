@@ -166,10 +166,10 @@
 
 <section id="wash">
 <div class="kicker"><span class="no">09</span>やり方 ― ① 洗い出す</div>
-<h2>3画面の要素を、全部書き出す</h2>
-<p class="lead">タイトル画面・プレイ画面・UI画面。次の要素リストと見比べて、取りこぼしをなくす。仮置きには印を付ける。</p>
+<h2>出てくる画面すべて、要素を書き出す</h2>
+<p class="lead">タイトル・プレイ・結果・ポーズ・会話など、画面の種類はゲームごとに違う。<br>どの画面も取りこぼさない。仮置きには印を付ける。</p>
 
-<aside class="notes">洗い出し。3画面それぞれで、画面上に存在する要素を全部書き出す。要素リストがチェック表になる。</aside>
+<aside class="notes">洗い出し。画面は3つとは限らない。自分たちのゲームに出てくる画面すべてについて、画面上に存在する要素を全部書き出す。要素リストがチェック表になる。</aside>
 </section>
 
 <section id="elem1">
@@ -212,28 +212,68 @@
 <aside class="notes">要素リスト（要素リスト ― ⑤）。洗い出しでは、このリストと自分たちの画面を見比べて、要素の取りこぼしをなくす。</aside>
 </section>
 
+<section id="target">
+<div class="kicker"><span class="no">15</span>置き換えの基準 ― その前に</div>
+<h2>目標のゲームを、1つ決める</h2>
+<p class="lead">有名タイトルから選ぶ。</p>
+
+<aside class="notes">目標決め。見本にするのは有名タイトル。画面の資料が見つけやすく、並べて比べやすいことが理由。</aside>
+</section>
+
 <section id="standard">
-<div class="kicker"><span class="no">15</span>置き換えの基準</div>
+<div class="kicker"><span class="no">16</span>置き換えの基準</div>
 <h2>画風と色調は、目標の商品に寄せる</h2>
-<p class="lead">チームで1本、目標のゲームを決める。大作でもよい。</p>
+<p class="lead">大作でもよい。</p>
 <div class="glass-card pink"><ul><li>素材そのもののコピーは禁止（真似るのは、画風と色調）</li><li>比べる画面が対応する作品を選ぶ（ジャンル・視点が違う作品は選ばない）</li></ul></div>
 <aside class="notes">置き換えの基準。素材がバラバラだと別のチープさになるので、画風と色調の見本として目標タイトルを1本決める。映画級CGの大作でもよい。届かない部分は「今との距離」として受け止める。素材のコピーは禁止。</aside>
 </section>
 
 <section id="assets-how">
-<div class="kicker"><span class="no">16</span>やり方 ― ② 用意する</div>
+<div class="kicker"><span class="no">17</span>やり方 ― ② 用意する</div>
 <h2>アセットは、どう用意するか</h2>
 <p class="lead">入手先は、主に3つ。</p>
 <div class="grid3">
 <div class="glass-card mint"><span class="t">AI生成</span><p>画像・テクスチャ・音。<br>目標の画風に<br>寄せて作れる。</p></div>
 <div class="glass-card mint"><span class="t">フリー素材</span><p>速いのが強み。<br>ライセンス確認が<br>必須。</p></div>
-<div class="glass-card mint"><span class="t">自作とAssetDB</span><p>自分で描く・作る。<br>手元の素材DBも<br>先に探す。</p></div>
+<div class="glass-card mint"><span class="t">自作</span><p>自分で描く・作る。<br>時間はかかるが、<br>画風は一番揃う。</p></div>
 </div><div class="banner pink">どの入手先でも、作者・出典・ライセンスを記録する。出典不明の素材は使わない。</div>
-<aside class="notes">入手先の話。AI生成は画風を目標タイトルに寄せやすい。フリー素材は商用可否とクレジット表記の要否を必ず確認する。AssetDBは手元の素材データベースで、まず探すと速い。出典の記録は、コンテスト応募時の権利確認にも直結する。</aside>
+<aside class="notes">入手先の話。AI生成は画風を目標タイトルに寄せやすい。フリー素材は商用可否とクレジット表記の要否を必ず確認する。自作は時間はかかるが画風が揃う。出典の記録は、コンテスト応募時の権利確認にも直結する。</aside>
+</section>
+
+<section id="ai-intro">
+<div class="kicker"><span class="no">18</span>アセットの用意 ― AI生成</div>
+<h2>AI生成は、一発出しではチープになる</h2>
+<p class="lead">「いかにもAI」な絵柄になるのは、やり方の問題。次から、プロンプト・アプローチ・手順の3つを押さえる。</p>
+
+<aside class="notes">AI生成の注意点。一発出しでは、いかにもAIなチープな絵柄・素材になる。どうプロンプトを工夫するか、どう近づけるか、どういう手順で回すか — この3つを試行錯誤するのが今日の作業。</aside>
+</section>
+
+<section id="ai-prompt">
+<div class="kicker"><span class="no">19</span>AI生成 ― ① プロンプト</div>
+<h2>プロンプトは、具体的に書く</h2>
+<p class="lead">漠然と書くと、「いかにもAI」な絵になる。</p>
+<div class="glass-card mint"><ul><li>画風（ドット絵／フラット／色数／線の太さ）</li><li>何に使うか（背景／キャラ／アイコン）と、サイズ</li><li>避けたいもの（写真風・立体感・文字入り・グラデーション）</li></ul></div>
+<aside class="notes">プロンプトの工夫。画風、用途とサイズ、避けたいもの — この3点を具体的に書く。</aside>
+</section>
+
+<section id="ai-approach">
+<div class="kicker"><span class="no">20</span>AI生成 ― ② アプローチ</div>
+<h2>目標の画面に、寄せていく</h2>
+<p class="lead">一発で完成させようとしない。</p>
+<div class="glass-card mint"><ul><li>目標の画面を、参照として渡す</li><li>要素は1つずつ作る（画面ごと一括で作らない）</li><li>出して、選んで、直すを繰り返す</li></ul></div>
+<aside class="notes">アプローチ。参照を渡して画風をそろえ、要素単位で作り、反復で寄せていく。</aside>
+</section>
+
+<section id="ai-steps">
+<div class="kicker"><span class="no">21</span>AI生成 ― ③ 手順</div>
+<h2>手順は、5つ</h2>
+<p class="lead"></p>
+<div class="glass-card mint"><ul><li>① 目標の画面を用意する</li><li>② 参照と指定を書いて、出す</li><li>③ 複数出して、一番近いものを選ぶ</li><li>④ ゲームに入れて、画面で見る</li><li>⑤ 違和感があれば、プロンプトを直して出し直す</li></ul></div>
+<aside class="notes">手順。この5つを回す。④の「ゲームに入れて画面で見る」が大事で、生成画像単体では良し悪しが分からない。</aside>
 </section>
 
 <section id="replace">
-<div class="kicker"><span class="no">17</span>やり方 ― ③ 置き換える</div>
+<div class="kicker"><span class="no">22</span>やり方 ― ③ 置き換える</div>
 <h2>面積の大きい順に、置き換える</h2>
 <p class="lead">直し方はいつもの修正ループ（直す10分 → 確認3分 → 報告2分）。</p>
 <div class="glass-card mint"><p>背景 → キャラ → UI枠とボタン → フォント<br>→ アイコン → エフェクト</p></div>
@@ -241,7 +281,7 @@
 </section>
 
 <section id="report">
-<div class="kicker"><span class="no">18</span>報告の形</div>
+<div class="kicker"><span class="no">23</span>報告の形</div>
 <h2>置き換えたら、要素単位で報告</h2>
 <p class="lead">今日のスレッドへ、1要素1返信。</p>
 <div class="glass-card mint"><ul><li>「（要素名）を、アセットに置き換えました」</li><li>pushまで済ませてから報告する</li><li>置き換える前と後のスクショを、並べて貼る</li></ul></div><div class="banner pink">置き換える前の画面は、先に撮っておくこと。</div>
@@ -249,7 +289,7 @@
 </section>
 
 <section id="schedule">
-<div class="kicker"><span class="no">19</span>日程</div>
+<div class="kicker"><span class="no">24</span>日程</div>
 <h2>応募開始まで、あと5日</h2>
 <p class="lead"></p>
 <div class="grid3">
@@ -261,7 +301,7 @@
 </section>
 
 <section id="close">
-<div class="kicker"><span class="no">20</span>終了チェック</div>
+<div class="kicker"><span class="no">25</span>終了チェック</div>
 <h2>終わりに、全チームで確認</h2>
 <p class="lead"></p>
 <div class="glass-card mint"><ul class="checks"><li>要素リストと見比べて、画面の要素を洗い出した</li><li>仮置きを、最低1つアセットに置き換えた</li><li>置き換えを、before/after 付きで報告した</li><li>残っている仮置きが、チームで分かっている</li><li>3D-11 は、通し動画を提出した</li></ul></div>
@@ -269,7 +309,7 @@
 </section>
 
 <section id="next">
-<div class="kicker"><span class="no">21</span>次回以降</div>
+<div class="kicker"><span class="no">26</span>次回以降</div>
 <h2>仮置きがゼロになるまで、続ける</h2>
 <p class="lead"></p>
 <div class="glass-card mint"><ul><li>次回も、残りの仮置きを面積の大きい順に置き換える</li><li>全部埋まったら、目標の画面と並べて近づき具合を確認する</li></ul></div>
