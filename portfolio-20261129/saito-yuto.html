@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 齋藤結翔</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 齋藤結翔</h1>
+<h2>アピールポイント</h2>
+<ul>
+<li>Unityの2D物理アクション『FrictionCurling』のPhase 1プロトタイプを実装しています。ハーフパイプ型のステージをボールが滑り、摩擦の切り替えで「滑る／吸着／壁蹴り」を実現するコアアクションのテストステージです</li>
+<li>プレイヤーの摩擦制御（PlayerFrictionController、107行）は、PhysicsMaterial2Dの摩擦を実行時に書き換える方式で、滑る（摩擦0）／通常（0.4）／吸着（100）の3状態を切り替えます。吸着中は重力を切って壁に張り付き、接触面の法線方向への壁蹴りまで実装しています</li>
+<li>ステージは、見た目の画像（Stage.png、1800×750）と当たり判定（Edge Collider 2D）が一致するよう、画像の100px＝1mで設計されています（StageBuilder、93行）</li>
+<li>リポジトリは2つあります。sugawara2326/kozin は2026-12-10に本人の個人課題リポジトリと特定されました。学校アカウントの 2024saitouyuito2408003-stack/kozin にも同じプロジェクトがあり、こちらの方が新しく、自作スクリプトは5ファイル・301行です。どちらを提出用とするかは、本人への確認がまだ取れていません</li>
+</ul>
+<h2>ここが強み</h2>
+<p>摩擦という1つのパラメータに絞って、滑る・止まる・張り付く・蹴るというアクションの手触りを作っている点です。マテリアルをそのまま書き換えず、実行時に複製してから使う処理や、状態ごとにボールの色を変えて見た目で状態が分かるようにする工夫も入っています。ステージ側も、絵と当たり判定がずれないよう寸法の対応を決めて作られています。</p>
+<h2>入社後に役立つこと</h2>
+<ul>
+<li>Rigidbody2DとPhysicsMaterial2Dを使った2D物理挙動の調整経験</li>
+<li>入力に応じて物理パラメータを実行時に切り替える実装の経験</li>
+<li>画像アセットと当たり判定の寸法を一致させる、ステージ設計の基礎</li>
+</ul>
+<h2>他の学生との違い</h2>
+<p>カーリングのような「滑り」を題材に、摩擦制御そのものをゲームの核にしている点が特徴です。一方で、現時点ではPhase 1のコアアクションのテストステージまでで、ステージ数やゴールまでの流れを通して遊べる形かは、提出された素材がないため確認できていません。</p>
+<h2>代表作品</h2>
+<h2>作品: FrictionCurling（Phase 1プロトタイプ）</h2>
+<ul>
+<li>ジャンル: 2D物理アクション（プロジェクト名・同梱READMEの表記。作品としての正式タイトルは本人の申告がなく未確認）</li>
+<li>プラットフォーム／使用技術: Unity（2022.3.24f1、URP 2D）、C#</li>
+<li>開発: リポジトリへのアップロードは2026-12-07（sugawara2326/kozin）と2026-12-08（2024saitouyuito2408003-stack/kozin）に各1コミット。自作スクリプトは新しい方で5ファイル・301行、シーン1点（SampleScene）で構成</li>
+</ul>
+<p>ハーフパイプ（左の高台→U字の谷→右の高台）をボールが転がり、左クリック／Spaceで滑り、右クリック／Shiftで壁に吸着し、吸着中に滑る入力をすると壁蹴りで飛びます。ゴールに触れるとクリア扱いになり、ハザードに触れるとスタート地点に戻ります。タイム計測とRキーでのリトライも入っています。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：摩擦の実行時切り替えで、滑る・吸着・壁蹴りを1つの仕組みで実現すること</p>
+<ul>
+<li>課題：開発記録（リポジトリ・提出資料）からは確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは確認できませんでした</li>
+<li>仕組み：PlayerFrictionControllerが、入力に応じてPhysicsMaterial2Dの摩擦値を滑る0／通常0.4／吸着100に切り替えます。マテリアルは開始時に複製して実行時専用にし、吸着中はgravityScaleを0にして張り付き、壁蹴りは最後の接触法線方向へのImpulseで実装しています。ステージはStageBuilderが坂の点列からEdge Collider 2Dを生成し、Stage.png（100px＝1m）と位置を一致させています</li>
+<li>検証結果：検証結果は未確認です（同梱READMEには動作チェック項目の記載がありますが、実施記録はありません）</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>摩擦の3状態切り替えによる滑走と吸着（PlayerFrictionController）</li>
+<li>吸着中の重力オフと、接触法線を使った壁蹴り</li>
+<li>状態に応じたボールの色の変化（滑る／通常／吸着）</li>
+<li>ハーフパイプのEdge Collider 2D生成（StageBuilder）</li>
+<li>ゴール判定（Goal）と、ハザード接触時のリスポーン（Hazard）</li>
+<li>タイム計測、Rキーでの即リトライ、ステージクリア処理（GameManager）</li>
+</ul>
+<h2>開発で学んだこと</h2>
+<p>補足情報が未提出のため、本人が何を学んだかは未確認です。</p>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/sugawara2326/kozin （2026-12-10に本人の個人課題リポジトリと特定。非公開リポジトリで、招待により内容を確認しました）</li>
+<li>https://github.com/2024saitouyuito2408003-stack/kozin （学校アカウント。同じプロジェクトで、こちらの方が新しく、PlayerFrictionControllerを含む5ファイル・301行）</li>
+</ul>
+<h2>状態（2026-12-10時点）</h2>
+<ul>
+<li>報告：報告スレッドへの投稿は確認できていません。リポジトリは招待経由で届いており（2026-12-02に承諾）、2026-12-10に本人の個人課題リポジトリと特定されました</li>
+<li>作品の内容：自作スクリプト5ファイル・301行（新しい方のリポジトリ）を確認しました</li>
+<li>素材（プレイ動画・スクリーンショット）：未提出です</li>
+<li>補足情報（7項目）：未提出です</li>
+</ul>
+<h2>先生からのアドバイス</h2>
+<ul>
+<li>リポジトリが確認できました。ありがとうございます。残っているのは、報告スレッドへの投稿、素材、補足情報です</li>
+<li>リポジトリが2つに分かれています。内容が新しい学校アカウント側（2024saitouyuito2408003-stack/kozin）を提出用に決めて、報告スレッドでそのURLを報告してください</li>
+<li>sugawara2326側にはVisual Studioの作業フォルダ（.vs）が含まれています。GitPushAppの新しい版では自動で除外されるので、今後の提出では気にしなくて大丈夫です</li>
+<li>同梱のREADMEが案内している自動構築スクリプト（FrictionCurlingSetup.cs）が、リポジトリ内では確認できませんでした。READMEの記載と実際の構成を揃えると、読み手に伝わりやすくなります</li>
+<li>素材として、滑る・吸着・壁蹴りが見えるプレイ動画を素材フォルダへ提出してください</li>
+<li>補足情報の7項目（一言アピール／一番見てほしい工夫／試行錯誤と失敗／検証の結果／AIとの役割分担／作品の基本情報／志望職種と入社後に活かしたいこと）を、補足情報スレッドへ投稿してください。分からない項目は「未計測」「なし」で大丈夫です</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>
