@@ -43,7 +43,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <li>Joy-Con入力の管理（JoyconInputManeger、427行）を自作し、接続から入力取得までを扱えるようにしました。自作コード全体では19ファイル・1,511行です（Joy-Conとの低レイヤー通信には、オープンソースのライブラリJoyconLib＝4ファイル・919行を利用しています）</li>
 <li>入力ログをCSVに記録する仕組みを用意し、操作の挙動を後から検証できる形にしました</li>
 <li>Joy-Conテスト、センサーテスト、ゲームシステムテストなど、確認したい対象ごとにテストシーンを分けました。プロジェクトはファイル数542点、シーン10点、Prefab 70点で構成されています</li>
-<li>10月13日〜12月3日、12回のコミットを重ねて開発しました。エモートの記録・管理（EmoteRecorder／EmoteManeger）や空中機動のキャラクター制御（GlimmerController）も実装しています</li>
+<li>10月13日〜12月9日、15回のコミットを重ねて開発しました。エモートの記録・管理（EmoteRecorder／EmoteManeger）や空中機動のキャラクター制御（GlimmerController）も実装しています</li>
 </ul>
 <h2>ここが強み</h2>
 <ul>
@@ -65,7 +65,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <ul>
 <li>ジャンル: TPS空中バトル（空を飛び回って戦う3Dアクション）</li>
 <li>プラットフォーム／使用技術: Unity、C#、Joy-Con入力</li>
-<li>開発: 10月13日〜12月3日、12回のコミット。プロジェクトはファイル数542点、シーン10点、Prefab 70点で構成</li>
+<li>開発: 10月13日〜12月9日、15回のコミット。プロジェクトはファイル数542点、シーン10点、Prefab 70点で構成</li>
 </ul>
 <p>Unityで制作したTPS空中バトル『AirGlimmer』です。空を飛び回る機動アクションを、Nintendo SwitchのJoy-Conを入力デバイスに使って操作することをテーマに開発しました。Joy-Conの接続管理や入力の取得を自作スクリプトで実装し、入力ログをCSVに記録する仕組みや、入力・センサー・ゲームシステムを個別に確認するテストシーン群も用意しています。一番見てほしい工夫は、特殊な入力デバイスについて、接続や入力の取得そのものを安定させる工程と、ログを残して挙動を確かめる工程まで含めて作った点です。空中機動のキャラクター制御（GlimmerController／CharactorMoveSys）と、チャージ攻撃（ChargeLightPow）などの要素も実装しました。</p>
 <h2>技術の掘り下げ</h2>
@@ -90,7 +90,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <h2>リポジトリ</h2>
 <ul>
 <li>https://github.com/Lter2020/AirGlimmer</li>
-<li>2026-12-04にもpushがあり、コミットは累計12回です（2026-12-07実測）</li>
+<li>その後もpushが続いていて、2026-12-09時点でコミットは累計15回です</li>
 </ul>
 <h2>試行錯誤と失敗</h2>
 <p>Joy-Conをモーションキャプチャーのように使おうとしましたが、あまり精度がよくなく、うまく取得ができませんでした。そこで、モーションそのものを再現するのではなく、特定のモーションを判別する方式に変更しました。</p>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 吉原大貴</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 吉原大貴</h1>
+<h2>アピールポイント</h2>
+<ul>
+<li>2026-12-08に報告スレッドへ投稿し、リポジトリ（gameroom_app）を報告しました。本人の報告文は「SQLiteとC++, Linuxを使ったデータベース サーバー運用」です</li>
+<li>リポジトリの中身は、C++のソースファイル1点（main.cpp、98行）と.gitignoreです。main.cppでは、SQLiteのデータベースにusers／rooms／room_membersの3テーブルを作成し、外部キー制約を有効化（PRAGMA）して、登録ユーザーの一覧をSELECTで表示するところまで実装しています</li>
+<li>コミットは2026-11-24から7回あり、最終pushは2026-12-09です</li>
+<li>ゲーム本体ではなく、ゲームルーム（対戦や交流のための部屋）のサーバー側データベースの土台です。現時点の提出内容はこの土台部分のみで、これをもって中級課題の作品提出として扱えるかは、ここでは断定しません</li>
+</ul>
+<h2>ここが強み</h2>
+<p>C++からSQLiteを扱い、テーブル設計（ユーザー、ルーム、ルームのメンバーという3テーブルの関係）と外部キー制約まで含めて、サーバー側のデータ管理の土台を作った点です。ゲームの画面側ではなく、裏側の仕組みを題材に選んでいます。ただし、現時点ではテーブル作成と一覧表示までで、サーバーとして通信する部分や、ゲームとの接続は確認できません。</p>
+<h2>入社後に役立つこと</h2>
+<ul>
+<li>C++とSQLiteによるデータベース操作（テーブル作成、外部キー制約、SELECT）の基礎</li>
+<li>ユーザー・ルーム・メンバーという関係をテーブル設計に落とす経験</li>
+</ul>
+<h2>他の学生との違い</h2>
+<p>ゲーム本体ではなく、ゲームルームのサーバー側データベースを題材にしている点が特徴です。一方で、素材（動画・スクリーンショット）と補足情報がまだ提出されておらず、この土台を何のために・どこまで作る計画なのかは、本人の言葉では確認できていません。</p>
+<h2>代表作品</h2>
+<h2>作品: gameroom_app（ゲームルーム用データベース基盤）</h2>
+<ul>
+<li>ジャンル: サーバー側のデータベース基盤（ゲーム本体ではありません）</li>
+<li>プラットフォーム／使用技術: C++、SQLite</li>
+<li>開発: 2026-11-24〜12-09、7回のコミット。自作コードはmain.cpp 1ファイル・98行です</li>
+</ul>
+<p>本人の報告では「SQLiteとC++, Linuxを使ったデータベース サーバー運用」とされています。リポジトリで確認できるのは、users／rooms／room_membersの3テーブルを作成し、登録ユーザーを一覧表示するC++プログラムです。Linuxでの運用部分や、サーバーとして通信する部分は、リポジトリからは確認できません。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：ゲームルームのデータを、SQLiteのテーブル設計で管理すること</p>
+<ul>
+<li>課題：開発記録（リポジトリ・提出資料）からは確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは確認できませんでした</li>
+<li>仕組み：users（ユーザー）、rooms（ルーム）、room_members（ルームとユーザーの対応）の3テーブルで構成し、PRAGMAで外部キー制約を有効化しています</li>
+<li>検証結果：検証結果は未確認です</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>SQLiteデータベースの作成と、3テーブルの定義（users／rooms／room_members）</li>
+<li>外部キー制約の有効化（PRAGMA foreign_keys）</li>
+<li>登録ユーザーのSELECTによる一覧表示</li>
+</ul>
+<h2>開発で学んだこと</h2>
+<p>補足情報が未提出のため、本人が何を学んだかは未確認です。</p>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/Bombmikan/gameroom_app</li>
+</ul>
+<h2>状態（2026-12-10時点）</h2>
+<ul>
+<li>報告：2026-12-08に報告スレッドへ投稿し、報告が確認できています</li>
+<li>作品の内容：C++／SQLiteのデータベース基盤（main.cpp 98行）を確認しました</li>
+<li>素材（プレイ動画・スクリーンショット）：未提出です</li>
+<li>補足情報（7項目）：未提出です</li>
+</ul>
+<h2>先生からのアドバイス</h2>
+<ul>
+<li>報告とリポジトリの提出ありがとうございます。現状は「データベースの土台」の段階で、ゲームルームとして動くものにはなっていません</li>
+<li>この先の計画（サーバーとして通信する部分を作るのか、ゲーム側とどうつなぐのか）を、補足情報で説明してください。題材の狙いが伝われば、土台だけの段階でも評価の材料になります</li>
+<li>動作している様子が分かる素材（実行画面のスクリーンショットや動画）も提出してください</li>
+<li>補足情報の7項目（一言アピール／一番見てほしい工夫／試行錯誤と失敗／検証の結果／AIとの役割分担／作品の基本情報／志望職種と入社後に活かしたいこと）を、補足情報スレッドへ投稿してください。分からない項目は「未計測」「なし」で大丈夫です</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>

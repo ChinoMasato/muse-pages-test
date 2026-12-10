@@ -41,15 +41,15 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <h2>アピールポイント</h2>
 <ul>
 <li>ゲームではなく、JavaとSpring Bootによる勤怠管理Webシステムを題材に選んでいます</li>
-<li>自作コードはJava 3ファイル・38行で、起動クラス（AttendanceManagerApplication）、トップページ用のコントローラ（HomeController）、テストクラス（AttendanceManagerApplicationTests）で構成されています</li>
-<li>11月24日〜12月3日、4回のコミットがありました。プロジェクトはファイル数11点です</li>
+<li>自作コードはJava 12ファイル・278行で、打刻・従業員・集計などのコントローラ4件、モデル、リポジトリ、DTO、CSVユーティリティに分かれています（2026-12-10再確認。前回確認した2026-12-07時点では3ファイル・38行でした）</li>
+<li>11月24日〜12月8日、5回のコミットがありました。プロジェクトはファイル数31点で、画面テンプレート7点を含みます</li>
 <li>完成予想図（出勤・退勤の打刻ボタンと時刻表示のあるダッシュボード画面）を提出し、作ろうとしている画面の形を先に示しています</li>
 </ul>
 <h2>ここが強み</h2>
 <ul>
 <li>Spring Bootのプロジェクト構成を立ち上げ、起動クラスとコントローラ、テストクラスというWebアプリケーションの土台の形をそろえました</li>
 <li>完成予想図で目標の画面を示してから実装に入る進め方を取っており、作るもののイメージを先に共有できます</li>
-<li>現時点のコードは土台の段階で、勤怠管理の本体機能の実装はこれからです</li>
+<li>打刻・従業員・集計のコントローラと画面テンプレートがそろい、勤怠管理の本体機能の形ができてきました</li>
 </ul>
 <h2>入社後に役立つこと</h2>
 <ul>
@@ -63,22 +63,25 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <ul>
 <li>ジャンル: 勤怠管理Webシステム</li>
 <li>プラットフォーム／使用技術: Java、Spring Boot</li>
-<li>開発: 11月24日〜12月3日、4回のコミット（最終pushは2026-12-03）。プロジェクトはファイル数11点</li>
+<li>開発: 11月24日〜12月8日、5回のコミット（最終pushは2026-12-08）。プロジェクトはファイル数31点</li>
 </ul>
 <p>JavaとSpring Bootを使った勤怠管理Webシステム『attendance-manager』です。リポジトリの説明文には「JavaとSpring Bootを使用した勤怠管理Webシステム」と書いています。</p>
-<p>現時点でリポジトリに確認できるJavaのソースは、起動クラス（AttendanceManagerApplication）とトップページ用のコントローラ（HomeController）の2ファイルと、テストクラス1件で、勤怠管理の本体機能の実装はこれからの段階です。</p>
+<p>2026-12-10の再確認では、Javaのソースは12ファイル・278行に増えていて、打刻（AttendanceController）、従業員（EmployeeController）、集計（SummaryController）などのコントローラ、モデル（AttendanceRecord／Employee）、リポジトリ、CSVユーティリティ（CsvUtil）、初期データ投入（DataSeeder）、画面テンプレート7点が入っています。</p>
 <h2>技術の掘り下げ</h2>
 <p>技術テーマ：Spring Bootで勤怠管理Webシステムの土台を構築すること</p>
 <ul>
 <li>課題：開発記録（リポジトリ・提出資料）からは確認できませんでした</li>
 <li>選択肢：開発記録（リポジトリ・提出資料）からは確認できませんでした</li>
-<li>仕組み：起動クラス（AttendanceManagerApplication）でSpring Bootアプリケーションを起動し、トップページの表示をHomeControllerが担う構成で、テストクラス（AttendanceManagerApplicationTests）も含めてプロジェクトの土台を構成しました</li>
+<li>仕組み：起動クラス（AttendanceManagerApplication）でSpring Bootアプリケーションを起動し、打刻・従業員・集計のコントローラ、モデルとリポジトリ、画面テンプレートを備える構成になりました</li>
 <li>検証結果：検証結果は未確認です。完成予想図は提出されていますが、動作する本体機能での検証記録はありません</li>
 </ul>
 <h2>実装した要素・機能</h2>
 <ul>
 <li>Spring Bootアプリケーションの起動クラス（AttendanceManagerApplication）</li>
-<li>トップページ用コントローラ（HomeController）</li>
+<li>打刻・従業員・トップページ・集計のコントローラ（AttendanceController／EmployeeController／HomeController／SummaryController）</li>
+<li>モデルとリポジトリ（AttendanceRecord／Employee とそのリポジトリ）、集計用DTO（SummaryRow）</li>
+<li>CSVユーティリティ（CsvUtil）、初期データ投入（DataSeeder）</li>
+<li>画面テンプレート7点（打刻・一覧・入力フォーム・集計など）</li>
 <li>テストクラス（AttendanceManagerApplicationTests）</li>
 <li>完成予想図としてのダッシュボード画面（出勤・退勤の打刻ボタンと時刻表示）※提出素材であり、実装済み画面ではありません</li>
 </ul>
@@ -88,16 +91,17 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
 <ul>
 <li>https://github.com/kazuki-0424/attendance-manager</li>
 </ul>
-<h2>状態（2026-12-07時点）</h2>
+<h2>状態（2026-12-10時点）</h2>
 <ul>
 <li>報告：2026-12-02に報告スレッドへリポジトリのURLのみを投稿し、報告が確認できています</li>
+<li>リポジトリ：2026-12-08にpushがあり、Javaのソースが12ファイル・278行に増えています（2026-12-10再確認）</li>
 <li>素材：2026-12-03〜12-04に、完成予想図（ダッシュボード画面）とスクリーンショット（プロジェクト構成）を提出しています</li>
 <li>補足情報（7項目）：未提出です</li>
 </ul>
 <h2>先生からのアドバイス</h2>
 <ul>
 <li>素材の提出ありがとうございます。完成予想図で、作ろうとしている画面の形は伝わります</li>
-<li>リポジトリは土台の段階です。勤怠の登録や集計など、本体機能を1つ動く形にして、その画面とあわせて提出すると、作品として伝わるようになります</li>
+<li>コントローラと画面テンプレートがそろってきました。次は、実際に動いている画面（打刻や集計）のスクリーンショットを提出してください。完成予想図と見比べられる形になると、作品として伝わります</li>
 </ul>
 <a class="back" href="index.html">← 一覧へ戻る</a>
 </main></body></html>

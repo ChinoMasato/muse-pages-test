@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 菅野凜</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 菅野凜</h1>
+<h2>アピールポイント</h2>
+<ul>
+<li>Unityの2Dアクションの土台を、自作スクリプト5ファイル・170行で実装しています。プレイヤーの移動とジャンプ（PlayerController、53行）、スコア管理（ScoreManager、52行）、カメラの滑らかな追従（CameraController、34行）、コイン取得（Coin、18行）、敵との接触判定（Enemy、13行）です</li>
+<li>スコア管理はシングルトンで構成し、TextMeshProのスコア表示とゲームオーバーパネルの表示まで担っています</li>
+<li>リポジトリは2026-12-08に、GitPushApp経由の2回のコミットで提出されました。プロジェクト全体はファイル数373点ですが、大半はTextMesh Proの同梱ファイルとVisual Studioの作業フォルダ（.vs）で、自作部分は上記の5ファイルです</li>
+<li>作品名は未確認です（プロジェクト名は「My project (12)」）。報告スレッドへの投稿はなく、GitHubの招待経由で提出されました</li>
+</ul>
+<h2>ここが強み</h2>
+<p>移動・ジャンプ、スコア、カメラ、アイテム、敵という、2Dアクションの基本要素を一通り自分のスクリプトでそろえた点です。スコア管理をシングルトンにして、表示（TextMeshPro）とゲームオーバーの画面まで1か所で担う構成も取れています。規模はまだ小さく、ここから要素を増やしていく段階です。</p>
+<h2>入社後に役立つこと</h2>
+<ul>
+<li>Rigidbody2Dを使った2Dキャラクターの移動・ジャンプ制御の基礎</li>
+<li>スコアやゲームオーバーといった、ゲームの状態を表示と結びつける実装の経験</li>
+<li>カメラの滑らかな追従など、プレイ感に関わる基本処理の実装経験</li>
+</ul>
+<h2>他の学生との違い</h2>
+<p>現時点では基本要素の実装段階で、作品としての独自の仕組みはまだ確認できません。素材（動画・スクリーンショット）と補足情報が提出されれば、工夫の意図を本人の言葉で書けるようになります。</p>
+<h2>代表作品</h2>
+<h2>作品: 未確認（プロジェクト名「My project (12)」）</h2>
+<ul>
+<li>ジャンル: 2Dアクション（自作スクリプトの内容からの確認。作品としてのジャンル表記は本人の申告がなく未確認）</li>
+<li>プラットフォーム／使用技術: Unity、C#、TextMesh Pro</li>
+<li>開発: 2026-12-08に2回のコミットで提出。自作スクリプトは5ファイル・170行、シーン1点（SampleScene）で構成</li>
+</ul>
+<p>プレイヤーの移動とジャンプ、コイン取得でスコアが増え、敵に触れるとゲームオーバーになる、2Dアクションの基本形です。カメラはプレイヤーを滑らかに追従します。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：2Dアクションの基本要素を、役割ごとのスクリプトに分けて実装すること</p>
+<ul>
+<li>課題：開発記録（リポジトリ・提出資料）からは確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは確認できませんでした</li>
+<li>仕組み：プレイヤー制御（PlayerController）、スコア管理（ScoreManager、シングルトン）、カメラ追従（CameraController）、コイン（Coin）、敵（Enemy）と、要素ごとにスクリプトを分けています</li>
+<li>検証結果：検証結果は未確認です</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>プレイヤーの移動とジャンプ（Rigidbody2D）</li>
+<li>スコア管理とTextMeshProのスコア表示、ゲームオーバーパネル（ScoreManager）</li>
+<li>カメラの滑らかな追従（CameraController）</li>
+<li>コイン取得でスコア+10（Coin）</li>
+<li>敵との接触でゲームオーバー（Enemy）</li>
+</ul>
+<h2>開発で学んだこと</h2>
+<p>補足情報が未提出のため、本人が何を学んだかは未確認です。</p>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/gurokisinia0626-ctrl/sugano</li>
+<li>非公開リポジトリで、招待により内容を確認しました</li>
+</ul>
+<h2>状態（2026-12-10時点）</h2>
+<ul>
+<li>報告：報告スレッドへの投稿はありません。GitHubの招待経由で提出され、2026-12-08にコミット2件が届いています</li>
+<li>作品の内容：自作スクリプト5ファイル・170行を確認しました</li>
+<li>素材（プレイ動画・スクリーンショット）：未提出です</li>
+<li>補足情報（7項目）：未提出です</li>
+</ul>
+<h2>先生からのアドバイス</h2>
+<ul>
+<li>提出ありがとうございます。pushで詰まっていた問題が解けて、リポジトリが届きました</li>
+<li>次は素材です。遊んでいる場面の動画かスクリーンショットを素材フォルダへ提出してください。作品名も決めてください</li>
+<li>補足情報の7項目（一言アピール／一番見てほしい工夫／試行錯誤と失敗／検証の結果／AIとの役割分担／作品の基本情報／志望職種と入社後に活かしたいこと）を、補足情報スレッドへ投稿してください。分からない項目は「未計測」「なし」で大丈夫です</li>
+<li>リポジトリにVisual Studioの作業フォルダ（.vs）が含まれています。GitPushAppの新しい版では自動で除外されるので、今後の提出では気にしなくて大丈夫です</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>
