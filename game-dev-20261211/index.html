@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ゲーム開発｜2026.12.11｜通し動画提出日（2D・3D）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main-color:#00ffcc;--accent-color:#ff00ff;--yellow:#ffea00;--bg-color:#05050a;--card-bg:rgba(15,15,30,.7);--border-color:#22223b}
+.reveal{background-color:var(--bg-color);background-image:radial-gradient(at 0% 0%,rgba(255,0,255,.08) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.08) 0px,transparent 50%);color:#f0f0f5;font-family:'Inter',"Yu Gothic","Meiryo",sans-serif}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'DotGothic16',sans-serif;text-transform:none;letter-spacing:.05em}
+.reveal h1{color:var(--accent-color);text-shadow:0 0 20px rgba(255,0,255,.6);font-size:2.3em!important;line-height:1.25}
+.reveal h2{color:var(--main-color);text-shadow:0 0 15px rgba(0,255,204,.5);font-size:1.45em!important;margin:0 0 .35em!important;line-height:1.3}
+.reveal h3{font-size:1.02em!important;margin:0 0 .35em!important}
+.reveal p,.reveal li{line-height:1.55}
+.glass-card{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.7em .9em!important;box-shadow:0 8px 32px 0 rgba(0,0,0,.37);margin:.25em 0;text-align:left;width:100%;box-sizing:border-box}
+.glass-card.mint{border-color:var(--main-color);background:rgba(0,255,204,.03)}
+.glass-card.pink{border-color:var(--accent-color);background:rgba(255,0,85,.03)}
+.glass-card.yel{border-color:var(--yellow);background:rgba(255,234,0,.03)}
+.glass-card .t{font-weight:bold;font-size:1.05em;display:block;margin-bottom:.2em}
+.mint .t,.hl{color:var(--main-color);font-weight:bold}
+.pink .t,.ac{color:var(--accent-color);font-weight:bold}
+.yel .t,.yl{color:var(--yellow);font-weight:bold}
+.glass-card p{margin:.2em 0 0;color:#ddd}
+.glass-card ul,.glass-card ol{margin:.2em 0 0 1.1em;color:#ddd}
+.glass-card li{margin:.12em 0}
+.kicker{font-family:'DotGothic16',sans-serif;font-size:.78em;color:var(--accent-color);letter-spacing:.12em;margin-bottom:.3em;align-self:flex-start}
+.kicker .no{display:inline-block;background:var(--accent-color);color:#05050a;padding:0 .45em;border-radius:4px;margin-right:.5em;font-weight:bold}
+.lead{font-size:1.02em;color:#ddd;margin:0 0 .55em!important;align-self:flex-start;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;width:100%}
+.banner{width:100%;box-sizing:border-box;border-radius:8px;padding:.55em .9em;font-weight:bold;color:#fff;margin-top:.55em;text-align:center;line-height:1.55}
+.banner.mint{background:rgba(0,255,204,.08);border:1px solid rgba(0,255,204,.35)}
+.banner.pink{background:rgba(255,0,85,.08);border:1px solid rgba(255,0,85,.35)}
+.banner.yel{background:rgba(255,234,0,.07);border:1px solid rgba(255,234,0,.35)}
+.small{font-size:.88em;color:#aab}
+.reveal table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:.92em;margin:.2em 0;background:rgba(0,0,0,.35);border:1px solid var(--border-color);border-radius:10px;overflow:hidden}
+.reveal table.gt th,.reveal table.gt td{border:none;border-bottom:1px solid var(--border-color);padding:.42em .7em;text-align:left;vertical-align:top;line-height:1.5}
+.reveal table.gt th{background:rgba(0,255,204,.1);color:var(--main-color);font-family:'DotGothic16',sans-serif;font-weight:normal}
+.reveal table.gt tr:last-child td{border-bottom:none}
+.reveal table.gt td:first-child{white-space:nowrap;color:var(--yellow);font-weight:bold}
+.reveal table.gt td.wrap{white-space:normal}
+.tag{display:inline-block;font-family:'DotGothic16',sans-serif;background:rgba(255,234,0,.15);border:1px solid var(--yellow);color:var(--yellow);border-radius:4px;padding:0 .35em;margin-right:.35em;font-size:.95em}
+.timeline-bar{display:flex;justify-content:space-between;align-items:stretch;margin:.3em 0 .5em;background:rgba(255,255,255,.02);padding:.45em;border-radius:10px;border:1px solid var(--border-color);width:100%;box-sizing:border-box}
+.timeline-step{text-align:center;padding:.35em;border-radius:6px;background:rgba(0,0,0,.5);border:1px solid var(--border-color);flex:1;display:flex;flex-direction:column;justify-content:center}
+.step-time{font-size:.85em;color:var(--accent-color);font-weight:bold;margin-bottom:2px;font-family:'DotGothic16',sans-serif}
+.step-name{font-size:.82em;font-weight:bold;line-height:1.35}
+.timeline-arrow{color:var(--main-color);font-weight:bold;font-size:1.2em;display:flex;align-items:center;justify-content:center;padding:0 .2em}
+.prompt{font-family:'Inter',"Yu Gothic",sans-serif;background:rgba(0,0,0,.55);border:1px dashed var(--main-color);border-radius:8px;padding:.5em .8em;color:#e8fffa;margin:.25em 0 0;line-height:1.6;font-size:.92em}
+.prompt::before{content:'▶ COPY';display:block;font-family:'DotGothic16',sans-serif;font-size:.72em;color:var(--main-color);letter-spacing:.15em;margin-bottom:.15em}
+.checks{list-style:none!important;margin:.2em 0 0!important;padding:0}
+.checks li{position:relative;padding-left:1.4em!important}
+.checks li::before{content:'□';position:absolute;left:0;color:var(--main-color)}
+.checks.ng li::before{content:none}
+.steps li::marker{color:var(--main-color);font-weight:bold}
+.jump{display:inline-block;font-family:'DotGothic16',sans-serif;font-size:.72em;font-weight:normal;color:#05050a!important;background:var(--main-color);border-radius:999px;padding:.05em .7em;margin:.1em .15em;text-decoration:none!important;white-space:nowrap;box-shadow:0 0 8px rgba(0,255,204,.45);vertical-align:middle;letter-spacing:.03em}
+.jump:hover{background:#fff;box-shadow:0 0 14px rgba(0,255,204,.9)}
+.backline{margin-top:.5em!important;text-align:center}.backline .jump{background:var(--accent-color);box-shadow:0 0 8px rgba(255,0,255,.45);font-size:.85em}
+.quicknav{position:fixed;top:10px;right:14px;z-index:50;display:flex;gap:8px}
+.quicknav a{font-family:'DotGothic16',sans-serif;font-size:clamp(12px,1vw,18px);color:#fff!important;text-decoration:none;background:rgba(15,15,30,.85);border:1px solid var(--accent-color);border-radius:6px;padding:4px 10px;box-shadow:0 0 8px rgba(255,0,255,.35)}
+.quicknav a:hover{background:var(--accent-color);color:#05050a!important}
+.backbtn{position:fixed;left:14px;bottom:14px;z-index:60;font-family:'DotGothic16',sans-serif;font-size:clamp(14px,1.25vw,24px);color:#05050a;background:var(--yellow);border:none;border-radius:8px;padding:.35em .9em;cursor:pointer;box-shadow:0 0 14px rgba(255,234,0,.6);max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:backPulse 1.6s ease-in-out 2}
+.backbtn:hover{background:#fff}
+.backbtn[hidden]{display:none}
+@keyframes backPulse{50%{box-shadow:0 0 26px rgba(255,234,0,1)}}
+.slack{background:#1a1d21;border:1px solid #3a3f45;border-radius:10px;text-align:left;overflow:hidden;font-family:"Yu Gothic","Meiryo",sans-serif;width:100%;box-sizing:border-box}
+.slack-h{background:#2c2f33;color:#d1d2d3;font-weight:bold;padding:.3em .7em;font-size:.82em}
+.slack-m{padding:.4em .8em;font-size:.8em;color:#d1d2d3;line-height:1.55;border-top:1px solid #2c2f33}
+.slack-name{display:block;font-weight:bold;color:#fff;margin-bottom:.1em}
+.slack .lnk{color:#1d9bd1;text-decoration:underline}
+.reveal-viewport{max-width:100%!important;max-height:100%!important}
+.reveal .slides{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;inset:0!important;margin:0!important;transform:none!important}
+.reveal .slides section{width:100%!important;height:100%!important;max-width:100%!important;max-height:96vh!important;box-sizing:border-box!important;padding:2.2vh 3.2vw!important;min-height:100%!important;top:0!important;left:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:clamp(16px,min(2.15vw,3.9vh),46px)}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.timeline-bar{flex-wrap:wrap}.timeline-arrow{display:none}.reveal .slides section{justify-content:flex-start!important;font-size:15px}.reveal table.gt td:first-child{white-space:normal}.quicknav{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}.reveal .slides section#title{padding-top:64px!important;justify-content:flex-start!important}}
+</style>
+
+</head>
+<body>
+<button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
+<nav class="quicknav"><a href="#/goal">🎯 今日のゴール</a><a href="#/teams1">📋 全チーム一覧</a><a href="#/flow">🎮 今日の流れ</a><a href="#/submit">📤 提出先</a><a href="#/close">✅ 終了チェック</a></nav>
+<div class="reveal">
+<div class="slides">
+
+<section id="title">
+<p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:.85em;letter-spacing:.12em;margin:0 0 .4em;width:100%;box-sizing:border-box;padding-right:min(38vw,17em);text-align:center">2026.12.11（金）　ゲーム開発（2D・3Dクラス）　担当：千野正登</p>
+<div style="max-width:46em;width:100%">
+<p style="color:#aab;margin:0 0 .2em">ゲーム開発（チーム制作）</p>
+<h1 style="margin-bottom:.25em!important">変わった画面を、<br>動画で出す。<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">今日は、通し動画の提出日。</span></h1>
+</div>
+<aside class="notes">今日は金曜日、通し動画の提出日。昨日の「素材を全部アセットに置き換える」の続きで、置き換えた画面で通し動画を撮って提出する。</aside>
+</section>
+
+<section id="goal">
+<div class="kicker"><span class="no">01</span>今日のゴール</div>
+<h2>通し動画を、提出する</h2>
+<p class="lead">置き換えた画面で、最初から最後まで遊んだ動画を出す。</p>
+<div class="banner pink">撮るのは、昨日の置き換えが入った「いまの画面」。</div><div class="banner warn">古い画面の撮り直しではない。今の完成度を、そのまま記録する。</div>
+<aside class="notes">今日のゴールは通し動画の提出。撮る対象は、昨日のアセット置き換えが入った現在の画面。動画が、そのまま今の完成度の記録になる。</aside>
+</section>
+
+<section id="why">
+<div class="kicker"><span class="no">02</span>なぜ動画か</div>
+<h2>動画が、「遊びたい水準か」の証拠になる</h2>
+<p class="lead">静止画では、動きも音もテンポも分からない。</p>
+
+<aside class="notes">なぜ動画か。遊びたいかどうかは、動いている画面と音で決まる。提出した動画は、目標の画面と並べて比べる材料にもなる。</aside>
+</section>
+
+<section id="fact1">
+<div class="kicker"><span class="no">03</span>実測 ― ①</div>
+<h2>3Dは、11チーム中 9チームが昨日の授業で push</h2>
+<p class="lead">3D-11『REBOOT OF HUMANITY』も、12/2以来に動いた。（12/10、GitHub実測）</p>
+
+<aside class="notes">実測1。昨日の授業で3Dは9チームがpushした。長く止まっていた3D-11も10:39にpushがあり、12/2以来の動き。止まったままは3D-01（12/8から）と3D-03（12/4から）。</aside>
+</section>
+
+<section id="fact2">
+<div class="kicker"><span class="no">04</span>実測 ― ②</div>
+<h2>2Dは、5チームが昨日の授業で push</h2>
+<p class="lead">2D-05・2D-10・2D-12・2D-13・2D-15。2D-02 は前夜 22:35 に push。（12/10、GitHub実測）</p>
+
+<aside class="notes">実測2。2Dで昨日の授業中にpushしたのは5チーム。2D-02は前夜22:35のpush。2D-03と2D-14は11/27から、2D-09は12/4から止まったまま。</aside>
+</section>
+
+<section id="teams1">
+<div class="kicker"><span class="no">05</span>全チーム一覧</div>
+<h2>2Dクラス の現在地（1/5）</h2>
+<p class="lead">「最終更新」はGitHubの実測（12/10 17:40）。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th style="white-space:nowrap">最終更新</th></tr><tr><td>2D-01『ローグライターズ「形容の塔」』</td><td class="wrap"><span style="white-space:nowrap">一丸</span>・<span style="white-space:nowrap">小林</span>・<span style="white-space:nowrap">西</span>・<span style="white-space:nowrap">石𣘺</span></td><td style="white-space:nowrap">12/09 12:26</td></tr><tr><td>2D-02『ペンギンのせかい大冒険』</td><td class="wrap"><span style="white-space:nowrap">内田</span>・<span style="white-space:nowrap">髙𣘺</span>・<span style="white-space:nowrap">織本</span></td><td style="white-space:nowrap">12/09 22:35</td></tr><tr><td>2D-03『Nade♡Me』（なでなでし隊）</td><td class="wrap"><span style="white-space:nowrap">香月</span>・<span style="white-space:nowrap">角</span>・<span style="white-space:nowrap">植田</span></td><td style="white-space:nowrap">11/27 10:07</td></tr><tr><td>2D-04『貯めて解放』</td><td class="wrap"><span style="white-space:nowrap">中村</span>・<span style="white-space:nowrap">比連﨑</span>・<span style="white-space:nowrap">日笠</span>・<span style="white-space:nowrap">池永</span></td><td style="white-space:nowrap">12/09 11:57</td></tr><tr><td>2D-05『見越し入道ホラー』</td><td class="wrap"><span style="white-space:nowrap">舘﨑</span>・<span style="white-space:nowrap">早川</span>・<span style="white-space:nowrap">藤澤</span></td><td style="white-space:nowrap">12/10 12:30</td></tr></table>
+<aside class="notes">2D-03は11/27から止まったまま。今日はまず、動くところから。</aside>
+</section>
+
+<section id="teams2">
+<div class="kicker"><span class="no">06</span>全チーム一覧</div>
+<h2>2Dクラス の現在地（2/5）</h2>
+<p class="lead">「最終更新」はGitHubの実測（12/10 17:40）。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th style="white-space:nowrap">最終更新</th></tr><tr><td>2D-06『Steel Waltz』</td><td class="wrap"><span style="white-space:nowrap">黒澤大輝</span>・<span style="white-space:nowrap">星野</span>・<span style="white-space:nowrap">棕澤</span></td><td style="white-space:nowrap">12/09 14:51</td></tr><tr><td>2D-07『KINETIC BREAK』</td><td class="wrap"><span style="white-space:nowrap">荒巻</span>・<span style="white-space:nowrap">根本</span>・<span style="white-space:nowrap">西澤</span></td><td style="white-space:nowrap">12/09 13:23</td></tr><tr><td>2D-08『ドパっとNOW』</td><td class="wrap"><span style="white-space:nowrap">中山</span>・<span style="white-space:nowrap">清水</span>・<span style="white-space:nowrap">及川</span></td><td style="white-space:nowrap">12/08 10:04</td></tr><tr><td>2D-09『走れマンボウ!!!』</td><td class="wrap"><span style="white-space:nowrap">久保</span>・<span style="white-space:nowrap">黒澤大雅</span>・<span style="white-space:nowrap">森</span></td><td style="white-space:nowrap">12/04 11:09</td></tr><tr><td>2D-10『ころころ障害物レース』</td><td class="wrap"><span style="white-space:nowrap">染谷</span>・<span style="white-space:nowrap">湯田</span>・<span style="white-space:nowrap">城之内</span></td><td style="white-space:nowrap">12/10 11:03</td></tr></table>
+<aside class="notes">2D-09は12/4から更新なし。</aside>
+</section>
+
+<section id="teams3">
+<div class="kicker"><span class="no">07</span>全チーム一覧</div>
+<h2>2Dクラス の現在地（3/5）</h2>
+<p class="lead">「最終更新」はGitHubの実測（12/10 17:40）。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th style="white-space:nowrap">最終更新</th></tr><tr><td>2D-11『深淵の錬金探査』</td><td class="wrap"><span style="white-space:nowrap">鷲見</span>・<span style="white-space:nowrap">大井</span>・<span style="white-space:nowrap">髙木</span>・<span style="white-space:nowrap">櫻井</span></td><td style="white-space:nowrap">12/09 16:04</td></tr><tr><td>2D-12『おぎゃあ』</td><td class="wrap"><span style="white-space:nowrap">髙橋</span>・<span style="white-space:nowrap">茂木</span>・<span style="white-space:nowrap">吉田</span></td><td style="white-space:nowrap">12/10 11:25</td></tr><tr><td>2D-13『人生建国記』</td><td class="wrap"><span style="white-space:nowrap">川野</span>・<span style="white-space:nowrap">原田</span>・<span style="white-space:nowrap">宍倉</span></td><td style="white-space:nowrap">12/10 14:07</td></tr><tr><td>2D-14『横スクSTG』</td><td class="wrap"><span style="white-space:nowrap">ラモス</span>・<span style="white-space:nowrap">藤井</span>・<span style="white-space:nowrap">石橋</span></td><td style="white-space:nowrap">11/27 11:55</td></tr><tr><td>2D-15『PUZZLE SHIFT KNIGHT』</td><td class="wrap"><span style="white-space:nowrap">芳村</span>・<span style="white-space:nowrap">前田</span>・<span style="white-space:nowrap">菅谷</span></td><td style="white-space:nowrap">12/10 12:22</td></tr></table>
+<aside class="notes">2D-14も11/27から止まっている。2D-12・13・15は昨日動いた。</aside>
+</section>
+
+<section id="teams4">
+<div class="kicker"><span class="no">08</span>全チーム一覧</div>
+<h2>3Dクラス の現在地（4/5）</h2>
+<p class="lead">「最終更新」はGitHubの実測（12/10 17:40）。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th style="white-space:nowrap">最終更新</th></tr><tr><td>3D-01『億万長者宇宙船』</td><td class="wrap"><span style="white-space:nowrap">山川</span>・<span style="white-space:nowrap">吉原</span>・<span style="white-space:nowrap">龍元</span></td><td style="white-space:nowrap">12/08 14:52</td></tr><tr><td>3D-02『いつかの足場』</td><td class="wrap"><span style="white-space:nowrap">三沢</span>・<span style="white-space:nowrap">南</span>・<span style="white-space:nowrap">花島</span></td><td style="white-space:nowrap">12/10 12:16</td></tr><tr><td>3D-03『ReflectShadow』</td><td class="wrap"><span style="white-space:nowrap">菊地</span>・<span style="white-space:nowrap">大田</span>・<span style="white-space:nowrap">上田</span></td><td style="white-space:nowrap">12/04 12:23</td></tr><tr><td>3D-04『G「重力レース」』</td><td class="wrap"><span style="white-space:nowrap">遠藤</span>・<span style="white-space:nowrap">塙</span>・<span style="white-space:nowrap">土田</span>・<span style="white-space:nowrap">工藤</span></td><td style="white-space:nowrap">12/10 12:59</td></tr><tr><td>3D-05『単語ノベル』</td><td class="wrap"><span style="white-space:nowrap">菅野</span>・<span style="white-space:nowrap">永野</span>・<span style="white-space:nowrap">西山</span></td><td style="white-space:nowrap">12/10 11:41</td></tr><tr><td>3D-06『GolfBlackhole』</td><td class="wrap"><span style="white-space:nowrap">尾﨑</span>・<span style="white-space:nowrap">齋藤結翔</span>・<span style="white-space:nowrap">松井</span></td><td style="white-space:nowrap">12/10 10:43</td></tr></table>
+<aside class="notes">3D-03は12/4から更新なし。3D-01は12/8から。</aside>
+</section>
+
+<section id="teams5">
+<div class="kicker"><span class="no">09</span>全チーム一覧</div>
+<h2>3Dクラス の現在地（5/5）</h2>
+<p class="lead">「最終更新」はGitHubの実測（12/10 17:40）。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th style="white-space:nowrap">最終更新</th></tr><tr><td>3D-07『Traitor Cooking』</td><td class="wrap"><span style="white-space:nowrap">深栖</span>・<span style="white-space:nowrap">髙品</span>・<span style="white-space:nowrap">人見</span></td><td style="white-space:nowrap">12/10 11:54</td></tr><tr><td>3D-08『SHOGI BLINK』</td><td class="wrap"><span style="white-space:nowrap">五十嵐</span>・<span style="white-space:nowrap">飛留間</span>・<span style="white-space:nowrap">渡邉岳斗</span></td><td style="white-space:nowrap">12/10 10:42</td></tr><tr><td>3D-09『MATCH♡UNKNOWN』</td><td class="wrap"><span style="white-space:nowrap">渡部</span>・<span style="white-space:nowrap">井出</span>・<span style="white-space:nowrap">テチュンウィ</span>・<span style="white-space:nowrap">粂内</span></td><td style="white-space:nowrap">12/10 09:29</td></tr><tr><td>3D-10『Smashbump』</td><td class="wrap"><span style="white-space:nowrap">小堀</span>・<span style="white-space:nowrap">井澤</span>・<span style="white-space:nowrap">齊藤滉人</span></td><td style="white-space:nowrap">12/10 11:08</td></tr><tr><td>3D-11『REBOOT OF HUMANITY』</td><td class="wrap"><span style="white-space:nowrap">岩村</span>・<span style="white-space:nowrap">能崎</span>・<span style="white-space:nowrap">後藤</span></td><td style="white-space:nowrap">12/10 10:39</td></tr></table>
+<aside class="notes">3D-11は昨日、12/2以来にpushした。通し動画は全26チームで唯一、まだ出ていない。今日こそ出す。</aside>
+</section>
+
+<section id="flow">
+<div class="kicker"><span class="no">10</span>今日の流れ</div>
+<h2>流れは、3つだけ</h2>
+<p class="lead">置き換え → 撮影 → 提出。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">①</div><div class="step-name">置き換えを進める</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">②</div><div class="step-name">通しで遊んで撮る</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">③</div><div class="step-name">フォルダへ提出</div></div>
+</div>
+<aside class="notes">今日の流れ。まず昨日の置き換えの続きを進め、区切りがついた版で通し動画を撮り、提出フォルダへ入れる。</aside>
+</section>
+
+<section id="shoot">
+<div class="kicker"><span class="no">11</span>撮影の約束</div>
+<h2>撮り方は、いつもと同じ</h2>
+<p class="lead">タイトルから、終わりまで。</p>
+<div class="glass-card mint"><ul><li>タイトル画面から撮り始める</li><li>クリアかゲームオーバーまで、通しで遊ぶ</li><li>音も入れる（ミュートで撮らない）</li><li>途中で切らない・早送りしない</li></ul></div>
+<aside class="notes">撮影の約束。通し動画は「最初から最後まで遊んだ記録」。音も含めて今の状態が分かるように撮る。</aside>
+</section>
+
+<section id="retake">
+<div class="kicker"><span class="no">12</span>撮った後の直し</div>
+<h2>撮った後に直したら、撮り直す</h2>
+<p class="lead">提出する動画は、最新の画面のもの。</p>
+<div class="banner warn">古い画面の動画を残さない。push した版と、動画の版をそろえる。</div>
+<aside class="notes">撮影後に置き換えや修正を入れたら、その分は動画に写っていない。提出前に直した場合は撮り直して、pushした版と動画の版をそろえる。</aside>
+</section>
+
+<section id="submit">
+<div class="kicker"><span class="no">13</span>提出先</div>
+<h2>提出は、Drive の専用フォルダへ</h2>
+<p class="lead">「ゲーム開発 通し動画 2026-12-11」フォルダ。</p>
+<div class="glass-card mint"><p>自分たちのチーム名のフォルダに、動画ファイルを入れる。</p><p><a href="https://drive.google.com/drive/folders/1IxLdwoNLf7eGn32NS20JU0e5kIWQrQHM" target="_blank" rel="noopener">提出フォルダを開く（Drive）</a></p></div><div class="banner pink">このフォルダは、今日の提出用に新しく用意したもの。先週までのフォルダと入れ違いに注意。</div>
+<aside class="notes">提出先。今日の提出用フォルダは新規に用意した。チーム名のフォルダが26チーム分あるので、自分たちのフォルダへ入れる。</aside>
+</section>
+
+<section id="report">
+<div class="kicker"><span class="no">14</span>報告の形</div>
+<h2>提出したら、報告する</h2>
+<p class="lead">今日のスレッドへ。</p>
+<div class="glass-card mint"><ul><li>「通し動画を、提出しました」</li><li>昨日から置き換えた要素は、要素単位で（before/after のスクショ付き）</li><li>pushまで済ませてから報告する</li></ul></div>
+<aside class="notes">報告の形。動画の提出報告に加えて、置き換えた要素の報告も続ける。置き換える前の画面は、先に撮っておくこと。</aside>
+</section>
+
+<section id="schedule">
+<div class="kicker"><span class="no">15</span>日程</div>
+<h2>応募開始まで、あと4日</h2>
+<p class="lead"></p>
+<div class="grid3">
+<div class="glass-card yel"><span class="t">12/15（火）</span><p>コンテスト応募の<br>受付開始。</p></div>
+<div class="glass-card mint"><span class="t">2/15（月）</span><p>クラス提出の<br>期限。</p></div>
+<div class="glass-card pink"><span class="t">3/15（月）23:59</span><p>コンテスト応募の<br>締切。</p></div>
+</div>
+<aside class="notes">日程。応募開始まで4日。今日の動画は、応募作の第一印象を決める画面の記録になる。</aside>
+</section>
+
+<section id="close">
+<div class="kicker"><span class="no">16</span>終了チェック</div>
+<h2>終わりに、全チームで確認</h2>
+<p class="lead"></p>
+<div class="glass-card mint"><ul class="checks"><li>通し動画を、提出フォルダに入れた</li><li>動画は、最新の push の版で撮れている</li><li>置き換えた要素を、before/after 付きで報告した</li><li>残っている仮置きが、チームで分かっている</li></ul></div>
+<aside class="notes">終了チェック。動画の提出と、版の一致が今日の確認ポイント。</aside>
+</section>
+
+<section id="next">
+<div class="kicker"><span class="no">17</span>次回以降</div>
+<h2>仮置きがゼロになるまで、続ける</h2>
+<p class="lead"></p>
+<div class="glass-card mint"><ul><li>次回も、残りの仮置きを面積の大きい順に置き換える</li><li>今日の動画と目標の画面を並べて、近づき具合を確認する</li></ul></div>
+<aside class="notes">次回以降。仮置きがゼロになるまで同じ進め方を続ける。今日提出した動画は、目標の画面と並べて比べる材料になる。</aside>
+</section>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>14&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+const backStack=[];const backBtn=document.getElementById('backbtn');
+function slideName(sec){const k=sec&&sec.querySelector('.kicker');if(!k)return 'タイトル';const no=k.querySelector('.no');return (no?no.textContent+' ':'')+k.textContent.replace(no?no.textContent:'','').trim().split(' ─ ')[0].slice(0,18)}
+function updateBack(){if(!backStack.length){backBtn.hidden=true;return}const t=backStack[backStack.length-1];backBtn.hidden=false;backBtn.textContent='◀ 戻る（'+t.name+'）'+(backStack.length>1?' ×'+backStack.length:'')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a)return;const cur=Reveal.getCurrentSlide();if('#/'+cur.id===a.getAttribute('href'))return;backStack.push({idx:Reveal.getIndices(),name:slideName(cur)});if(backStack.length>20)backStack.shift();updateBack()},true);
+function goBack(){const t=backStack.pop();if(!t)return;Reveal.slide(t.idx.h,t.idx.v);updateBack()}
+backBtn.addEventListener('click',goBack);
+addEventListener('keydown',e=>{if(e.key==='Backspace'&&backStack.length){e.preventDefault();goBack()}});
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
+</body>
+</html>
