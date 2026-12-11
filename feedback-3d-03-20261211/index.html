@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReflectShadow 3D-03 指摘ポイント 2026-12-11</title>
+<style>
+body{font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif;background:#f4f6fa;color:#333;margin:0;padding:24px 16px 64px;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:28px;margin:0 0 8px}
+.sub{color:#777;margin-bottom:20px}
+.verdict{background:#fff;border:2px solid #7aa7e8;border-radius:12px;padding:16px 20px;margin-bottom:32px}
+.verdict b{color:#1c5fc4}
+section{margin-bottom:48px}
+h2{font-size:22px;border-left:6px solid #3b82d6;padding-left:10px;margin:0 0 16px}
+.row{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.shot{position:relative;flex:0 0 auto;width:min(640px,100%)}
+.shot img{width:100%;display:block;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#e03131;color:#fff;font-weight:bold;font-size:14px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.points{flex:1 1 300px;list-style:none;margin:0;padding:0}
+.points li{display:flex;gap:12px;background:#fff;border-radius:10px;padding:12px 16px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.points .num{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e03131;color:#fff;font-weight:bold;font-size:14px;display:flex;align-items:center;justify-content:center}
+.points p{margin:2px 0 0;color:#555;font-size:14px}
+.whole{background:#fff;border-radius:12px;padding:20px 24px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.whole li{margin-bottom:8px}
+</style></head><body><div class="wrap">
+<h1>ReflectShadow 3D-03 指摘ポイント</h1>
+<div class="sub">2026-12-11提出の通し動画から切り出した画面です。番号はスクリーンショット上の位置に対応します。</div>
+<div class="verdict"><b>総評：12月11日提出の通し動画からの指摘です。背景と光の表現で世界観は立っていますが、UI部品・自キャラ・仕掛けの素材が仮置きのままです。</b><br>暗い都市の背景イラストと、鏡で反射する光のビームはこのゲームの顔になっています。一方で、上部ボタンやチュートリアルのパネルは素の長方形、自キャラは小さく背景に埋もれ、鏡は無地の石板のままです。背景の密度に、手前の要素が追いついていない状態です。</div>
+<section><h2>チュートリアル画面</h2><div class="row"><div class="shot"><img src="shots/01-tutorial-s.png" alt="チュートリアル画面"><span class="pin" style="left:8%;top:68%">1</span><span class="pin" style="left:86%;top:30%">2</span><span class="pin" style="left:76%;top:4%">3</span><span class="pin" style="left:11%;top:76%">4</span><span class="pin" style="left:50%;top:93%">5</span></div><ol class="points"><li><span class="num">1</span><div><b>操作説明の文字が画面左端で切れている</b><p>「/D で移動」——先頭のAが欠けています。文字の配置を直してください。</p></div></li><li><span class="num">2</span><div><b>チュートリアルのパネルが素の暗い長方形</b><p>枠の絵がなく、ウェブのダイアログのようです。世界観に合わせた枠を。</p></div></li><li><span class="num">3</span><div><b>上部ボタンが素の長方形</b><p>ヒント／リセット／音／設定／タイトル、全部同じ素の部品です。</p></div></li><li><span class="num">4</span><div><b>自キャラが小さく背景に埋もれている</b><p>円で囲まれてやっと分かります。主人公は最初に目に入る大きさと明るさに。</p></div></li><li><span class="num">5</span><div><b>下部ミッション表示の文字が小さい</b><p>任意ミッションは大事な情報です。読める大きさに。</p></div></li></ol></div></section><section><h2>プレイ画面（序盤）</h2><div class="row"><div class="shot"><img src="shots/02-play-s.png" alt="プレイ画面（序盤）"><span class="pin" style="left:42%;top:17%">1</span><span class="pin" style="left:38%;top:54%">2</span><span class="pin" style="left:11%;top:80%">3</span><span class="pin" style="left:88%;top:35%">4</span><span class="pin" style="left:50%;top:93%">5</span></div><ol class="points"><li><span class="num">1</span><div><b>角度の数字表示（45°）がデバッグ表示のよう</b><p>仕様として出すなら、ゲーム側の見せ方（目盛りや色）に寄せてください。</p></div></li><li><span class="num">2</span><div><b>鏡が無地の石板の長方形</b><p>このゲームの主役の仕掛けです。鏡らしい素材の絵を入れてください。</p></div></li><li><span class="num">3</span><div><b>自キャラが小さく見つけにくい</b><p>左下にいるのが分かりにくいです。</p></div></li><li><span class="num">4</span><div><b>壁が石タイル模様の繰り返し</b><p>継ぎ目が見え、同じ模様の反復になっています。</p></div></li><li><span class="num">5</span><div><b>下部情報バーの文字が小さい</b><p>操作説明もミッションも、常時表示なら読める大きさに。</p></div></li></ol></div></section><section><h2>クリア画面</h2><div class="row"><div class="shot"><img src="shots/03-clear-s.png" alt="クリア画面"><span class="pin" style="left:50%;top:30%">1</span><span class="pin" style="left:30%;top:60%">2</span><span class="pin" style="left:50%;top:76%">3</span><span class="pin" style="left:76%;top:63%">4</span></div><ol class="points"><li><span class="num">1</span><div><b>クリア表示が文字だけで演出が薄い</b><p>達成の瞬間です。光や動きの演出を入れてください。</p></div></li><li><span class="num">2</span><div><b>ミッション一覧が素の小さいテキスト</b><p>星の獲得は見せ場です。大きく、絵で見せてください。</p></div></li><li><span class="num">3</span><div><b>下部の装飾枠が空っぽに見える</b><p>何のボタンか分かりません。文字かアイコンを。</p></div></li><li><span class="num">4</span><div><b>「達成！」が素の文字の繰り返し</b><p>3つ並ぶだけになっています。スタンプのような演出に。</p></div></li></ol></div></section><section><h2>プレイ画面（終盤）</h2><div class="row"><div class="shot"><img src="shots/04-late-s.png" alt="プレイ画面（終盤）"><span class="pin" style="left:50%;top:72%">1</span><span class="pin" style="left:75%;top:76%">2</span><span class="pin" style="left:23%;top:52%">3</span><span class="pin" style="left:85%;top:82%">4</span></div><ol class="points"><li><span class="num">1</span><div><b>紫の反転世界が半透明の単色ベタ塗り</b><p>世界の反転は大きな見せ場です。色を重ねるだけでなく絵を変えてください。</p></div></li><li><span class="num">2</span><div><b>「[E] 影ワープ」が素のテキストボックス</b><p>案内表示にも枠とフォントの作り込みを。</p></div></li><li><span class="num">3</span><div><b>鏡が終盤まで無地の石板</b><p>ステージが進んでも仕掛けの見た目が変わりません。</p></div></li><li><span class="num">4</span><div><b>自キャラがドアの影でほぼ見えない</b><p>ゴール前で主人公が見失われています。</p></div></li></ol></div></section>
+<section><h2>画面全体を通して</h2><div class="whole"><ul><li><b>良い点。</b>背景イラストの世界観、鏡で反射する光のビームとプリズムの虹色表現、ステージ数とギミックの多さ、任意ミッションの仕組みは、すでにゲームの骨格として立っています。</li><li><b>直す順番の提案。</b>①自キャラを大きく・明るくして常に見失わないようにする ②UI部品（上部ボタン、パネル、下部バー）に枠の絵とフォントを入れる ③鏡と仕掛けに素材の絵を入れる ④角度表示と案内表示をゲーム側の見せ方にする ⑤文字切れの修正とクリア演出の追加。</li></ul></div></section>
+</div></body></html>
