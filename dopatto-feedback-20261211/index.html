@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ドパっとNOW（2D-08）指摘ポイント 2026-12-11</title>
+<style>
+body{font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif;background:#fdf7f9;color:#333;margin:0;padding:24px 16px 64px;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:28px;margin:0 0 8px}
+.sub{color:#777;margin-bottom:20px}
+.verdict{background:#fff;border:2px solid #f2a7c3;border-radius:12px;padding:16px 20px;margin-bottom:32px}
+.verdict b{color:#d6336c}
+section{margin-bottom:48px}
+h2{font-size:22px;border-left:6px solid #f06ba0;padding-left:10px;margin:0 0 16px}
+.row{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.shot{position:relative;flex:0 0 auto;width:min(420px,100%)}
+.shot img{width:100%;display:block;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#e03131;color:#fff;font-weight:bold;font-size:14px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.points{flex:1 1 320px;list-style:none;margin:0;padding:0}
+.points li{display:flex;gap:12px;background:#fff;border-radius:10px;padding:12px 16px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.points .num{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e03131;color:#fff;font-weight:bold;font-size:14px;display:flex;align-items:center;justify-content:center}
+.points p{margin:2px 0 0;color:#555;font-size:14px}
+.whole{background:#fff;border-radius:12px;padding:20px 24px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.whole li{margin-bottom:8px}
+</style></head><body><div class="wrap">
+<h1>ドパっとNOW（2D-08）指摘ポイント</h1>
+<div class="sub">2026-12-11 最新版（本日10:06 push）を実際に起動して撮影。番号はスクリーンショット上の位置に対応します。</div>
+<div class="verdict">
+<b>総評：ウェブページとしては良いが、ゲーム画面としてはまだまだ修正の余地がある。</b><br>
+キャラクター18体のイラストや画面構成は仕上がっていて、素材は揃っています。残っているのは「ゲームの作法への置き換え」です。フォント、アイコン、スクロールバー、背景、ボタンの押し感と遷移の動き——ユーザーが最初に触る場所がHTMLとCSSの既定の見た目のままだと、素材が良くても「仮置きだ」と感じられてしまいます。メニュー一つ一つの動き、UI一つ一つにこだわってこそ、初めて「遊びたい」と思ってもらえます。
+</div>
+
+<section>
+<h2>タイトル画面</h2>
+<div class="row">
+<div class="shot"><img src="shots/01-title-s.png" alt="タイトル画面"><span class="pin" style="left:50%;top:13%">1</span><span class="pin" style="left:12%;top:22%">2</span><span class="pin" style="left:50%;top:20%">3</span><span class="pin" style="left:36%;top:37%">4</span><span class="pin" style="left:55%;top:72%">5</span><span class="pin" style="left:24%;top:80%">6</span></div>
+<ol class="points"><li><span class="num">1</span><div><b>タイトルロゴがCSSのグラデーション文字</b><p>ロゴ画像ではなく文字の装飾。商品のゲームはロゴ自体が絵になっている。</p></div></li><li><span class="num">2</span><div><b>背景がパステルのグラデーション＋ぼかし円だけ</b><p>世界の絵がない。背景アセットを1枚入れると画面の顔が変わる。</p></div></li><li><span class="num">3</span><div><b>フォントがOS既定（Hiragino / Yu Gothic）</b><p>HTML版にゲーム用フォントが入っていない。文字の顔がブラウザのまま。</p></div></li><li><span class="num">4</span><div><b>メニューボタンのアイコンが絵文字（🍬❓🌟📖🔊💾📂）</b><p>絵文字はOSごとに絵が変わり、ゲームの世界観から浮く。アイコンを描き直す。</p></div></li><li><span class="num">5</span><div><b>音量スライダーがHTMLのフォーム部品</b><p>既定のスライダーはウェブページの部品そのもの。ゲーム側の部品に置き換える。</p></div></li><li><span class="num">6</span><div><b>設定枠が破線のウェブフォーム風</b><p>破線枠＋ラベル並びは管理画面の見た目。枠の絵を描く。</p></div></li></ol>
+</div>
+</section>
+<section>
+<h2>プレイ画面</h2>
+<div class="row">
+<div class="shot"><img src="shots/02-play-s.png" alt="プレイ画面"><span class="pin" style="left:50%;top:32%">1</span><span class="pin" style="left:67%;top:23%">2</span><span class="pin" style="left:15%;top:36%">3</span><span class="pin" style="left:92%;top:10%">4</span><span class="pin" style="left:14%;top:23%">5</span><span class="pin" style="left:50%;top:74%">6</span></div>
+<ol class="points"><li><span class="num">1</span><div><b>背景が星空のグラデーションだけ</b><p>ステージの世界が描かれていない。背景アセットが必要。</p></div></li><li><span class="num">2</span><div><b>敵が紫の丸スプライト1種</b><p>主人公側の作り込みと差が大きい。敵にも絵と種類を。</p></div></li><li><span class="num">3</span><div><b>キャラ切り抜きの白いフチ</b><p>AI生成画像を切り抜いたまま貼っていることが分かる。フチを取る・縁を整える。</p></div></li><li><span class="num">4</span><div><b>HUDのアイコンが絵文字（🔊⏸）</b><p>右上の音量・ポーズが絵文字。ゲームのアイコンに置き換える。</p></div></li><li><span class="num">5</span><div><b>LEVEL UP表示がウェブの通知トースト風</b><p>角丸＋影の通知はウェブの作法。ゲーム側の演出にする。</p></div></li><li><span class="num">6</span><div><b>メダルテーブルが平面的なCSS描画</b><p>筐体の質感・奥行きがない。テーブル自体を絵にする。</p></div></li></ol>
+</div>
+</section>
+<section>
+<h2>キャラクター選択画面</h2>
+<div class="row">
+<div class="shot"><img src="shots/03-select-s.png" alt="キャラクター選択画面"><span class="pin" style="left:33%;top:11%">1</span><span class="pin" style="left:98%;top:28%">2</span><span class="pin" style="left:50%;top:40%">3</span><span class="pin" style="left:50%;top:76%">4</span></div>
+<ol class="points"><li><span class="num">1</span><div><b>見出しの絵文字（🍬）</b><p>見出しに絵文字が入るとウェブページの顔になる。</p></div></li><li><span class="num">2</span><div><b>ブラウザ既定のスクロールバー</b><p>右端の灰色バーはブラウザの部品。ゲーム側で装飾するか、スクロール自体をなくす。</p></div></li><li><span class="num">3</span><div><b>カードグリッドがウェブの部品</b><p>角丸カードの並びはウェブのレイアウト。枠の絵と選択時の動きでゲームらしくなる。</p></div></li><li><span class="num">4</span><div><b>詳細パネルがウェブのカード＋表</b><p>ステータスの並びが表の見た目。ゲームのステータス表示の作法に寄せる。</p></div></li></ol>
+</div>
+</section>
+<section>
+<h2>メダルショップ画面</h2>
+<div class="row">
+<div class="shot"><img src="shots/04-shop-s.png" alt="メダルショップ画面"><span class="pin" style="left:34%;top:11%">1</span><span class="pin" style="left:22%;top:27%">2</span><span class="pin" style="left:99%;top:40%">3</span><span class="pin" style="left:50%;top:58%">4</span></div>
+<ol class="points"><li><span class="num">1</span><div><b>見出しの絵文字（🪙）</b><p>コインの絵文字がタイトルに入っている。</p></div></li><li><span class="num">2</span><div><b>強化アイコンが絵文字（⚔❤🔥💨✨🛡🧲🍰）</b><p>項目ごとの絵文字は仮置きの代表。アイコンを一式描き直す。</p></div></li><li><span class="num">3</span><div><b>ブラウザ既定のスクロールバー</b><p>ショップでも右端に既定バーが出ている。</p></div></li><li><span class="num">4</span><div><b>カード一覧がウェブのリスト部品</b><p>白カード＋ピンクボタンの繰り返しはECサイトの見た目。店の画面として絵を入れる。</p></div></li></ol>
+</div>
+</section>
+<section>
+<h2>画面全体を通して</h2>
+<div class="whole"><ul>
+<li><b>動きがほぼない。</b>アニメーション定義は全体で1つ、遷移は6か所、ホバー時の変化は0。ボタンの押し感、メニューの遷移、画面の切り替わり——「動きのないUIは仮置き」です。</li>
+<li><b>音が電子音の生成中心。</b>BGMと効果音の作り込みはこれから。決定・キャンセル・購入の音だけでも入れるとゲームらしくなります。</li>
+<li><b>直す順番の提案。</b>①フォントを入れる（全画面に効く）②絵文字アイコンを一式描き直す ③スクロールバーを消す／装飾する ④背景に絵を入れる ⑤ボタンと遷移に動きを付ける ⑥キャラ切り抜きの白フチを取る ⑦敵にも絵と種類を入れる。</li>
+</ul></div>
+</section>
+</div></body></html>
