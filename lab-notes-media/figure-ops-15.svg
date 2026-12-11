@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+<text x="60" y="105" font-family="sans-serif" font-size="40" font-weight="bold" fill="#1a1a1a">お金の出入りを表にする</text>
+<text x="60" y="155" font-family="sans-serif" font-size="24" fill="#555">ゲーム内経済の最初の設計、5つの手順</text>
+<rect x="28" y="300" width="200" height="110" rx="14" fill="#1f6f5c" stroke="#1f6f5c" stroke-width="2"/>
+<text x="128" y="350" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff">入口と出口</text>
+<text x="128" y="378" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff">を書き出す</text>
+<path d="M 234 355.0 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="264" y="300" width="200" height="110" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="364" y="350" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">回数と金額で</text>
+<text x="364" y="378" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">収入を見積もる</text>
+<path d="M 470 355.0 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="500" y="300" width="200" height="110" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="600" y="350" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">買えるタイミング</text>
+<text x="600" y="378" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">で値段を決める</text>
+<path d="M 706 355.0 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="736" y="300" width="200" height="110" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="836" y="350" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">通しプレイで</text>
+<text x="836" y="378" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">収支を実測</text>
+<path d="M 942 355.0 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="972" y="300" width="200" height="110" rx="14" fill="#1f6f5c" stroke="#1f6f5c" stroke-width="2"/>
+<text x="1072" y="350" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff">1か所だけ変え</text>
+<text x="1072" y="378" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff">てもう一度測る</text>
+<text x="60" y="560" font-family="sans-serif" font-size="20" fill="#888">ユーズ株式会社 lab-notes ／ 連載「AIが作る時代にゲームはどう教えるか」</text>
+</svg>
