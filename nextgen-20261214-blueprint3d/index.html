@@ -228,8 +228,50 @@
 <aside class="notes">実例はBlender Pythonスクリプト生成。学生は手作業でもClaudeへの発注でもよいが、寸法・部品分割・切り出し貼りの3点は守らせる。</aside>
 </section>
 
+<section id="partpaint-flow">
+<div class="kicker"><span class="no">10</span>組み合わせ版 ― 部品ごと塗り</div>
+<h2>アトラスは貼る素材から、<br>画風見本へ</h2>
+<p class="lead">昨日のXで見た部品ごと塗りを組み合わせると、工程は6つになる。形は設計図、質感は部品ごとに塗る。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">1 設計図</span><p>形と寸法を決める。ここは今日の前半と同じ。</p></div>
+<div class="glass-card mint"><span class="t">2 アトラス＝見本</span><p>切り出して貼る素材ではなく、素材と色の見本として渡す。</p></div>
+<div class="glass-card mint"><span class="t">3 部品ごとに建てる</span><p>Blenderで無地か色分けのまま、部品に分けて建てる。</p></div>
+<div class="glass-card yel"><span class="t">4 ユニーク部品を数える</span><p>窓・梁・柱など繰り返す部品は1種類にまとめる。塗る回数が減る。</p></div>
+<div class="glass-card yel"><span class="t">5 下絵を塗らせる</span><p>部品の正投影の下絵＋アトラス＋塗り済み部品を渡し、「形も場所も大きさも動かすな」で画像AIに塗らせる。</p></div>
+<div class="glass-card yel"><span class="t">6 組み立てて照合</span><p>塗った部品を使い回して組み立て、設計図と見比べる。</p></div>
+</div>
+<div class="banner mint">切り出し事故（ラベル混入・継ぎ目・斜めの柄）が消える。質感が形にぴったり合う。</div>
+<aside class="notes">@luta_ai 2026-12-12投稿の部品ごと塗り方式との組み合わせ。アトラスの役割転換が要点。</aside>
+</section>
+
+<section id="partpaint-trial">
+<div class="kicker"><span class="no">11</span>組み合わせ版 ― 実測</div>
+<h2>今朝、実際に塗ってみた</h2>
+<p class="lead">中世の家のユニーク部品3種を、下絵＋アトラス見本で塗らせた。窓と扉はAntigravity CLI、壁はGeminiウェブ版。</p>
+<img src="assets/painted_parts.jpg" alt="塗った部品3種" style="width:100%;height:46vh;object-fit:cover;border-radius:10px;border:2px solid var(--border-color)">
+<table class="gt"><tr><th>部品</th><th>寸法</th><th>経路</th><th>形の一致（IoU）</th></tr>
+<tr><td>窓</td><td class="wrap">0.9×1.1m</td><td class="wrap">agy</td><td class="wrap">0.989</td></tr>
+<tr><td>扉</td><td class="wrap">0.95×1.95m</td><td class="wrap">agy</td><td class="wrap">0.971</td></tr>
+<tr><td>壁1区画</td><td class="wrap">2.0×2.5m</td><td class="wrap">Geminiウェブ版・約1分</td><td class="wrap">0.993</td></tr></table>
+<div class="banner mint">3種とも再生成なし・1回で成功。ウェブ版でも同じ精度で塗れる。モデル名表示は「自動モード」のみ。</div>
+<aside class="notes">2026-12-14朝の実測（~/workspace/blueprint-partpaint-trial-20261214/）。IoUは下絵シルエットと塗りの非黒領域の重なり。agyはNano Banana表示で3かどうか未確認、ウェブ版は自動モード表示のみ。窓は家全体で15か所前後使い回せる部品。</aside>
+</section>
+
+<section id="partpaint-fit">
+<div class="kicker"><span class="no">12</span>組み合わせ版 ― 使い分け</div>
+<h2>建物は部品ごと、<br>小物は9方向、広い面は切り出し</h2>
+<p class="lead">3方式は競合ではない。対象で使い分けるのが標準フロー。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">建物・背景</span><p><b>部品ごと塗り</b>。繰り返し部品を使い回すので生成回数が減る。昨日の祠は11点→4種で−64%。</p></div>
+<div class="glass-card mint"><span class="t">小物単体</span><p><b>9方向一括塗り</b>。宝箱・たる等は生成1回で全方向が塗れる。</p></div>
+<div class="glass-card mint"><span class="t">広い繰り返し面</span><p><b>アトラス切り出し</b>。石壁のようなタイル面は、貼る方が継ぎ目なく広げられる。</p></div>
+</div>
+<div class="glass-card pink"><span class="t">注意</span><p>画風が部品間でずれるので、アトラスと塗り済み部品を毎回見本に渡す。形がずれたらIoUで測り、やり直しは2回まで。端面は引き伸ばしになる。影が絵に焼き込まれるので、ゲーム側の光は弱める。</p></div>
+<aside class="notes">祠の実測は2026-12-13（11インスタンス→ユニーク4種、IoU 0.969〜0.997）。9方向はlowpoly-painted-texture skill。端面引き伸ばしは祠の限界記録どおり。</aside>
+</section>
+
 <section id="order">
-<div class="kicker"><span class="no">10</span>工程3 ― 発注文</div>
+<div class="kicker"><span class="no">13</span>工程3 ― 発注文</div>
 <h2>Museへの発注文（型）</h2>
 <p class="lead">設計図とアトラスを添付して、この形で頼む。前回の発注文の型と同じ構造。</p>
 <div class="glass-card mint">
@@ -239,7 +281,7 @@
 </section>
 
 <section id="verify">
-<div class="kicker"><span class="no">11</span>工程4 ― 照合</div>
+<div class="kicker"><span class="no">14</span>工程4 ― 照合</div>
 <h2>プレビュー3方向を、<br>設計図と見比べる</h2>
 <p class="lead">「できました」は判定ではない。正面・側面・アイソメを撮って、設計図の同じ向きと並べる。</p>
 <div class="verrow">
@@ -255,7 +297,7 @@
 </section>
 
 <section id="fix">
-<div class="kicker"><span class="no">12</span>工程4 ― 直し方</div>
+<div class="kicker"><span class="no">15</span>工程4 ― 直し方</div>
 <h2>ずれは、寸法→構造→質感の<br>順に1つずつ直す</h2>
 <p class="lead">全部いっぺんに直させると、直った所と壊れた所が分からなくなる。</p>
 <table class="gt"><tr><th>順番</th><th>見る所</th><th>直し方</th></tr>
@@ -267,7 +309,7 @@
 </section>
 
 <section id="fit">
-<div class="kicker"><span class="no">13</span>使い分け</div>
+<div class="kicker"><span class="no">16</span>使い分け</div>
 <h2>向く物と、向かない物</h2>
 <p class="lead">このフローは万能ではない。物の種類で、作り方を変える。</p>
 <div class="grid2">
@@ -279,13 +321,13 @@
 </section>
 
 <section id="exercise">
-<div class="kicker"><span class="no">14</span>今日の演習</div>
+<div class="kicker"><span class="no">17</span>今日の演習</div>
 <h2>演習：自分のゲームに要る物、<br>1つを建てる</h2>
 <p class="lead">対象は自チームのゲームに必要な建物・小物1つ。無ければお題から選ぶ：村の道具屋／宝箱／井戸／看板／小屋。</p>
 <div class="timeline-bar">
 <div class="timeline-step"><div class="step-time">〜15分</div><div class="step-name">対象と寸法を決め<br>設計図を生成・矛盾確認</div></div><div class="timeline-arrow">→</div>
 <div class="timeline-step"><div class="step-time">〜30分</div><div class="step-name">アトラスを生成<br>部位を決める</div></div><div class="timeline-arrow">→</div>
-<div class="timeline-step"><div class="step-time">〜60分</div><div class="step-name">Blenderで建てる<br>発注文の型を使う</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">〜60分</div><div class="step-name">Blenderで建てる<br>ユニーク部品を塗る</div></div><div class="timeline-arrow">→</div>
 <div class="timeline-step"><div class="step-time">〜75分</div><div class="step-name">プレビュー照合<br>提出</div></div>
 </div>
 <div class="banner pink">家1軒を狙わない。小屋・小物の規模で、4工程を最後まで回すことが今日の勝ち。</div>
@@ -293,18 +335,18 @@
 </section>
 
 <section id="criteria">
-<div class="kicker"><span class="no">15</span>完成条件</div>
+<div class="kicker"><span class="no">18</span>完成条件</div>
 <h2>完成条件は2段階</h2>
 <p class="lead">後半まで行かなくても、前半が揃えば提出になる。途中でも切り分けが書ければ成果。</p>
 <div class="grid2">
 <div class="glass-card mint"><span class="t">前半（全員ここまで）</span><ul><li>設計図画像（寸法入り）</li><li>テクスチャ・アトラス画像</li><li>寸法メモ（幅・奥行・高さ、矛盾の優先順位）</li></ul></div>
-<div class="glass-card yel"><span class="t">後半（狙う所）</span><ul><li>Blenderプレビュー1枚以上（正面かアイソメ）</li><li>設計図との照合メモ（合った所／ずれた所）</li><li>モデルファイル（.blend か .glb）</li></ul></div>
+<div class="glass-card yel"><span class="t">後半（狙う所）</span><ul><li>Blenderプレビュー1枚以上（正面かアイソメ）</li><li>設計図との照合メモ（合った所／ずれた所）</li><li>塗ったユニーク部品（3〜5種）か、モデルファイル（.blend か .glb）</li></ul></div>
 </div>
 <aside class="notes">2段階完成条件は過去回と同じ型。提出率対策として前半提出を認める。</aside>
 </section>
 
 <section id="submit">
-<div class="kicker"><span class="no">16</span>提出</div>
+<div class="kicker"><span class="no">19</span>提出</div>
 <h2>#3dチャンネル へ、<br>4点を出す</h2>
 <p class="lead">提出先は #3dチャンネル のスレッド。画像はそのまま貼ってよい。</p>
 <div class="glass-card mint"><ol class="steps">
@@ -318,7 +360,7 @@
 </section>
 
 <section id="next">
-<div class="kicker"><span class="no">17</span>次回予告</div>
+<div class="kicker"><span class="no">20</span>次回予告</div>
 <h2>作ったモデルを、<br>ゲームの中へ入れる</h2>
 <p class="lead">今日建てた物は、素材のままでは終わらせない。次回はゲームに組み込んで、仮置きと差し替える。</p>
 <div class="grid2">
