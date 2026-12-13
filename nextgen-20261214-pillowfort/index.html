@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>次世代ゲーム制作手法 ─ MuseからPillowfortを操作して、ELDERVALEをリミックスして改良する 2026.12.14</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main-color:#00ffcc;--accent-color:#ff00ff;--yellow:#ffea00;--bg-color:#05050a;--card-bg:rgba(15,15,30,.7);--border-color:#22223b}
+.reveal{background-color:var(--bg-color);background-image:radial-gradient(at 0% 0%,rgba(255,0,255,.08) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.08) 0px,transparent 50%);color:#f0f0f5;font-family:'Inter',"Yu Gothic","Meiryo",sans-serif}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'DotGothic16',sans-serif;text-transform:none;letter-spacing:.05em}
+.reveal h1{color:var(--accent-color);text-shadow:0 0 20px rgba(255,0,255,.6);font-size:2.3em!important;line-height:1.25}
+.reveal h2{color:var(--main-color);text-shadow:0 0 15px rgba(0,255,204,.5);font-size:1.45em!important;margin:0 0 .35em!important;line-height:1.3}
+.reveal h3{font-size:1.02em!important;margin:0 0 .35em!important}
+.reveal p,.reveal li{line-height:1.55}
+.glass-card{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.7em .9em!important;box-shadow:0 8px 32px 0 rgba(0,0,0,.37);margin:.25em 0;text-align:left;width:100%;box-sizing:border-box}
+.glass-card.mint{border-color:var(--main-color);background:rgba(0,255,204,.03)}
+.glass-card.pink{border-color:var(--accent-color);background:rgba(255,0,85,.03)}
+.glass-card.yel{border-color:var(--yellow);background:rgba(255,234,0,.03)}
+.glass-card .t{font-weight:bold;font-size:1.05em;display:block;margin-bottom:.2em}
+.mint .t,.hl{color:var(--main-color);font-weight:bold}
+.pink .t,.ac{color:var(--accent-color);font-weight:bold}
+.yel .t,.yl{color:var(--yellow);font-weight:bold}
+.glass-card p{margin:.2em 0 0;color:#ddd}
+.glass-card ul,.glass-card ol{margin:.2em 0 0 1.1em;color:#ddd}
+.glass-card li{margin:.12em 0}
+.kicker{font-family:'DotGothic16',sans-serif;font-size:.78em;color:var(--accent-color);letter-spacing:.12em;margin-bottom:.3em;align-self:flex-start}
+.kicker .no{display:inline-block;background:var(--accent-color);color:#05050a;padding:0 .45em;border-radius:4px;margin-right:.5em;font-weight:bold}
+.lead{font-size:1.02em;color:#ddd;margin:0 0 .55em!important;align-self:flex-start;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;width:100%}
+.banner{width:100%;box-sizing:border-box;border-radius:8px;padding:.55em .9em;font-weight:bold;color:#fff;margin-top:.55em;text-align:center;line-height:1.55}
+.banner.mint{background:rgba(0,255,204,.08);border:1px solid rgba(0,255,204,.35)}
+.banner.pink{background:rgba(255,0,85,.08);border:1px solid rgba(255,0,85,.35)}
+.banner.yel{background:rgba(255,234,0,.07);border:1px solid rgba(255,234,0,.35)}
+.small{font-size:.88em;color:#aab}
+.reveal table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:.92em;margin:.2em 0;background:rgba(0,0,0,.35);border:1px solid var(--border-color);border-radius:10px;overflow:hidden}
+.reveal table.gt th,.reveal table.gt td{border:none;border-bottom:1px solid var(--border-color);padding:.42em .7em;text-align:left;vertical-align:top;line-height:1.5}
+.reveal table.gt th{background:rgba(0,255,204,.1);color:var(--main-color);font-family:'DotGothic16',sans-serif;font-weight:normal}
+.reveal table.gt tr:last-child td{border-bottom:none}
+.reveal table.gt td:first-child{white-space:nowrap;color:var(--yellow);font-weight:bold}
+.reveal table.gt td.wrap{white-space:normal}
+.tag{display:inline-block;font-family:'DotGothic16',sans-serif;background:rgba(255,234,0,.15);border:1px solid var(--yellow);color:var(--yellow);border-radius:4px;padding:0 .35em;margin-right:.35em;font-size:.95em}
+.timeline-bar{display:flex;justify-content:space-between;align-items:stretch;margin:.3em 0 .5em;background:rgba(255,255,255,.02);padding:.45em;border-radius:10px;border:1px solid var(--border-color);width:100%;box-sizing:border-box}
+.timeline-step{text-align:center;padding:.35em;border-radius:6px;background:rgba(0,0,0,.5);border:1px solid var(--border-color);flex:1;display:flex;flex-direction:column;justify-content:center}
+.step-time{font-size:.85em;color:var(--accent-color);font-weight:bold;margin-bottom:2px;font-family:'DotGothic16',sans-serif}
+.step-name{font-size:.82em;font-weight:bold;line-height:1.35}
+.timeline-arrow{color:var(--main-color);font-weight:bold;font-size:1.2em;display:flex;align-items:center;justify-content:center;padding:0 .2em}
+.prompt{font-family:'Inter',"Yu Gothic",sans-serif;background:rgba(0,0,0,.55);border:1px dashed var(--main-color);border-radius:8px;padding:.5em .8em;color:#e8fffa;margin:.25em 0 0;line-height:1.6;font-size:.92em}
+.prompt::before{content:'▶ COPY';display:block;font-family:'DotGothic16',sans-serif;font-size:.72em;color:var(--main-color);letter-spacing:.15em;margin-bottom:.15em}
+.checks{list-style:none!important;margin:.2em 0 0!important;padding:0}
+.checks li{position:relative;padding-left:1.4em!important}
+.checks li::before{content:'□';position:absolute;left:0;color:var(--main-color)}
+.checks.ng li::before{content:none}
+.steps li::marker{color:var(--main-color);font-weight:bold}
+.jump{display:inline-block;font-family:'DotGothic16',sans-serif;font-size:.72em;font-weight:normal;color:#05050a!important;background:var(--main-color);border-radius:999px;padding:.05em .7em;margin:.1em .15em;text-decoration:none!important;white-space:nowrap;box-shadow:0 0 8px rgba(0,255,204,.45);vertical-align:middle;letter-spacing:.03em}
+.jump:hover{background:#fff;box-shadow:0 0 14px rgba(0,255,204,.9)}
+.backline{margin-top:.5em!important;text-align:center}.backline .jump{background:var(--accent-color);box-shadow:0 0 8px rgba(255,0,255,.45);font-size:.85em}
+.quicknav{position:fixed;top:10px;right:14px;z-index:50;display:flex;gap:8px}
+.quicknav a{font-family:'DotGothic16',sans-serif;font-size:clamp(12px,1vw,18px);color:#fff!important;text-decoration:none;background:rgba(15,15,30,.85);border:1px solid var(--accent-color);border-radius:6px;padding:4px 10px;box-shadow:0 0 8px rgba(255,0,255,.35)}
+.quicknav a:hover{background:var(--accent-color);color:#05050a!important}
+.backbtn{position:fixed;left:14px;bottom:14px;z-index:60;font-family:'DotGothic16',sans-serif;font-size:clamp(14px,1.25vw,24px);color:#05050a;background:var(--yellow);border:none;border-radius:8px;padding:.35em .9em;cursor:pointer;box-shadow:0 0 14px rgba(255,234,0,.6);max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:backPulse 1.6s ease-in-out 2}
+.backbtn:hover{background:#fff}
+.backbtn[hidden]{display:none}
+@keyframes backPulse{50%{box-shadow:0 0 26px rgba(255,234,0,1)}}
+.slack{background:#1a1d21;border:1px solid #3a3f45;border-radius:10px;text-align:left;overflow:hidden;font-family:"Yu Gothic","Meiryo",sans-serif;width:100%;box-sizing:border-box}
+.slack-h{background:#2c2f33;color:#d1d2d3;font-weight:bold;padding:.3em .7em;font-size:.82em}
+.slack-m{padding:.4em .8em;font-size:.8em;color:#d1d2d3;line-height:1.55;border-top:1px solid #2c2f33}
+.slack-name{display:block;font-weight:bold;color:#fff;margin-bottom:.1em}
+.slack .lnk{color:#1d9bd1;text-decoration:underline}
+.reveal-viewport{max-width:100%!important;max-height:100%!important}
+.reveal .slides{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;inset:0!important;margin:0!important;transform:none!important}
+.reveal .slides section{width:100%!important;height:100%!important;max-width:100%!important;max-height:96vh!important;box-sizing:border-box!important;padding:2.2vh 3.2vw!important;min-height:100%!important;top:0!important;left:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:clamp(16px,min(2.15vw,3.9vh),46px)}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.timeline-bar{flex-wrap:wrap}.timeline-arrow{display:none}.reveal .slides section{justify-content:flex-start!important;font-size:15px}.reveal table.gt td:first-child{white-space:normal}.quicknav{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}.reveal .slides section#title{padding-top:64px!important;justify-content:flex-start!important}}
+</style>
+
+</head>
+<body>
+<button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
+<nav class="quicknav"><a href="#/what">🎮 Pillowfortとは</a><a href="#/limits">🚧 限界</a><a href="#/decompose">🧩 分解マップ</a><a href="#/askmuse">📋 頼み方</a><a href="#/schedule">⏱ 進め方</a><a href="#/submit">📤 提出</a></nav>
+<div class="reveal">
+<div class="slides">
+
+<section id="title">
+<p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:.85em;letter-spacing:.12em;margin:0 0 .4em;width:100%;box-sizing:border-box;padding-right:min(38vw,17em);text-align:center">2026.12.14（月）2限　次世代ゲーム制作手法<br>3Dクラス・624教室</p>
+<div style="max-width:46em;width:100%">
+<p style="color:#aab;margin:0 0 .2em">次世代ゲーム制作手法</p>
+<h1 style="margin-bottom:.25em!important">MuseからPillowfortを操作して、<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">ELDERVALEをリミックス改良</span></h1>
+<div class="glass-card mint"><span class="t">今日の課題</span><p>Google Labsのゲーム生成AI <b>Pillowfort</b> を Muse から操作して、先生の試作 <b>『ELDERVALE CHRONICLES』をリミックス</b>し、<b>チープな点を1つだけ選び、その1点の修正を何回繰り返せるか</b>が主課題。<b>リミックス＝元のゲームを引き継いで（自分の側にコピーして）修正すること</b>。元のゲーム自体は変わらない。ゼロから作ると1パス25〜34分で1コマに収まらない。土台があるリミックスだから「1点の反復」に集中できる。<b>指示→生成→遊んで評価→前回の結果を見て次の指示</b>を繰り返し、各ラウンドで「何が変わったか／まだ何が足りないか」を記録する。回数と記録が、そのまま成果になる ― Pillowfortの限界にチャレンジする。</p></div>
+<div class="banner pink">今日は講義＋演習。前半で方法を学び、後半は自分のリミックスで、チープな点1つの修正を繰り返す。</div>
+</div>
+<aside class="notes">講義メモ（導入・目安2分）：今日は通常授業として、前半が講義と実演、後半が演習であることを最初に宣言する。主課題はELDERVALEのリミックスで「チープな点を1つ選び、その修正を何回繰り返せるか」。リミックス＝引き継いで修正、元のゲームは変わらない、をここで一度だけ定義する。問いかけ：「生成AIに『全部直して』と頼んで、浅くなった経験はあるか」から入ると、今日の方法（1点・分解・反復）につながる。</aside>
+</section>
+
+<section id="today">
+<div class="kicker"><span class="no">01</span>今日の授業 ― 流れと時間配分</div>
+<h2>講義で方法を学び、<br>演習で1点を繰り返す</h2>
+<p class="lead">前半は講義と実演、後半は演習。演習中の生成待ちは、課題2（Nano Banana 3）で埋める。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">15分</div><div class="step-name">導入・実演<br>（02〜07）</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">20分</div><div class="step-name">ノウハウ講義<br>（08〜18）</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">5分</div><div class="step-name">課題説明<br>（19〜26）</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">45分</div><div class="step-name">演習＋課題2<br>（27〜35）</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">5分</div><div class="step-name">まとめ・提出<br>（授業の終わりまで）</div></div>
+</div>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">講義で持ち帰る方法</span><p>設計図を正本にする／アセットを1つずつ名指しする／「当たり前」は書く／「完了」を信じず遊んで測る。今日の演習でそのまま使う。</p></div>
+<div class="glass-card pink"><span class="t">演習の成果</span><p>自分のリミックスのリンクと、直すたびの投稿の積み重ね（反復ログ）。提出先は <b>#3dチャンネル</b>、期限は授業の終わりまで。</p></div>
+</div>
+<aside class="notes">講義メモ（目安2分）：時間配分を先に見せる。導入・実演15分、ノウハウ講義20分、課題説明5分、演習45分、まとめ・提出5分。演習中はPillowfortの生成待ちが必ず発生するので、その時間に課題2（Nano Banana 3の7テスト）を回すことをここで予告しておく。問いかけ：「待ち時間をどう使うかまで含めて、今日の設計になっている」と伝える。</aside>
+</section>
+
+<section id="what">
+<div class="kicker"><span class="no">02</span>紹介 ― Pillowfortとは</div>
+<h2>Google Labsの<br>ゲーム生成AI</h2>
+<p class="lead">言葉やスケッチから、ブラウザで遊べるゲームをその場で作る道具。2026年12月3日に公開されたばかり。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">基本情報</span><ul><li>作っているのは <b>Google Labs</b>、基盤は Gemini 4 系</li><li>公開は <b>2026年12月3日</b>。無料プレビュー</li><li>言葉・スケッチ・他人の作品のリミックスから、2D／3Dゲームを作れる</li><li>対象は日本を含む7か国、18歳以上</li></ul></div>
+<div class="glass-card yel"><span class="t">入口と成果物</span><ul><li>入口：<a href="https://labs.google.com/pillowfort/" target="_blank" rel="noopener"><b>labs.google.com/pillowfort/</b></a></li><li>作ったゲームはブラウザでそのまま遊べる</li><li>プロジェクトは <b>ZIPでダウンロードでき、中にソースと素材が入る</b></li></ul></div>
+</div>
+<aside class="notes">講義メモ（導入・目安2分）：Pillowfortの基本情報を短く説明する。入口リンクを実演で開いて見せ、ログインは各自でやることを伝える。問いかけ：「言葉だけでゲームが作れるなら、作り手の仕事は何が残るか」。</aside>
+</section>
+
+<section id="new">
+<div class="kicker"><span class="no">03</span>紹介 ― 何が新しいか</div>
+<h2>「丸で囲んで<br>直す」こと</h2>
+<p class="lead">いままでの生成AIへの修正は、言葉で説明し直すしかなかった。Pillowfortは、画面そのものに印を付けられる。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">1</div><div class="step-name">遊ぶ</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">2</div><div class="step-name">止める</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">3</div><div class="step-name">気になる場所を<br>丸で囲む</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">4</div><div class="step-name">一言添える</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">5</div><div class="step-name">直って<br>また遊べる</div></div>
+</div>
+<div class="glass-card mint"><span class="t">なぜ効くか</span><p>「ここの、この部分」と場所で示せるので、言葉の言い回しで迷わない。今日の課題でも、修正の主役はこの丸直し（21枚目）。</p></div>
+<aside class="notes">講義メモ（導入・目安2分）：丸直しの5ステップを、実画面かこの図で実演的に説明する。言葉で場所を説明する難しさと対比させる。演習では丸を描いた状態のスクショを残すよう予告する。</aside>
+</section>
+
+<section id="window">
+<div class="kicker"><span class="no">04</span>紹介 ― 14日間の窓</div>
+<h2>いまは<br>試しどき</h2>
+<p class="lead">公開直後の期間は、試行回数を稼げる見込み。回数を打てる時期に、打つ。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">この14日間</span><p>公開直後の <b>14日間は、使い放題の見込み</b>です（確定情報ではありません）。生成を何度も試せる今が、失敗を量産して学べる時期。</p></div>
+<div class="glass-card yel"><span class="t">だから今日が1日目に最適</span><p>今日の授業で、リミックスで改良の型を掴む。この先の期間も、卒業制作の実験に使い続けられる。</p></div>
+</div>
+<div class="banner mint">上限を気にして1回で決めようとしない。今日は「何回試したか」が経験になる。</div>
+<aside class="notes">講義メモ（導入・目安1分）：14日間使い放題は見込みで確定情報ではない、と正直に言う。回数を打てる時期に失敗を量産する価値がある、という今日の姿勢づけに使う。</aside>
+</section>
+
+<section id="limits">
+<div class="kicker"><span class="no">05</span>判明している限界</div>
+<h2>外部3Dモデルは<br>持ち込めない</h2>
+<p class="lead">前提として明記する：外部3Dモデルは持ち込めない。12月9日に実際に試した結果、入れる経路は3つとも閉じていた。</p>
+<table class="gt"><tr><th>試した経路</th><th>結果</th><th>理由</th></tr>
+<tr><td>ファイルを添付する</td><td class="wrap">× 読み取り却下</td><td class="wrap">添付できるのは画像・動画・PDF・テキストのみ。GLBは読み取れない</td></tr>
+<tr><td>Webに置いたモデルを<br>起動時に読み込ませる</td><td class="wrap">× 通信ブロック</td><td class="wrap">GitHub Pagesに置いても、実行環境のCSPが外部通信を止める</td></tr>
+<tr><td>素材パネル／コードから入れる</td><td class="wrap">× 入口自体が無い</td><td class="wrap">アセット管理パネルもコードエディタも無い。編集は基本プロンプトと丸直し</td></tr></table>
+<aside class="notes">講義メモ（導入・目安2分）：前提を断定する。「外部3Dモデルは持ち込めない」。3経路とも実際に試して閉じていた根拠を表で示す。問いかけ：「持ち込めないなら、品質はどこで上げるか」で次へつなぐ。</aside>
+</section>
+
+<section id="challenge">
+<div class="kicker"><span class="no">06</span>課題の本題</div>
+<h2>持ち込めないからこそ、<br>挑戦する</h2>
+<p class="lead">道具の限界は、避けるものではなく測るもの。今日測るのは「中だけで、どこまで上げられるか」。</p>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">できないこと（前提）</span><p>外部3Dモデルは持ち込めない。凝ったアセットを外で作って入れる作戦は、今日は封印する。</p></div>
+<div class="glass-card mint"><span class="t">挑戦すること（本題）</span><p>Pillowfort の中だけで、既にあるゲームをリミックスして、<b>選んだ1点の修正を繰り返し、品質をどこまで上げられるか</b>。上げる手段は、次の「分解して指示する」方法と丸直しだけ。広く浅くではなく、1点を深く。</p></div>
+</div>
+<div class="banner yel">限界に当たったら、そこで止まらず「どこまで行けたか」を記録する。それが今日の成果になる。</div>
+<aside class="notes">講義メモ（導入・目安2分）：今日の本題を宣言する。限界を避けるのではなく測る。評価は完成度だけでなく、限界に当たった場所と記録も見る、と先に伝えて演習の心理的安全を作る。</aside>
+</section>
+
+<section id="example">
+<div class="kicker"><span class="no">07</span>実例 ― 先生の試作</div>
+<h2>実例『ELDERVALE<br>CHRONICLES』</h2>
+<p class="lead">目指したのは『The Elder Scrolls IV: Oblivion』のようなAAA級オープンワールドRPG。そのままのリメイクではなく、名前・物語・世界はオリジナルで、規模と仕組みで近づける挑戦だった。何パスも重ねて、この到達点。</p>
+<p style="margin:0 0 .5em"><a href="https://labs.google.com/pillowfort/play/ee251f16-3213-4e44-8226-1a895c8561a5" target="_blank" rel="noopener">▶ 遊んでみる：ELDERVALE CHRONICLES（Pillowfort）</a>　／　<a href="https://labs.google.com/pillowfort/title/ee251f16-3213-4e44-8226-1a895c8561a5" target="_blank" rel="noopener">リミックスはタイトルページから入る</a></p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">できたこと</span><ul><li>タイトル画面から開始、三人称で<b>赤マントの騎士</b>を操作</li><li>村Oakhaven（噴水・家・門、PBRの質感、窓と松明のブルーム、夕刻のゴールデンアワー）</li><li>HUD（体力／マナ／スタミナ、レベル、ゴールド、ミニマップ）、クエスト受注と追跡（ミラの銀のロケット）</li><li>首都＋6地域＋湖まで歩いて移動でき、見えない壁なし。木・噴水の当たり判定、地下墓地のスケルトン、剣でスライムを倒してXP／ゴールド</li><li>遠景がピンボケしている（HD-2D風ティルトシフト被写界深度が効いている）</li></ul></div>
+<div class="glass-card pink"><span class="t">最後まで残った「チープ」さ</span><ul><li><b>空</b>がチープ、<b>木</b>がチープ</li><li>スライムは2回指示しても色・目・潰れ伸びが直らず、体に重なる</li><li>噴水の水しぶきは細い水流止まり</li></ul></div>
+</div>
+<div class="banner yel">今日の主課題は、このリミックス改良。1回の生成／編集パスで約25〜34分、何パスもかけてこの到達点 ― ゼロからは1コマに収まらない。だから土台を使い、チープな点1つの修正を繰り返すことに集中する。スライムは2回の反復で限界が見えた点、空・木も繰り返し直しの対象だった。</div>
+<aside class="notes">講義メモ（導入・実演・目安5分）：ELDERVALEを実際に開いて少し遊んで見せる。目指したのはOblivionのようなAAA級で、名前・物語・世界はオリジナル。できたことと残ったチープさ（空・木・スライム・水しぶき）を画面で指す。1パス25〜34分という時間の現実を示し、だからリミックス＋1点反復が今日の課題になる、と接続する。問いかけ：「この中で一番チープに見えるのはどこか」。</aside>
+</section>
+
+<section id="kh1">
+<div class="kicker"><span class="no">08</span>ノウハウ1 ― 先生の試行から</div>
+<h2>設計図を先に描いて、<br>正本として作らせる</h2>
+<p class="lead">言葉で頼む前に、寸法入りの設計図を描く。先生がELDERVALEで実際にやった進め方。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">先生の指示</span><p>「設計図で画像を描いて、それに基づいて作るように指示して」 ― 寸法入りの設計図4枚を添付して、<b>「施工図として作れ」</b>と指示した。</p><ul><li>キャラ 1.80m・剣 0.85m・盾 φ0.55m</li><li>宿屋 9.0×6.0m、のように寸法まで入れる</li></ul></div>
+<div class="glass-card yel"><span class="t">実測の結果</span><p>生成は約14分。宿屋・城門・噴水・井戸・松が、<b>設計図どおりに寄った</b>。</p></div>
+</div>
+<div class="banner mint">教訓：言葉だけより、寸法と形が入った画像が「正本」になる。</div>
+<aside class="notes">講義メモ（ノウハウ講義・目安3分）：設計図を正本にする方法を、先生の実際の指示文で語る。寸法入りの図を添付して「施工図として作れ」。問いかけ：「言葉の説明と図、どちらが判断の余地を減らすか」。</aside>
+</section>
+
+<section id="kh1img">
+<div class="kicker"><span class="no">09</span>ノウハウ1 ― 実物</div>
+<h2>設計図の実物 ―<br>寸法まで書いてある</h2>
+<p class="lead">先生がELDERVALEで実際に添付した設計図のうち2枚。言葉の代わりに、この図が「正本」になった。</p>
+<div class="grid2">
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><img src="assets/bp/bp_characters.png" alt="ELDERVALEのキャラ設計図（寸法入り）" style="width:100%;height:auto;display:block;border-radius:8px"><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">キャラ設計図：主人公 1.80m・剣 0.85m・盾 φ0.55m、ミラ 1.65m、スライムは φ0.90m×高さ 0.68m。ドアの高さ 2.1m など、全体のスケールの約束（SCALE RULES）まで図の中に書いてある。</p></div>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><img src="assets/bp/bp_buildings.png" alt="ELDERVALEの建物設計図（寸法入り）" style="width:100%;height:auto;display:block;border-radius:8px"><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">建物設計図：宿屋は立面図＋平面図（9.0×6.0m、棟まで 6.6m）、民家Aは 6.0×5.0m。1階は切石、2階は漆喰＋木組み、という素材の指定も、図の中に文字で入れた。</p></div>
+</div>
+<aside class="notes">講義メモ（ノウハウ講義・目安2分）：設計図の実物を拡大して見せる。寸法・SCALE RULES・素材指定が図の中に文字で入っている点に注目させる。学生が自分の改良で図や数値を渡す場面を想像させる。</aside>
+</section>
+
+<section id="kh2">
+<div class="kicker"><span class="no">10</span>ノウハウ2 ― 先生の試行から</div>
+<h2>出力がチープなら、<br>設計図から作り直す</h2>
+<p class="lead">先生の指摘は、生成物ではなく設計図に向けられた。「そもそも設計図自体がチープすぎる」。</p>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">何が起きたか</span><p>四角い図形だけの設計図を渡すと、出てくるモデルも四角い図形のままだった。設計図のチープさが、そのまま出力に写る。</p></div>
+<div class="glass-card mint"><span class="t">作り替えたら</span><p>多方向から、質感まで描いた<b>「モデルシート」</b>に設計図を作り替えたら、再現度が段違いになった。</p></div>
+</div>
+<div class="grid2" style="margin-top:.6em">
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><img src="assets/bp/bp_characters.png" alt="作り替える前のキャラ設計図" style="width:100%;height:auto;display:block;border-radius:8px;max-height:300px;object-fit:contain"><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">作り替える前：キャラ設計図。四角い図形と寸法だけ ― この図のチープさが、そのままモデルに写った。</p></div>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><img src="assets/bp/sheet_characters.jpg" alt="作り替えた後のキャラのモデルシート" style="width:100%;height:auto;display:block;border-radius:8px;max-height:300px;object-fit:contain"><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">作り替えた後：モデルシート。同じキャラを多方向から、鎧の質感・布のひだ・半透明のスライムまで描いた。これを渡したら、再現度が段違いになった。建物・門・小物・地下墓地のシートも、同じ方法で作った。</p></div>
+</div>
+<div class="banner yel">教訓：出力がチープなときは、指示文ではなく、渡す資料の質を疑う。</div>
+<aside class="notes">講義メモ（ノウハウ講義・目安3分）：左の平たい設計図と右のモデルシートを対比させる。「設計図自体がチープすぎる」という指摘が転機だった。出力が悪いとき指示文より渡す資料を疑う、を今日の演習の点検項目にする。</aside>
+</section>
+
+<section id="kh3">
+<div class="kicker"><span class="no">11</span>ノウハウ3 ― 先生の試行から</div>
+<h2>アセットを1つずつ名指しして、<br>細部まで指定する</h2>
+<p class="lead">先生の指示：「ゲーム内に存在するアセットを一つ一つ指定して、細かいディティールで作り直させて」。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">1 キャラ編</span><p>登場人物を名指しし、部品・質感・寸法まで書く</p></div>
+<div class="glass-card yel"><span class="t">2 建物編</span><p>宿屋・民家を1軒ずつ</p></div>
+<div class="glass-card pink"><span class="t">3 門・小物編</span><p>門、樽、荷車などの小物まで</p></div>
+<div class="glass-card mint"><span class="t">4 地下墓地編</span><p>ダンジョンは単独の編にする</p></div>
+<div class="glass-card yel"><span class="t">5 ワールド拡張＋当たり判定</span><p>広さと当たり判定は別編で</p></div>
+<div class="glass-card pink"><span class="t">6 見た目仕上げ編</span><p>素材・光・後処理は最後にまとめて</p></div>
+</div>
+<div class="banner mint">進め方は6段階に分割。各編で対象を名指しする。建物編では宿屋・民家がほぼシート通りになり、壁の当たり判定まで確認できた。</div>
+<aside class="notes">講義メモ（ノウハウ講義・目安2分）：6段階の分割を説明する。「全部直して」ではなく編ごとに名指しする。今日の改良点を1つに絞る理由と直結させる。</aside>
+</section>
+
+<section id="kh4">
+<div class="kicker"><span class="no">12</span>ノウハウ4 ― 先生の試行から</div>
+<h2>「当たり前」は、<br>書かないと入らない</h2>
+<p class="lead">先生の指摘は2つ。「世界も狭すぎる」「当たり判定もない」― 言わないと付いてこなかった。</p>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">世界の広さ</span><p>最初の世界は狭かった。<b>面積10倍以上、地域名まで指定</b>して、仕上げの段階で後付けで広げた。</p></div>
+<div class="glass-card pink"><span class="t">当たり判定</span><p>最初は無かった。<b>全オブジェクト対象・すり抜け禁止</b>と明示して、後付けで指定した。</p></div>
+</div>
+<div class="banner yel">教訓：自分にとっての「当たり前」（広さ・当たり判定）は、生成AIには当たり前ではない。仕様として書く。</div>
+<aside class="notes">講義メモ（ノウハウ講義・目安2分）：世界の広さと当たり判定が、言わないと付いてこなかった実例。「当たり前」は仕様として書く。問いかけ：「君たちが当然だと思っている条件を3つ挙げてみよう」。</aside>
+</section>
+
+<section id="kh5">
+<div class="kicker"><span class="no">13</span>ノウハウ5 ― 先生の試行から</div>
+<h2>見た目は素材・光・後処理を<br>分けて指定する</h2>
+<p class="lead">先生の指示：「テクスチャはPBRにして。エフェクトやライティング、ポストエフェクトも。HD-2D的なアプローチで」。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">素材 ― PBR</span><p>アルベド／ノーマル／ラフネス等、質感の作り方を指定する</p></div>
+<div class="glass-card yel"><span class="t">ライティング</span><p>太陽・松明・窓の発光など、光の置き方</p></div>
+<div class="glass-card pink"><span class="t">エフェクト</span><p>炎・水しぶき・粒子など、動く見た目</p></div>
+<div class="glass-card mint"><span class="t">ポストエフェクト</span><p>ブルーム・ビネット・フォグ・ティルトシフトなど、最後にかける処理</p></div>
+</div>
+<div class="banner pink">「きれいにして」では動かない。ただし噴水の水しぶき等は、指定しても細い水流止まりで実現しきれないものもあった ＝ 指定と実現は別（14枚目）。</div>
+<aside class="notes">講義メモ（ノウハウ講義・目安2分）：見た目を素材・光・エフェクト・後処理に分ける。「きれいにして」は願望で指示ではない。指定しても実現しない項目（水しぶき）があることも正直に言う。</aside>
+</section>
+
+<section id="kh6">
+<div class="kicker"><span class="no">14</span>ノウハウ6 ― 先生の試行から</div>
+<h2>「完了」を信じず、<br>遊んで数値で確かめる</h2>
+<p class="lead">生成側は「verified with zero errors（誤りゼロで検証済み）」と言う。それでも未達はあった。</p>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">言葉を信じない</span><p>「verified with zero errors」と表示されても、スライムは未達だった。言うことと実物は別。</p></div>
+<div class="glass-card yel"><span class="t">ぶつかって測る</span><p>当たり判定は、実際にぶつかって確かめる。キーを押し続けて、距離が変わらないかを見る。</p></div>
+<div class="glass-card mint"><span class="t">再送の前に、履歴と実物</span><p>「更新を完了できません」は、実は指示が未送信だったことがある。先生の見立て「前回は更新されていないはず」が正しかった。</p></div>
+<div class="glass-card pink"><span class="t">差分を見る</span><p>生成側が、指示外のクエストを勝手に追加することもある。頼んだこと以外が変わっていないかを見る。</p></div>
+</div>
+<div class="banner mint">教訓：「できました」は報告であって証拠ではない。証拠は、遊んだ画面と数値。</div>
+<aside class="notes">講義メモ（ノウハウ講義・目安3分）：「verified with zero errors」でも未達があった話を中心に、遊んで数値で確かめる検証の型を教える。再送前に履歴と実物を見る、指示外の追加を見る、の3点。演習の評価記録に直結する。</aside>
+</section>
+
+<section id="kh7">
+<div class="kicker"><span class="no">15</span>ノウハウ7 ― 先生の試行から</div>
+<h2>時間配分と、<br>諦めどころを決める</h2>
+<p class="lead">1パス25〜34分。この制約の中で、先生がした判断が3つある。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">範囲を絞る</span><p>だから今日の課題は「リミックス＋改良1点の反復」。時間に合わせて、やる範囲を先に決める。</p></div>
+<div class="glass-card yel"><span class="t">圧縮する判断もある</span><p>時間が足りなければ、複数項目を1パスに圧縮した（地下墓地＋ワールド拡張＋当たり判定の合体パス）。</p></div>
+<div class="glass-card pink"><span class="t">反復で限界が見える</span><p>スライムは2回指示して直らなかった。そこで「この点はここが限界」と判定できた。今日の課題は、この判定に何ラウンドで届くかを測ること。変わらなくなった記録も成果。</p></div>
+</div>
+<div class="banner mint">今日の提出でも同じ。直らなかったら、理由の推測まで書いて出す（26枚目）。</div>
+<aside class="notes">講義メモ（ノウハウ講義・目安2分）：時間配分と諦めどころ。1パス25〜34分の制約の中で範囲を絞る判断、圧縮する判断、2回で限界と判定する判断。今日の演習時間の使い方に接続する。</aside>
+</section>
+
+<section id="bulk">
+<div class="kicker"><span class="no">16</span>失敗の型</div>
+<h2>一括指示では<br>上がらない</h2>
+<p class="lead">大きく頼むほど、中身は浅くなる。これは大きな一括指示の実験で、実際に起きたこと。</p>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">起きたこと</span><p>「AAA級のオープンワールドRPGを作って」のような大きな一括指示では、見た目だけそれらしい、浅いローポリ版止まりになった。要素を全部まとめて頼むと、1つ1つが薄くなる。</p></div>
+<div class="glass-card mint"><span class="t">学べること</span><p>生成AIは「全部入り」を頼まれるほど、判断を省略する。品質は、指示の大きさではなく <b>指示の細かさと順番</b> で上がる。</p></div>
+</div>
+<aside class="notes">講義メモ（方法・目安2分）：一括指示の失敗の型を説明する。大きく頼むほど浅くなる。自分の指示が一括になっていないか点検させる問いかけを入れる。</aside>
+</section>
+
+<section id="decompose">
+<div class="kicker"><span class="no">17</span>方法 ― 分解する</div>
+<h2>フローを細かい単位に<br>分けて指示する</h2>
+<p class="lead">改良したい点を、細かい単位に割る。今日の指示は、選んだ1点を単位ごとに進める形で出す。</p>
+<table class="gt"><tr><th>単位</th><th>作るもの</th><th>単位</th><th>作るもの</th></tr>
+<tr><td>1 企画</td><td class="wrap">何のゲームか、1文で決める</td><td>6 勝敗</td><td class="wrap">クリア／失敗の条件と表示</td></tr>
+<tr><td>2 世界</td><td class="wrap">村の広さ・建物・地面</td><td>7 UI</td><td class="wrap">タイトル・案内・リトライ</td></tr>
+<tr><td>3 操作</td><td class="wrap">歩く・見る・話しかける</td><td>8 音</td><td class="wrap">BGMと効果音</td></tr>
+<tr><td>4 NPC／会話</td><td class="wrap">住民とセリフ</td><td>9 テスト</td><td class="wrap">最初から最後まで遊ぶ</td></tr>
+<tr><td>5 目的</td><td class="wrap">集めるもの・ゴール</td><td>10 丸直し</td><td class="wrap">差分を丸で直す</td></tr></table>
+<div class="banner mint">選んだ改良点を割った単位の一覧と、各ラウンドの指示が、そのまま提出物③「反復ログ」になる。作業しながら記録する。</div>
+<aside class="notes">講義メモ（方法・目安2分）：分解マップを物差しとして見せる。選んだ1点を要素に割る例（空＝色・雲・光、スライム＝色・目・潰れ伸び）を口頭で示す。割った単位が反復ログになる。</aside>
+</section>
+
+<section id="unitloop">
+<div class="kicker"><span class="no">18</span>方法 ― 1点の反復</div>
+<h2>同じ1点を、<br>何回も直す</h2>
+<p class="lead">課題の核は反復。1回直して終わりではなく、前回の結果を見て次の指示を組み立て、同じ1点を繰り返し直す。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">1</div><div class="step-name">指示は<br>1点だけ</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">2</div><div class="step-name">生成</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">3</div><div class="step-name">遊んで<br>評価</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">4</div><div class="step-name">記録<br>変わった点／<br>足りない点</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">5</div><div class="step-name">次の指示を<br>組み立てて<br>また1へ</div></div>
+</div>
+<div class="glass-card yel"><span class="t">大事な決まり</span><p>次の指示は、前回の結果を見てから作る。狙うのは「まだ足りない所」だけ。他の点には手を出さない。<b>変わらなくなったら、それがその点の限界</b> ― 判定して記録する。</p></div>
+<aside class="notes">講義メモ（方法・目安2分）：反復ループを図で追う。次の指示は前回の結果を見てから作る。変わらなくなったら限界の判定。記録のないラウンドは数えない、をここで明言する。</aside>
+</section>
+
+<section id="mychallenge">
+<div class="kicker"><span class="no">19</span>主課題 ― 改良点を選ぶ</div>
+<h2>チープな点を<br>1つだけ選ぶ</h2>
+<p class="lead">候補は、検証で最後まで残った弱点から選ぶ。1つに絞るのは、浅く広くではなく、同じ1点を何回も直して深くするため。</p>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">候補（検証済みの弱点）</span><ul><li><b>空</b> ― チープな空を、色・雲・夕刻の光で</li><li><b>木</b> ― チープな木を、形・葉・質感で</li><li><b>スライム</b> ― 色・目・潰れ伸び・体との重なり（2回指示しても直らなかった点）</li><li><b>噴水の水しぶき</b> ― 細い水流から、粒と広がりへ</li><li><b>ティルトシフト</b> ― 遠景がピンボケして既に効いているので、改良点には選ばない</li><li><b>当たり判定</b> など、遊んで見つけた検証済みの弱点</li></ul></div>
+<div class="glass-card mint"><span class="t">選び方</span><ul><li>画面で見て、Before／Afterが比べられる点</li><li>同じ場所を何ラウンドも比べ続けられる点</li><li>改良前のスクショが撮れる点</li><li>その点だけを変えて、他を変えずに済む点</li></ul><p>選んだら記録の最初に書く：「私の改良点は ○○。理由は ○○」</p></div>
+</div>
+<aside class="notes">講義メモ（課題説明・目安2分）：改良点候補を読み上げ、ティルトシフトは既に効いているので選ばないことを伝える。演習開始前に各自が1つ決め、理由を記録の最初に書くよう指示する。</aside>
+</section>
+
+<section id="askmuse">
+<div class="kicker"><span class="no">20</span>Museへの頼み方</div>
+<h2>操作はMuseです。<br>指示は1点だけ</h2>
+<p class="lead">Muse にブラウザで Pillowfort のリミックスを開かせて操作させる。自分は改良1点の指示文を渡す役。</p>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">自分がやること</span><ul><li>Googleへのログイン（自分だけ）</li><li>リミックス元のBeforeスクショとリンクを残す</li><li>改良1点の指示文を書いて渡す</li><li>各ラウンドで出来た版を遊んで前回と比べ、記録する。クエスト等が壊れていないか判定</li></ul></div>
+<div class="glass-card mint"><span class="t">指示文テンプレート</span><p class="prompt">改良点：（選んだ1点）<br>前回の結果：（ラウンド2以降。前回何が変わり、何がまだ足りないか）<br>分ける要素：（この回で変える要素1つ）<br>数値・状態：（どうなればOKか）<br>変えないこと：（改良点以外は全部変えない。クエスト・操作・HUDも含む）<br>確認方法：（Beforeと見比べる場所＋壊れていないかの確認）</p></div>
+</div>
+<div class="banner yel">リミックス側への指示も、同じ形で1点だけ。ラウンドごとに、前回の結果を入れて組み立て直す。テンプレートごと Muse に渡してよい。</div>
+<div class="banner mint">Museから操作するのは「オススメの進め方」。直接Pillowfort上で自分で修正しても良い。方法はどちらでも、反復ログ（ラウンドごとの指示と結果）の記録が提出に必要 ― ここは共通。</div>
+<aside class="notes">講義メモ（課題説明・目安2分）：操作はMuseです、と明言する。Muse経由はオススメの進め方で、直接Pillowfortで直しても良い。テンプレートの「変えないこと」が品質を守る要だと強調し、ログインだけ各自であることを確認する。</aside>
+</section>
+
+<section id="maru">
+<div class="kicker"><span class="no">21</span>丸直しの使い方</div>
+<h2>遊ぶ → 止める →<br>丸 → 一言</h2>
+<p class="lead">丸直しは、言葉で説明しにくい「場所の直し」のための道具。使い方にも分解の型が効く。</p>
+<div class="glass-card mint"><ol class="steps">
+<li><b>遊ぶ</b> ― 気になる場所まで実際に遊ぶ</li>
+<li><b>止める</b> ― その画面で止める</li>
+<li><b>丸で囲む</b> ― 直したい場所だけを囲む（画面全体を囲まない）</li>
+<li><b>一言添える</b> ― 「ここを ○○ に」と短く書く</li>
+<li><b>直ったら、また遊んで確かめる</b></li>
+</ol></div>
+<div class="banner pink">丸直しも1か所ずつ。何か所も一度に囲むと、どれが効いたか分からなくなる。スクショを撮ってから直す（提出物④）。</div>
+<aside class="notes">講義メモ（課題説明・目安1分）：丸直しの手順を実演か図で示す。1か所ずつ、丸を描いた状態でスクショを撮る。Beforeを残すことを繰り返し言う。</aside>
+</section>
+
+<section id="schedule">
+<div class="kicker"><span class="no">22</span>演習の進め方 ― 45分の使い方</div>
+<h2>演習45分：<br>早めに1パス目を投げる</h2>
+<p class="lead">生成は1パス約25〜34分。演習の最初に1パス目を投げられるかが、反復回数を決める。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">0〜5分</div><div class="step-name">元を遊ぶ<br>Before撮影</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">5〜10分</div><div class="step-name">改良点を選ぶ<br>1パス目を投げる</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">10〜40分</div><div class="step-name">同じ1点を反復<br>生成待ちは課題2</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">40〜45分</div><div class="step-name">確認＋<br>まとめ準備</div></div>
+</div>
+<div class="banner mint">直すたびに #3dチャンネル へ投稿する（26枚目）。Museから操作するのがオススメの進め方だが、直接Pillowfort上で修正しても良い。どちらの方法でも、反復ログの記録は必須。</div>
+<aside class="notes">講義メモ（課題説明・目安1分）：演習45分の使い方を説明する。肝は「10分以内に1パス目を投げる」こと。生成待ちの間は課題2へ切り替えるよう指示し、待ち時間を空けない。演習中は机間巡視で、改良点が1つに絞れているか、Beforeを撮ったか、投稿が始まっているかを見る。</aside>
+</section>
+
+<section id="criteria">
+<div class="kicker"><span class="no">23</span>完成条件 ― 2段階</div>
+<h2>前半は「リミックスが動いた」、<br>後半は「1点が良くなった」</h2>
+<p class="lead">2段階で数える。ただし1ラウンドで終わらせない。前半だけでも提出になる。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">前半 ― 1版ができた</span><p>自分のリミックス版があり、遊べる。選んだ改良点1つと、反復ログが始まっている。</p></div>
+<div class="glass-card yel"><span class="t">後半 ― 繰り返して近づけた</span><p>最低でも2ラウンド目を目指し、時間内に回せるだけ回した。各ラウンドの差が言え、最終到達点（どこまで良くなったか／変わらなくなった＝限界の判定）＋理由の推測があり、クエスト等が壊れていないか確認済み。</p></div>
+</div>
+<div class="banner yel">生成は1パス25〜34分。回数は競うが、記録のないラウンドは数えない。質は「回数×記録」で見る。</div>
+<aside class="notes">講義メモ（課題説明・目安1分）：完成条件2段階を説明する。前半だけでも提出になること、最低2ラウンド目を目指すこと、記録のないラウンドは数えないことを伝えて演習に入る。</aside>
+</section>
+
+<section id="stuck">
+<div class="kicker"><span class="no">24</span>詰まったとき</div>
+<h2>止まったら、<br>割る・言い直す・出す</h2>
+<p class="lead">詰まりは2種類。対処も2つで足りる。</p>
+<div class="grid2">
+<div class="glass-card yel"><span class="t">思った形にならない</span><p>丸直しを使う。それでもズレるなら、言葉を数値で言い直す（「広く」→「建物5軒ぶんの広さ」）。</p></div>
+<div class="glass-card mint"><span class="t">生成が止まる／上限らしき表示</span><p>慌てない。単位をさらに割って片方だけ頼み直す。それでも止まれば、そこまでの版と記録で提出できる。表示の文面をメモに残す。</p></div>
+</div>
+<div class="banner mint">どの詰まりでも、「どこで・何が出て・何を試したか」のメモが提出物になる。</div>
+<aside class="notes">講義メモ（課題説明・目安1分）：詰まったときの対処を先に渡しておく。割る・言い直す・出す。演習中はこのスライドを参照させる。詰まりのメモも提出物になる。</aside>
+</section>
+
+<section id="roles">
+<div class="kicker"><span class="no">25</span>分担ルール</div>
+<h2>ログインと判定は人、<br>操作と生成はMuse</h2>
+<p class="lead">今日の分担は、いつもの型と同じ。</p>
+<div class="grid3">
+<div class="glass-card pink"><span class="t">人 ― 入口と出口</span><p>ログインは自分。作ったゲームを公開するかどうかの判断も人。</p></div>
+<div class="glass-card mint"><span class="t">Muse ― 操作と生成</span><p>ブラウザで Pillowfort を操作し、ラウンドごとの指示で生成・修正を繰り返す。</p></div>
+<div class="glass-card yel"><span class="t">人 ― 判定</span><p>面白さと「改良できたか／壊れていないか」の判定は人。AIの「できました」は報告であって証拠ではない。</p></div>
+</div>
+<div class="glass-card mint"><span class="t">自分のリミックスを公開して、URLを得る手順</span><ol class="steps">
+<li>画面右上の<b>「共有」ボタン</b>を押す</li>
+<li><b>公開</b>する</li>
+<li><b>「リミックスを許可」</b>をONにする</li>
+<li><b>「更新」</b>を押す</li>
+<li><b>リンクをコピー</b>する → そのURLを #3dチャンネル へ投稿する</li>
+</ol><p><b>共有ボタン → 公開 → リミックスを許可 → 更新 → リンクをコピー</b></p></div>
+<aside class="notes">講義メモ（課題説明・目安1分）：分担ルールと公開手順を確認する。共有ボタン→公開→リミックスを許可→更新→リンクをコピー、を声に出して追わせる。判定は人、を強調する。</aside>
+</section>
+
+<section id="submit">
+<div class="kicker"><span class="no">26</span>提出</div>
+<h2>#3dチャンネル へ、<br>直すたびに投稿する</h2>
+<p class="lead">提出は2段構え。修正を1回やるたびに投稿し、授業の終わりまでの最後の投稿で5点を揃える。まとめて最後に1回、ではない。</p>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">ラウンドごとに投稿 ― 直すたび</span><p>修正を1回やるたびに、<b>#3dチャンネル</b> へ投稿する。各回の投稿に入れるもの：</p><ul><li><b>選んだ改良点</b> ― 例：スライムの色と目</li><li><b>その回の指示</b> ― 指示文をそのまま貼る</li><li><b>前回から変えたところ・狙い</b> ― 2回目以降。前回の結果を見て、今回は何を変えたか</li><li><b>結果が分かるスクショまたはリンク</b></li><li><b>結果の評価</b> ― 前回と比べてどう変わったか（良くなった点／まだ足りない点）</li><li><b>次に直すなら何を変えるか</b> ― 次回の予告として、書ける範囲で</li></ul><p>投稿の積み重ね自体が、反復ログになる。項目は見出しつきの短い箇条書きで書ける形でよい ― 手間を重くしない。記入例：改良点＝空／指示＝「単色のグラデーションをやめて、大気のグラデーションと雲の影を」／評価＝「雲は出たが、空の色はまだ単調」。</p></div>
+<div class="glass-card mint"><span class="t">最後の投稿 ― 授業の終わりまで</span><ol class="steps">
+<li><b>自分のリミックスのリンク</b> ― 元のリンクではない（25枚目の手順で公開してコピーする）</li>
+<li><b>選んだ改良点</b> ― 何を、なぜ選んだか。複数ある場合は全部（1つ目を繰り返した後に別の点へ進んだ場合など）。点ごとに反復の積み重ねが分かるように</li>
+<li><b>反復ログ</b> ― ラウンドごとの投稿の積み重ね（各回に指示と結果が入っていること）</li>
+<li><b>Before／Afterのスクショまたは動画</b> ― 最初の版と最終版を、同じ場所で比べる</li>
+<li><b>反復回数と最終到達点</b> ― 何ラウンド回したか。どこまで良くなったか、または何回やっても変わらなくなったか（限界の判定）＋理由の推測</li>
+</ol></div>
+</div>
+<div class="banner yel">変わらなくなった場合も提出になる。ラウンド投稿とBefore／Afterがあれば、限界の判定と理由の推測を書いて出す。記録のないラウンドは回数に数えない。</div>
+<aside class="notes">講義メモ（課題説明・目安2分）：提出先は #3dチャンネル、直すたびに投稿、最後に授業の終わりまでに5点まとめ。ラウンド投稿6項目と記入例を読み、投稿の積み重ねが反復ログになることを伝える。演習開始の合図はこの後に出す。</aside>
+</section>
+
+<section id="task2">
+<div class="kicker"><span class="no">27</span>課題2 ― 待ち時間の課題</div>
+<h2>待ち時間に、<br>Nano Banana 3を試す</h2>
+<p class="lead">Pillowfortが修正・生成している間は、待ち時間が発生する。その時間に、画像生成AI「Nano Banana 3」の性能を実測する。先生が実際にやったテストを、全員で試し直す。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">時間設計</span><p>Pillowfortの生成ボタンを押したら、課題2へ切り替える。生成が終わったら課題1へ戻る。<b>待ち時間を空けない</b>のが、この授業の時間設計。</p></div>
+<div class="glass-card yel"><span class="t">入口と進め方</span><p>入口は <b>Gemini の画像生成</b>（先生の試行はGeminiアプリの自動モード）。テストは全7つ（28〜34枚目）。各テストには先生が実際に生成した画像（実物）を付けてある。1つ試すごとに投稿して、クラスで実測結果を貯めていく。</p></div>
+</div>
+<div class="banner mint">先生の結果は各テストに付けてある。同じ結果になるか、違う結果になるか ― それを確かめるのが課題2。</div>
+<aside class="notes">講義メモ（課題説明・目安1分）：課題2の時間設計を説明する。生成ボタンを押したら課題2へ切り替え、終わったら課題1へ戻る。入口はGeminiの画像生成で、モデル名表示が出ない場合がある。</aside>
+</section>
+
+<section id="task2t1">
+<div class="kicker"><span class="no">28</span>課題2 ― テスト1（実物つき）</div>
+<h2>テスト1<br>透過テスト</h2>
+<p class="lead">スライムのスプライトを「完全な透過背景・市松模様なし」で生成し、本当に透過か確かめる。下の画像は、先生が実際に生成したファイルそのもの（縮小コピー）。</p>
+<div class="grid2">
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><div style="background:repeating-conic-gradient(#d9dee3 0% 25%, #f8fafb 0% 50%) 0 0/26px 26px;border-radius:10px;padding:.45em"><img src="assets/nb3/t1_slime.png" alt="先生が生成した透過スライム" style="width:100%;height:auto;display:block;border-radius:8px"></div><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">実物：透過テストの生成画像を、市松模様の上に置いたところ。スライムの外側は市松が見える＝背景は塗られていない。先生の結果：本物のRGBA透過（四隅のalpha=0、透過75.4%）。</p></div>
+<div class="glass-card mint"><span class="t">確かめ方</span><p>画面では白背景に見えても、実ファイルは透過のことがある。判定は見た目ではなく、<b>ダウンロードした実ファイル</b>で確かめる。</p><p>市松模様が「絵として描かれている」だけの偽透過もあるので、市松の上に置いて境目を見るのが早い。</p></div>
+</div>
+<aside class="notes">講義メモ（演習中の参照・必要なら目安1分）：透過テストの実物を見せる。判定は画面ではなくダウンロードした実ファイルで、が教訓。演習中は学生が各自参照する前提で、説明は短く。</aside>
+</section>
+
+<section id="task2t2">
+<div class="kicker"><span class="no">29</span>課題2 ― テスト2（実物つき）</div>
+<h2>テスト2<br>モーションシート</h2>
+<p class="lead">1プロンプトで、4×2＝8コマのホップ歩行シートを作る。コマの揃い・キャラの崩壊を見る。</p>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><div style="background:repeating-conic-gradient(#d9dee3 0% 25%, #f8fafb 0% 50%) 0 0/26px 26px;border-radius:10px;padding:.45em"><img src="assets/nb3/t2_sheet.png" alt="先生が生成したスライムのモーションシート" style="width:100%;height:auto;display:block;border-radius:8px;max-height:330px;object-fit:contain"></div><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">実物：1プロンプトで生成した8コマのシート（透過背景を市松で表示）。先生の結果：全コマ中心が±2px以内、デザインも維持され、スライム級なら実用。</p></div>
+<div class="glass-card yel" style="margin-top:.5em"><span class="t">切り出すと動く</span><p><img src="assets/nb3/t2_anim.gif" alt="シートを切り出したアニメーション" style="height:110px;width:auto;border-radius:8px;vertical-align:middle;margin-right:.6em">シートを切り出して繋いだGIFでも、破綻なく再生できた。単純なキャラほど、シート一括生成が効く。</p></div>
+<aside class="notes">講義メモ（演習中の参照）：スライムのシートとGIFを見せる。単純なキャラほどシート一括生成が効く、を人型との対比で予告する。</aside>
+</section>
+
+<section id="task2t3">
+<div class="kicker"><span class="no">30</span>課題2 ― テスト3（実物つき）</div>
+<h2>テスト3<br>レイヤー分離</h2>
+<p class="lead">1枚のシーン画像を、背景／キャラ／文字のレイヤーに分けさせる。同じサイズ・座標が揃って出るか、重ね直すと元に戻るか。</p>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><img src="assets/nb3/t3_scene.jpg" alt="元のシーン（再合成したもの）" style="width:100%;height:auto;display:block;border-radius:8px;max-height:250px;object-fit:contain"><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">元のシーン（3レイヤーを重ね直した再合成図）。タイトル＋城の背景＋中央のスライム。</p></div>
+<div class="grid3" style="margin-top:.5em">
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><img src="assets/nb3/t3_layer_bg.jpg" alt="背景レイヤー" style="width:100%;height:auto;display:block;border-radius:8px"><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">①背景レイヤー：スライムとタイトルが消え、あった場所は自然に補完された。</p></div>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><div style="background:repeating-conic-gradient(#d9dee3 0% 25%, #f8fafb 0% 50%) 0 0/26px 26px;border-radius:10px;padding:.45em"><img src="assets/nb3/t3_layer_chara.png" alt="キャラレイヤー" style="width:100%;height:auto;display:block;border-radius:8px"></div><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">②キャラレイヤー（市松で表示）：96.8%が透過、スライムだけが元の位置に残る。</p></div>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><div style="background:repeating-conic-gradient(#d9dee3 0% 25%, #f8fafb 0% 50%) 0 0/26px 26px;border-radius:10px;padding:.45em"><img src="assets/nb3/t3_layer_title.png" alt="文字レイヤー" style="width:100%;height:auto;display:block;border-radius:8px"></div><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">③文字レイヤー（市松で表示）：88.7%が透過、タイトルだけが上部の元の位置に。</p></div>
+</div>
+<div class="banner mint">先生の結果：PASS。3枚とも元と同じ1344×756で座標が揃い、重ね直すと元のシーンに戻った。</div>
+<aside class="notes">講義メモ（演習中の参照）：レイヤー分離の実物を並べて見せる。座標が揃ったフルキャンバスで返る点が要点。重ね直すと戻ることを確認させる。</aside>
+</section>
+
+<section id="task2t45">
+<div class="kicker"><span class="no">31</span>課題2 ― テスト4・5（実物つき）</div>
+<h2>テスト4・5<br>HEX指定と領域編集</h2>
+<p class="lead">細かい指定に、どこまで従えるか。同じ盾で2つのテストを続けて行った実物。</p>
+<div class="grid2">
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><img src="assets/nb3/t4_shield_ff5733.jpg" alt="HEX指定で生成した盾" style="width:100%;height:auto;display:block;border-radius:8px;max-height:300px;object-fit:contain"><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">テスト4 HEX指定の実物：本体の色を #FF5733 で指定 → 実測の中央値は #FF5732（ほぼ完全一致）。</p></div>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><img src="assets/nb3/t5_shield_0057ff.jpg" alt="領域編集後の盾" style="width:100%;height:auto;display:block;border-radius:8px;max-height:300px;object-fit:contain"><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">テスト5 領域編集の実物：同じ盾の本体だけを #0057FF に → 実測 #0054FF。銀の縁はほぼ無変化（平均色差0.8）で、全面描き直しではなかった。</p></div>
+</div>
+<div class="glass-card mint" style="margin-top:.5em"><span class="t">見る点</span><p>HEX指定は「指定したコードと、出た色を見比べる」。領域編集は「指定した場所以外が変わっていないか」。どちらも、目で見るだけでなく色を測ると判定が固くなる。</p></div>
+<aside class="notes">講義メモ（演習中の参照）：同じ盾の前後で、HEX指定と領域編集の判定方法（色を測る、指定外が変わっていないか）を示す。</aside>
+</section>
+
+<section id="task2t6">
+<div class="kicker"><span class="no">32</span>課題2 ― テスト6（実物つき）</div>
+<h2>テスト6<br>文字を描かせる</h2>
+<p class="lead">文字入りの画像を作らせ、文字が崩れずシャープに出るか確かめる。長い文字ほど崩れやすい。</p>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><img src="assets/nb3/t6_logo.jpg" alt="先生が生成したSTAR QUESTロゴ" style="width:100%;height:auto;display:block;border-radius:8px;max-height:330px;object-fit:contain"><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">実物：「STAR QUEST」のロゴをフォント指定（Cinzel風）で生成。先生の結果：文字は正確に読め、金色メタリックのローマン体大文字で出た。本物のフォントそのものかは断定できない。</p></div>
+<div class="glass-card yel" style="margin-top:.5em"><span class="t">確かめ方</span><p>文字は1文字ずつ読み直す。似た形の別字・欠け・余分な装飾が混ざりやすいので、拡大して確認する。</p></div>
+<aside class="notes">講義メモ（演習中の参照）：文字ロゴの実物。1文字ずつ読み直す確かめ方を伝える。長い文字・日本語で限界を試す発展も示す。</aside>
+</section>
+
+<section id="task2t7f">
+<div class="kicker"><span class="no">33</span>課題2 ― テスト7・失敗（実物つき）</div>
+<h2>テスト7 ― まず失敗<br>人型の歩行シート</h2>
+<p class="lead">テスト7は人型の歩行。先生の試行でも一番手強かった。まず、うまくいかなかった実物から。</p>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><div style="background:repeating-conic-gradient(#d9dee3 0% 25%, #f8fafb 0% 50%) 0 0/26px 26px;border-radius:10px;padding:.45em"><img src="assets/nb3/t7_fail_sheet.png" alt="失敗した歩行シート" style="width:min(500px,92%);height:auto;display:block;border-radius:8px;margin:0 auto"></div><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">実物：基準キャラを参照させ、4コマのポーズを全部列挙したレシピで生成したシート（市松で表示）。左上の1コマ目と左下の3コマ目が、ほぼ同じポーズ＝脚が反転していない。</p></div>
+<div class="glass-card pink" style="margin-top:.5em"><span class="t">試してダメだった方法</span><p>①シート一括生成 ②ポーズ列挙レシピ（参照画像ありでも） ③1コマずつテキスト指定（「左脚を前に」と書いても、手前脚が前のポーズしか出ない）。モデルには「歩行＝手前脚が前」という強い既定ポーズがある。</p></div>
+<aside class="notes">講義メモ（演習中の参照・目安1分）：人型歩行の失敗シートを見せ、1コマ目と3コマ目が同じであることを学生に見つけさせる問いかけを入れる。失敗の測り方が実測であることを伝える。</aside>
+</section>
+
+<section id="task2t7s">
+<div class="kicker"><span class="no">34</span>課題2 ― テスト7・成功（実物つき）</div>
+<h2>テスト7 ― 成功<br>ポーズガイドを渡す</h2>
+<p class="lead">最後に効いたのは、ポーズそのものを画像で渡す方法だった。</p>
+<div class="grid2">
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><img src="assets/nb3/t7_guide.png" alt="ポーズガイド画像" style="width:100%;height:auto;display:block;border-radius:8px;max-height:260px;object-fit:contain"><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">渡したポーズガイド：濃淡2色の棒人間。奥脚＝濃色で前に、手前脚＝淡色で後ろに。</p></div>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em"><div style="background:repeating-conic-gradient(#d9dee3 0% 25%, #f8fafb 0% 50%) 0 0/26px 26px;border-radius:10px;padding:.45em"><img src="assets/nb3/t7_guided.png" alt="ガイドで生成した奥脚前のポーズ" style="width:100%;height:auto;display:block;border-radius:8px;max-height:260px;object-fit:contain"></div><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">実物：ガイド＋キャラ参照で生成した1コマ。今まで出なかった「奥脚が前」のストライドが描けた（市松で表示）。</p></div>
+</div>
+<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.55em;margin-top:.5em"><div style="background:repeating-conic-gradient(#d9dee3 0% 25%, #f8fafb 0% 50%) 0 0/26px 26px;border-radius:10px;padding:.45em"><img src="assets/nb3/t7_assembled.png" alt="合成した歩行シート" style="width:100%;height:auto;display:block;border-radius:8px;max-height:170px;object-fit:contain"></div><p style="font-size:.6em;color:#bfe9d8;margin:.4em 0 0;line-height:1.5">成果物：成功したコマと既存コマを高さ・地面ラインで揃えて合成した、脚が交互になる4コマ周期シート。<img src="assets/nb3/t7_walk.gif" alt="合成した歩行アニメーション" style="height:64px;width:auto;vertical-align:middle;border-radius:6px;margin-left:.5em">（右は繋いだGIF）</p></div>
+<aside class="notes">講義メモ（演習中の参照・目安1分）：ポーズガイド→成功コマ→合成シートの流れを見せる。言葉で届かないポーズは画像で渡す、が今日の方法論の総まとめになる。</aside>
+</section>
+
+<section id="task2post">
+<div class="kicker"><span class="no">35</span>課題2 ― 投稿の形</div>
+<h2>テストごとに投稿<br>実測を貯める</h2>
+<p class="lead">課題2の成果は、投稿の積み重ねそのもの。テストを1つ試すごとに投稿する。</p>
+<div class="glass-card yel"><span class="t">投稿の形 ― テストごとに投稿</span><p>テストごとに、<b>#3dチャンネル</b> へ「使ったプロンプト／結果の画像／できた・できなかったの判定」をセットで投稿する。結果は投稿して貯めていく ― クラスで実測結果の蓄積を作る。</p></div>
+<div class="glass-card mint"><span class="t">判定の書き方</span><p>「できた／できなかった＋どこでそう判断したか」をセットで書く。先生の実物（28〜34枚目）と自分の結果を見比べると、違いが書きやすい。</p></div>
+<div class="banner pink">注意：文言によって生成を断られることがある。断られた場合も、それが結果。文言を変えて試し、断られた文言も記録する。</div>
+<div class="banner mint">今日のまとめ：方法は「1点を選び、分解して指示し、遊んで測り、繰り返す」。最後に #3dチャンネル へまとめ投稿（26枚目）を出して、授業の終わりまでに提出を完了する。</div>
+<aside class="notes">講義メモ（まとめ・目安3分）：課題2の投稿の形を確認し、授業の終わりまでに #3dチャンネル へまとめ投稿を出すよう指示する。最後に今日の方法「1点を選び、分解して指示し、遊んで測り、繰り返す」を言語化して締める。数名の投稿をその場で拾って講評できると良い。</aside>
+</section>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>14&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+const backStack=[];const backBtn=document.getElementById('backbtn');
+function slideName(sec){const k=sec&&sec.querySelector('.kicker');if(!k)return 'タイトル';const no=k.querySelector('.no');return (no?no.textContent+' ':'')+k.textContent.replace(no?no.textContent:'','').trim().split(' ─ ')[0].slice(0,18)}
+function updateBack(){if(!backStack.length){backBtn.hidden=true;return}const t=backStack[backStack.length-1];backBtn.hidden=false;backBtn.textContent='◀ 戻る（'+t.name+'）'+(backStack.length>1?' ×'+backStack.length:'')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a)return;const cur=Reveal.getCurrentSlide();if('#/'+cur.id===a.getAttribute('href'))return;backStack.push({idx:Reveal.getIndices(),name:slideName(cur)});if(backStack.length>20)backStack.shift();updateBack()},true);
+function goBack(){const t=backStack.pop();if(!t)return;Reveal.slide(t.idx.h,t.idx.v);updateBack()}
+backBtn.addEventListener('click',goBack);
+addEventListener('keydown',e=>{if(e.key==='Backspace'&&backStack.length){e.preventDefault();goBack()}});
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
+</body>
+</html>
