@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>次世代ゲーム制作手法 ─ 設計図から3Dモデルを作る 2026.12.14</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/reset.min.css">
+<link rel="stylesheet" href="vendor/reveal.min.css">
+<link rel="stylesheet" href="vendor/black.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main-color:#00ffcc;--accent-color:#ff00ff;--yellow:#ffea00;--bg-color:#05050a;--card-bg:rgba(15,15,30,.7);--border-color:#22223b}
+.reveal{background-color:var(--bg-color);background-image:radial-gradient(at 0% 0%,rgba(255,0,255,.08) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.08) 0px,transparent 50%);color:#f0f0f5;font-family:'Inter',"Yu Gothic","Meiryo",sans-serif}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'DotGothic16',sans-serif;text-transform:none;letter-spacing:.05em}
+.reveal h1{color:var(--accent-color);text-shadow:0 0 20px rgba(255,0,255,.6);font-size:2.3em!important;line-height:1.25}
+.reveal h2{color:var(--main-color);text-shadow:0 0 15px rgba(0,255,204,.5);font-size:1.45em!important;margin:0 0 .35em!important;line-height:1.3}
+.reveal h3{font-size:1.02em!important;margin:0 0 .35em!important}
+.reveal p,.reveal li{line-height:1.55}
+.glass-card{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.7em .9em!important;box-shadow:0 8px 32px 0 rgba(0,0,0,.37);margin:.25em 0;text-align:left;width:100%;box-sizing:border-box}
+.glass-card.mint{border-color:var(--main-color);background:rgba(0,255,204,.03)}
+.glass-card.pink{border-color:var(--accent-color);background:rgba(255,0,85,.03)}
+.glass-card.yel{border-color:var(--yellow);background:rgba(255,234,0,.03)}
+.glass-card .t{font-weight:bold;font-size:1.05em;display:block;margin-bottom:.2em}
+.mint .t,.hl{color:var(--main-color);font-weight:bold}
+.pink .t,.ac{color:var(--accent-color);font-weight:bold}
+.yel .t,.yl{color:var(--yellow);font-weight:bold}
+.glass-card p{margin:.2em 0 0;color:#ddd}
+.glass-card ul,.glass-card ol{margin:.2em 0 0 1.1em;color:#ddd}
+.glass-card li{margin:.12em 0}
+.kicker{font-family:'DotGothic16',sans-serif;font-size:.78em;color:var(--accent-color);letter-spacing:.12em;margin-bottom:.3em;align-self:flex-start}
+.kicker .no{display:inline-block;background:var(--accent-color);color:#05050a;padding:0 .45em;border-radius:4px;margin-right:.5em;font-weight:bold}
+.lead{font-size:1.02em;color:#ddd;margin:0 0 .55em!important;align-self:flex-start;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;width:100%}
+.banner{width:100%;box-sizing:border-box;border-radius:8px;padding:.55em .9em;font-weight:bold;color:#fff;margin-top:.55em;text-align:center;line-height:1.55}
+.banner.mint{background:rgba(0,255,204,.08);border:1px solid rgba(0,255,204,.35)}
+.banner.pink{background:rgba(255,0,85,.08);border:1px solid rgba(255,0,85,.35)}
+.banner.yel{background:rgba(255,234,0,.07);border:1px solid rgba(255,234,0,.35)}
+.small{font-size:.88em;color:#aab}
+.reveal table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:.92em;margin:.2em 0;background:rgba(0,0,0,.35);border:1px solid var(--border-color);border-radius:10px;overflow:hidden}
+.reveal table.gt th,.reveal table.gt td{border:none;border-bottom:1px solid var(--border-color);padding:.42em .7em;text-align:left;vertical-align:top;line-height:1.5}
+.reveal table.gt th{background:rgba(0,255,204,.1);color:var(--main-color);font-family:'DotGothic16',sans-serif;font-weight:normal}
+.reveal table.gt tr:last-child td{border-bottom:none}
+.reveal table.gt td:first-child{white-space:nowrap;color:var(--yellow);font-weight:bold}
+.reveal table.gt td.wrap{white-space:normal}
+.tag{display:inline-block;font-family:'DotGothic16',sans-serif;background:rgba(255,234,0,.15);border:1px solid var(--yellow);color:var(--yellow);border-radius:4px;padding:0 .35em;margin-right:.35em;font-size:.95em}
+.timeline-bar{display:flex;justify-content:space-between;align-items:stretch;margin:.3em 0 .5em;background:rgba(255,255,255,.02);padding:.45em;border-radius:10px;border:1px solid var(--border-color);width:100%;box-sizing:border-box}
+.timeline-step{text-align:center;padding:.35em;border-radius:6px;background:rgba(0,0,0,.5);border:1px solid var(--border-color);flex:1;display:flex;flex-direction:column;justify-content:center}
+.step-time{font-size:.85em;color:var(--accent-color);font-weight:bold;margin-bottom:2px;font-family:'DotGothic16',sans-serif}
+.step-name{font-size:.82em;font-weight:bold;line-height:1.35}
+.timeline-arrow{color:var(--main-color);font-weight:bold;font-size:1.2em;display:flex;align-items:center;justify-content:center;padding:0 .2em}
+.prompt{font-family:'Inter',"Yu Gothic",sans-serif;background:rgba(0,0,0,.55);border:1px dashed var(--main-color);border-radius:8px;padding:.5em .8em;color:#e8fffa;margin:.25em 0 0;line-height:1.6;font-size:.92em}
+.prompt::before{content:'▶ COPY';display:block;font-family:'DotGothic16',sans-serif;font-size:.72em;color:var(--main-color);letter-spacing:.15em;margin-bottom:.15em}
+.checks{list-style:none!important;margin:.2em 0 0!important;padding:0}
+.checks li{position:relative;padding-left:1.4em!important}
+.checks li::before{content:'□';position:absolute;left:0;color:var(--main-color)}
+.checks.ng li::before{content:none}
+.steps li::marker{color:var(--main-color);font-weight:bold}
+.jump{display:inline-block;font-family:'DotGothic16',sans-serif;font-size:.72em;font-weight:normal;color:#05050a!important;background:var(--main-color);border-radius:999px;padding:.05em .7em;margin:.1em .15em;text-decoration:none!important;white-space:nowrap;box-shadow:0 0 8px rgba(0,255,204,.45);vertical-align:middle;letter-spacing:.03em}
+.jump:hover{background:#fff;box-shadow:0 0 14px rgba(0,255,204,.9)}
+.backline{margin-top:.5em!important;text-align:center}.backline .jump{background:var(--accent-color);box-shadow:0 0 8px rgba(255,0,255,.45);font-size:.85em}
+.quicknav{position:fixed;top:10px;right:14px;z-index:50;display:flex;gap:8px}
+.quicknav a{font-family:'DotGothic16',sans-serif;font-size:clamp(12px,1vw,18px);color:#fff!important;text-decoration:none;background:rgba(15,15,30,.85);border:1px solid var(--accent-color);border-radius:6px;padding:4px 10px;box-shadow:0 0 8px rgba(255,0,255,.35)}
+.quicknav a:hover{background:var(--accent-color);color:#05050a!important}
+.backbtn{position:fixed;left:14px;bottom:14px;z-index:60;font-family:'DotGothic16',sans-serif;font-size:clamp(14px,1.25vw,24px);color:#05050a;background:var(--yellow);border:none;border-radius:8px;padding:.35em .9em;cursor:pointer;box-shadow:0 0 14px rgba(255,234,0,.6);max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:backPulse 1.6s ease-in-out 2}
+.backbtn:hover{background:#fff}
+.backbtn[hidden]{display:none}
+@keyframes backPulse{50%{box-shadow:0 0 26px rgba(255,234,0,1)}}
+.slack{background:#1a1d21;border:1px solid #3a3f45;border-radius:10px;text-align:left;overflow:hidden;font-family:"Yu Gothic","Meiryo",sans-serif;width:100%;box-sizing:border-box}
+.slack-h{background:#2c2f33;color:#d1d2d3;font-weight:bold;padding:.3em .7em;font-size:.82em}
+.slack-m{padding:.4em .8em;font-size:.8em;color:#d1d2d3;line-height:1.55;border-top:1px solid #2c2f33}
+.slack-name{display:block;font-weight:bold;color:#fff;margin-bottom:.1em}
+.slack .lnk{color:#1d9bd1;text-decoration:underline}
+.reveal-viewport{max-width:100%!important;max-height:100%!important}
+.reveal .slides{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;inset:0!important;margin:0!important;transform:none!important}
+.reveal .slides section{width:100%!important;height:100%!important;max-width:100%!important;max-height:96vh!important;box-sizing:border-box!important;padding:2.2vh 3.2vw!important;min-height:100%!important;top:0!important;left:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:clamp(16px,min(2.15vw,3.9vh),46px)}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.timeline-bar{flex-wrap:wrap}.timeline-arrow{display:none}.reveal .slides section{justify-content:flex-start!important;font-size:15px}.reveal table.gt td:first-child{white-space:normal}.quicknav{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}.reveal .slides section#title{padding-top:64px!important;justify-content:flex-start!important}}
+
+.imgrow{display:grid;grid-template-columns:1.25fr .75fr;gap:.8em;width:100%;align-items:start}
+.imgrow img{width:100%;height:58vh;object-fit:cover;display:block;border-radius:10px;border:2px solid var(--border-color)}
+.texgrid img{width:100%;height:24vh;object-fit:cover;display:block;border-radius:10px;border:2px solid var(--border-color)}
+.verrow{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.verrow img{width:100%;height:44vh;object-fit:cover;border-radius:10px;border:2px solid var(--border-color)}
+.texgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em;width:100%}
+.texgrid figure{margin:0}
+.texgrid figcaption{font-size:.78em;color:#aab;text-align:center;margin-top:.2em}
+.dim{font-family:'DotGothic16',sans-serif;color:var(--yellow);font-size:1.15em}
+</style>
+
+<body>
+<button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
+<nav class="quicknav"><a href="#/flow">🔗 4工程</a><a href="#/blueprint">📐 設計図</a><a href="#/atlas">🎨 アトラス</a><a href="#/order">📋 発注文</a><a href="#/exercise">⏱ 演習</a><a href="#/submit">📤 提出</a></nav>
+<div class="reveal">
+<div class="slides">
+
+<section id="title">
+<p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:.85em;letter-spacing:.12em;margin:0 0.4em;width:100%;box-sizing:border-box;text-align:center">2026.12.14（月）2限　3Dクラス・624教室</p>
+<div style="max-width:48em;width:100%">
+<p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:1.55em;letter-spacing:.08em;margin:0 0 .15em;line-height:1.2">次世代ゲーム制作手法</p>
+<h1 style="margin-bottom:.25em!important">設計図から<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">3Dモデルを作る</span></h1>
+<div class="glass-card mint"><span class="t">今日の到達点</span><p>「中世の家を作って」と文章だけで頼むのをやめる。<b>設計図（形と寸法）とテクスチャ・アトラス（質感）を先に作り、それを正本としてBlenderで建て、プレビューで照合する</b>。この4工程を、自分のゲームに要る物1つで最後まで回す。</p></div>
+<div class="banner pink">AIに形を想像させるな。形は設計図で渡せ。</div>
+</div>
+<aside class="notes">次世代ゲーム制作手法。2026.12.14（月）2限・3Dクラス・624教室。テーマは千野が選んだ「設計図から3Dモデル」。実例は2026-12-09に確認済みの中世の家（6.0×8.0×8.5m、148オブジェクト）。講義は要点だけ15分程度で、残りは演習に使う想定。</aside>
+</section>
+
+<section id="review">
+<div class="kicker"><span class="no">01</span>復習 ― 前回 12/07</div>
+<h2>前回はコードを繋いだ。<br>今日は素材を作る</h2>
+<p class="lead">前回、MuseにGitHubを繋いで改良を1件入れた。今日はその隣、ゲームの中身である3D素材の作り方。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">前回やったこと</span><ul><li>Museに自分のリポジトリを読ませる状態にした</li><li>改良を1件、発注文で頼んで遊んで確認した</li><li>型は「現状＋問題＋変えること＋変えないこと＋確認方法」</li></ul></div>
+<div class="glass-card yel"><span class="t">今日つながる所</span><ul><li>作ったモデルは、繋いだリポジトリへ入れてゲームで使う</li><li>発注文の型は今日も同じ。渡す物がコードから設計図に変わるだけ</li><li>「できた」を信じず実物で確かめる原則も同じ</li></ul></div>
+</div>
+<div class="banner mint">コードの直し方を覚えたら、次は素材の作り方。どちらも「渡し方」で品質が決まる。</div>
+<aside class="notes">前回12/7の接続と発注文の型を今日の土台にする。提出件数など未確認の数字は言わない。</aside>
+</section>
+
+<section id="question">
+<div class="kicker"><span class="no">02</span>問い</div>
+<h2>「中世の家を作って」だけでは、<br>何がずれるか</h2>
+<p class="lead">文章だけの指示は、寸法・構造・質感の3つが全部AIの想像任せになる。</p>
+<div class="grid3">
+<div class="glass-card pink"><span class="t">寸法がずれる</span><p>幅・奥行・高さ・階高が決まっていない。キャラに対してドアが小さい、屋根が低い、が起きる。</p></div>
+<div class="glass-card pink"><span class="t">構造がずれる</span><p>柱・梁・窓・煙突の位置と数が毎回変わる。直すたびに別の家になる。</p></div>
+<div class="glass-card pink"><span class="t">質感がずれる</span><p>石・漆喰・木・屋根の色と柄がその場任せ。並べると統一感が消えてチープに見える。</p></div>
+</div>
+<div class="banner yel">ずれる原因はAIが下手だからではない。決めるべきことを渡していないからだ。</div>
+<aside class="notes">方法ライブラリの記録どおり：テキスト指示だけのモデリングは寸法・構造・質感の精度が低く、出来上がりが依頼イメージからずれる。</aside>
+</section>
+
+<section id="flow">
+<div class="kicker"><span class="no">03</span>答え ― 4工程</div>
+<h2>設計図 → アトラス →<br>Blender → 照合</h2>
+<p class="lead">形と質感の目標画像を先に作り、それを正本として建てる。今日の標準フローはこの4つ。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">工程1</div><div class="step-name">設計図画像<br>立面・平面・アイソメ＋寸法</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">工程2</div><div class="step-name">テクスチャ・アトラス<br>部位別の質感シート</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">工程3</div><div class="step-name">Blenderで建てる<br>寸法どおり・部品ごとに</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">工程4</div><div class="step-name">プレビュー照合<br>設計図と見比べる</div></div>
+</div>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">設計図が決めるもの</span><p>形・寸法・部品の位置。迷ったら設計図に戻る。</p></div>
+<div class="glass-card mint"><span class="t">アトラスが決めるもの</span><p>素材の色・柄・質感。部位ごとに切り出して貼る。</p></div>
+</div>
+<aside class="notes">2026-12-09に千野が決定した標準ワークフローそのもの。画像生成はGemini 3（gemini.google.com/image）で行った実績がある。学生が使える画像生成AIでよいが、設計図とアトラスを分けることが要点。</aside>
+</section>
+
+<section id="example">
+<div class="kicker"><span class="no">04</span>実例 ― 中世の家</div>
+<h2>この家は、設計図どおりに<br>建っている</h2>
+<p class="lead">先に設計図とアトラスを作り、寸法を読んでBlenderで建てた実物。数字が全部決まっている。</p>
+<div class="imgrow">
+<img src="assets/preview_iso.jpg" alt="中世の家 アイソメプレビュー">
+<div>
+<div class="glass-card mint"><span class="t">設計図の寸法</span><p><span class="dim">幅 6.0m × 奥行 8.0m × 高さ 8.5m</span><br>1階 3.0m／2階 5.5m、急勾配の板葺き屋根</p></div>
+<div class="glass-card yel"><span class="t">中身</span><p>石積み基礎、木組み＋漆喰壁、側面ドーマー、石造煙突、玄関ポーチ、石段、窓枠まで<b>148オブジェクト</b>。部品ごとに分かれているので、後から1つずつ直せる。</p></div>
+</div>
+</div>
+<aside class="notes">実物は ~/workspace/medieval-house-20261209/（Blender 4.2 Python生成、GLB・blend・プレビュー3方向）。148オブジェクトはREADME記載の実数。</aside>
+</section>
+
+<section id="blueprint">
+<div class="kicker"><span class="no">05</span>工程1 ― 設計図</div>
+<h2>設計図には、寸法と<br>3つの向きを入れる</h2>
+<p class="lead">正面・側面の立面図、平面図、アイソメ図。そこに幅・奥行・高さ・階高・屋根勾配とスケールを明記する。</p>
+<div class="glass-card mint"><span class="t">画像生成AIへの頼み方（型）</span>
+<div class="prompt">ゲーム用の建物の設計図を、ブループリント形式で1枚に描いてください。対象は［村の道具屋／2階建て／木組みと漆喰］。正面立面図・側面立面図・平面図・アイソメ図の4つを並べ、幅［6.0m］・奥行［8.0m］・高さ［8.5m］・階高・ドアと窓の位置と大きさに寸法線と数値を入れてください。人物のスケール（身長1.7m）も添えてください。装飾や背景は描かないでください。</div></div>
+<div class="banner mint">［ ］を自分の物に書き換える。寸法を自分で決めることが、設計の仕事そのもの。</div>
+<aside class="notes">プロンプトはコピーして使わせる。寸法をAIに決めさせず自分で入れることが要点。対象は自チームのゲームに要る物、無ければお題から選ばせる（演習スライド）。</aside>
+</section>
+
+<section id="blueprint-check">
+<div class="kicker"><span class="no">06</span>工程1 ― 確認</div>
+<h2>設計図は、建てる前に<br>矛盾を潰す</h2>
+<p class="lead">生成された設計図の寸法同士が食い違うことがある。建て始める前に、どちらを正にするか決める。</p>
+<ul class="checks">
+<li>概要欄の幅と、立面図の寸法線が合っているか</li>
+<li>正面と側面で、高さ・階高が合っているか</li>
+<li>ドア・窓の大きさが、人物スケールと合っているか</li>
+<li>平面図の奥行と、側面図の奥行が合っているか</li>
+</ul>
+<div class="banner yel">食い違ったら<b>立面図の寸法を優先</b>する。決めた優先順位をメモして、発注文にも書く。</div>
+<aside class="notes">方法ライブラリの制限事項：画像内の寸法表記同士が矛盾することがある（概要欄と立面図で幅が違う等）ため、立面図の寸法を優先するなど読み取り時に優先順位を決める。</aside>
+</section>
+
+<section id="atlas">
+<div class="kicker"><span class="no">07</span>工程2 ― アトラス</div>
+<h2>質感は、部位ごとに<br>1枚のシートで渡す</h2>
+<p class="lead">石・漆喰・木・屋根・金具を、部位別に分かれたトリムシート形式で生成する。貼るときは部位ごとに切り出す。</p>
+<div class="texgrid">
+<figure><img src="assets/stone_wall.jpg" alt="石壁"><figcaption>石壁（基礎）</figcaption></figure>
+<figure><img src="assets/plaster.jpg" alt="漆喰"><figcaption>漆喰（壁）</figcaption></figure>
+<figure><img src="assets/wood_beam.jpg" alt="木材"><figcaption>木材（柱・梁）</figcaption></figure>
+<figure><img src="assets/wood_plank.jpg" alt="板材"><figcaption>板材</figcaption></figure>
+<figure><img src="assets/roof_shingle.jpg" alt="屋根"><figcaption>屋根（板葺き）</figcaption></figure>
+<figure><img src="assets/roof_tile.jpg" alt="屋根瓦"><figcaption>屋根瓦</figcaption></figure>
+</div>
+<p class="small">中世の家のアトラスから切り出した実物。同じシートから切るので、色と柄の統一感が保たれる。</p>
+<aside class="notes">テクスチャは実物（medieval-house-20261209/textures/）。部位別に分かれたトリムシート形式で生成し、切り出して貼る。</aside>
+</section>
+
+<section id="atlas-order">
+<div class="kicker"><span class="no">08</span>工程2 ― 頼み方と注意</div>
+<h2>アトラスの頼み方と、<br>切り出しの注意</h2>
+<p class="lead">頼み方は設計図と同じ型。注意は切り出しのとき、継ぎ目を混ぜないこと。</p>
+<div class="glass-card mint"><span class="t">画像生成AIへの頼み方（型）</span>
+<div class="prompt">ゲーム用テクスチャ・アトラスを1枚に描いてください。［石壁／漆喰／木材の梁／板材／屋根の板葺き／扉の木］を部位ごとに区切ったトリムシート形式で、各部位は正面から平らに、影と立体感を付けずに描いてください。部位の境界ははっきり分けてください。</div></div>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">切り出しの注意</span><p>パネルの境界・区切り線・継ぎ目・ラベル文字を含めない範囲で切る。混ざると貼った面に線や文字が出る。中世の家の実物でも、板材と扉の切り出しにラベルが混ざっていた。</p></div>
+<div class="glass-card yel"><span class="t">記録の注意</span><p>生成した画像は、どのAIで作ったかをメモしておく。後で公開するときの出典になる。</p></div>
+</div>
+<aside class="notes">切り出し注意は方法ライブラリの制限事項どおり。出典メモは素材ライセンス記録の既存ルールに接続。</aside>
+</section>
+
+<section id="blender">
+<div class="kicker"><span class="no">09</span>工程3 ― Blender</div>
+<h2>寸法どおりに、<br>部品ごとに建てる</h2>
+<p class="lead">設計図から寸法と構造を読み、アトラスから切り出したテクスチャを貼る。手作業でも、Museにスクリプトで建てさせてもよい。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">寸法どおり</span><p>幅・奥行・高さ・階高は設計図の数値で作る。目分量で置かない。</p></div>
+<div class="glass-card mint"><span class="t">部品ごとに</span><p>柱・梁・窓・屋根を別オブジェクトにする。後から1つだけ直せる・差し替えられる。</p></div>
+<div class="glass-card mint"><span class="t">質感は切り出し</span><p>部位ごとにアトラスから切って貼る。色をその場で作らない。</p></div>
+</div>
+<div class="banner mint">中世の家が148オブジェクトなのは、細かいからではない。直せる形に分けてあるからだ。</div>
+<aside class="notes">実例はBlender Pythonスクリプト生成。学生は手作業でもClaudeへの発注でもよいが、寸法・部品分割・切り出し貼りの3点は守らせる。</aside>
+</section>
+
+<section id="order">
+<div class="kicker"><span class="no">10</span>工程3 ― 発注文</div>
+<h2>Museへの発注文（型）</h2>
+<p class="lead">設計図とアトラスを添付して、この形で頼む。前回の発注文の型と同じ構造。</p>
+<div class="glass-card mint">
+<div class="prompt">添付の設計図とテクスチャ・アトラスから、Blenderで3Dモデルを作ってください。寸法は設計図の立面図を優先し、幅［6.0m］・奥行［8.0m］・高さ［8.5m］で建ててください。柱・梁・窓・屋根・扉は別オブジェクトに分けてください。テクスチャはアトラスから部位ごとに切り出して貼り、区切り線を含めないでください。できたら正面・側面・アイソメのプレビュー画像を出してください。設計図と違う所があれば、直す前に教えてください。</div></div>
+<div class="banner yel">最後の1文が効く。「違う所を先に言わせる」と、勝手な想像で進まない。</div>
+<aside class="notes">発注文テンプレートは全文コピー形式。数値は自分の設計図に書き換えさせる。</aside>
+</section>
+
+<section id="verify">
+<div class="kicker"><span class="no">11</span>工程4 ― 照合</div>
+<h2>プレビュー3方向を、<br>設計図と見比べる</h2>
+<p class="lead">「できました」は判定ではない。正面・側面・アイソメを撮って、設計図の同じ向きと並べる。</p>
+<div class="verrow">
+<img src="assets/preview_front.jpg" alt="正面プレビュー">
+<img src="assets/preview_side.jpg" alt="側面プレビュー">
+</div>
+<ul class="checks">
+<li>幅・高さ・屋根勾配が設計図と合っているか</li>
+<li>ドア・窓の位置と数が合っているか</li>
+<li>部位の質感が、アトラスの切り出しと合っているか</li>
+</ul>
+<aside class="notes">プレビューは実物の正面・側面。Cyclesプレビューで設計図と見比べて検証するのが工程4。</aside>
+</section>
+
+<section id="fix">
+<div class="kicker"><span class="no">12</span>工程4 ― 直し方</div>
+<h2>ずれは、寸法→構造→質感の<br>順に1つずつ直す</h2>
+<p class="lead">全部いっぺんに直させると、直った所と壊れた所が分からなくなる。</p>
+<table class="gt"><tr><th>順番</th><th>見る所</th><th>直し方</th></tr>
+<tr><td>1 寸法</td><td class="wrap">全体の幅・高さ・階高</td><td class="wrap">設計図の数値に戻す。ここが違うと全部ずれる</td></tr>
+<tr><td>2 構造</td><td class="wrap">柱・窓・屋根の位置と数、輪郭</td><td class="wrap">部品を1つずつ動かす・足す・消す</td></tr>
+<tr><td>3 質感</td><td class="wrap">色・柄・切り出し範囲</td><td class="wrap">アトラスの切り直し、貼り替え</td></tr></table>
+<div class="banner mint">輪郭がおかしい物は、質感では救えない。シルエットを先に直す。</div>
+<aside class="notes">分類ルールの教訓（大きな単純塊は手描きテクスチャでも救えない、シルエットを先に作る）を直し順に接続。</aside>
+</section>
+
+<section id="fit">
+<div class="kicker"><span class="no">13</span>使い分け</div>
+<h2>向く物と、向かない物</h2>
+<p class="lead">このフローは万能ではない。物の種類で、作り方を変える。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">向く物（今日の対象）</span><ul><li>建物・小屋・店・塔</li><li>家具・宝箱・井戸・看板などの硬い小物</li><li>乗り物・機械など、寸法と部品で説明できる物</li></ul></div>
+<div class="glass-card pink"><span class="t">向かない物（別の作り方）</span><ul><li>顔・体など有機的な形 → 輪郭を作り込む</li><li>葉・草・煙 → 骨格＋交差ビルボード</li><li>布・髪の揺れ → 設計図では決まらない</li></ul></div>
+</div>
+<div class="banner yel">硬い物は「単純な形＋複雑な質感」。今日は硬い物を選ぶこと。</div>
+<aside class="notes">分類ルールA/B/C（2026-12-12確定）に接続。Cは未検証なので今日の対象にしない。</aside>
+</section>
+
+<section id="exercise">
+<div class="kicker"><span class="no">14</span>今日の演習</div>
+<h2>演習：自分のゲームに要る物、<br>1つを建てる</h2>
+<p class="lead">対象は自チームのゲームに必要な建物・小物1つ。無ければお題から選ぶ：村の道具屋／宝箱／井戸／看板／小屋。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">〜15分</div><div class="step-name">対象と寸法を決め<br>設計図を生成・矛盾確認</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">〜30分</div><div class="step-name">アトラスを生成<br>部位を決める</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">〜60分</div><div class="step-name">Blenderで建てる<br>発注文の型を使う</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">〜75分</div><div class="step-name">プレビュー照合<br>提出</div></div>
+</div>
+<div class="banner pink">家1軒を狙わない。小屋・小物の規模で、4工程を最後まで回すことが今日の勝ち。</div>
+<aside class="notes">演習75分想定（講義15分＋演習75分で90分）。規模を絞ることが完走条件。対象が決まらないチームにはお題を割り当てる。</aside>
+</section>
+
+<section id="criteria">
+<div class="kicker"><span class="no">15</span>完成条件</div>
+<h2>完成条件は2段階</h2>
+<p class="lead">後半まで行かなくても、前半が揃えば提出になる。途中でも切り分けが書ければ成果。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">前半（全員ここまで）</span><ul><li>設計図画像（寸法入り）</li><li>テクスチャ・アトラス画像</li><li>寸法メモ（幅・奥行・高さ、矛盾の優先順位）</li></ul></div>
+<div class="glass-card yel"><span class="t">後半（狙う所）</span><ul><li>Blenderプレビュー1枚以上（正面かアイソメ）</li><li>設計図との照合メモ（合った所／ずれた所）</li><li>モデルファイル（.blend か .glb）</li></ul></div>
+</div>
+<aside class="notes">2段階完成条件は過去回と同じ型。提出率対策として前半提出を認める。</aside>
+</section>
+
+<section id="submit">
+<div class="kicker"><span class="no">16</span>提出</div>
+<h2>#3dチャンネル へ、<br>4点を出す</h2>
+<p class="lead">提出先は #3dチャンネル のスレッド。画像はそのまま貼ってよい。</p>
+<div class="glass-card mint"><ol class="steps">
+<li><b>設計図画像</b> ― 寸法入りのもの</li>
+<li><b>テクスチャ・アトラス画像</b></li>
+<li><b>プレビュー画像</b> ― 無ければ「建てる前」と書く</li>
+<li><b>メモ</b> ― 対象と寸法／設計図とずれた所／詰まった場所</li>
+</ol></div>
+<div class="banner yel">後半まで行かなかった人も、前半＋詰まった場所までで提出する。</div>
+<aside class="notes">提出先は前回と同じ#3dチャンネル。</aside>
+</section>
+
+<section id="next">
+<div class="kicker"><span class="no">17</span>次回予告</div>
+<h2>作ったモデルを、<br>ゲームの中へ入れる</h2>
+<p class="lead">今日建てた物は、素材のままでは終わらせない。次回はゲームに組み込んで、仮置きと差し替える。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">次回やること</span><p>モデルを自分のゲームへ入れ、大きさ・当たり判定・見え方をゲームの中で確かめる。仮置き素材の置き換え漏れも潰す。</p></div>
+<div class="glass-card yel"><span class="t">今日のうちに</span><p>次に作る物を1つメモしておく。設計図の寸法だけ決めておくと、次回すぐ建てられる。</p></div>
+</div>
+<div class="banner mint">設計図（今日）→ 建てる（今日）→ ゲームへ入れる（次回）。この順で素材を増やす。</div>
+<aside class="notes">次回予告。組み込みと仮置き置き換えはAIゲーム開発チェックリストの検証工程に接続。</aside>
+</section>
+</div></div>
+<script src="vendor/reveal.min.js"></script>
+<script src="vendor/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>14&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+const backStack=[];const backBtn=document.getElementById('backbtn');
+function slideName(sec){const k=sec&&sec.querySelector('.kicker');if(!k)return 'タイトル';const no=k.querySelector('.no');return (no?no.textContent+' ':'')+k.textContent.replace(no?no.textContent:'','').trim().split(' ─ ')[0].slice(0,18)}
+function updateBack(){if(!backStack.length){backBtn.hidden=true;return}const t=backStack[backStack.length-1];backBtn.hidden=false;backBtn.textContent='◀ 戻る（'+t.name+'）'+(backStack.length>1?' ×'+backStack.length:'')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a)return;const cur=Reveal.getCurrentSlide();if('#/'+cur.id===a.getAttribute('href'))return;backStack.push({idx:Reveal.getIndices(),name:slideName(cur)});if(backStack.length>20)backStack.shift();updateBack()},true);
+function goBack(){const t=backStack.pop();if(!t)return;Reveal.slide(t.idx.h,t.idx.v);updateBack()}
+backBtn.addEventListener('click',goBack);
+addEventListener('keydown',e=>{if(e.key==='Backspace'&&backStack.length){e.preventDefault();goBack()}});
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
+</body>
+</html>
