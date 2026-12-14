@@ -300,7 +300,7 @@
 
 <section id="partpaint-fit">
 <div class="kicker"><span class="no">15</span>組み合わせ版 ― 使い分け</div>
-<h2>建物は部品ごと、小物は9方向、<br>広い面は切り出し、岩は3段スライス</h2>
+<h2>建物は部品ごと、小物は9方向、<br>広い面は切り出し、岩は3スライスをつなげる</h2>
 <p class="lead">4方式は競合ではない。対象で使い分けるのが標準フロー。</p>
 <div class="grid3">
 <div class="glass-card mint"><span class="t">建物・背景</span><p><b>部品ごと塗り</b>。繰り返し部品を使い回すので生成回数が減る。昨日の祠は11点→4種で−64%。</p></div>
@@ -309,7 +309,7 @@
 </div>
 <div style="display:flex;gap:20px;align-items:center;margin-top:18px">
 <img src="assets/rock_connect.jpg" style="width:26%;height:22vh;object-fit:cover;border-radius:10px;border:2px solid var(--border-color)">
-<div class="glass-card mint" style="flex:1"><span class="t">有機的な塊（岩）</span><p><b>水平に3段にスライスしてつなげる</b>。段差で輪郭のディティールを作り、上面は苔色・側面は岩肌を塗り分ける。詳しくは次のスライド。</p></div>
+<div class="glass-card mint" style="flex:1"><span class="t">有機的な塊（岩）</span><p><b>水平に3つにスライスして、段にせずつなげる</b>。輪郭の変化でディティールを作り、上面は苔色・側面は岩肌を塗り分ける。詳しくは次のスライド。</p></div>
 </div>
 <div class="glass-card pink"><span class="t">注意</span><p>画風が部品間でずれるので、アトラスと塗り済み部品を毎回見本に渡す。形がずれたらIoUで測り、やり直しは2回まで。端面は引き伸ばしになる。影が絵に焼き込まれるので、ゲーム側の光は弱める。</p></div>
 <aside class="notes">祠の実測は2026-12-13（11インスタンス→ユニーク4種、IoU 0.969〜0.997）。9方向はlowpoly-painted-texture skill。端面引き伸ばしは祠の限界記録どおり。</aside>
@@ -317,18 +317,18 @@
 
 <section id="rock-slice">
 <div class="kicker"><span class="no">16</span>岩の作り方</div>
-<h2>岩は水平に3段にスライスしてつなげる</h2>
-<p class="lead">有機的な塊は、輪郭の段差でディティールを作る。6段より3段くらいがちょうどよい。</p>
+<h2>岩は水平に3つにスライスして、段にせずつなげる</h2>
+<p class="lead">有機的な塊は、水平スライスの輪郭の変化でディティールを作る。3つくらいがちょうどよい。</p>
 <div style="display:flex;gap:28px;align-items:flex-start">
-<div style="flex:1.2"><img src="assets/rock_connect.jpg" style="width:100%;height:56vh;object-fit:contain;background:#3a3a3a;border-radius:10px;border:2px solid var(--border-color)"><p style="font-size:0.72em">3段にスライスしてつなげた一体の岩（試作、未塗装）</p></div>
+<div style="flex:1.2"><img src="assets/rock_connect.jpg" style="width:100%;height:56vh;object-fit:contain;background:#3a3a3a;border-radius:10px;border:2px solid var(--border-color)"><p style="font-size:0.72em">3つにスライスして段にせずつなげた岩（試作、未塗装）</p></div>
 <div style="flex:1">
 <ol style="font-size:0.82em;line-height:1.6;text-align:left;margin:0;padding-left:1.2em">
-<li><b>水平に3段にスライスする</b>。各段は不規則な多角形の輪郭にする</li>
-<li><b>段差を残してつなげる</b>。段ごとに厚み・中心・回転を少しずつ変え、棚の面で一体につなぐ</li>
-<li><b>段差が棚になる</b>。崖・台地・積み石にも使える</li>
+<li><b>水平に3つにスライスする</b>。各スライスは不規則な多角形の輪郭にする</li>
+<li><b>段にせずつなげる</b>。スライスごとに大きさ・中心・回転を少しずつ変えて直接つなぐ</li>
+<li><b>面の向きが変わる</b>。その変化が岩のディティールになる</li>
 <li><b>塗り分ける</b>。上面は苔色、側面は岩肌を部品ごと塗りで</li>
 </ol>
-<div class="banner mint">輪郭のディティールはジオメトリ（段差）、表面のディティールはテクスチャ（塗り）。</div>
+<div class="banner mint">輪郭のディティールはジオメトリ（スライスの変化）、表面のディティールはテクスチャ（塗り）。</div>
 </div>
 </div>
 <aside class="notes">2026-12-14千野の案「水平に何枚かスライスしてディティールを作る」を試作。6段はケーキ状に規則的で、3段がちょうどよいという千野の判定。未塗装の試作段階。</aside>
