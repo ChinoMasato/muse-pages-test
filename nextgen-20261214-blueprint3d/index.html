@@ -257,8 +257,44 @@
 <aside class="notes">2026-12-14朝の実測（~/workspace/blueprint-partpaint-trial-20261214/）。IoUは下絵シルエットと塗りの非黒領域の重なり。agyはNano Banana表示で3かどうか未確認、ウェブ版は自動モード表示のみ。窓は家全体で15か所前後使い回せる部品。</aside>
 </section>
 
+<section id="partpaint-howto">
+<div class="kicker"><span class="no">12</span>組み合わせ版 ― やり方</div>
+<h2>学生が再現できる手順</h2>
+<p class="lead">右が完成形。元の立体に、塗った窓15か所・扉と漆喰・木材の質感を組み込んだ。</p>
+<div style="display:flex;gap:28px;align-items:flex-start">
+<div style="flex:1.15">
+<ol style="font-size:0.82em;line-height:1.55;text-align:left;margin:0;padding-left:1.2em">
+<li><b>設計図で寸法を決める</b>（壁1区画2.0×2.5m、窓0.9×1.1m、扉0.95×1.95m）</li>
+<li><b>部品の下絵を作る</b>。1024×1024・純黒背景に、素材ごとに色分けした正面図（淡色＝漆喰、茶＝木材）</li>
+<li><b>見本を用意する</b>。アトラス画像と、最初に塗れた部品1枚</li>
+<li><b>Geminiウェブ版</b>（gemini.google.com/image）を開き、正方形（1:1）を選ぶ</li>
+<li><b>順番にアップロード</b>：①下絵 ②アトラス見本 ③塗り済み部品</li>
+<li><b>次のスライドの指示文</b>を貼って生成し、フルサイズでダウンロード</li>
+<li><b>形がずれていないか重ねて確認</b>。ずれたら2回までやり直す</li>
+<li><b>Blenderで部品に貼り、使い回して組み立て</b>、設計図と照合する</li>
+</ol>
+<div class="banner mint">形はジオメトリ、質感は部品ごと塗り。平面に貼るだけでは立体が足りない。</div>
+</div>
+<div style="flex:1"><img src="assets/hybrid_iso.jpg" alt="組み合わせ版モデル" style="width:100%;height:58vh;object-fit:cover;border-radius:10px;border:2px solid var(--border-color)"></div>
+</div>
+<aside class="notes">2026-12-14組み合わせ実測。平面貼り版は元の148オブジェクト版より立体情報量で劣るという千野の指摘を受け、元ジオメトリ＋塗った部品の形が完成形。</aside>
+</section>
+
+<section id="partpaint-prompt">
+<div class="kicker"><span class="no">13</span>組み合わせ版 ― 指示文の型</div>
+<h2>この型を差し替えて使う</h2>
+<p class="lead">実際に壁1区画を塗った指示文。［　］を自分の部品に差し替えるだけで回る。</p>
+<div class="prompt">1枚目の画像を、手描き風のゲームアートに塗り替えてください。1枚目は［中世の木組みの家の壁1区画（幅2.0m×高さ2.5m）］の正面図で、［淡い色の部分は漆喰壁、茶色の柱・梁・斜めの筋交いは木材］です。［漆喰は温かい生成り色でひびや汚れ、木材は古い濃い色で木目と擦れた縁］を描いてください。2枚目のアトラスの素材と色に合わせ、3枚目の［窓］と同じ手描きの画風・太い輪郭線で統一してください。<br><br>厳守すること：輪郭と各部の位置・大きさ・比率を1枚目とまったく同じに保つこと。移動・回転・拡大縮小・切り取り・傾けは禁止。背景は純黒のまま。文字、ラベル、透かし、余分な物を入れないこと。輪郭の外には何も描かないこと。正方形の画像にすること。</div>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">型の骨格</span><p>①下絵の説明と寸法 ②色→素材の対応 ③見本への画風合わせ ④形を動かすな・黒背景・文字なし</p></div>
+<div class="glass-card mint"><span class="t">入力の順番</span><p>①下絵 ②アトラス見本 ③塗り済み部品。順番を指示文の「1枚目・2枚目・3枚目」と一致させる</p></div>
+<div class="glass-card pink"><span class="t">失敗したら</span><p>形がずれたら「輪郭を1枚目と一致させて」と強めて再生成。2回で直らなければ下絵を単純にする</p></div>
+</div>
+<aside class="notes">壁の実測プロンプトを型化。ウェブ版・自動モードでIoU 0.993、約1分。</aside>
+</section>
+
 <section id="partpaint-fit">
-<div class="kicker"><span class="no">12</span>組み合わせ版 ― 使い分け</div>
+<div class="kicker"><span class="no">14</span>組み合わせ版 ― 使い分け</div>
 <h2>建物は部品ごと、<br>小物は9方向、広い面は切り出し</h2>
 <p class="lead">3方式は競合ではない。対象で使い分けるのが標準フロー。</p>
 <div class="grid3">
@@ -271,7 +307,7 @@
 </section>
 
 <section id="order">
-<div class="kicker"><span class="no">13</span>工程3 ― 発注文</div>
+<div class="kicker"><span class="no">15</span>工程3 ― 発注文</div>
 <h2>Museへの発注文（型）</h2>
 <p class="lead">設計図とアトラスを添付して、この形で頼む。前回の発注文の型と同じ構造。</p>
 <div class="glass-card mint">
@@ -281,7 +317,7 @@
 </section>
 
 <section id="verify">
-<div class="kicker"><span class="no">14</span>工程4 ― 照合</div>
+<div class="kicker"><span class="no">16</span>工程4 ― 照合</div>
 <h2>プレビュー3方向を、<br>設計図と見比べる</h2>
 <p class="lead">「できました」は判定ではない。正面・側面・アイソメを撮って、設計図の同じ向きと並べる。</p>
 <div class="verrow">
@@ -297,7 +333,7 @@
 </section>
 
 <section id="fix">
-<div class="kicker"><span class="no">15</span>工程4 ― 直し方</div>
+<div class="kicker"><span class="no">17</span>工程4 ― 直し方</div>
 <h2>ずれは、寸法→構造→質感の<br>順に1つずつ直す</h2>
 <p class="lead">全部いっぺんに直させると、直った所と壊れた所が分からなくなる。</p>
 <table class="gt"><tr><th>順番</th><th>見る所</th><th>直し方</th></tr>
@@ -309,7 +345,7 @@
 </section>
 
 <section id="fit">
-<div class="kicker"><span class="no">16</span>使い分け</div>
+<div class="kicker"><span class="no">18</span>使い分け</div>
 <h2>向く物と、向かない物</h2>
 <p class="lead">このフローは万能ではない。物の種類で、作り方を変える。</p>
 <div class="grid2">
@@ -321,7 +357,7 @@
 </section>
 
 <section id="exercise">
-<div class="kicker"><span class="no">17</span>今日の演習</div>
+<div class="kicker"><span class="no">19</span>今日の演習</div>
 <h2>演習：自分のゲームに要る物、<br>1つを建てる</h2>
 <p class="lead">対象は自チームのゲームに必要な建物・小物1つ。無ければお題から選ぶ：村の道具屋／宝箱／井戸／看板／小屋。</p>
 <div class="timeline-bar">
@@ -335,7 +371,7 @@
 </section>
 
 <section id="criteria">
-<div class="kicker"><span class="no">18</span>完成条件</div>
+<div class="kicker"><span class="no">20</span>完成条件</div>
 <h2>完成条件は2段階</h2>
 <p class="lead">後半まで行かなくても、前半が揃えば提出になる。途中でも切り分けが書ければ成果。</p>
 <div class="grid2">
@@ -346,7 +382,7 @@
 </section>
 
 <section id="submit">
-<div class="kicker"><span class="no">19</span>提出</div>
+<div class="kicker"><span class="no">21</span>提出</div>
 <h2>#3dチャンネル へ、<br>4点を出す</h2>
 <p class="lead">提出先は #3dチャンネル のスレッド。画像はそのまま貼ってよい。</p>
 <div class="glass-card mint"><ol class="steps">
@@ -360,7 +396,7 @@
 </section>
 
 <section id="next">
-<div class="kicker"><span class="no">20</span>次回予告</div>
+<div class="kicker"><span class="no">22</span>次回予告</div>
 <h2>作ったモデルを、<br>ゲームの中へ入れる</h2>
 <p class="lead">今日建てた物は、素材のままでは終わらせない。次回はゲームに組み込んで、仮置きと差し替える。</p>
 <div class="grid2">
