@@ -127,6 +127,54 @@ class="sourceCode csharp"><code class="sourceCode cs"><span id="cb1-1"><a href="
 合計が大きくなる問題では <code>int</code> でなく <code>long</code>
 を使う。</p>
 <hr />
+<h2
+id="外部サイトとの併用paizaatcoder">外部サイトとの併用（paiza・AtCoder）</h2>
+<p>このページだけでは対策は完結しない。このページは「何を・いつ・どの順でやるか」と問題の型を示すもので、コードを実行して採点する仕組みがない。サンプル入力で合っていても、隠れたテストケースで落ちるかどうかは自分では分からない。そこで、採点は外部サイトに任せる。</p>
+<ul>
+<li><a href="https://paiza.jp/works/languages/c-sharp">paiza
+C#学習・スキルチェック</a>：標準入出力形式で、C#のまま解ける。D・Cランク問題がDay1〜3、Bランク問題がDay4〜8の型に対応する。まずは時間制限のないレベルアップ問題集で型を作り、慣れたらスキルチェックに挑戦する。ただしランクアップのチャレンジは各問題1回だけなので、練習のつもりで本番のランク問題を消費しないこと。スキルチェック本番でのAI利用は規約で禁止されている。</li>
+<li><a href="https://atcoder.jp/contests/adt_top">AtCoder Daily
+Training</a>：ABCの過去問セット。EASY（A・B・C問題、60分5問）が模擬テスト代わりになる。Day8の模擬の代わりに、または追加で使う。こちらも生成AIに解法を聞くのは推奨されていない。</li>
+</ul>
+<p>使い分けの目安：</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>期間</th>
+<th>このページ</th>
+<th>外部サイト</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Day1〜3</td>
+<td>診断・集計・文字列の型を理解する</td>
+<td>paiza D〜Cランクを1日2〜3問、時間を測って</td>
+</tr>
+<tr class="even">
+<td>Day4〜6</td>
+<td>グリッド・貪欲・BFSの型を理解する</td>
+<td>paiza C〜Bランクを1日2問</td>
+</tr>
+<tr class="odd">
+<td>Day7〜8</td>
+<td>累積和・二分探索・DP＋模擬</td>
+<td>paiza Bランク、AtCoder ABCのB・C問題、Daily Training EASY</td>
+</tr>
+<tr class="even">
+<td>Day9以降</td>
+<td>本番の進め方・完了確認</td>
+<td>新しい問題は解かない。復習だけ</td>
+</tr>
+</tbody>
+</table>
+<p>クイズ形式（計算量・データ構造などの知識）とSPIは、paizaでもAtCoderでも対策できない。このページのクイズとSPIドリルで補う。Trackの操作（保存・提出）はチュートリアルでしか確認できない。</p>
+<hr />
 <h2 id="day-11214診断">Day 1（12/14）診断</h2>
 <h3 id="a-スコア集計">1-A スコア集計</h3>
 <p>N人のスコアが与えられる。最高点、最低点、60点以上の人数を空白区切りで出力せよ。
