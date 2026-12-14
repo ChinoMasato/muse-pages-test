@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>技術テスト対策 11日間 練習問題セット</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  line-height: 1.75; max-width: 820px; margin: 0 auto; padding: 24px 20px 80px; }
+h1 { font-size: 1.7rem; line-height:1.4; border-bottom: 3px solid #4a7; padding-bottom: .4em; }
+h2 { font-size: 1.35rem; margin-top: 2.2em; border-left: 6px solid #4a7; padding-left: .5em; }
+h3 { font-size: 1.1rem; margin-top: 1.6em; }
+code { background: rgba(128,128,128,.18); padding: .1em .35em; border-radius: 4px; font-size: .92em; }
+pre { background: rgba(128,128,128,.14); padding: 14px; border-radius: 8px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .95em; }
+th, td { border: 1px solid rgba(128,128,128,.45); padding: 6px 10px; text-align: left; }
+details { margin-top: 3em; border: 2px dashed rgba(128,128,128,.6); border-radius: 10px; padding: 4px 18px 18px; }
+summary { cursor: pointer; font-weight: bold; font-size: 1.15rem; padding: 12px 0; }
+li { margin: .25em 0; }
+</style>
+</head>
+<body>
+<h1 id="技術テスト対策-11日間-練習問題セット12141224">技術テスト対策
+11日間 練習問題セット（12/14〜12/24）</h1>
+<p>締切は12/25
+23:59。ただし本番はすべて12/24までに終える前提で組んである。
+25日に何か残っている状態を作らないこと。</p>
+<h2 id="進め方">進め方</h2>
+<ul>
+<li>言語は原則C#（普段のUnity開発で一番速く書けるため）。ただしTrackのチュートリアルで実際に書いてみて、標準入出力の読み取りで詰まるようなら言語を変えてよい。決めたら最後まで変えない。</li>
+<li>コーディングは1問ごとに時間を測る。A問題20分、B問題35分が目安。時間を超えたら解答編の「考え方」だけ見て、コードは自分で書く。</li>
+<li>解けたら必ず端のケースを自分で3つ作って試す（0件・1件、最大値、負の数、重複、未ソートなど）。</li>
+<li>クイズは1問2分以内。SPIは1日分を15分で。解けない問題は飛ばす練習も兼ねる。</li>
+<li>本番問題を開くと制限時間が始まって止められない。「ちょっと見る」は禁止。操作確認はチュートリアルで済ませる。</li>
+<li>マイページのURLは他人に共有しない。</li>
+</ul>
+<h2 id="日程">日程</h2>
+<table>
+<thead>
+<tr class="header">
+<th>日</th>
+<th>日付</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>12/14</td>
+<td>SPI予約＋性格検査、Trackチュートリアル、診断2問</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>12/15</td>
+<td>集計・辞書</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>12/16</td>
+<td>文字列解析</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>12/17</td>
+<td>グリッド・シミュレーション</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>12/18</td>
+<td>ソート・貪欲</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>12/19</td>
+<td>BFS・グラフ到達判定（SPI本番がこの日なら軽めに）</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>12/20</td>
+<td>累積和・二分探索</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>12/21</td>
+<td>DP入門＋模擬テストの準備（SPI本番の最終候補日）</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>12/22</td>
+<td>技術テスト本番（約120分）</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>12/23</td>
+<td>B-LAT本番（約60分）</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>12/24</td>
+<td>3種すべての完了確認。未完了があればこの日に終える</td>
+</tr>
+</tbody>
+</table>
+<p>SPI本番は12/19〜21のどこかで受ける。その日は練習を半分に減らしてよい。
+予約したら性格検査をその日のうちに終えること（翌日午前3時を過ぎると予約が無効になる）。</p>
+<h2
+id="cテンプレート何も見ずに書けるようにする">C#テンプレート（何も見ずに書けるようにする）</h2>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode csharp"><code class="sourceCode cs"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> System<span class="op">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> System<span class="op">.</span><span class="fu">Collections</span><span class="op">.</span><span class="fu">Generic</span><span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> System<span class="op">.</span><span class="fu">Linq</span><span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Program</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">static</span> <span class="dt">void</span> <span class="fu">Main</span><span class="op">()</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        <span class="dt">var</span> first <span class="op">=</span> Console<span class="op">.</span><span class="fu">ReadLine</span><span class="op">().</span><span class="fu">Split</span><span class="op">(</span><span class="ch">&#39; &#39;</span><span class="op">);</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> n <span class="op">=</span> <span class="dt">int</span><span class="op">.</span><span class="fu">Parse</span><span class="op">(</span>first<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="dt">var</span> a <span class="op">=</span> Console<span class="op">.</span><span class="fu">ReadLine</span><span class="op">().</span><span class="fu">Split</span><span class="op">(</span><span class="ch">&#39; &#39;</span><span class="op">).</span><span class="fu">Select</span><span class="op">(</span><span class="dt">long</span><span class="op">.</span><span class="fu">Parse</span><span class="op">).</span><span class="fu">ToArray</span><span class="op">();</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        Console<span class="op">.</span><span class="fu">WriteLine</span><span class="op">(</span>a<span class="op">.</span><span class="fu">Sum</span><span class="op">());</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>覚える読み取りパターン：1行に複数個／N行のペア／文字列の行／グリッド（char配列）。
+合計が大きくなる問題では <code>int</code> でなく <code>long</code>
+を使う。</p>
+<hr />
+<h2 id="day-11214診断">Day 1（12/14）診断</h2>
+<h3 id="a-スコア集計">1-A スコア集計</h3>
+<p>N人のスコアが与えられる。最高点、最低点、60点以上の人数を空白区切りで出力せよ。
+入力：1行目 N、2行目にN個の整数。 例：<code>5</code> /
+<code>40 60 75 60 100</code> → <code>100 40 4</code></p>
+<h3 id="b-移動の到達点">1-B 移動の到達点</h3>
+<p>文字列Sは U/D/L/R の列。原点(0,0)から Uはy+1、Dはy-1、Rはx+1、Lはx-1
+と移動する。最終座標を <code>x y</code> で出力せよ。
+例：<code>UURDL</code> → <code>0 1</code></p>
+<h3 id="クイズ-day1">クイズ Day1</h3>
+<ol type="1">
+<li>配列の末尾への追加が平均O(1)、先頭への挿入がO(N)になる理由を説明せよ。</li>
+<li>二分探索が使える前提条件は何か。計算量は？</li>
+<li>C#で <code>int</code> と <code>long</code>
+の範囲の違いは。合計計算で溢れるのはどんなときか。</li>
+<li>スタックとキューの違いを、ゲーム内の使用例つきで述べよ。</li>
+</ol>
+<h3 id="spi-day1">SPI Day1</h3>
+<ol type="1">
+<li>800円の商品を25%引きで買った。支払額は？</li>
+<li>時速60kmで45分走ると何km進むか。</li>
+</ol>
+<hr />
+<h2 id="day-21215集計辞書">Day 2（12/15）集計・辞書</h2>
+<h3 id="a-一番多いアイテム">2-A 一番多いアイテム</h3>
+<p>N行にアイテム名が1つずつ与えられる。最も多く出現する名前を出力せよ。同数なら辞書順で小さい方。
+例：<code>5</code> / potion, sword, potion, shield, potion →
+<code>potion</code></p>
+<h3 id="b-ダメージ集計">2-B ダメージ集計</h3>
+<p>N行に <code>敵名 ダメージ</code>
+が与えられる。敵ごとの合計ダメージが閾値T以上の敵を、名前の辞書順に
+<code>名前 合計</code> で出力せよ。入力1行目は <code>N T</code>。
+例：<code>4 100</code> / slime 60, bat 30, slime 50, bat 10 →
+<code>slime 110</code></p>
+<h3 id="クイズ-day2">クイズ Day2</h3>
+<ol type="1">
+<li>辞書（ハッシュマップ）の検索が平均O(1)になる仕組みを簡単に説明せよ。</li>
+<li>同じキーで上書きしてしまうバグは、集計問題でどう防ぐか。</li>
+<li>ソートの計算量O(N log N)とは、N=100万でおよそ何回程度の比較か。</li>
+<li>文字列の辞書順比較で大文字と小文字はどう扱われるか（C#の既定）。</li>
+</ol>
+<h3 id="spi-day2">SPI Day2</h3>
+<ol type="1">
+<li>あるクラス40人のうち、サッカー部12人、野球部10人、両方に所属4人。どちらにも所属していないのは何人か。</li>
+<li>1から6の目があるサイコロを2回振って、合計が7になる確率を求めよ。</li>
+</ol>
+<hr />
+<h2 id="day-31216文字列解析">Day 3（12/16）文字列解析</h2>
+<h3 id="a-会話ログの発言数">3-A 会話ログの発言数</h3>
+<p>N行に <code>名前:セリフ</code>
+形式の行が与えられる（セリフにコロンを含むことがある）。名前ごとの発言数を、名前の辞書順に
+<code>名前 回数</code> で出力せよ。 例：<code>3</code> /
+<code>Aki:Hello: world</code> / <code>Ren:Hi</code> /
+<code>Aki:Bye</code> → <code>Aki 2</code> と
+<code>Ren 1</code>（各行）</p>
+<h3 id="b-ランレングス復元">3-B ランレングス復元</h3>
+<p><code>文字+個数</code>
+の繰り返しで圧縮された文字列を復元せよ。個数は2桁以上になることがある。文字は英大文字のみ。
+例：<code>A3B12C1</code> → Aが3個、Bが12個、Cが1個の文字列。</p>
+<h3 id="クイズ-day3">クイズ Day3</h3>
+<ol type="1">
+<li>文字列を <code>+</code>
+で何度も連結すると遅くなる理由と、代わりの手段は。</li>
+<li><code>Split(':')</code>
+でセリフ中のコロンまで割れてしまう問題の回避方法は。</li>
+<li>文字コード（ASCII）で <code>'a' - 'A'</code>
+がいくつになるか。何に使えるか。</li>
+<li>正規表現を使う前に、まず考えるべき単純な方法は何か。</li>
+</ol>
+<h3 id="spi-day3">SPI Day3</h3>
+<ol type="1">
+<li>定価2,000円の商品を3割引で売ると利益が200円出た。原価はいくらか。</li>
+<li>A、B、Cの3人が一列に並ぶ並び方は何通りか。</li>
+</ol>
+<hr />
+<h2 id="day-41217グリッドシミュレーション">Day
+4（12/17）グリッド・シミュレーション</h2>
+<h3 id="a-壁のある移動">4-A 壁のある移動</h3>
+<p>H×Wのグリッド（<code>.</code> は床、<code>#</code>
+は壁、<code>S</code>
+は開始位置）が与えられ、次に移動コマンド文字列が与えられる。壁や外へは移動できない（その場に留まる）。最終位置を
+<code>行 列</code>（0始まり）で出力せよ。 例：</p>
+<pre><code>3 4
+S..#
+.##.
+....
+RRDD</code></pre>
+<p>→ <code>2 2</code>（右、右、下は壁で不可、下）</p>
+<h3 id="b-毒ダメージ">4-B 毒ダメージ</h3>
+<p>敵のHPが与えられ、毎ターン「通常ダメージD」と「毒ダメージP（3ターンだけ有効）」を受ける。何ターン目にHPが0以下になるか出力せよ。入力は
+<code>HP D P</code>。毒は最初の3ターンのみ。 例：<code>100 20 15</code>
+→ 1〜3ターン目に35ずつで残り-5、答え <code>3</code></p>
+<h3 id="クイズ-day4">クイズ Day4</h3>
+<ol type="1">
+<li>グリッドの行・列と、画面座標のx・yを取り違えないための工夫は。</li>
+<li>境界チェックを毎回書く代わりに、番兵（外周を壁で埋める）を使う利点は。</li>
+<li>浮動小数点で座標を管理すると、判定でどんな問題が起きるか。</li>
+<li>シミュレーション問題で「1ターンに起きる順序」が仕様に書かれていないとき、どうするか。</li>
+</ol>
+<h3 id="spi-day4">SPI Day4</h3>
+<ol type="1">
+<li>濃度10%の食塩水200gに水を加えて濃度8%にしたい。水を何g加えるか。</li>
+<li>仕事全体をAは6日、Bは3日で終える。2人で一緒にやると何日かかるか。</li>
+</ol>
+<hr />
+<h2 id="day-51218ソート貪欲">Day 5（12/18）ソート・貪欲</h2>
+<h3 id="a-クエスト上位k件">5-A クエスト上位K件</h3>
+<p>N件のクエストに <code>名前 報酬</code>
+がある。報酬の降順、同額なら名前の辞書順で上位K件の名前を1行ずつ出力せよ。入力1行目は
+<code>N K</code>。 例：<code>4 2</code> / questA 300, questB 500, questC
+500, questD 100 → <code>questB</code>、<code>questC</code></p>
+<h3 id="b-回復アイテムの最小個数">5-B 回復アイテムの最小個数</h3>
+<p>回復量の異なるアイテムがN個ある。合計回復量をH以上にするために必要な最小個数を出力せよ。不可能なら
+<code>-1</code>。入力1行目は <code>N H</code>、2行目に回復量。
+例：<code>5 100</code> / <code>30 50 20 60 10</code> →
+<code>2</code>（60+50）</p>
+<h3 id="クイズ-day5">クイズ Day5</h3>
+<ol type="1">
+<li>ソートの比較条件を複数キーで書くときの注意点は。</li>
+<li>貪欲法が正しくなるのはどんな性質があるときか。反例を1つ作れ。</li>
+<li>安定ソートとは何か。順序が問題になる場面は。</li>
+<li>上位K件だけ欲しいとき、全ソート以外の方法とその計算量は。</li>
+</ol>
+<h3 id="spi-day5">SPI Day5</h3>
+<ol type="1">
+<li>5人の中から委員長と副委員長を1人ずつ選ぶ方法は何通りか。</li>
+<li>ある商品は、定価の2割引で売ると原価の1.2倍になる。定価は原価の何倍か。</li>
+</ol>
+<hr />
+<h2 id="day-61219bfsグラフ">Day 6（12/19）BFS・グラフ</h2>
+<h3 id="a-迷路の最短歩数">6-A 迷路の最短歩数</h3>
+<p>H×Wのグリッド（<code>S</code> 開始、<code>G</code>
+ゴール、<code>#</code> 壁、<code>.</code>
+床）で、上下左右に1歩ずつ進む最短歩数を出力せよ。到達できなければ
+<code>-1</code>。 例：</p>
+<pre><code>3 5
+S...G
+.###.
+.....</code></pre>
+<p>→ <code>4</code></p>
+<h3 id="b-会話分岐の到達可能ノード">6-B 会話分岐の到達可能ノード</h3>
+<p>N個のノード（0〜N-1）とM本の有向辺
+<code>a b</code>（aからbへ進める）が与えられる。ノード0から到達できるノードの数を出力せよ。入力1行目は
+<code>N M</code>。 例：<code>5 4</code> / 0 1, 1 2, 3 4, 2 1 →
+<code>3</code>（0,1,2）</p>
+<h3 id="クイズ-day6">クイズ Day6</h3>
+<ol type="1">
+<li>BFSが最短歩数を保証できる条件（辺のコスト）は何か。</li>
+<li>DFSとBFSの使い分けを、到達判定と最短路で説明せよ。</li>
+<li>訪問済みチェックを入れないと何が起きるか。入れるタイミング（キューに入れるとき／出すとき）の違いは。</li>
+<li>再帰DFSで深さが10万になると何が起きるか。回避策は。</li>
+</ol>
+<h3 id="spi-day6">SPI Day6</h3>
+<ol type="1">
+<li>A、B、C、Dの順位について、AはBより上、CはDより下、BはCより上。確実に言える順序関係をすべて挙げよ。</li>
+<li>男子6人、女子4人から3人を選ぶとき、少なくとも1人女子が含まれる選び方は何通りか。</li>
+</ol>
+<hr />
+<h2 id="day-71220累積和二分探索">Day 7（12/20）累積和・二分探索</h2>
+<h3 id="a-区間合計クエリ">7-A 区間合計クエリ</h3>
+<p>N個の数列とQ個のクエリ
+<code>l r</code>（1始まり、両端含む）が与えられる。各クエリの区間合計を1行ずつ出力せよ。N,Qは最大10万。
+例：<code>5</code> / <code>3 1 4 1 5</code> / <code>2</code> /
+<code>1 3</code> / <code>2 5</code> →
+<code>8</code>、<code>11</code></p>
+<h3 id="b-レベル到達">7-B レベル到達</h3>
+<p>レベルxに上がるまでの累計必要経験値は x(x+1)/2
+である。経験値Nが与えられたとき、到達できる最大のレベルを出力せよ。Nは最大10^18。
+例：<code>10</code> → <code>4</code>（4*5/2=10）</p>
+<h3 id="クイズ-day7">クイズ Day7</h3>
+<ol type="1">
+<li>累積和で区間合計がO(1)になる仕組みを式で説明せよ。</li>
+<li>二分探索で <code>mid = (lo + hi) / 2</code>
+が溢れるのはどんなときか。回避策は。</li>
+<li>「答えの二分探索」が使えるのは、判定関数にどんな性質があるときか。</li>
+<li>O(N^2) と O(N log N)
+の境目は、Nがいくつくらいから効いてくるか（制限時間1〜2秒目安）。</li>
+</ol>
+<h3 id="spi-day7">SPI Day7</h3>
+<ol type="1">
+<li>表：月曜〜金曜の売上（万円）が 12, 15, 9, 18,
+21。平均と中央値を求めよ。</li>
+<li>ある数に8を加えて3倍すると、元の数の5倍より4大きい。元の数は。</li>
+</ol>
+<hr />
+<h2 id="day-81221dp入門模擬">Day 8（12/21）DP入門＋模擬</h2>
+<h3 id="a-階段の登り方">8-A 階段の登り方</h3>
+<p>1段または2段ずつ登れる。N段の階段の登り方の数を、1,000,000,007で割った余りで出力せよ。Nは最大10万。
+例：<code>5</code> → <code>8</code></p>
+<h3 id="b-ナップサック小">8-B ナップサック（小）</h3>
+<p>N個のアイテムに重さと価値があり、容量Wの袋に入れる。価値の合計の最大値を出力せよ。Nは最大100、Wは最大10,000。入力1行目は
+<code>N W</code>、続くN行に <code>重さ 価値</code>。
+例：<code>3 5</code> / <code>2 3</code> / <code>3 4</code> /
+<code>4 5</code> → <code>7</code>（重さ2+3）</p>
+<h3 id="クイズ-day8">クイズ Day8</h3>
+<ol type="1">
+<li>DPの「状態」と「遷移」を、階段問題で具体的に述べよ。</li>
+<li>メモ化再帰と表形式DPの違い、選び方は。</li>
+<li>剰余を取る問題で、引き算が混ざるときの注意点は。</li>
+<li>計算量の見積もり：N=10万でO(N^2)が無理な理由を数字で示せ。</li>
+</ol>
+<h3 id="spi-day8">SPI Day8</h3>
+<ol type="1">
+<li>袋に赤玉3個、白玉5個。2個同時に取り出して両方白の確率を求めよ。</li>
+<li>往路は時速40km、復路は時速60kmで同じ道を往復した。平均速度は。</li>
+</ol>
+<h3
+id="模擬テストday8の後半120分通し">模擬テスト（Day8の後半、120分通し）</h3>
+<p>時間を測り、途中で解答を見ない。順番は自由だが、詰まったら次へ進む。</p>
+<ul>
+<li>模擬1（クイズ形式、15分）：Day1〜8のクイズからランダムに8問を選び、口頭ではなく紙に書いて答える。</li>
+<li>模擬2（コーディング、45分）：括弧列の判定。文字列S（<code>(</code>
+<code>)</code> <code>[</code> <code>]</code>
+のみ）が正しく対応していれば <code>Yes</code>、そうでなければ
+<code>No</code>。例：<code>([)]</code> →
+<code>No</code>、<code>([])</code> → <code>Yes</code></li>
+<li>模擬3（コーディング、60分）：N件のイベント <code>開始 終了</code>
+がある。重ならないように選べる最大件数を出力せよ（終了時刻＝次の開始時刻は重ならない）。例：<code>3</code>
+/ <code>1 3</code> / <code>2 4</code> / <code>3 5</code> →
+<code>2</code></li>
+</ul>
+<hr />
+<h2 id="day-91222技術テスト本番">Day 9（12/22）技術テスト本番</h2>
+<ul>
+<li>開始前に、回線・電源・静かな環境を確認する。通知は切る。</li>
+<li>問題一覧のタイトルだけ先に見て順番を決める。ただし問題を開くとタイマーが始まるので、開くのは解く直前。</li>
+<li>まず小さい入力で通る素朴な解法を書いて保存し、それから高速化する。部分点はテストケース単位で付く。</li>
+<li>詰まったら15分で次へ。最後に「実行と保存」→「問題の提出」→「試験全体の提出」の3段階を全部確認してから終わる。</li>
+<li>終わったら、問題内容をSNS等に書かない。振り返りは自分のメモにだけ。</li>
+</ul>
+<h2 id="day-101223b-lat本番">Day 10（12/23）B-LAT本番</h2>
+<ul>
+<li>約60分、中断されない環境で受ける。勉強系の対策は不要で、素直に・一貫して答える。</li>
+<li>SPIがまだ終わっていなければ、この日が実質の最終日。予約枠を確認する。</li>
+</ul>
+<h2 id="day-111224完了確認">Day 11（12/24）完了確認</h2>
+<ul>
+<li>技術テスト、SPI、B-LATの3種すべてが「受検完了」になっているか、マイページで確認する。</li>
+<li>1つでも未完了なら、この日に終える。25日に残さない。</li>
+<li>完了したら、一次面接に備えて自分の作品の説明を3分で話せるようにしておく。技術テストで書いたコードについて聞かれる可能性もあるので、自分が何をどう解いたかだけメモしておく。</li>
+</ul>
+
+<details>
+<summary>解答編を開く（解き終わってから）</summary>
+<h1 id="解答編考え方と落とし穴">解答編（考え方と落とし穴）</h1>
+<p>コーディングは「考え方」と「落とし穴」だけ書いてある。コードは自分で書くこと。
+クイズとSPIは答えの要点。自分の答えと比べて、言葉が足りないところを補う。</p>
+<h2 id="コーディング">コーディング</h2>
+<h3 id="a-スコア集計">1-A スコア集計</h3>
+<p>Max / Min / Count
+で一発。落とし穴：N=1のとき。平均を求める問題に変わったら整数除算の切り捨てに注意。</p>
+<h3 id="b-移動の到達点">1-B 移動の到達点</h3>
+<p>文字ごとに分岐して加減。落とし穴：xとyの取り違え。U/Dがy、L/Rがx。</p>
+<h3 id="a-一番多いアイテム">2-A 一番多いアイテム</h3>
+<p>辞書で数えて、最大値を取る。同数の処理は「回数の降順、名前の昇順」で並べ替えて先頭を取るのが安全。落とし穴：辞書の列挙順に頼らない。</p>
+<h3 id="b-ダメージ集計">2-B ダメージ集計</h3>
+<p>辞書に加算（上書きしない）。最後に閾値で絞って名前順に並べる。落とし穴：合計が大きくなるならlong。</p>
+<h3 id="a-会話ログの発言数">3-A 会話ログの発言数</h3>
+<p>最初のコロンの位置を <code>IndexOf(':')</code>
+で探し、それより前が名前。<code>Split(':')</code>
+で全部割らない。落とし穴：名前に空白が含まれる場合の扱いは仕様確認。</p>
+<h3 id="b-ランレングス復元">3-B ランレングス復元</h3>
+<p>文字を読んだら、続く数字を全部読んで個数にする。StringBuilderで組み立てる。落とし穴：個数が2桁以上、個数0の扱い。</p>
+<h3 id="a-壁のある移動">4-A 壁のある移動</h3>
+<p>移動先が範囲内かつ壁でないときだけ更新する。落とし穴：行と列の順序、開始位置の探索漏れ。</p>
+<h3 id="b-毒ダメージ">4-B 毒ダメージ</h3>
+<p>ターンごとにHPを引くループ。毒は3ターン目まで。落とし穴：HPがちょうど0になるターンも「倒した」に含める。D=0かつ毒終了後は倒せないケース（仕様に無ければ考えておく）。</p>
+<h3 id="a-クエスト上位k件">5-A クエスト上位K件</h3>
+<p>報酬降順→名前昇順でソートして先頭K件。落とし穴：KがNより大きい場合。</p>
+<h3 id="b-回復アイテムの最小個数">5-B 回復アイテムの最小個数</h3>
+<p>大きい順に並べて、累計がH以上になるまで足す（貪欲）。全部足しても足りなければ-1。落とし穴：H=0なら0個。</p>
+<h3 id="a-迷路の最短歩数">6-A 迷路の最短歩数</h3>
+<p>BFS。距離配列を-1で初期化し、キューに入れる時点で距離を確定させる。落とし穴：訪問済みを「出すとき」に付けると同じマスが何度も入る。</p>
+<h3 id="b-会話分岐の到達可能ノード">6-B 会話分岐の到達可能ノード</h3>
+<p>隣接リストを作ってDFS/BFS。訪問済みの数が答え。落とし穴：有向辺なので逆向きに辿らない。自己ループ・多重辺があっても壊れないこと。</p>
+<h3 id="a-区間合計クエリ">7-A 区間合計クエリ</h3>
+<p>累積和 <code>pref[i+1] = pref[i] + a[i]</code>。区間 [l,
+r]（1始まり）の合計は
+<code>pref[r] - pref[l-1]</code>。落とし穴：添字のずれ、合計はlong。</p>
+<h3 id="b-レベル到達">7-B レベル到達</h3>
+<p>xについて単調なので二分探索。判定は <code>x*(x+1)/2 &lt;= N</code>
+だが、xが大きいと積が溢れるので、<code>x &lt;= 2*N/(x+1)</code>
+の形に変形するか、BigIntegerを使う。落とし穴：N=0でレベル0。</p>
+<h3 id="a-階段の登り方">8-A 階段の登り方</h3>
+<p>dp[i] = dp[i-1] +
+dp[i-2]、毎回剰余。変数2つで回せる。落とし穴：N=0,1の初期値。</p>
+<h3 id="b-ナップサック小">8-B ナップサック（小）</h3>
+<p>dp[w] =
+容量wでの最大価値。アイテムごとに容量を大きい方から更新する（小さい方からだと同じアイテムを何度も使ってしまう）。落とし穴：この更新方向が最頻出のバグ。</p>
+<h3 id="模擬2-括弧列の判定">模擬2 括弧列の判定</h3>
+<p>スタックに開き括弧を積み、閉じ括弧で対応を確認する。最後にスタックが空ならYes。落とし穴：空のスタックで閉じ括弧が来る場合、<code>([)]</code>
+のような交差。</p>
+<h3 id="模擬3-重ならないイベントの最大件数">模擬3
+重ならないイベントの最大件数</h3>
+<p>終了時刻の昇順に並べ、選べるものを順に取る貪欲。落とし穴：開始時刻順に並べると最適にならない反例がある。</p>
+<h2 id="クイズ要点">クイズ要点</h2>
+<h3 id="day1">Day1</h3>
+<ol type="1">
+<li>末尾追加は空き容量があれば置くだけ。先頭挿入は全要素を1つずつずらす必要がある。</li>
+<li>ソート済みであること。O(log N)。</li>
+<li>intは約±21億、longは約±922京。N個の合計は N×最大値 で見積もる。</li>
+<li>スタックは後入れ先出し（画面遷移の戻る、undo）。キューは先入れ先出し（敵の行動順、イベント処理）。</li>
+</ol>
+<h3 id="day2">Day2</h3>
+<ol type="1">
+<li>キーをハッシュ化して格納場所を直接決めるため、全体を探さなくてよい。衝突が多いと遅くなる。</li>
+<li><code>dict[key] = dict.GetValueOrDefault(key) + value</code>
+の形で加算する。</li>
+<li>100万 × log2(100万) ≒ 100万 × 20 ＝ 約2,000万回程度。</li>
+<li>C#の既定の文字列比較は文化圏依存。大文字小文字を厳密に扱うなら
+<code>StringComparer.Ordinal</code> を指定する。</li>
+</ol>
+<h3 id="day3">Day3</h3>
+<ol type="1">
+<li>文字列は不変なので、連結のたびに新しい文字列が作られる。StringBuilderを使う。</li>
+<li>最初のコロンだけで割る（IndexOf、またはSplitの個数指定）。</li>
+<li>32。小文字化・大文字化や、文字を数値に変換する処理に使う。</li>
+<li>IndexOf、Split、StartsWithなどの単純な文字列操作で足りないか先に考える。</li>
+</ol>
+<h3 id="day4">Day4</h3>
+<ol type="1">
+<li>変数名を row / col に統一し、x / y と混ぜない。grid[row][col]
+の順を固定する。</li>
+<li>範囲外チェックを省略でき、コードが短く速くなる。ただし入力の読み取り位置がずれる点に注意。</li>
+<li>誤差で「ちょうど境界」の判定がぶれる。整数のマス座標で管理する。</li>
+<li>仕様の例で確かめる。例で判別できない場合は、一般的な順序（移動→判定など）を選び、コメントに残す。</li>
+</ol>
+<h3 id="day5">Day5</h3>
+<ol type="1">
+<li>第一キー、第二キーの順に比較し、符号（昇順・降順）を間違えない。</li>
+<li>「今の最善が全体の最善を壊さない」性質があるとき。反例：回復アイテム問題で、ちょうどHに届く組み合わせの個数を最小化する場合は貪欲が崩れることがある。</li>
+<li>同じキーの要素の元の順序が保たれるソート。表示順を維持したいときに効く。</li>
+<li>ヒープ（優先度付きキュー）でO(N log K)。Kが小さいとき有効。</li>
+</ol>
+<h3 id="day6">Day6</h3>
+<ol type="1">
+<li>すべての辺のコストが等しい（1歩＝1）こと。コストが違うならダイクストラ法。</li>
+<li>到達判定はどちらでもよい。最短歩数はBFS。</li>
+<li>無限ループや指数的な重複。キューに入れる時点で訪問済みにすると重複が入らない。</li>
+<li>スタックオーバーフロー。反復（明示的スタック）に書き換える。</li>
+</ol>
+<h3 id="day7">Day7</h3>
+<ol type="1">
+<li>pref[r] - pref[l-1] で、区間の前までが打ち消される。</li>
+<li>lo+hiが上限を超えるとき。<code>lo + (hi - lo) / 2</code>
+と書く。</li>
+<li>判定結果が「だめ…だめ、よい…よい」のように単調に切り替わること。</li>
+<li>N=10万でO(N<sup>2)は10</sup>10回で無理。O(N log
+N)なら約1.7×10<sup>6回。目安は1秒で10</sup>8回程度まで。</li>
+</ol>
+<h3 id="day8">Day8</h3>
+<ol type="1">
+<li>状態：i段目までの登り方の数。遷移：dp[i] = dp[i-1] + dp[i-2]。</li>
+<li>メモ化再帰は必要な状態だけ計算できて書きやすい。表形式は速くてスタックを気にしなくてよい。</li>
+<li>引いた結果が負になるので、剰余を取った後に法を足して正に戻す。</li>
+<li>(10<sup>5)</sup>2 =
+10<sup>10回。1秒に10</sup>8回処理できても100秒かかる。</li>
+</ol>
+<h2 id="spi答え">SPI答え</h2>
+<ul>
+<li>Day1：1) 600円　2) 45km</li>
+<li>Day2：1) 40-(12+10-4)=22人　2) 6/36=1/6</li>
+<li>Day3：1) 売値1,400円、原価1,200円　2) 6通り</li>
+<li>Day4：1) 食塩20g、全体250gになるので水50g　2) 1/(1/6+1/3)=2日</li>
+<li>Day5：1) 5×4=20通り　2) 定価×0.8=原価×1.2 より定価は原価の1.5倍</li>
+<li>Day6：1)
+A&gt;B&gt;C、A&gt;B&gt;D、CとDの関係は「D&gt;C」も与えられているので
+A&gt;B&gt;C かつ D&gt;C。A・BとDの順序は決まらない　2)
+全体120通り−男子のみ20通り=100通り</li>
+<li>Day7：1) 平均15万円、中央値15万円　2) 3(x+8)=5x+4 より x=10</li>
+<li>Day8：1) (5/8)×(4/7)=5/14　2)
+往復の平均は調和平均で時速48km（単純平均50kmではない）</li>
+</ul>
+<h2 id="本番直前チェック">本番直前チェック</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />SPI予約済み、性格検査完了</label></li>
+<li><label><input
+type="checkbox" />Trackチュートリアルで保存・提出の操作を確認済み</label></li>
+<li><label><input
+type="checkbox" />C#テンプレートを何も見ずに書ける</label></li>
+<li><label><input
+type="checkbox" />技術テストは12/22、B-LATは12/23に受ける予定が入っている</label></li>
+<li><label><input
+type="checkbox" />12/24に3種すべての完了を確認する</label></li>
+</ul>
+
+</details>
+</body>
+</html>
