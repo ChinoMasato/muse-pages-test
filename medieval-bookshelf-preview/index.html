@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>中世風 本棚 ─ 3Dプレビュー</title>
+<style>
+  :root{
+    --bg:#171512; --panel:rgba(28,24,19,.86); --ink:#f2e8d8; --sub:#c9b896;
+    --accent:#d9a84e; --line:rgba(217,168,78,.35); --btn:rgba(255,244,220,.07);
+  }
+  body.light{ --bg:#e8e2d4; --panel:rgba(252,248,238,.88); --ink:#33291b;
+    --sub:#6d5c40; --line:rgba(120,90,40,.35); --btn:rgba(60,45,20,.06); }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%; overflow:hidden;}
+  body{background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;}
+  #scene{position:fixed; inset:0; display:block; touch-action:none; cursor:grab;}
+  #scene:active{cursor:grabbing;}
+  .panel{position:fixed; background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; backdrop-filter:blur(8px); padding:14px 16px; z-index:5;}
+  #info{top:16px; left:16px; max-width:min(340px,calc(100vw - 32px));}
+  #info h1{font-size:21px; letter-spacing:.04em; font-weight:700;}
+  #info .spec{margin-top:6px; font-size:13px; color:var(--sub); line-height:1.65;}
+  #info .hint{margin-top:8px; font-size:12px; color:var(--sub); line-height:1.6;}
+  #controls{left:50%; transform:translateX(-50%); bottom:16px;
+    width:min(860px,calc(100vw - 24px)); padding:12px 14px;}
+  .row{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+  .row + .row{margin-top:10px; padding-top:10px; border-top:1px solid var(--line);}
+  .label{font-size:12px; color:var(--sub); min-width:52px; letter-spacing:.06em;}
+  button{appearance:none; border:1px solid var(--line); background:var(--btn);
+    color:var(--ink); border-radius:999px; padding:8px 15px; font-size:14px;
+    font-family:inherit; cursor:pointer; transition:background .15s,border-color .15s;}
+  button:hover{border-color:var(--accent);}
+  button[aria-pressed="true"]{background:var(--accent); color:#241a08; border-color:var(--accent); font-weight:700;}
+  input[type=range]{accent-color:var(--accent); width:130px;}
+  #loading{position:fixed; inset:0; display:flex; flex-direction:column; gap:14px;
+    align-items:center; justify-content:center; background:var(--bg); z-index:10;
+    font-size:15px; color:var(--sub); transition:opacity .4s;}
+  #loading.done{opacity:0; pointer-events:none;}
+  #bar{width:min(320px,70vw); height:6px; border-radius:3px; background:var(--btn);
+    border:1px solid var(--line); overflow:hidden;}
+  #barFill{height:100%; width:0%; background:var(--accent); transition:width .2s;}
+  @media (max-width:640px){
+    #info{padding:10px 13px;} #info h1{font-size:17px;}
+    #info .hint{display:none;} button{padding:7px 12px; font-size:13px;}
+    .label{min-width:44px;}
+  }
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js"}}
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div class="panel" id="info">
+  <h1>中世風 本棚</h1>
+  <p class="spec">幅1.20 × 奥行0.35 × 高さ1.80m／棚4段<br>
+  <span id="stats">読み込み中…</span></p>
+  <p class="hint">ドラッグで回転、ホイール／ピンチで拡大、右ドラッグで移動できます。</p>
+</div>
+
+<div class="panel" id="controls">
+  <div class="row" id="views">
+    <span class="label">視点</span>
+    <button data-view="iso" aria-pressed="true">斜め</button>
+    <button data-view="front" aria-pressed="false">正面</button>
+    <button data-view="side" aria-pressed="false">側面</button>
+    <button data-view="back" aria-pressed="false">背面</button>
+    <button data-view="top" aria-pressed="false">上から</button>
+    <button data-view="detail" aria-pressed="false">寄り</button>
+    <button id="spin" aria-pressed="false">自動回転</button>
+  </div>
+  <div class="row" id="shelves">
+    <span class="label">本</span>
+    <button data-shelf="0" aria-pressed="true">1段目</button>
+    <button data-shelf="1" aria-pressed="true">2段目</button>
+    <button data-shelf="2" aria-pressed="true">3段目</button>
+    <button data-shelf="3" aria-pressed="true">4段目</button>
+    <button id="booksAll">全部戻す</button>
+    <button id="booksNone">全部外す</button>
+  </div>
+  <div class="row">
+    <span class="label">表示</span>
+    <button id="bgToggle" aria-pressed="false">明るい背景</button>
+    <span class="label" style="min-width:auto">明るさ</span>
+    <input type="range" id="exposure" min="0.55" max="1.7" step="0.01" value="1.05">
+  </div>
+</div>
+
+<div id="loading">
+  <div>本棚を読み込んでいます… <span id="pct">0%</span></div>
+  <div id="bar"><div id="barFill"></div></div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './vendor/OrbitControls.js';
+import { GLTFLoader } from './vendor/GLTFLoader.js';
+
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x171512);
+scene.fog = new THREE.Fog(0x171512, 9, 20);
+
+const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 60);
+camera.position.set(2.45, 1.85, 3.05);
+
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 0.9, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 0.7;
+controls.maxDistance = 9;
+controls.maxPolarAngle = Math.PI * 0.55;
+controls.autoRotateSpeed = 1.6;
+
+scene.add(new THREE.HemisphereLight(0xfff2dd, 0x3a2f22, 0.85));
+const key = new THREE.DirectionalLight(0xffe7c4, 2.6);
+key.position.set(-2.4, 3.6, 3.0);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = key.shadow.camera.bottom = -1.8;
+key.shadow.camera.right = key.shadow.camera.top = 1.8;
+key.shadow.bias = -0.0004;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xcfe0ff, 0.8);
+fill.position.set(3, 1.6, 2.2);
+scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffd9a0, 1.3);
+rim.position.set(1.6, 2.6, -3);
+scene.add(rim);
+
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(1.85, 48),
+  new THREE.MeshStandardMaterial({ color: 0x2b251d, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+const ring = new THREE.Mesh(
+  new THREE.RingGeometry(1.18, 1.22, 64),
+  new THREE.MeshBasicMaterial({ color: 0xd9a84e, transparent: true, opacity: 0.35 }));
+ring.rotation.x = -Math.PI / 2;
+ring.position.y = 0.002;
+scene.add(ring);
+
+const bookSets = [null, null, null, null];
+new GLTFLoader().load('medieval_bookshelf.glb',
+  gltf => {
+    let tris = 0, meshes = 0;
+    gltf.scene.traverse(o => {
+      if (o.isMesh) {
+        meshes++;
+        o.castShadow = true;
+        o.receiveShadow = true;
+        const g = o.geometry;
+        tris += (g.index ? g.index.count : g.attributes.position.count) / 3;
+      }
+      const m = o.name.match(/^BookSet_([1-4])_Root$/);
+      if (m) bookSets[Number(m[1]) - 1] = o;
+    });
+    scene.add(gltf.scene);
+    document.getElementById('stats').textContent =
+      `本58冊／${Math.round(tris).toLocaleString()}三角形`;
+    document.getElementById('loading').classList.add('done');
+  },
+  e => {
+    if (e.total) {
+      const p = Math.round(e.loaded / e.total * 100);
+      document.getElementById('pct').textContent = p + '%';
+      document.getElementById('barFill').style.width = p + '%';
+    }
+  },
+  err => {
+    document.getElementById('loading').innerHTML =
+      '読み込みに失敗しました。通信環境を確認して再読み込みしてください。';
+    console.error(err);
+  });
+
+// ---- camera presets (animated) ----
+const VIEWS = {
+  iso:    { pos: [2.45, 1.85, 3.05],   tgt: [0, 0.9, 0] },
+  front:  { pos: [0, 1.05, 4.0],    tgt: [0, 0.92, 0] },
+  side:   { pos: [4.0, 1.05, 0.25], tgt: [0, 0.92, 0] },
+  back:   { pos: [-2.1, 1.8, -3.1],tgt: [0, 0.9, 0] },
+  top:    { pos: [0.9, 4.1, 1.7],   tgt: [0, 0.75, 0] },
+  detail: { pos: [0.95, 1.3, 1.55], tgt: [0.02, 1.0, 0] },
+};
+let tween = null;
+function goView(name) {
+  const v = VIEWS[name];
+  tween = {
+    t: 0,
+    fromPos: camera.position.clone(), toPos: new THREE.Vector3(...v.pos),
+    fromTgt: controls.target.clone(), toTgt: new THREE.Vector3(...v.tgt),
+  };
+}
+document.getElementById('views').addEventListener('click', e => {
+  const b = e.target.closest('button[data-view]');
+  if (!b) return;
+  document.querySelectorAll('#views button[data-view]')
+    .forEach(x => x.setAttribute('aria-pressed', x === b));
+  goView(b.dataset.view);
+});
+canvas.addEventListener('pointerdown', () => { tween = null; });
+
+const spinBtn = document.getElementById('spin');
+spinBtn.addEventListener('click', () => {
+  controls.autoRotate = !controls.autoRotate;
+  spinBtn.setAttribute('aria-pressed', controls.autoRotate);
+});
+
+// ---- shelf book toggles ----
+function setShelf(i, on) {
+  if (bookSets[i]) bookSets[i].visible = on;
+  document.querySelector(`#shelves button[data-shelf="${i}"]`)
+    .setAttribute('aria-pressed', on);
+}
+document.getElementById('shelves').addEventListener('click', e => {
+  const b = e.target.closest('button[data-shelf]');
+  if (!b) return;
+  const i = Number(b.dataset.shelf);
+  setShelf(i, !(bookSets[i] && bookSets[i].visible));
+});
+document.getElementById('booksAll').addEventListener('click',
+  () => [0, 1, 2, 3].forEach(i => setShelf(i, true)));
+document.getElementById('booksNone').addEventListener('click',
+  () => [0, 1, 2, 3].forEach(i => setShelf(i, false)));
+
+// ---- background / exposure ----
+const bgBtn = document.getElementById('bgToggle');
+bgBtn.addEventListener('click', () => {
+  const light = document.body.classList.toggle('light');
+  bgBtn.setAttribute('aria-pressed', light);
+  const c = light ? 0xe8e2d4 : 0x171512;
+  scene.background.set(c);
+  scene.fog.color.set(c);
+  ground.material.color.set(light ? 0xd8cfba : 0x2b251d);
+});
+document.getElementById('exposure').addEventListener('input', e => {
+  renderer.toneMappingExposure = Number(e.target.value);
+});
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+
+const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+renderer.setAnimationLoop(() => {
+  if (tween) {
+    tween.t = Math.min(1, tween.t + 0.022);
+    const k = ease(tween.t);
+    camera.position.lerpVectors(tween.fromPos, tween.toPos, k);
+    controls.target.lerpVectors(tween.fromTgt, tween.toTgt, k);
+    if (tween.t >= 1) tween = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
