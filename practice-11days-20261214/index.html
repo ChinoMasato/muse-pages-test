@@ -463,6 +463,80 @@ id="模擬テストday8の後半120分通し">模擬テスト（Day8の後半、
 <code>2</code></li>
 </ul>
 <hr />
+<h2
+id="レベル判定と上位版day18が簡単だった人向け">レベル判定と上位版（Day1〜8が簡単だった人向け）</h2>
+<p>正直な位置づけ：Day1〜8は「標準入出力の型と頻出アルゴリズムの入口」で、paizaのD〜Bランク相当。これだけで十分とは言えない。特に普段からC#で数千行以上書いている人は、前半は簡単すぎるはず。次の基準で判定する。</p>
+<ul>
+<li>A問題が10分以内、B問題が20分以内に、ヒントなしで解ける →
+その日は飛ばしてよい。paiza B〜Aランク、AtCoder ABCのC・D問題へ進む</li>
+<li>時間内に解けるが端のケースで落ちる →
+レベルは合っている。このまま続ける</li>
+<li>標準入力の読み取りや辞書の扱いで詰まる →
+Day1〜3を繰り返す。本番で一番もったいない落とし方</li>
+</ul>
+<p>足りていない領域は主に4つ。長い仕様を正確に実装する力、クラス設計、既存コードのデバッグ、ベクトル・幾何の計算。以下はその上位版で、1問45〜60分を目安にする。Day5以降、簡単だった日の代わりに差し替える。</p>
+<h3 id="上位1-ターン制バトルのシミュレーション仕様実装">上位1
+ターン制バトルのシミュレーション（仕様実装）</h3>
+<p>味方と敵が1体ずついる。各ターン、素早さの高い方が先に攻撃する（同値なら味方先行）。攻撃は相手のHPから攻撃力を引く。味方は3ターンに1回、攻撃の代わりに自分のHPを回復量だけ回復できる（最大HPを超えない）。どちらかのHPが0以下になった時点で終了し、勝者（<code>ally</code>
+/ <code>enemy</code>）と終了ターンを出力せよ。100ターンで決着しなければ
+<code>draw 100</code>。
+入力：<code>味方HP 味方攻撃 味方素早さ 回復量</code>
+の行と、<code>敵HP 敵攻撃 敵素早さ</code> の行。
+例：<code>50 20 10 15</code> / <code>45 12 8</code> →
+1ターン目：味方が攻撃して敵HP25、敵が攻撃して味方HP38。2ターン目：敵HP5、味方HP26。3ターン目：味方は回復してHP41、敵の攻撃でHP29。4ターン目：味方の攻撃で敵HP-15、終了。答えは
+<code>ally 4</code>。
+落とし穴：先行が倒したら後攻は行動しない。回復ターンの数え方（3,6,9…ターン目）。</p>
+<h3 id="上位2-インベントリのクラス設計コマンド処理">上位2
+インベントリのクラス設計（コマンド処理）</h3>
+<p>容量Cのインベントリに、アイテムを種類ごとに最大スタック数まで積める。コマンドがQ個与えられる。
+- <code>ADD 名前 個数</code>：入る分だけ入れ、入らなかった個数を出力する
+-
+<code>USE 名前 個数</code>：持っている分だけ使い、実際に使った個数を出力する
+- <code>COUNT 名前</code>：現在の個数を出力する
+容量は「種類の数」ではなく「スタックの数」で数える。1スタックの上限はアイテムごとに最初にADDしたときの個数ではなく、全アイテム共通で10個とする。入力1行目は
+<code>C Q</code>。 例：<code>2 4</code> / <code>ADD potion 25</code> →
+スタック3つ必要だが容量2なので20個入り、<code>5</code> を出力。続く
+<code>COUNT potion</code> → <code>20</code>。
+落とし穴：個数が0になった種類はスタックを解放する。存在しない名前へのUSEとCOUNT。</p>
+<h3 id="上位3-デバッグ既存コードの修正">上位3
+デバッグ（既存コードの修正）</h3>
+<p>次のC#コードは、ソート済み配列から値xの位置を探す二分探索のつもりだが、バグが2つある。指摘して直せ。</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode csharp"><code class="sourceCode cs"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> <span class="fu">Search</span><span class="op">(</span><span class="dt">int</span><span class="op">[]</span> a<span class="op">,</span> <span class="dt">int</span> x<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> lo <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> hi <span class="op">=</span> a<span class="op">.</span><span class="fu">Length</span><span class="op">;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">while</span> <span class="op">(</span>lo <span class="op">&lt;</span> hi<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> mid <span class="op">=</span> <span class="op">(</span>lo <span class="op">+</span> hi<span class="op">)</span> <span class="op">/</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        <span class="kw">if</span> <span class="op">(</span>a<span class="op">[</span>mid<span class="op">]</span> <span class="op">==</span> x<span class="op">)</span> <span class="kw">return</span> mid<span class="op">;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        <span class="kw">if</span> <span class="op">(</span>a<span class="op">[</span>mid<span class="op">]</span> <span class="op">&lt;</span> x<span class="op">)</span> lo <span class="op">=</span> mid<span class="op">;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        <span class="kw">else</span> hi <span class="op">=</span> mid <span class="op">-</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="上位4-ベクトルと当たり判定幾何">上位4
+ベクトルと当たり判定（幾何）</h3>
+<p>2D平面で、点P、円（中心O、半径r）、線分ABが与えられる。次をすべて判定して
+<code>Yes</code> / <code>No</code> を1行ずつ出力せよ。 1.
+点Pが円の内部または円周上にあるか 2. 点Pが線分AB上にあるか（端点含む）
+3. 線分ABと円が交わるか（接する場合含む）
+入力は座標が整数で与えられる。浮動小数点の誤差で判定がぶれない書き方をすること。
+例：P=(3,4)、O=(0,0)、r=5 → 1は <code>Yes</code>（距離ちょうど5）。</p>
+<h3 id="上位5-重み付きマップの最短路ダイクストラ">上位5
+重み付きマップの最短路（ダイクストラ）</h3>
+<p>H×Wのグリッドで、各マスに入るコストが数字（1〜9）で与えられ、<code>#</code>
+は通行不可。SからGまでの最小コストを出力せよ（開始マスのコストは数えない、到達したマスのコストを足す）。到達できなければ
+<code>-1</code>。
+落とし穴：BFSでは解けない理由を説明できること。優先度付きキューの使い方。</p>
+<h3 id="上位6-クイズ上位">上位6 クイズ上位</h3>
+<ol type="1">
+<li>ハッシュの衝突が増えると辞書が遅くなる理由と、対策を2つ挙げよ。</li>
+<li>ガベージコレクションがある言語でも、ゲームで毎フレームの確保を避ける理由は。</li>
+<li>floatで <code>0.1 + 0.2 == 0.3</code>
+が成り立たない理由と、ゲームでの回避策は。</li>
+<li>TCPとUDPの違いを、オンラインゲームの用途つきで説明せよ。</li>
+<li>データベースのインデックスが検索を速くする仕組みと、代償は。</li>
+<li>ドローコールが多いと何が遅くなるか。減らす方法を2つ挙げよ。</li>
+</ol>
+<hr />
 <h2 id="day-91222技術テスト本番">Day 9（12/22）技術テスト本番</h2>
 <ul>
 <li>開始前に、回線・電源・静かな環境を確認する。通知は切る。</li>
@@ -613,6 +687,26 @@ A&gt;B&gt;C かつ D&gt;C。A・BとDの順序は決まらない　2)
 <li>Day7：1) 平均15万円、中央値15万円　2) 3(x+8)=5x+4 より x=10</li>
 <li>Day8：1) (5/8)×(4/7)=5/14　2)
 往復の平均は調和平均で時速48km（単純平均50kmではない）</li>
+</ul>
+<h2 id="上位版の考え方">上位版の考え方</h2>
+<ul>
+<li>上位1：ターンのループの中で「先行の行動→勝敗判定→後攻の行動→勝敗判定」の順を崩さない。回復は味方の行動として扱い、敵の攻撃はその後も来る。</li>
+<li>上位2：名前→個数の辞書と、現在のスタック数の合計を持つ。ADDでは「空きスタック数×10」と「既存スタックの空き（10−個数%10、ただし個数%10=0なら0）」の合計が入れられる上限。USEで0になったら辞書から消す。</li>
+<li>上位3：バグは2つ。<code>lo = mid</code>
+は範囲が縮まらず無限ループになりうる（正しくは
+<code>lo = mid + 1</code>）。<code>hi = a.Length</code> と
+<code>hi = mid - 1</code>
+の組み合わせは、hiが「探索範囲の外」を指す形と「最後の候補」を指す形が混ざっている。どちらかに統一する（例：hi
+= a.Length - 1、while (lo &lt;= hi)）。</li>
+<li>上位4：距離の比較は二乗のまま整数で比べる。線分上判定は外積=0かつ内積の範囲。線分と円は、中心から線分への最短距離（垂線の足が線分の範囲内かどうかで分岐）と半径の比較。</li>
+<li>上位5：マスに入るコストが一定でないため、BFSの「歩数が少ない＝安い」が成り立たない。優先度付きキューでコストの小さい順に確定させる。</li>
+<li>上位6：1)
+同じ場所に集まると線形探索になる。対策は容量の拡張、良いハッシュ関数。2)
+GCの停止がフレーム落ちになる。プールや再利用で確保自体を減らす。3)
+2進数で正確に表せない。誤差許容の比較、整数（ミリ単位など）で管理。4)
+TCPは順序・再送保証で遅延が増える（ログイン、チャット）。UDPは速いが欠ける（位置同期）。5)
+木構造で探索範囲を絞る。代償は書き込みの遅さと容量。6)
+CPU側の発行コスト。バッチング、同じマテリアルでまとめる、インスタンシング。</li>
 </ul>
 <h2 id="本番直前チェック">本番直前チェック</h2>
 <ul class="task-list">
