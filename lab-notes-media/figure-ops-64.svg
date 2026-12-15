@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+<text x="60" y="100" font-family="sans-serif" font-size="38" font-weight="bold" fill="#1a1a1a">「渾身の1本」から「今日の1本」へ</text>
+<text x="60" y="148" font-family="sans-serif" font-size="23" fill="#555">毎日出す人は、予測と答え合わせを1年で300回以上できる</text>
+<rect x="40" y="240" width="190" height="130" rx="14" fill="#1f6f5c"/>
+<text x="135" y="295" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">今日の1本を</text>
+<text x="135" y="328" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">出す</text>
+<path d="M 238 305 l 26 0 m -9 -9 l 9 9 l -9 9" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="272" y="240" width="190" height="130" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="367" y="295" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">遊ばれる</text>
+<text x="367" y="328" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#555">反応を見る</text>
+<path d="M 470 305 l 26 0 m -9 -9 l 9 9 l -9 9" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="504" y="240" width="190" height="130" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="599" y="295" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">感想が返る</text>
+<text x="599" y="328" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#555">当たった理由</text>
+<path d="M 702 305 l 26 0 m -9 -9 l 9 9 l -9 9" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="736" y="240" width="190" height="130" rx="14" fill="#ffffff" stroke="#e08a00" stroke-width="3"/>
+<text x="831" y="295" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">予測を直す</text>
+<text x="831" y="328" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#b36b00">外れも教材</text>
+<path d="M 934 305 l 26 0 m -9 -9 l 9 9 l -9 9" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="968" y="240" width="192" height="130" rx="14" fill="#1f6f5c"/>
+<text x="1064" y="295" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">明日の1本</text>
+<text x="1064" y="328" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#ffffff">また出す</text>
+<path d="M 1064 380 L 1064 425 L 135 425 L 135 382" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<path d="M 126 394 l 9 -12 l 9 12" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<text x="60" y="500" font-family="sans-serif" font-size="22" fill="#333">年に1本の渾身作では、答え合わせは年に1回しかできない。</text>
+<text x="60" y="542" font-family="sans-serif" font-size="22" fill="#333">追いかけられるのは作品と、その人のセンスと継続。YouTuberと同じ単位の変化。</text>
+</svg>
