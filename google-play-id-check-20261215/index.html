@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Google Play本人確認ヘルプ</title>
+<style>
+:root{
+--bg:#f4f7fb; --surface:#ffffff; --surface2:#eef3fb; --ink:#14213d; --muted:#526078;
+--line:#d7e0ee; --blue:#1457d9; --blue-soft:#e3edff; --green:#087a4b; --green-soft:#dff5e9;
+--amber:#9a5b00; --amber-soft:#fff0cf; --red:#b42318; --red-soft:#ffe7e3;
+--navy:#102a5c; --shadow:0 10px 30px rgba(16,42,92,.10); --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#0d1422; --surface:#162033; --surface2:#1c2a42; --ink:#f2f6ff; --muted:#b8c4d8;
+--line:#2c3d5c; --blue:#7aa7ff; --blue-soft:#1d3564; --green:#5fd69d; --green-soft:#123b2a;
+--amber:#ffc46b; --amber-soft:#453211; --red:#ff9a8f; --red-soft:#4a1f1a;
+--navy:#dce9ff; --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0; background:var(--bg); color:var(--ink);
+font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;
+font-size:17px; line-height:1.75;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+a{color:var(--blue); font-weight:700; overflow-wrap:anywhere}
+button{font:inherit; cursor:pointer}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 64px}
+.hero{
+background:linear-gradient(135deg,#0f2f6e 0%,#1457d9 62%,#0b7a6e 100%);
+color:#fff;border-radius:28px;padding:30px 24px 26px;box-shadow:var(--shadow);margin-top:8px;
+}
+.hero>.kicker{font-weight:800;letter-spacing:.04em;font-size:.95rem;opacity:.92;margin:0 0 8px}
+.hero h1{font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.25;margin:0 0 14px;font-weight:900}
+.hero p{margin:0;font-size:clamp(1.02rem,2.6vw,1.2rem);max-width:46em}
+.hero strong{background:rgba(255,255,255,.18);padding:2px 6px;border-radius:.35em;white-space:nowrap}
+.donts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.dont{background:rgba(255,255,255,.96);color:#7a1d14;border-radius:16px;padding:14px 16px;font-weight:800;line-height:1.55}
+.dont span{display:block;font-size:.85rem;color:#9a3a2d;font-weight:700}
+nav.chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
+nav.chips a{
+background:var(--surface);border:1.5px solid var(--line);border-radius:999px;
+padding:10px 16px;text-decoration:none;color:var(--ink);min-height:44px;display:inline-flex;align-items:center;
+}
+section{margin-top:38px}
+h2{font-size:clamp(1.45rem,4.5vw,2rem);line-height:1.35;margin:0 0 8px;font-weight:900}
+h2>span.num{
+display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;
+background:var(--blue);color:#fff;font-size:.72em;vertical-align:.12em;margin-right:.45em;
+}
+@media (prefers-color-scheme: dark){h2>span.num{color:#0d1422}}
+.lead{color:var(--muted);margin:0 0 18px;font-size:1.05rem}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.prep{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.prep>.card{box-shadow:none}
+.prep h3{margin:0 0 6px;font-size:1.15rem}
+.prep p{margin:0;color:var(--muted)}
+.big-account{font-size:1.12rem;font-weight:800;color:var(--ink)}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.place{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);position:relative}
+.place>.badge{
+position:absolute;top:-14px;left:20px;background:var(--navy);color:var(--bg);
+font-weight:900;border-radius:999px;padding:3px 14px;font-size:.95rem;
+}
+@media (prefers-color-scheme: light){.place>.badge{color:#fff}}
+.place h3{margin:8px 0 8px;font-size:1.3rem;line-height:1.4}
+.place p{margin:0 0 10px}
+.place ul{margin:8px 0 0;padding-left:1.25em}
+.place li{margin:.25em 0}
+.path{
+display:block;background:var(--surface2);border-radius:12px;padding:10px 14px;
+font-weight:800;margin:10px 0;line-height:1.6;overflow-wrap:anywhere;
+}
+.note{border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:700;line-height:1.65}
+.note.warn{background:var(--amber-soft);color:var(--amber)}
+.note.info{background:var(--blue-soft);color:var(--ink)}
+.note.good{background:var(--green-soft);color:var(--green)}
+.note.bad{background:var(--red-soft);color:var(--red)}
+.searchwords{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.searchwords code{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-family:inherit;font-weight:800}
+/* 画面イメージ図 */
+.mock{
+border:2px solid var(--line);border-radius:16px;overflow:hidden;margin:16px 0 4px;background:var(--surface);
+}
+.mock-bar{display:flex;align-items:center;gap:6px;background:var(--surface2);padding:8px 12px;border-bottom:1.5px solid var(--line)}
+.mock-bar i{width:11px;height:11px;border-radius:50%;background:#f2b8b5;display:block}
+.mock-bar i:nth-child(2){background:#f7d774}.mock-bar i:nth-child(3){background:#9fd8b4}
+.mock-bar span{margin-left:8px;font-size:.82rem;color:var(--muted);font-weight:700}
+.mock-body{display:grid;grid-template-columns:128px 1fr;min-height:190px}
+.mock-side{border-right:1.5px solid var(--line);padding:14px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.mock-side div{padding:7px 8px;border-radius:8px;margin-bottom:4px}
+.mock-side>.on{background:var(--blue-soft);color:var(--ink)}
+.mock-main{padding:16px}
+.mock-banner{
+border:2px dashed var(--amber);background:var(--amber-soft);color:var(--amber);
+border-radius:12px;padding:12px 14px;font-weight:900;line-height:1.55;
+}
+.mock-banner small{display:block;font-weight:700}
+.mock-task{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;font-weight:700}
+.mock-btn{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:5px 16px;font-weight:900;margin-top:8px}
+@media (prefers-color-scheme: dark){.mock-btn{color:#0d1422}}
+.mock-cap{font-size:.88rem;color:var(--muted);margin:8px 2px 0}
+/* 表示別判定 */
+.status-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.status-btn{
+background:var(--surface);border:2.5px solid var(--line);border-radius:18px;
+padding:16px 12px;min-height:96px;text-align:left;color:var(--ink);line-height:1.5;
+}
+.status-btn b{display:block;font-size:1.08rem;margin-bottom:4px}
+.status-btn small{color:var(--muted);font-weight:700}
+.status-btn[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft);box-shadow:var(--shadow)}
+.status-panel{margin-top:16px}
+.status-panel h3{margin:0 0 6px;font-size:1.35rem}
+.status-panel>.verdict{font-size:1.12rem;font-weight:900;margin:0 0 12px}
+.status-panel ul{margin:0;padding-left:1.3em}
+.status-panel li{margin:.45em 0}
+.tag{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:900;vertical-align:.15em;margin-left:.5em}
+.tag.wait{background:var(--amber-soft);color:var(--amber)}
+.tag.act{background:var(--red-soft);color:var(--red)}
+.tag.done{background:var(--green-soft);color:var(--green)}
+.tag.check{background:var(--blue-soft);color:var(--ink)}
+/* チェックリスト */
+.progress-wrap{background:var(--surface2);border-radius:999px;height:20px;overflow:hidden;border:1.5px solid var(--line)}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),#0b9b7a);transition:width 350ms ease}
+.progress-text{font-weight:900;margin:10px 0 16px;font-size:1.05rem}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checklist label{
+display:flex;gap:14px;align-items:flex-start;background:var(--surface);
+border:1.5px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;min-height:56px;
+}
+.checklist input{width:26px;height:26px;flex:0 0 auto;margin-top:3px;accent-color:var(--blue)}
+.checklist>li>label>span.done-text{text-decoration:line-through;color:var(--muted)}
+/* コピー用 */
+textarea{
+width:100%;min-height:230px;border:1.5px solid var(--line);border-radius:16px;
+background:var(--surface2);color:var(--ink);padding:16px;font:inherit;line-height:1.7;resize:vertical;
+}
+.copy-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.copy-btn{
+background:var(--blue);color:#fff;border:0;border-radius:999px;
+padding:13px 26px;font-weight:900;min-height:50px;font-size:1.02rem;
+}
+@media (prefers-color-scheme: dark){.copy-btn{color:#0d1422}}
+.copy-msg{font-weight:800;color:var(--green)}
+.btn-link{
+display:inline-flex;align-items:center;min-height:50px;border:2px solid var(--blue);
+border-radius:999px;padding:10px 22px;text-decoration:none;
+}
+/* タイムライン */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:23px;top:14px;bottom:14px;width:4px;border-radius:4px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 22px 68px}
+.timeline li:last-child{padding-bottom:4px}
+.timeline>li>.dot{
+position:absolute;left:0;top:0;width:50px;height:50px;border-radius:50%;
+background:var(--surface);border:3px solid var(--blue);display:grid;place-items:center;
+font-weight:900;font-size:1.15rem;z-index:1;
+}
+.timeline h3{margin:6px 0 4px;font-size:1.2rem}
+.timeline p{margin:0;color:var(--muted)}
+.timeline>li>h3>.when{font-weight:900;color:var(--blue)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.links a{
+background:var(--surface);border:1.5px solid var(--line);border-radius:16px;
+padding:16px 18px;text-decoration:none;color:var(--ink);min-height:56px;
+display:flex;flex-direction:column;justify-content:center;line-height:1.55;
+}
+.links a small{color:var(--muted);font-weight:600;overflow-wrap:anywhere}
+footer{margin-top:44px;color:var(--muted);font-size:.95rem;border-top:1.5px solid var(--line);padding-top:18px}
+@media (max-width:760px){
+body{font-size:16.5px}
+.donts,.prep,.places,.links{grid-template-columns:1fr}
+.status-btns{grid-template-columns:1fr 1fr}
+.mock-body{grid-template-columns:1fr}
+.mock-side{display:none}
+.card,.place{padding:18px}
+.hero{padding:24px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.progress-bar{transition:none}
+}
+@media print{
+:root{--bg:#fff;--surface:#fff;--surface2:#f2f5fa;--ink:#111;--muted:#333;--line:#bbb;--shadow:none}
+body{font-size:12pt}
+.wrap{max-width:none;padding:0}
+nav.chips,.copy-btn{display:none}
+.hero{background:#fff;color:#111;border:2px solid #111}
+.hero strong{background:none}
+.dont{border:1.5px solid #999;color:#111}
+.dont span{color:#333}
+section{break-inside:avoid;margin-top:24px}
+.status-panel{break-inside:avoid}
+a{color:#111;text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+<p class="kicker">Google Play Console 本人確認が終わらないとき</p>
+<h1>まず結論：1週間以上は、通常より長引いています</h1>
+<p>本人確認の公式目安は<strong>約3営業日</strong>です。1週間以上終わっていない場合は、「待つだけ」ではなく、このページの順番で<strong>今の状態を確認</strong>してください。見る場所は4つだけです。</p>
+<div class="donts">
+<div class="dont"><span>やらないこと 1</span>「審査中」のまま書類を繰り返し再提出しない（再提出できる回数に上限があります）</div>
+<div class="dont"><span>やらないこと 2</span>別アカウントを新しく作らない</div>
+<div class="dont"><span>やらないこと 3</span>身分証の画像や番号を、先生・友達に送らない</div>
+</div>
+</header>
+
+<nav class="chips" aria-label="ページ内目次">
+<a href="#prep">準備</a>
+<a href="#places">見る場所4つ</a>
+<a href="#status">表示別の判定</a>
+<a href="#check">確認チェックリスト</a>
+<a href="#report">先生への報告</a>
+<a href="#support">サポート問い合わせ</a>
+<a href="#after">本人確認のあと</a>
+</nav>
+
+<section id="prep">
+<h2><span class="num">0</span>確認の前に、準備は2つだけ</h2>
+<div class="prep">
+<div class="card">
+<h3>① 登録料を払った本人のアカウントでログイン</h3>
+<p class="big-account">Play Console には、登録料（25ドル）を払った本人のGoogleアカウントでログインしてください。</p>
+<p>別のアカウントで入ると、本人確認の表示そのものが出ません。「何も表示されない」原因の多くはこれです。</p>
+</div>
+<div class="card">
+<h3>② できればPCで開く</h3>
+<p>スマホでも見られますが、メニューの場所が分かりにくくなります。確認と問い合わせはPCがおすすめです。</p>
+<p style="margin-top:10px"><a class="btn-link" href="https://play.google.com/console/" target="_blank" rel="noopener">Play Console を開く</a></p>
+</div>
+</div>
+</section>
+
+<section id="places">
+<h2><span class="num">1</span>見る場所は、この4つ</h2>
+<p class="lead">上から順に全部見てください。どこか1か所でも「失敗」「追加確認」が出ていたら、そちらが正しい状態です。</p>
+
+<div class="mock" role="img" aria-label="Play Consoleの画面イメージ図。アプリ一覧の上に本人確認の通知バナーが表示されている様子">
+<div class="mock-bar"><i></i><i></i><i></i><span>Play Console（画面イメージ）</span></div>
+<div class="mock-body">
+<div class="mock-side">
+<div class="on">ホーム</div>
+<div>すべてのアプリ</div>
+<div>アカウントの管理</div>
+<div>設定</div>
+</div>
+<div class="mock-main">
+<div class="mock-banner">⚠ 本人確認の状態がここに出ます<small>審査中／失敗／追加確認などの通知バナー</small></div>
+<div class="mock-task">未完了のタスク：本人確認を完了してください<br><span class="mock-btn">IDを確認</span></div>
+</div>
+</div>
+</div>
+<p class="mock-cap">※ 上の図は実際のスクリーンショットではなく、見る場所を示す「画面イメージ」です。文言はアカウントや時期によって変わります。</p>
+
+<div class="places" style="margin-top:26px">
+<article class="place">
+<span class="badge">見る場所 1</span>
+<h3>ホーム画面の上部</h3>
+<span class="path">Play Console → ホーム</span>
+<p>画面のいちばん上にある<strong>通知バナー</strong>と、<strong>未完了のタスク</strong>を見てください。</p>
+<ul>
+<li>「審査中」「確認が必要です」などの表示がないか</li>
+<li>タスク一覧に本人確認が残っていないか</li>
+</ul>
+</article>
+
+<article class="place">
+<span class="badge">見る場所 2</span>
+<h3>「すべてのアプリ」一覧の上部</h3>
+<span class="path">Play Console → すべてのアプリ</span>
+<p>公式ヘルプでは、本人確認の状態は<strong>この画面で追跡できる</strong>と案内されています。アプリ一覧の上部を見てください。</p>
+<div class="note warn">「IDを確認（Verify ID）」ボタンが出ていたら、それは再提出を求められている合図です。下の「表示別の判定」で失敗側の手順に進んでください。</div>
+</article>
+
+<article class="place">
+<span class="badge">見る場所 3</span>
+<h3>アカウントの詳細</h3>
+<span class="path">アカウントの管理 → アカウントの詳細</span>
+<p>メニューの名前が違う場合は、<strong>デベロッパーアカウント → あなたの情報</strong>を開いてください。ここに確認の進み具合や、必要な対応が表示されます。</p>
+<div class="note warn">審査中の間は、画面に指示がない限り、氏名・住所などの情報を書き換えないでください。途中で変えると、書類との不一致でさらに遅れることがあります。</div>
+</article>
+
+<article class="place">
+<span class="badge">見る場所 4</span>
+<h3>所有者のメール（迷惑メールも）</h3>
+<p>本人確認が<strong>完了すると、アカウント所有者にメール</strong>が届きます。失敗や追加確認の連絡もメールで来ることがあります。受信箱と迷惑メールフォルダの両方を、次の言葉で検索してください。</p>
+<div class="searchwords">
+<code>Google Play</code><code>Play Console</code><code>本人確認</code><code>identity verification</code>
+</div>
+<p style="margin-top:12px">見つかったら、<strong>件名と日付</strong>をメモしておいてください（報告に使います）。</p>
+</article>
+</div>
+
+<div class="note info" style="margin-top:18px">
+<strong>補足：Googleお支払いセンターも「見るだけ」確認。</strong>
+本人確認はお支払いプロフィールと結びついているため、<a href="https://payments.google.com/" target="_blank" rel="noopener">Googleお支払いセンター</a>にアラート（警告表示）が出ていないかも見てください。ここでは何も変更せず、表示の有無だけメモすれば十分です。
+</div>
+</section>
+
+<section id="status">
+<h2><span class="num">2</span>表示を選ぶと、次にやることが分かります</h2>
+<p class="lead">4か所を見て、いちばん近い表示を押してください。</p>
+<div class="status-btns" role="group" aria-label="現在の表示を選ぶ">
+<button type="button" class="status-btn" data-status="waiting" aria-pressed="true"><b>「審査中」「保留中」</b><small>まだ結果が出ていない</small></button>
+<button type="button" class="status-btn" data-status="failed" aria-pressed="false"><b>「失敗」「追加確認」「IDを確認」</b><small>再提出を求められている</small></button>
+<button type="button" class="status-btn" data-status="done" aria-pressed="false"><b>完了メールが来た／バナーが消えた</b><small>本人確認が終わったらしい</small></button>
+<button type="button" class="status-btn" data-status="none" aria-pressed="false"><b>何も表示されない</b><small>どこにも案内がない</small></button>
+</div>
+<div class="card status-panel" id="statusPanel" aria-live="polite"></div>
+</section>
+
+<section id="check">
+<h2><span class="num">3</span>確認チェックリスト</h2>
+<p class="lead">上から順にチェックしてください。全部終わったら、先生へ報告できます。</p>
+<div class="progress-wrap" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+<p class="progress-text" id="progressText">0 / 7 完了</p>
+<ul class="checklist" id="checklist">
+<li><label><input type="checkbox"><span>登録料を払った<strong>本人のGoogleアカウント</strong>でPlay Consoleにログインした</span></label></li>
+<li><label><input type="checkbox"><span><strong>ホーム上部</strong>の通知バナーと未完了タスクを見た</span></label></li>
+<li><label><input type="checkbox"><span><strong>「すべてのアプリ」一覧の上部</strong>を見た（「IDを確認」ボタンの有無も確認）</span></label></li>
+<li><label><input type="checkbox"><span><strong>アカウントの詳細</strong>（または「あなたの情報」）を見た</span></label></li>
+<li><label><input type="checkbox"><span>所有者メールの<strong>受信箱と迷惑メール</strong>を検索した</span></label></li>
+<li><label><input type="checkbox"><span>現在の<strong>表示文言をそのまま</strong>メモした（スクリーンショットでも可。ただし身分証は写さない）</span></label></li>
+<li><label><input type="checkbox"><span>1週間以上「審査中」なら、<strong>サポートへ問い合わせ</strong>した（ケース番号をメモ）</span></label></li>
+</ul>
+<div class="note good" id="checkDone" hidden>全部確認できました。下の報告フォーマットで先生へ送ってください。</div>
+</section>
+
+<section id="report">
+<h2><span class="num">4</span>先生への報告フォーマット</h2>
+<p class="lead">（　）の中を自分の内容に書き換えてから、コピーして送ってください。</p>
+<textarea id="reportText" aria-label="先生への報告フォーマット">Google Play 本人確認の状況報告
+・提出日：（例：12月8日）
+・書類の種類：（例：運転免許証／パスポート／マイナンバーカード）
+・現在の表示文言（そのまま）：（例：「審査中」と表示）
+・Googleからのメール有無：（あり：件名○○、日付○月○日 ／ なし）
+・サポート問い合わせ済みか：（済み：ケース番号○○ ／ まだ）</textarea>
+<div class="copy-row">
+<button type="button" class="copy-btn" data-copy="reportText">報告文をコピー</button>
+<span class="copy-msg" aria-live="polite"></span>
+</div>
+<div class="note bad"><strong>書かないでください：</strong>身分証の画像、身分証の番号、住所。報告に必要なのは上の5項目だけです。</div>
+</section>
+
+<section id="support">
+<h2><span class="num">5</span>1週間以上「審査中」なら、サポートへ問い合わせ</h2>
+<p class="lead">公式目安（約3営業日）を大きく過ぎているので、問い合わせて問題ありません。（　）の中を書き換えて、フォームに貼り付けてください。</p>
+<textarea id="supportText" aria-label="Googleサポート問い合わせ文テンプレート">Google Play Console の本人確認について問い合わせます。
+
+・本人確認書類の提出日：（例：2026年12月8日）
+・現在の表示：（例：「審査中」のまま変わりません）
+・経過日数：提出から（○）日経過しています
+
+公式ヘルプでは本人確認は約3営業日と案内されていますが、1週間以上結果が出ていません。審査の状況を確認していただけますか。追加で必要な手続きがあれば教えてください。
+
+よろしくお願いいたします。</textarea>
+<div class="copy-row">
+<button type="button" class="copy-btn" data-copy="supportText">問い合わせ文をコピー</button>
+<a class="btn-link" href="https://support.google.com/googleplay/android-developer/contact/idv_form" target="_blank" rel="noopener">本人確認サポートフォームを開く</a>
+<span class="copy-msg" aria-live="polite"></span>
+</div>
+<div class="note warn"><strong>問い合わせに身分証の画像を添付しないでください。</strong>書類はPlay Consoleの画面から提出するものだけが正式な経路です。送信後に表示される<strong>ケース番号</strong>は必ずメモしてください。</div>
+</section>
+
+<section id="after">
+<h2><span class="num">6</span>本人確認が終わっても、公開まではまだ先があります</h2>
+<p class="lead">新規の個人アカウントでは、本人確認のあとにも段階があります。全体で<strong>最短でも3週間前後</strong>かかるので、テスター集めは今のうちから始めてください。</p>
+<ol class="timeline">
+<li>
+<span class="dot">1</span>
+<h3>本人確認 <span class="when">公式目安 約3営業日</span></h3>
+<p>いま止まっているのはここです。完了するまでアプリは公開できません。</p>
+</li>
+<li>
+<span class="dot">2</span>
+<h3>クローズドテスト <span class="when">12人以上 × 14日間連続</span></h3>
+<p>12人以上のテスターに、14日間連続でテストに参加してもらう必要があります。人数集めに時間がかかるので、<strong>今から声をかけておく</strong>のが大事です。</p>
+</li>
+<li>
+<span class="dot">3</span>
+<h3>製品版アクセスの申請 <span class="when">審査 通常7日以内</span></h3>
+<p>テストのあと、製品版（一般公開）へのアクセスを申請します。審査は通常7日以内ですが、延びる場合もあります。</p>
+</li>
+<li>
+<span class="dot">4</span>
+<h3>アプリ審査 <span class="when">数時間〜最長7日程度</span></h3>
+<p>アプリ自体の審査です。Googleは、送信から公開まで1週間以上の余裕を見て計画するよう勧めています。</p>
+</li>
+</ol>
+<div class="note info">
+<strong>「AIアプリが増えて審査が混んでいるのでは？」について。</strong>
+アプリ審査が長引いているという指摘はありますが、Googleはその因果関係を説明しておらず、<strong>本人確認審査への影響は未確認</strong>です。原因を決めつけず、まずは自分の表示を確認して、必要なら問い合わせるのが確実です。
+</div>
+</section>
+
+<section id="links">
+<h2><span class="num">7</span>公式リンク</h2>
+<div class="links">
+<a href="https://play.google.com/console/" target="_blank" rel="noopener">Play Console（状態確認はここから）<small>play.google.com/console</small></a>
+<a href="https://support.google.com/googleplay/android-developer/contact/idv_form" target="_blank" rel="noopener">本人確認サポートフォーム<small>support.google.com/googleplay/android-developer/contact/idv_form</small></a>
+<a href="https://support.google.com/googleplay/android-developer/answer/9198012?hl=en-GB" target="_blank" rel="noopener">公式ヘルプ：本人確認について<small>support.google.com/googleplay/android-developer/answer/9198012</small></a>
+<a href="https://support.google.com/googleplay/android-developer/answer/10841920?hl=ja" target="_blank" rel="noopener">公式ヘルプ：国・地域別の必要書類<small>support.google.com/googleplay/android-developer/answer/10841920</small></a>
+<a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=ja" target="_blank" rel="noopener">公式ヘルプ：新規個人アカウントの要件<small>support.google.com/googleplay/android-developer/answer/14151465</small></a>
+<a href="https://payments.google.com/" target="_blank" rel="noopener">Googleお支払いセンター（アラート確認）<small>payments.google.com</small></a>
+</div>
+</section>
+
+<footer>
+<p>このページの内容は、2026年12月15日にGoogle公式ヘルプで確認した情報に基づいています。画面の文言や手順は変わることがあるため、最終的にはPlay Console上の表示と公式ヘルプを優先してください。</p>
+</footer>
+</main>
+
+<script>
+(function(){
+var panels = {
+waiting: {
+title: '「審査中」「保留中」の場合',
+tag: '<span class="tag wait">Google待ち</span>',
+verdict: '書類は受け付けられていて、Google側の確認待ちです。',
+items: [
+'<strong>書類を再提出しないでください。</strong>再提出できる回数には上限があり、審査中の再提出は状況を良くしません。',
+'<strong>別アカウントを作らないでください。</strong>',
+'提出から<strong>1週間以上</strong>たっている場合は、下の<a href="#support">サポート問い合わせ</a>へ進んでください。公式目安は約3営業日なので、問い合わせて問題ありません。',
+'待っている間も、アプリの準備やテスター集めは進められます。',
+'確認したら、<a href="#report">報告フォーマット</a>で先生へ現在の表示を伝えてください。'
+]
+},
+failed: {
+title: '「失敗」「追加確認」「IDを確認」の場合',
+tag: '<span class="tag act">自分で直す</span>',
+verdict: 'Google待ちではなく、こちらで直して再提出する必要があります。',
+items: [
+'まず画面に出ている<strong>失敗の理由</strong>を読んでください。理由によって直す場所が変わります。',
+'<strong>氏名・住所の完全一致</strong>を確認：お支払いプロフィールに入力した氏名・住所と、書類の記載が一字一句合っているか見直してください。',
+'<strong>書類の種類</strong>を確認：日本向けの身分証一覧（2026年11月時点）にあるのは<strong>パスポート／運転免許証／永住権カード</strong>で、マイナンバーカードは一覧にありませんでした。対応していない書類の提出は、失敗の主な原因です。最新の対応書類は<a href="https://support.google.com/googleplay/android-developer/answer/10841920?hl=ja" target="_blank" rel="noopener">公式の必要書類一覧</a>で確認してください。',
+'<strong>住所証明</strong>が求められる場合は、<strong>発行から90日以内</strong>のものを使ってください。',
+'<strong>写真の撮り方</strong>：カラーで、四隅まで写し、表裏の両方が必要な書類は両面を提出してください。ぼやけ・反射・指で隠れている写真は受け付けられません。コピーやスクリーンショットも不可です。',
+'直したら、「すべてのアプリ」一覧上部の<strong>「IDを確認（Verify ID）」</strong>ボタンから再提出してください。再提出回数には上限があるので、直してから1回で送るのが大事です。'
+]
+},
+done: {
+title: '完了メールが来た／バナーが消えた場合',
+tag: '<span class="tag done">次の段階へ</span>',
+verdict: '本人確認は完了しています。次は残りの確認を済ませてください。',
+items: [
+'Play Consoleの案内に従って、<strong>デバイス確認</strong>と<strong>連絡先の確認</strong>（メールアドレス・電話番号など）を完了してください。',
+'その後は<a href="#after">クローズドテスト（12人以上・14日間連続）</a>の段階に進みます。テスター集めを始めてください。',
+'完了したことを<a href="#report">報告フォーマット</a>で先生へ伝えてください。'
+]
+},
+none: {
+title: '何も表示されない場合',
+tag: '<span class="tag check">アカウント確認</span>',
+verdict: 'まず「アカウント違い」を疑ってください。',
+items: [
+'<strong>登録料を払った本人のGoogleアカウント</strong>でログインしているか確認してください。別アカウントでは本人確認の表示が出ません。',
+'ブラウザに複数アカウントがログインしていると、意図しないアカウントで開くことがあります。右上のアイコンで、どのアカウントか確認してください。',
+'正しいアカウントでも表示がなく、完了メールも来ていない場合は、<a href="#support">サポートへ問い合わせ</a>てください。その際「表示が何も出ていない」ことを文面に書いてください。'
+]
+}
+};
+
+var panel = document.getElementById('statusPanel');
+var buttons = document.querySelectorAll('.status-btn');
+function showStatus(key){
+var p = panels[key];
+if(!p) return;
+var html = '<h3>' + p.title + p.tag + '</h3>';
+html += '<p class="verdict">' + p.verdict + '</p><ul>';
+for(var i=0;i<p.items.length;i++){ html += '<li>' + p.items[i] + '</li>';}
+html += '</ul>';
+panel.innerHTML = html;
+buttons.forEach(function(b){
+b.setAttribute('aria-pressed', b.getAttribute('data-status') === key? 'true': 'false');
+});
+}
+buttons.forEach(function(b){
+b.addEventListener('click', function(){ showStatus(b.getAttribute('data-status'));});
+});
+showStatus('waiting');
+
+// チェックリスト進捗
+var boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+var bar = document.getElementById('progressBar');
+var text = document.getElementById('progressText');
+var doneNote = document.getElementById('checkDone');
+function updateProgress(){
+var done = 0;
+boxes.forEach(function(box){
+var labelText = box.parentElement.querySelector('span');
+if(box.checked){ done++; labelText.classList.add('done-text');}
+else{ labelText.classList.remove('done-text');}
+});
+bar.style.width = (boxes.length? (done / boxes.length * 100): 0) + '%';
+text.textContent = done + ' / ' + boxes.length + ' 完了' + (done === boxes.length? ' — 全部確認できました': '');
+doneNote.hidden = done!== boxes.length;
+}
+boxes.forEach(function(box){ box.addEventListener('change', updateProgress);});
+updateProgress();
+
+// コピーボタン
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+btn.addEventListener('click', function(){
+var target = document.getElementById(btn.getAttribute('data-copy'));
+var msg = btn.parentElement.querySelector('.copy-msg');
+function ok(){ if(msg){ msg.textContent = 'コピーしました'; setTimeout(function(){ msg.textContent='';}, 3000);}}
+function fallback(){
+target.focus(); target.select();
+try{ document.execCommand('copy'); ok();}
+catch(e){ if(msg){ msg.textContent = 'コピーできませんでした。長押し／右クリックでコピーしてください';}}
+}
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(target.value).then(ok, fallback);
+}else{
+fallback();
+}
+});
+});
+})();
+</script>
+</body>
+</html>
