@@ -4,1060 +4,885 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <title>IT系企業の選び方</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 <style>
-:root{
- --bg:#f4f6fb; --surface:#ffffff; --surface2:#eef1f8; --ink:#16203a; --sub:#4d5a76;
- --line:#d8deec; --navy:#1b2a52; --teal:#0e8a7b; --amber:#d9820b; --coral:#e0524d;
- --blue:#2f6fed; --violet:#7a4fd0; --pink:#d14d8f;
- --teal-bg:#e2f4f1; --amber-bg:#fdf0dc; --coral-bg:#fde8e7; --blue-bg:#e6efff;
- --shadow:0 2px 14px rgba(22,32,58,.08); --radius:16px;
-}
-@media (prefers-color-scheme:dark){
- :root{--bg:#0d1322;--surface:#17203a;--surface2:#1e2a4a;--ink:#eef2fc;--sub:#a9b6d4;
- --line:#2c3a5f;--navy:#dbe6ff;--teal-bg:#0f3530;--amber-bg:#3d2c0d;--coral-bg:#3d1d1c;--blue-bg:#1a2c52;
- --shadow:0 2px 14px rgba(0,0,0,.35)}
-}
+:root{--bg:#eaf2ff;--surface:#fff;--surface2:#eef3ff;--ink:#16203a;--sub:#4d5a76;--line:#d3def2;
+--navy:#1b2a52;--teal:#0e8a7b;--amber:#d9820b;--coral:#e0524d;--blue:#2f6fed;--violet:#7a4fd0;--pink:#d14d8f;
+--teal-bg:#e0f4f0;--amber-bg:#fdf0dc;--coral-bg:#fde8e7;--blue-bg:#e3edff;--violet-bg:#efe7fb;--pink-bg:#fbe7f1;
+--shadow:0 3px 16px rgba(22,32,58,.10);--r:20px}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1324;--surface:#17203a;--surface2:#1e2a4a;--ink:#eef2fc;--sub:#a9b6d4;
+--line:#2c3a5f;--navy:#dbe6ff;--teal-bg:#0f3530;--amber-bg:#3d2c0d;--coral-bg:#3d1d1c;--blue-bg:#1a2c52;--violet-bg:#2a1f47;--pink-bg:#3a1d2e;
+--shadow:0 3px 16px rgba(0,0,0,.4)}}
 *{box-sizing:border-box}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);
- font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
- font-size:17px;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+font-size:18px;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 a{color:var(--blue)}
-.wrap{max-width:900px;margin:0 auto;padding:0 16px 64px}
-/* sticky nav */
-.topbar{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line);
- box-shadow:var(--shadow)}
-.topbar-in{max-width:900px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;gap:8px}
-.topbar .brand{font-weight:900;font-size:15px;white-space:nowrap}
-.topbar nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;flex:1}
-.topbar nav a{color:var(--sub);text-decoration:none;font-size:13px;font-weight:700;
- padding:8px 9px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
-.topbar nav a:hover,.topbar nav a:focus{background:var(--surface2);color:var(--ink)}
-@media(max-width:640px){.topbar .brand{display:none}.topbar nav{justify-content:flex-start}}
+.wrap{max-width:920px;margin:0 auto;padding:0 14px 70px}
+h1,h2,h3,.maru{font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
+p{margin:8px 0}.small{font-size:14px;color:var(--sub)}strong{font-weight:900}
+/* nav */
+.topbar{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:2px solid var(--line)}
+.topbar-in{max-width:920px;margin:0 auto;padding:6px 8px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.topbar-in::-webkit-scrollbar{display:none}
+.topbar a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--sub);text-decoration:none;
+font-size:12px;font-weight:900;padding:6px 2px;border-radius:14px;min-height:52px;justify-content:center;white-space:nowrap}
+.topbar a svg{width:24px;height:24px}
+.topbar a:hover,.topbar a:focus{background:var(--surface2);color:var(--ink)}
 /* hero */
-.hero{padding:36px 0 8px}
-.hero .kicker{display:inline-block;background:var(--navy);color:var(--bg);font-weight:900;
- font-size:13px;padding:4px 14px;border-radius:999px;letter-spacing:.06em}
-@media (prefers-color-scheme:dark){.hero .kicker{background:#dbe6ff;color:#0d1322}}
-.hero h1{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(32px,7vw,52px);line-height:1.25;margin:16px 0 10px;font-weight:900}
-.hero h1 .hl{color:var(--teal)} .hero h1 .hl2{color:var(--coral)}
-.hero p.lead{font-size:18px;color:var(--sub);margin:0 0 6px}
-.hero .meta{font-size:13.5px;color:var(--sub)}
-.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 6px}
-@media(max-width:640px){.statrow{grid-template-columns:repeat(2,1fr)}}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:26px;line-height:1.2;font-weight:900}
-.stat span{font-size:12.5px;color:var(--sub);line-height:1.45;display:block;margin-top:2px}
-/* toc */
-.toc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 8px}
-@media(max-width:640px){.toc{grid-template-columns:1fr}}
-.toc a{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);
- border-radius:var(--radius);padding:13px 15px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);min-height:56px}
-.toc a:hover{border-color:var(--blue)}
-.toc .no{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
- font-weight:900;color:#fff;font-size:16px}
-.toc b{display:block;font-size:16px;line-height:1.4}
-.toc small{color:var(--sub);font-size:13px;line-height:1.4;display:block}
+.hero{padding:26px 0 4px;text-align:center}
+.hero .kicker{display:inline-block;background:var(--navy);color:var(--bg);font-weight:900;font-size:13px;padding:5px 16px;border-radius:999px}
+@media(prefers-color-scheme:dark){.hero .kicker{background:#dbe6ff;color:#0c1324}}
+.hero h1{font-size:clamp(34px,8.5vw,56px);line-height:1.3;margin:14px 0 8px}
+.hero h1 .hl{color:var(--teal)}.hero h1 .hl2{color:var(--coral)}
+.hero .lead{font-size:19px;font-weight:700;margin:0 auto;max-width:640px}
+.hero-art{display:block;width:100%;max-width:680px;margin:14px auto 2px}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px}
+.stat{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:14px 8px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:clamp(24px,6vw,34px);line-height:1.15;font-weight:900}
+.stat span{font-size:13px;color:var(--sub);font-weight:700;line-height:1.45;display:block;margin-top:3px}
 /* sections */
-section{margin-top:44px;scroll-margin-top:76px}
-@media(max-width:640px){section{scroll-margin-top:112px}}
-.sec-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
-.sec-head .no{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
- font-weight:900;color:#fff;font-size:20px;margin-top:2px}
-.sec-head h2{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(24px,5.4vw,32px);line-height:1.35;margin:0;font-weight:900}
-.sec-head p{margin:2px 0 0;color:var(--sub);font-size:15px}
-h3{font-size:20px;margin:28px 0 10px;line-height:1.45}
-h4{font-size:17.5px;margin:20px 0 8px}
-p{margin:10px 0}
-ul{margin:8px 0;padding-left:1.35em} li{margin:5px 0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
- padding:18px;box-shadow:var(--shadow);margin:14px 0}
-.callout{border-radius:var(--radius);padding:16px 18px;margin:16px 0;border:1px solid var(--line)}
-.callout.warn{background:var(--amber-bg)} .callout.danger{background:var(--coral-bg)}
-.callout.info{background:var(--blue-bg)} .callout.good{background:var(--teal-bg)}
-.callout b.ttl{display:block;margin-bottom:4px}
-.small{font-size:14px;color:var(--sub)}
-strong{font-weight:900}
-.tag{display:inline-block;font-size:12.5px;font-weight:900;padding:2px 10px;border-radius:999px;color:#fff;vertical-align:2px}
-.tag.teal{background:var(--teal)} .tag.blue{background:var(--blue)} .tag.amber{background:var(--amber)}
-.tag.coral{background:var(--coral)} .tag.violet{background:var(--violet)} .tag.navy{background:#33477e}
-/* conclusion */
-.concl{display:grid;gap:12px;margin-top:16px}
-.concl .item{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);
- border-radius:var(--radius);padding:17px;box-shadow:var(--shadow)}
-.concl .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--bg);
- display:grid;place-items:center;font-weight:900;font-size:18px}
-@media (prefers-color-scheme:dark){.concl .n{background:#dbe6ff;color:#0d1322}}
-.concl p{margin:0} .concl .big{font-size:19px;font-weight:900;line-height:1.5}
+section{margin-top:48px;scroll-margin-top:84px}
+.sec-head{display:flex;gap:13px;align-items:center;margin-bottom:14px}
+.sec-head .ic{flex:none;width:58px;height:58px;border-radius:19px;display:grid;place-items:center;color:#fff}
+.sec-head .ic svg{width:34px;height:34px}
+.sec-head h2{font-size:clamp(26px,6vw,36px);line-height:1.3;margin:0}
+.sec-head p{margin:1px 0 0;color:var(--sub);font-weight:700;font-size:15.5px}
+h3{font-size:21px;margin:26px 0 10px}
+/* big message cards */
+.big3{display:grid;gap:12px}
+.big{display:flex;gap:16px;align-items:center;background:var(--surface);border:2px solid var(--line);
+border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.big .ic{flex:none;width:72px;height:72px;border-radius:22px;display:grid;place-items:center}
+.big .ic svg{width:46px;height:46px}
+.big h3{margin:0 0 2px;font-size:22px;line-height:1.4}
+.big p{margin:0;font-size:16.5px;color:var(--sub);font-weight:700}
+@media(max-width:480px){.big{gap:12px;padding:15px}.big .ic{width:58px;height:58px}.big .ic svg{width:38px;height:38px}.big h3{font-size:20px}}
 /* form cards */
-.forms{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0}
+.forms{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media(max-width:680px){.forms{grid-template-columns:1fr}}
-.form-card{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--blue);
- border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
-.form-card.teal{border-top-color:var(--teal)} .form-card.amber{border-top-color:var(--amber)}
-.form-card.coral{border-top-color:var(--coral)}
-.form-card h3{margin:2px 0 4px;font-size:22px}
-.form-card .contract{font-size:13.5px;font-weight:900;color:var(--sub)}
-.form-card dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:15px}
-.form-card dt{font-weight:900;color:var(--sub);white-space:nowrap}
-.form-card dd{margin:0}
-.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
-@media(max-width:680px){.kv{grid-template-columns:1fr}}
-.kv .cell{background:var(--surface2);border-radius:12px;padding:13px 15px;font-size:15.5px}
-.kv .cell b{display:block;font-size:13px;color:var(--sub);letter-spacing:.04em}
-.companies{font-size:15px;background:var(--surface2);border-radius:12px;padding:12px 15px;margin:12px 0}
+.form{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
+.form .art{display:block;width:100%;height:118px;border-radius:16px;margin-bottom:12px}
+.form .tag{display:inline-block;font-size:13px;font-weight:900;padding:3px 12px;border-radius:999px;color:#fff}
+.form h3{margin:8px 0 2px;font-size:24px;line-height:1.35}
+.form .one{font-size:17px;font-weight:700;margin:0 0 12px}
+.form .row{display:flex;justify-content:space-between;gap:10px;border-top:2px dashed var(--line);padding:8px 0;font-size:15.5px}
+.form .row b{color:var(--sub);flex:none}
+.form .row span{text-align:right;font-weight:700}
+.stars{color:var(--amber);letter-spacing:2px;font-weight:900}
+.tag.teal{background:var(--teal)}.tag.blue{background:var(--blue)}.tag.amber{background:var(--amber)}.tag.coral{background:var(--coral)}
 /* accordion */
-details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
- margin:10px 0;box-shadow:var(--shadow);overflow:hidden}
-details>summary{cursor:pointer;padding:15px 18px;font-weight:900;font-size:17px;min-height:52px;
- display:flex;align-items:center;gap:10px;list-style:none}
+details{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);margin:12px 0;box-shadow:var(--shadow);overflow:hidden}
+details>summary{cursor:pointer;padding:16px 18px;font-weight:900;font-size:17.5px;min-height:58px;display:flex;align-items:center;gap:10px;list-style:none}
 details>summary::-webkit-details-marker{display:none}
-details>summary::after{content:"＋";margin-left:auto;color:var(--sub);font-size:20px;flex:none}
-details[open]>summary::after{content:"－"}
-details .body{padding:2px 18px 16px;border-top:1px solid var(--line)}
-details .body p:first-child{margin-top:12px}
-/* comparison rows */
-.cmp{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
- box-shadow:var(--shadow);overflow:hidden;margin:14px 0}
-.cmp .row{display:grid;grid-template-columns:130px repeat(4,1fr);border-top:1px solid var(--line)}
-.cmp .row:first-child{border-top:none}
-.cmp .row>div{padding:11px 13px;font-size:14.5px;line-height:1.6}
-.cmp .row .axis{font-weight:900;background:var(--surface2)}
-.cmp .row.head>div{font-weight:900;font-size:15px;color:#fff}
-@media(max-width:720px){
- .cmp .row{grid-template-columns:1fr 1fr}
- .cmp .row .axis{grid-column:1/-1}
- .cmp .row.head{display:none}
- .cmp .row>div[data-l]::before{content:attr(data-l);display:block;font-size:11.5px;font-weight:900;color:var(--sub)}
-}
-/* generic list cards */
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
-@media(max-width:680px){.grid2{grid-template-columns:1fr}}
-.mini{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
- padding:15px 17px;box-shadow:var(--shadow)}
-.mini h4{margin:0 0 5px} .mini p{margin:0;font-size:15.5px}
-.mini .ex{font-size:14px;color:var(--sub);margin-top:7px}
+details>summary .plus{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue-bg);color:var(--blue);
+display:grid;place-items:center;font-size:20px;font-weight:900}
+details[open]>summary .plus{transform:rotate(45deg)}
+details .body{padding:4px 18px 18px;border-top:2px solid var(--line);font-size:16px}
+details .body h4{margin:16px 0 4px;font-size:17px}
+details .body ul{margin:6px 0;padding-left:1.3em}details .body li{margin:5px 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.chip{background:var(--surface2);border-radius:999px;padding:5px 13px;font-size:14.5px;font-weight:700}
+.callout{border-radius:var(--r);padding:16px 18px;margin:14px 0;border:2px solid var(--line);font-weight:700}
+.callout.warn{background:var(--amber-bg)}.callout.danger{background:var(--coral-bg)}
+.callout.info{background:var(--blue-bg)}.callout.good{background:var(--teal-bg)}
+.callout b.ttl{display:block;font-size:18px;margin-bottom:2px}
+/* scale */
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;align-items:end}
+.scale .s{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;box-shadow:var(--shadow)}
+.scale svg{width:100%;max-width:64px;height:74px}
+.scale b{display:block;font-size:15px;line-height:1.35}
+.scale span{font-size:12px;color:var(--sub);font-weight:700;line-height:1.4;display:block}
+@media(max-width:640px){.scale{grid-template-columns:repeat(3,1fr)}.scale .s:nth-child(4),.scale .s:nth-child(5){grid-column:span 1}}
 /* jobs */
-.job{display:grid;grid-template-columns:1fr auto;gap:4px 14px;background:var(--surface);
- border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:9px 0;box-shadow:var(--shadow)}
-.job h4{margin:0;font-size:17px}
-.job .desc{grid-column:1/-1;font-size:15px;margin:0}
-.job .need{grid-column:1/-1;font-size:14px;color:var(--sub);margin:0}
-.job .pay{font-weight:900;color:var(--teal);white-space:nowrap;font-size:15.5px;text-align:right}
-.job .entry{grid-column:1/-1;font-size:13.5px}
-.job .entry b{color:var(--amber)}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.jobs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.jobs{grid-template-columns:1fr}}
+.job{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);text-align:center}
+.job .ic{width:66px;height:66px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center}
+.job .ic svg{width:40px;height:40px}
+.job h3{margin:0;font-size:19px;line-height:1.4}
+.job p{margin:3px 0 10px;font-size:15px;color:var(--sub);font-weight:700}
+.badge{display:inline-block;font-size:13px;font-weight:900;padding:4px 12px;border-radius:999px}
+.badge.easy{background:var(--teal-bg);color:var(--teal)}.badge.mid{background:var(--amber-bg);color:var(--amber)}
+.badge.hard{background:var(--coral-bg);color:var(--coral)}
+@media(prefers-color-scheme:dark){.badge.easy{color:#5fd8c6}.badge.mid{color:#f2b95e}.badge.hard{color:#ff9d99}}
+.joblist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px;font-size:15.5px}
+@media(max-width:640px){.joblist{grid-template-columns:1fr}}
+.joblist div{border-bottom:1px dashed var(--line);padding:7px 0}
+.joblist b{display:block}
+.joblist span{color:var(--sub);font-size:14.5px}
 /* bars */
-.bars{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
- padding:18px;box-shadow:var(--shadow);margin:14px 0}
-.bars h4{margin:0 0 4px} .bars .note{font-size:13px;color:var(--sub);margin:0 0 14px}
-.bar-row{display:grid;grid-template-columns:minmax(120px,190px) 1fr auto;gap:10px;align-items:center;margin:8px 0;font-size:14.5px}
+.bars{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin:14px 0}
+.bars h3{margin:0 0 2px;font-size:20px}.bars .note{font-size:13.5px;color:var(--sub);margin:0 0 14px;font-weight:700}
+.bar-row{display:grid;grid-template-columns:minmax(118px,200px) 1fr auto;gap:10px;align-items:center;margin:9px 0;font-size:15px}
 .bar-row .name{font-weight:700;line-height:1.4}
-.bar-row .track{display:block;background:var(--surface2);border-radius:999px;height:18px;overflow:hidden}
-.bar-row .fill{display:block;height:100%;border-radius:999px;background:var(--blue);min-width:4px}
-.bar-row .val{font-weight:900;white-space:nowrap;font-size:14.5px}
-.bar-row .val small{color:var(--sub);font-weight:700}
-@media(max-width:560px){
- .bar-row{grid-template-columns:1fr auto}
- .bar-row .track{grid-column:1/-1;order:3;height:14px}
-}
-.f-teal{background:var(--teal)!important}.f-amber{background:var(--amber)!important}
-.f-coral{background:var(--coral)!important}.f-violet{background:var(--violet)!important}
-.f-navy{background:#33477e!important}.f-pink{background:var(--pink)!important}
-.f-gray{background:#8b96b0!important}
+.bar-row .track{display:block;background:var(--surface2);border-radius:999px;height:20px;overflow:hidden}
+.bar-row .fill{display:block;height:100%;border-radius:999px;background:var(--blue);min-width:5px}
+.bar-row .val{font-weight:900;white-space:nowrap}
+.bar-row .val small{color:var(--sub)}
+@media(max-width:560px){.bar-row{grid-template-columns:1fr auto}.bar-row .track{grid-column:1/-1;order:3;height:15px}}
+.f-teal{background:var(--teal)!important}.f-amber{background:var(--amber)!important}.f-coral{background:var(--coral)!important}
+.f-violet{background:var(--violet)!important}.f-pink{background:var(--pink)!important}.f-gray{background:#8b96b0!important}
+/* pay visual */
+.payvis{display:flex;border-radius:16px;overflow:hidden;border:2px solid var(--line);margin:10px 0;font-weight:900;font-size:14.5px;text-align:center}
+.payvis div{padding:14px 6px;color:#fff;line-height:1.4}
+.payvis .a{flex:3;background:var(--teal)}.payvis .b{flex:2;background:var(--amber)}.payvis .c{flex:1.4;background:var(--violet)}
+/* difficulty ladder */
+.ladder{display:grid;gap:10px}
+.ladder .row{display:flex;gap:14px;align-items:center;background:var(--surface);border:2px solid var(--line);
+border-radius:16px;padding:13px 16px;box-shadow:var(--shadow)}
+.ladder .stars{flex:none;min-width:118px;font-size:17px}
+.ladder p{margin:0;font-weight:700;font-size:16.5px}
+.ladder p small{display:block;color:var(--sub);font-weight:700}
+@media(max-width:520px){.ladder .row{flex-direction:column;align-items:flex-start;gap:2px}}
 /* questions */
-.qlist{counter-reset:q;display:grid;gap:10px;margin:14px 0;padding:0;list-style:none}
-.qlist li{display:flex;gap:13px;background:var(--surface);border:1px solid var(--line);
- border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);margin:0}
-.qlist li::before{counter-increment:q;content:"Q" counter(q);flex:none;font-weight:900;color:var(--blue);font-size:15px;padding-top:2px}
-/* stars */
-.diff{display:grid;gap:10px;margin:14px 0}
-.diff .row{display:flex;gap:14px;align-items:flex-start;background:var(--surface);
- border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
-.diff .stars{flex:none;color:var(--amber);font-weight:900;letter-spacing:2px;font-size:16px;padding-top:2px;min-width:104px}
-@media(max-width:560px){.diff .row{flex-direction:column;gap:2px}}
-.diff p{margin:0;font-size:15.5px} .diff b.t{display:block;font-size:16.5px}
+.qlist{counter-reset:q;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0;padding:0;list-style:none}
+@media(max-width:680px){.qlist{grid-template-columns:1fr}}
+.qlist li{display:flex;gap:12px;align-items:center;background:var(--surface);border:2px solid var(--line);
+border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);font-weight:700;font-size:16.5px}
+.qlist li::before{counter-increment:q;content:"Q" counter(q);flex:none;width:42px;height:42px;border-radius:50%;
+background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px}
+/* routes */
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.routes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.routes{grid-template-columns:1fr}}
+.route{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.route .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:8px}
+.route .ic svg{width:32px;height:32px}
+.route h3{margin:0 0 3px;font-size:18px}
+.route p{margin:0;font-size:15px;color:var(--sub);font-weight:700}
+/* record */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:560px){.vs{grid-template-columns:1fr}}
+.vs .card{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);text-align:center}
+.vs .num{font-size:44px;font-weight:900;line-height:1.1}
+.vs p{margin:2px 0 0;font-weight:700;color:var(--sub);font-size:15px}
 /* checksheet */
-.sheet{background:var(--surface);border:2px solid var(--navy);border-radius:20px;
- padding:20px;box-shadow:var(--shadow);margin:16px 0}
-@media (prefers-color-scheme:dark){.sheet{border-color:#3d5291}}
-.company-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.company-tabs button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--line);
- background:var(--surface2);color:var(--ink);font:inherit;font-weight:900;font-size:16px;cursor:pointer;padding:8px}
+.sheet{background:var(--surface);border:3px solid var(--navy);border-radius:24px;padding:20px;box-shadow:var(--shadow);margin:16px 0}
+@media(prefers-color-scheme:dark){.sheet{border-color:#3d5291}}
+.company-tabs{display:flex;gap:8px;margin-bottom:14px}
+.company-tabs button{flex:1;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--surface2);
+color:var(--ink);font:inherit;font-weight:900;font-size:17px;cursor:pointer;padding:8px}
 .company-tabs button[aria-pressed="true"]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
-@media (prefers-color-scheme:dark){.company-tabs button[aria-pressed="true"]{background:#dbe6ff;color:#0d1322}}
+@media(prefers-color-scheme:dark){.company-tabs button[aria-pressed="true"]{background:#dbe6ff;color:#0c1324}}
 .sheet label.cname{display:block;font-weight:900;font-size:14px;color:var(--sub);margin-bottom:6px}
-.sheet input[type=text]{width:100%;font:inherit;font-size:18px;font-weight:700;padding:12px 14px;
- border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:52px}
-.check-item{border-top:1px solid var(--line);padding:16px 0 12px}
-.check-item:first-of-type{border-top:none}
-.check-item .head{display:flex;gap:10px;align-items:baseline}
-.check-item .num{flex:none;width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;
- display:grid;place-items:center;font-weight:900;font-size:15px;align-self:center}
-.check-item h4{margin:0;font-size:18px}
-.check-item .score{margin-left:auto;font-weight:900;font-size:22px;white-space:nowrap}
+.sheet input[type=text]{width:100%;font:inherit;font-size:18px;font-weight:700;padding:13px 14px;border:2px solid var(--line);
+border-radius:14px;background:var(--bg);color:var(--ink);min-height:56px}
+.check-item{border-top:2px dashed var(--line);padding:16px 0 12px}
+.check-item .head{display:flex;gap:11px;align-items:center}
+.check-item .num{flex:none;width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900}
+.check-item h3{margin:0;font-size:20px}
+.check-item .score{margin-left:auto;font-weight:900;font-size:24px;white-space:nowrap}
 .check-item .score small{font-size:13px;color:var(--sub)}
-.check-item .what{font-size:14.5px;color:var(--sub);margin:6px 0 2px}
-.check-item .good{font-size:14.5px;margin:0 0 10px}
-.check-item .good b{color:var(--teal)}
+.check-item .what{font-size:15px;color:var(--sub);font-weight:700;margin:6px 0 8px}
 .slider-row{display:flex;align-items:center;gap:12px}
-.slider-row input[type=range]{flex:1;height:44px;accent-color:var(--blue);min-width:0}
-.unknown-btn{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--amber);
- background:transparent;color:var(--amber);font:inherit;font-weight:900;font-size:14.5px;cursor:pointer}
+.slider-row input[type=range]{flex:1;height:48px;accent-color:var(--blue);min-width:0}
+.unknown-btn{flex:none;min-height:48px;padding:8px 18px;border-radius:999px;border:2px solid var(--amber);
+background:transparent;color:var(--amber);font:inherit;font-weight:900;cursor:pointer}
 .unknown-btn[aria-pressed="true"]{background:var(--amber);color:#fff}
-.check-item.is-unknown .slider-row input{opacity:.3}
-.check-item.is-unknown .score{color:var(--amber);font-size:17px}
-.sheet-result{background:var(--surface2);border-radius:16px;
- padding:16px 18px;margin-top:8px;border:1px solid var(--line)}
+.check-item.is-unknown input[type=range]{opacity:.3}
+.check-item.is-unknown .score{color:var(--amber);font-size:18px}
+.sheet-result{background:var(--surface2);border-radius:18px;padding:18px;margin-top:10px;border:2px solid var(--line)}
 .sheet-result .total{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.sheet-result .total b{font-size:42px;line-height:1;font-weight:900}
+.sheet-result .total b{font-size:48px;line-height:1;font-weight:900}
 .sheet-result .total span{color:var(--sub);font-weight:700}
-.meter{height:16px;background:var(--bg);border-radius:999px;overflow:hidden;margin:10px 0}
+.meter{height:18px;background:var(--bg);border-radius:999px;overflow:hidden;margin:12px 0}
 .meter .fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:999px;transition:width .25s}
-.sheet-result .flags{font-size:15px}
-.sheet-result .flags p{margin:6px 0}
 .sheet-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.sheet-actions button{flex:1;min-height:52px;border-radius:12px;font:inherit;font-weight:900;
- font-size:16px;cursor:pointer;padding:10px 14px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.sheet-actions button{flex:1;min-height:56px;border-radius:14px;font:inherit;font-weight:900;font-size:16px;cursor:pointer;
+padding:10px 14px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
 .sheet-actions button.primary{background:var(--teal);border-color:var(--teal);color:#fff}
-.compare-box{font-size:15.5px}
-.compare-box table{width:100%;border-collapse:collapse}
-.compare-box td,.compare-box th{padding:8px 6px;border-top:1px solid var(--line);text-align:left}
-.compare-box th{color:var(--sub);font-size:13.5px}
-/* sources */
-.sources{font-size:14.5px}
-.sources li{margin:9px 0;word-break:break-all}
-footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--sub);font-size:14px}
+.compare{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.compare table{width:100%;border-collapse:collapse;font-size:16px}
+.compare td,.compare th{padding:9px 6px;border-top:1px solid var(--line);text-align:left}
+.compare th{color:var(--sub);font-size:14px}
+footer{margin-top:56px;border-top:2px solid var(--line);padding-top:18px;color:var(--sub);font-size:14px;font-weight:700}
 @media print{.topbar,.sheet-actions,.company-tabs{display:none}body{background:#fff}}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="topbar-in">
- <span class="brand">IT系企業の選び方</span>
- <nav aria-label="章ナビゲーション">
-  <a href="#conclusion">結論</a><a href="#forms">事業形態</a><a href="#scale">規模</a>
-  <a href="#jobs">職種</a><a href="#pay">報酬</a><a href="#stability">安定・AI</a>
-  <a href="#difficulty">難易度</a><a href="#questions">質問</a><a href="#routes">ルート</a>
-  <a href="#record">本校実績</a><a href="#sheet">チェック</a>
- </nav>
-</div></header>
+
+<!-- icon symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-flag" viewBox="0 0 48 48"><path d="M12 44V6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M12 8c8-5 14 4 24 0v16c-10 4-16-5-24 0z" fill="currentColor"/></symbol>
+<symbol id="i-building" viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="38" rx="3" fill="currentColor"/><g fill="#fff"><rect x="16" y="12" width="6" height="6"/><rect x="27" y="12" width="6" height="6"/><rect x="16" y="22" width="6" height="6"/><rect x="27" y="22" width="6" height="6"/><rect x="21" y="34" width="7" height="10"/></g></symbol>
+<symbol id="i-code" viewBox="0 0 48 48"><path d="M16 14 6 24l10 10M32 14l10 10-10 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 10l-6 28" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="i-coin" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="currentColor"/><path d="M17 15l7 9 7-9M24 24v10M18 28h12M18 33h12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-people" viewBox="0 0 48 48"><circle cx="17" cy="16" r="7" fill="currentColor"/><path d="M4 42c1-8 6-12 13-12s12 4 13 12z" fill="currentColor"/><circle cx="34" cy="18" r="6" fill="currentColor" opacity=".55"/><path d="M31 31c6-1 11 3 12 11H33z" fill="currentColor" opacity=".55"/></symbol>
+<symbol id="i-check" viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="38" rx="5" fill="currentColor"/><path d="M16 25l6 6 11-13" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-scale" viewBox="0 0 48 48"><path d="M6 42h36M12 42V24M24 42V14M36 42V30" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10z" fill="currentColor"/><path d="M17 24l5 5 9-10" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-eye" viewBox="0 0 48 48"><path d="M4 24c6-11 13-16 20-16s14 5 20 16c-6 11-13 16-20 16S10 35 4 24z" fill="currentColor"/><circle cx="24" cy="24" r="8" fill="#fff"/><circle cx="24" cy="24" r="4" fill="currentColor"/></symbol>
+<symbol id="i-home" viewBox="0 0 48 48"><path d="M6 24 24 7l18 17" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M12 21v20h24V21" fill="currentColor"/></symbol>
+<symbol id="i-heart" viewBox="0 0 48 48"><path d="M24 42S6 30 6 17c0-6 5-10 10-10 4 0 7 2 8 5 1-3 4-5 8-5 5 0 10 4 10 10 0 13-18 25-18 25z" fill="currentColor"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 48 48"><path d="M24 3c8 6 12 15 12 25l-12 8-12-8C12 18 16 9 24 3z" fill="currentColor"/><circle cx="24" cy="19" r="5" fill="#fff"/><path d="M12 30c-4 2-6 7-6 12 5 0 10-2 12-6M36 30c4 2 6 7 6 12-5 0-10-2-12-6" fill="currentColor" opacity=".6"/></symbol>
+<symbol id="i-ladder" viewBox="0 0 48 48"><path d="M14 44V6M34 44V6M14 14h20M14 24h20M14 34h20" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="i-q" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="currentColor"/><path d="M18 18c0-4 3-6 6-6s7 3 7 7c0 5-7 5-7 10" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="24" cy="37" r="2.8" fill="#fff"/></symbol>
+<symbol id="i-map" viewBox="0 0 48 48"><path d="M6 10l12-4 12 4 12-4v32l-12 4-12-4-12 4z" fill="currentColor"/><path d="M18 6v32M30 10v32" stroke="#fff" stroke-width="3"/></symbol>
+<symbol id="i-game" viewBox="0 0 48 48"><rect x="4" y="15" width="40" height="20" rx="10" fill="currentColor"/><path d="M15 21v8M11 25h8" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="33" cy="22" r="2.6" fill="#fff"/><circle cx="38" cy="28" r="2.6" fill="#fff"/></symbol>
+<symbol id="i-phone" viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4" fill="currentColor"/><rect x="18" y="10" width="12" height="24" fill="#fff"/><circle cx="24" cy="39" r="2.4" fill="#fff"/></symbol>
+<symbol id="i-net" viewBox="0 0 48 48"><circle cx="24" cy="10" r="6" fill="currentColor"/><circle cx="9" cy="38" r="6" fill="currentColor"/><circle cx="39" cy="38" r="6" fill="currentColor"/><path d="M20 15 12 33M28 15l8 18M15 38h18" stroke="currentColor" stroke-width="4"/></symbol>
+<symbol id="i-server" viewBox="0 0 48 48"><rect x="8" y="7" width="32" height="14" rx="3" fill="currentColor"/><rect x="8" y="27" width="32" height="14" rx="3" fill="currentColor" opacity=".6"/><circle cx="15" cy="14" r="2.6" fill="#fff"/><circle cx="15" cy="34" r="2.6" fill="#fff"/></symbol>
+<symbol id="i-chart" viewBox="0 0 48 48"><path d="M7 41h35" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M13 34V24M23 34V14M33 34V19" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+<symbol id="i-bot" viewBox="0 0 48 48"><rect x="9" y="14" width="30" height="24" rx="7" fill="currentColor"/><path d="M24 14V7" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="6" r="3.4" fill="currentColor"/><circle cx="18" cy="25" r="3" fill="#fff"/><circle cx="30" cy="25" r="3" fill="#fff"/><path d="M18 33h12" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></symbol>
+<symbol id="i-help" viewBox="0 0 48 48"><path d="M8 12a16 16 0 0 1 32 0v10a6 6 0 0 1-6 6h-3v-14h9M8 22a6 6 0 0 0 6 6h3V14H8z" fill="currentColor"/><path d="M31 34c0 5-5 7-11 7" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-pm" viewBox="0 0 48 48"><circle cx="24" cy="14" r="7" fill="currentColor"/><path d="M10 42c2-9 7-13 14-13s12 4 14 13z" fill="currentColor"/><path d="M37 6l3 6 6 1-4.5 4 1 6.5L37 20l-5.5 3.5 1-6.5L28 13l6-1z" fill="currentColor" opacity=".55"/></symbol>
+<symbol id="i-screen" viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="27" rx="4" fill="currentColor"/><rect x="10" y="13" width="17" height="5" rx="2" fill="#fff"/><rect x="10" y="22" width="28" height="4" rx="2" fill="#fff" opacity=".7"/><rect x="10" y="29" width="22" height="4" rx="2" fill="#fff" opacity=".7"/><path d="M18 42h12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<header class="topbar"><nav class="topbar-in" aria-label="目次">
+<a href="#first"><svg style="color:var(--coral)"><use href="#i-flag"/></svg>まず3つ</a>
+<a href="#forms"><svg style="color:var(--teal)"><use href="#i-building"/></svg>会社の形</a>
+<a href="#jobs"><svg style="color:var(--violet)"><use href="#i-code"/></svg>仕事</a>
+<a href="#money"><svg style="color:var(--amber)"><use href="#i-coin"/></svg>お金・安定</a>
+<a href="#record"><svg style="color:var(--blue)"><use href="#i-people"/></svg>先輩の進路</a>
+<a href="#sheet"><svg style="color:var(--pink)"><use href="#i-check"/></svg>チェック</a>
+</nav></header>
 
 <div class="wrap">
 <div class="hero">
- <span class="kicker">学生向け整理資料</span>
- <h1>IT系企業の<span class="hl">選び方</span><br>形態・職種・報酬・<span class="hl2">本校の実績</span>で見る</h1>
- <p class="lead">自社開発・受託開発・SES・派遣の違いから、職種、規模、報酬、安定度、新卒難易度まで。最後は国際理工カレッジの過去内定実績と、会社を点数で比べるチェックシートで判断できるようにまとめました。</p>
- <p class="meta">2026年12月15日版 v4（学生向け整理資料。本校の過去内定実績の集計・IT系学科別内訳と判断基準チェックシートを追加）</p>
- <div class="statrow">
-  <div class="stat"><b>428件</b><span>IT系（ITスペシャリスト科＋情報処理科）の内定記入</span></div>
-  <div class="stat"><b>259件</b><span>ゲームクリエイター科の内定記入</span></div>
-  <div class="stat"><b>1%未満</b><span>IT系実績に占める自社開発・パッケージの割合</span></div>
-  <div class="stat"><b>10項目</b><span>会社を比べる判断基準チェックシート（各10点）</span></div>
- </div>
+<span class="kicker">学生向け・図でわかる版</span>
+<h1>IT系企業の<span class="hl">選び方</span><br>会社は、<span class="hl2">形</span>で選ぶな。</h1>
+<p class="lead">見るのは「会社 × 案件 × やる仕事」。<br>絵と数字だけで、順番に見ていこう。</p>
+
+<svg class="hero-art" viewBox="0 0 680 230" role="img" aria-label="いろいろな形の会社の前に立つ学生のイラスト">
+<rect x="0" y="196" width="680" height="10" rx="5" fill="#b9cdec"/>
+<g><rect x="36" y="92" width="118" height="104" rx="8" fill="#0e8a7b"/><path d="M28 96 L95 48 L162 96 Z" fill="#0a6a5e"/><rect x="78" y="140" width="34" height="56" rx="4" fill="#fff"/><rect x="52" y="112" width="24" height="24" rx="3" fill="#c9f0e9"/><rect x="116" y="112" width="24" height="24" rx="3" fill="#c9f0e9"/></g>
+<g><rect x="196" y="56" width="104" height="140" rx="8" fill="#2f6fed"/><g fill="#d6e5ff"><rect x="212" y="74" width="18" height="18"/><rect x="242" y="74" width="18" height="18"/><rect x="266" y="74" width="18" height="18"/><rect x="212" y="104" width="18" height="18"/><rect x="242" y="104" width="18" height="18"/><rect x="266" y="104" width="18" height="18"/><rect x="212" y="134" width="18" height="18"/><rect x="266" y="134" width="18" height="18"/></g><rect x="238" y="160" width="22" height="36" fill="#fff"/></g>
+<g><rect x="342" y="80" width="118" height="116" rx="8" fill="#d9820b"/><path d="M334 84 L401 40 L468 84 Z" fill="#b56a08"/><rect x="384" y="144" width="34" height="52" rx="4" fill="#fff"/><rect x="358" y="104" width="24" height="24" rx="3" fill="#fde9c8"/><rect x="420" y="104" width="24" height="24" rx="3" fill="#fde9c8"/></g>
+<g><rect x="502" y="64" width="104" height="132" rx="8" fill="#e0524d"/><g fill="#ffd9d7"><rect x="518" y="82" width="18" height="18"/><rect x="548" y="82" width="18" height="18"/><rect x="572" y="82" width="18" height="18"/><rect x="518" y="112" width="18" height="18"/><rect x="572" y="112" width="18" height="18"/><rect x="518" y="142" width="18" height="18"/><rect x="548" y="142" width="18" height="18"/></g><rect x="544" y="162" width="22" height="34" fill="#fff"/></g>
+<g><circle cx="330" cy="150" r="15" fill="#f2c49b"/><path d="M315 146a15 15 0 0 1 30 0z" fill="#33477e"/><rect x="314" y="164" width="32" height="34" rx="10" fill="#33477e"/><rect x="318" y="172" width="24" height="16" rx="3" fill="#fff"/><path d="M322 176l5 4-5 4M332 184h6" stroke="#2f6fed" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+</svg>
+
+<div class="statrow">
+<div class="stat"><b style="color:var(--blue)">428件</b><span>先輩（IT系2学科）の<br>内定の記録</span></div>
+<div class="stat"><b style="color:var(--pink)">259件</b><span>先輩（ゲーム科）の<br>内定の記録</span></div>
+<div class="stat"><b style="color:var(--teal)">1%未満</b><span>IT系で「自社開発」<br>だった割合</span></div>
+</div>
+<p class="small">2026年12月15日版 v4 を、初心者向けに図解化したもの。数字は原稿どおりです。</p>
 </div>
 
-<nav class="toc" aria-label="目次">
- <a href="#conclusion"><span class="no" style="background:#33477e">0</span><span><b>最初に押さえる結論</b><small>形態に上下はない。決めるのは会社×案件×工程</small></span></a>
- <a href="#forms"><span class="no" style="background:var(--teal)">1</span><span><b>事業形態の違い</b><small>自社／受託／SES／派遣＋専門特化＋雇用形態</small></span></a>
- <a href="#scale"><span class="no" style="background:var(--blue)">2</span><span><b>規模感で見る</b><small>超大手からスタートアップまで</small></span></a>
- <a href="#jobs"><span class="no" style="background:var(--violet)">3</span><span><b>職種の全体像</b><small>開発・インフラ・データ・AI・運用ほか</small></span></a>
- <a href="#pay"><span class="no" style="background:var(--amber)">4</span><span><b>報酬の見方</b><small>初任給の内訳・還元率・待機時給与</small></span></a>
- <a href="#stability"><span class="no" style="background:var(--pink)">5</span><span><b>安定度とAI時代の変化</b><small>売上源・離職率・自動化が進む仕事</small></span></a>
- <a href="#difficulty"><span class="no" style="background:var(--coral)">6</span><span><b>新卒難易度と専門学校生の戦い方</b><small>★1〜★5の目安と武器</small></span></a>
- <a href="#questions"><span class="no" style="background:#0e8a7b">7</span><span><b>説明会・面接で聞く質問</b><small>12項目と危険信号</small></span></a>
- <a href="#routes"><span class="no" style="background:#2f6fed">8</span><span><b>タイプ別おすすめルート</b><small>3〜5年設計の6タイプ</small></span></a>
- <a href="#record"><span class="no" style="background:#d9820b">9</span><span><b>国際理工カレッジの過去実績</b><small>2022〜2027年卒・学科別内訳つき</small></span></a>
- <a href="#sheet"><span class="no" style="background:#e0524d">10</span><span><b>判断基準チェックシート</b><small>その場で点数入力して会社を比べる</small></span></a>
- <a href="#sources"><span class="no" style="background:#8b96b0">※</span><span><b>出典・参考</b><small>2026年12月確認</small></span></a>
-</nav>
-
-<!-- 0 -->
-<section id="conclusion">
- <div class="sec-head"><span class="no" style="background:#33477e">0</span>
- <div><h2>最初に押さえる結論</h2><p>まずこの5つ。ここを外すと会社選びを読み間違えます。</p></div></div>
- <div class="concl">
-  <div class="item"><span class="n">1</span><p><span class="big">形態に上下はない。</span><br>「自社開発＝良い、SES・派遣＝悪い」ではない。決めるのは<strong>会社 × 案件 × 担当工程</strong>の組み合わせ。</p></div>
-  <div class="item"><span class="n">2</span><p><span class="big">自社開発は少数派。</span><br>ある転職フェア出展89社の集計では、Web系自社開発5社（5.6%）、パッケージ含めても8社（9.0%）、SES 26社、SIer（受託）21社、技術者派遣9社だった（公的統計ではなくサンプル）。「自社開発しか受けない」と選択肢が極端に狭くなる。</p></div>
-  <div class="item"><span class="n">3</span><p><span class="big">年収を決めるのは形態名より、どの工程・どの層を担当するか。</span><br>下流の定型作業だけなら自社開発でも伸びにくく、上流・設計・PM・専門領域に行けばSES・受託でも伸びる。</p></div>
-  <div class="item"><span class="n">4</span><p><span class="big">初任給の額だけで比べない。</span><br>固定残業代・住宅手当を含むかどうかで見え方が大きく変わる。</p></div>
-  <div class="item"><span class="n">5</span><p><span class="big">新卒の入口と、3〜5年後の到達点は分けて考える。</span><br>入りやすい入口から入って、説明できる成果を積んで移るルートは普通にある。</p></div>
- </div>
+<!-- まず3つ -->
+<section id="first">
+<div class="sec-head"><span class="ic" style="background:var(--coral)"><svg><use href="#i-flag"/></svg></span>
+<div><h2>まず、この3つだけ</h2><p>ここだけ読んでもOK</p></div></div>
+<div class="big3">
+<div class="big"><span class="ic" style="background:var(--teal-bg);color:var(--teal)"><svg><use href="#i-scale"/></svg></span>
+<div><h3>会社の「形」に、上下はない</h3><p>「自社開発＝良い、SES・派遣＝悪い」ではない。決めるのは会社・案件・やる仕事の組み合わせ。</p></div></div>
+<div class="big"><span class="ic" style="background:var(--blue-bg);color:var(--blue)"><svg><use href="#i-eye"/></svg></span>
+<div><h3>「自社開発」は、かなり少ない</h3><p>ある集計では89社中5社（5.6%）だけ。「自社開発しか受けない」と、選べる会社が一気に減る。</p></div></div>
+<div class="big"><span class="ic" style="background:var(--amber-bg);color:var(--amber)"><svg><use href="#i-ladder"/></svg></span>
+<div><h3>最初の会社 ＝ ゴール、ではない</h3><p>入りやすい所から入って、実績を作って移る。それが普通の道。</p></div></div>
+</div>
+<details><summary>もう少し詳しく（結論は全部で5つ）<span class="plus">＋</span></summary><div class="body">
+<ul>
+<li>自社開発5社（5.6%）、製品会社を入れても8社（9.0%）。SES 26社、受託（SIer）21社、派遣9社。これは公的な統計ではなく、転職フェア出展89社の集計。</li>
+<li>給料が伸びるかは、形の名前より「どの仕事を担当するか」。決まった作業だけなら自社開発でも伸びにくい。設計やまとめ役、専門の仕事に行けばSES・受託でも伸びる。</li>
+<li>最初の給料（初任給）は、額だけで比べない。残業代や住宅手当が入っているかで、見え方が変わる。</li>
+</ul></div></details>
 </section>
 
-<!-- 1 -->
+<!-- 会社の形 -->
 <section id="forms">
- <div class="sec-head"><span class="no" style="background:var(--teal)">1</span>
- <div><h2>事業形態の違い</h2><p>4形態＋専門特化型＋雇用形態。根本の違いは「契約の仕組み」です。</p></div></div>
+<div class="sec-head"><span class="ic" style="background:var(--teal)"><svg><use href="#i-building"/></svg></span>
+<div><h2>会社の形は、4つ</h2><p>お店にたとえると、こうなります</p></div></div>
 
- <h3>1-1. 契約の仕組みが根本の違い</h3>
- <div class="forms">
-  <article class="form-card teal"><span class="tag teal">自社開発</span>
-   <h3>自社のサービス・製品を作る</h3><p class="contract">契約なし（自社の事業）</p>
-   <dl><dt>作るもの</dt><dd>自社のサービス・製品</dd><dt>働く場所</dt><dd>自社（リモート多め）</dd>
-   <dt>指示</dt><dd>自社</dd><dt>収入源</dt><dd>サービス利用料・製品販売</dd></dl></article>
-  <article class="form-card"><span class="tag blue">受託開発（請負）</span>
-   <h3>顧客のシステムを請け負う</h3><p class="contract">請負契約</p>
-   <dl><dt>作るもの</dt><dd>顧客から請け負ったシステム</dd><dt>働く場所</dt><dd>自社中心（客先の場合も）</dd>
-   <dt>指示</dt><dd>自社</dd><dt>収入源</dt><dd>納品物の対価</dd></dl></article>
-  <article class="form-card amber"><span class="tag amber">SES</span>
-   <h3>客先プロジェクトに常駐する</h3><p class="contract">準委任契約が中心</p>
-   <dl><dt>作るもの</dt><dd>顧客先プロジェクトのシステム</dd><dt>働く場所</dt><dd>客先常駐が中心</dd>
-   <dt>指示</dt><dd>本来は自社（SES企業）</dd><dt>収入源</dt><dd>エンジニアの稼働時間×単価</dd></dl></article>
-  <article class="form-card coral"><span class="tag coral">派遣</span>
-   <h3>派遣先の業務を行う</h3><p class="contract">労働者派遣契約</p>
-   <dl><dt>作るもの</dt><dd>派遣先の業務</dd><dt>働く場所</dt><dd>派遣先</dd>
-   <dt>指示</dt><dd><strong>派遣先</strong></dd><dt>収入源</dt><dd>派遣料金</dd></dl></article>
- </div>
- <div class="callout warn"><b class="ttl">SESで確認すべき点</b>
- SESで常駐先の担当者から直接指示を受け続ける状態は、<strong>偽装請負</strong>にあたるおそれがあります。ここは面接で確認すべき点です。</div>
- <div class="card"><p style="margin-top:0">派遣には、派遣会社に正社員として雇用される<strong>無期雇用派遣（正社員型）</strong>と、案件ごとに雇用される<strong>登録型派遣</strong>があります。新卒で入る技術者派遣の大手はほぼ前者です。同じ派遣先に原則3年まで、という派遣法のルールがあります（無期雇用派遣は例外あり）。</p>
- <p style="margin-bottom:0">「3年派遣したら社内プロジェクトに入れる」という説明は、派遣法の3年ルールとは別物で、約束かどうかは会社ごとに確認が必要です。</p></div>
+<div class="forms">
+<article class="form">
+<svg class="art" viewBox="0 0 320 118" role="img" aria-label="自分の店のイラスト"><rect width="320" height="118" fill="#e0f4f0"/><path d="M70 44h180l-14-24H84z" fill="#0e8a7b"/><path d="M70 44a15 12 0 0 0 30 0a15 12 0 0 0 30 0a15 12 0 0 0 30 0a15 12 0 0 0 30 0a15 12 0 0 0 30 0a15 12 0 0 0 30 0" fill="#0a6a5e"/><rect x="86" y="56" width="148" height="52" fill="#fff"/><rect x="100" y="66" width="52" height="32" rx="4" fill="#c9f0e9"/><rect x="176" y="66" width="34" height="42" fill="#0e8a7b"/><circle cx="202" cy="88" r="3" fill="#fff"/></svg>
+<span class="tag teal">自社開発</span>
+<h3>自分の店を持つ</h3>
+<p class="one">自分の会社のサービスや製品を作って、売る。</p>
+<div class="row"><b>働く場所</b><span>自分の会社（在宅も多い）</span></div>
+<div class="row"><b>入りやすさ</b><span class="stars">★☆☆☆☆</span></div>
+<div class="row"><b>注意</b><span>人気の会社は最難関。作品が必須</span></div>
+</article>
 
- <h3>1-2. 形態ごとの特徴</h3>
+<article class="form">
+<svg class="art" viewBox="0 0 320 118" role="img" aria-label="注文を受けて作るイラスト"><rect width="320" height="118" fill="#e3edff"/><circle cx="76" cy="40" r="17" fill="#f2c49b"/><path d="M52 108c3-24 13-36 24-36s21 12 24 36z" fill="#33477e"/><rect x="118" y="30" width="66" height="52" rx="6" fill="#fff"/><path d="M130 46h42M130 60h42M130 74h26" stroke="#2f6fed" stroke-width="5" stroke-linecap="round"/><path d="M196 56h34" stroke="#2f6fed" stroke-width="6" stroke-linecap="round"/><path d="M222 44l16 12-16 12z" fill="#2f6fed"/><rect x="246" y="34" width="52" height="44" rx="5" fill="#2f6fed"/><path d="M260 48l-8 8 8 8M284 48l8 8-8 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+<span class="tag blue">受託開発（SIer）</span>
+<h3>注文を受けて作る</h3>
+<p class="one">お客さんの会社から注文を受けて、システムを作って渡す。</p>
+<div class="row"><b>働く場所</b><span>自分の会社が中心</span></div>
+<div class="row"><b>入りやすさ</b><span class="stars">★★☆☆☆</span></div>
+<div class="row"><b>注意</b><span>大手は研修が手厚い。配属は運も大きい</span></div>
+</article>
 
- <details open><summary><span class="tag teal">自社開発</span> 中身の幅が広い</summary><div class="body">
-  <div class="companies"><b>代表例</b><br>
-  ①Webサービス BtoC（メルカリ、LINEヤフー、楽天グループ、サイバーエージェント、DeNA）<br>
-  ②SaaS BtoB（freee、SmartHR、Sansan、サイボウズ、マネーフォワード、ラクス）<br>
-  ③パッケージ・製品（ジャストシステム、トレンドマイクロ、オービック※SIも併営）<br>
-  ④スタートアップ（数人〜数十人）</div>
-  <div class="kv">
-   <div class="cell"><b>強み</b>プロダクトを長く育てる経験、技術選定の裁量、ユーザーの反応が見える、リモート・フレックスが多い。</div>
-   <div class="cell"><b>弱み・注意</b>人気企業は選考が最難関で、開発経験・ポートフォリオ・インターン成果を問われる。スタートアップは事業が当たらなければ会社自体が傾く（安定度はピンキリ）。「自社開発」と名乗りながら実態は受託・常駐中心の会社もある。</div>
-   <div class="cell"><b>報酬</b>メガベンチャー・人気SaaSは初任給40万円前後を提示する例もあるが、多くは固定残業代込み。平均年収は700〜800万円台の会社が多い（全従業員平均）。</div>
-   <div class="cell"><b>新卒難易度</b>★★★★〜★★★★★（人気SaaS・メガベンチャー）。無名スタートアップは入りやすいが安定度と教育体制の確認が必須。</div>
-  </div></div></details>
+<article class="form">
+<svg class="art" viewBox="0 0 320 118" role="img" aria-label="相手の会社へ行って働くイラスト"><rect width="320" height="118" fill="#fdf0dc"/><rect x="30" y="34" width="72" height="74" rx="6" fill="#d9820b"/><g fill="#fde9c8"><rect x="42" y="46" width="14" height="14"/><rect x="64" y="46" width="14" height="14"/><rect x="42" y="68" width="14" height="14"/></g><rect x="56" y="84" width="18" height="24" fill="#fff"/><path d="M122 70h58" stroke="#d9820b" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/><circle cx="152" cy="46" r="13" fill="#f2c49b"/><path d="M134 96c2-18 9-27 18-27s16 9 18 27z" fill="#33477e"/><rect x="218" y="20" width="78" height="88" rx="6" fill="#33477e"/><g fill="#d6e5ff"><rect x="232" y="34" width="15" height="15"/><rect x="256" y="34" width="15" height="15"/><rect x="232" y="58" width="15" height="15"/><rect x="256" y="58" width="15" height="15"/></g><rect x="248" y="82" width="18" height="26" fill="#fff"/></svg>
+<span class="tag amber">SES</span>
+<h3>相手の会社へ行って働く</h3>
+<p class="one">自分の会社に所属したまま、お客さんの会社で働く（常駐＝ずっとそこにいること）。</p>
+<div class="row"><b>働く場所</b><span>お客さんの会社</span></div>
+<div class="row"><b>入りやすさ</b><span class="stars">★★★★☆</span></div>
+<div class="row"><b>注意</b><span>案件で当たり外れが大きい。会社選びが一番大事</span></div>
+</article>
 
- <details open><summary><span class="tag blue">受託開発・SIer</span> 大手は研修・安定・上流が強み</summary><div class="body">
-  <p><strong>SIer</strong>は「顧客のシステムを企画から構築・運用まで請け負う」会社。受託開発とほぼ重なりますが、大規模・上流から入るのがSIerのイメージです。SIerの系統は成り立ちで分けるのが一般的です（法令上の区分ではなく慣用分類。会社によって数え方が違います）。</p>
-  <div class="grid2">
-   <div class="mini"><h4>メーカー系</h4><p>コンピュータ・通信機器メーカー本体や子会社。親会社製品と一体の提案、社会インフラ・官公庁に強い。</p><p class="ex">富士通、NEC、日立製作所、NECネッツエスアイ、日立システムズ、富士通Japanなど</p></div>
-   <div class="mini"><h4>ユーザー系</h4><p>事業会社の情報システム部門が分社化した会社。親会社向け（内販）が中心で安定しやすいが、グループ外（外販）への広がりは会社次第。</p><p class="ex">商社系（SCSK＝住友商事、伊藤忠テクノソリューションズ＝伊藤忠商事）、鉄鋼系（日鉄ソリューションズ＝日本製鉄）、金融系（三菱UFJインフォメーションテクノロジー、みずほリサーチ＆テクノロジーズ）、製造系（トヨタシステムズ）、広告系（電通総研）など</p></div>
-   <div class="mini"><h4>通信系</h4><p>通信事業者を親会社とする会社。ユーザー系に含めて数える場合もある。</p><p class="ex">NTTデータグループ、NTTドコモソリューションズなど</p></div>
-   <div class="mini"><h4>独立系</h4><p>過半数を持つ親会社がない会社。製品に縛られず提案できる。</p><p class="ex">野村総合研究所、TIS、BIPROGY、大塚商会など</p></div>
-   <div class="mini"><h4>外資系</h4><p>海外IT企業の日本法人。成果主義・英語使用の傾向が強い。</p><p class="ex">日本IBM、日本オラクル、アクセンチュア、SAPジャパン、セールスフォース・ジャパンなど</p></div>
-   <div class="mini"><h4>コンサル系</h4><p>コンサルティング出自で上流比率が高い会社。資本関係ではメーカー系等と重なる場合がある。</p><p class="ex">アクセンチュア、アビームコンサルティング、ベイカレントなど</p></div>
-   <div class="mini"><h4>Web受託・制作系</h4><p>中小が多く、Webサイト・アプリの受託。早期から実装を任されやすい。</p></div>
-   <div class="mini"><h4>ラボ型・オフショア開発</h4><p>海外（ベトナム等）の開発拠点にチームを置く受託形態。国内の受託会社が窓口になる形が多い。</p></div>
-  </div>
-  <div class="kv">
-   <div class="cell"><b>強み</b>大手は研修・福利厚生・安定度が最上位クラス。要件定義・設計など上流工程、業界知識（金融・公共・製造など）が身につく。</div>
-   <div class="cell"><b>弱み・注意</b>納期プレッシャー、配属ガチャ（希望と違う業界・工程）、大手ほど「自分でコードを書く期間」が短く管理寄りになる場合がある。下請け構造の下層（二次・三次請け）ほど単価が下がり、裁量も減る。<strong>元請けか下請けか</strong>が重要。</div>
-   <div class="cell"><b>報酬</b>大手SIerの初任給は学部卒で29〜34万円程度が目安。例：NRI 33.65万円（住宅手当6万円含む）、NTTデータ 30.0万円、TIS 29.46万円（固定残業20時間分含む）。平均年収はNRI約1,300万円台、NTTデータ・富士通・NEC約900〜1,000万円台、TIS・SCSK約800万円台（有価証券報告書の全従業員平均、新卒の額ではない）。</div>
-   <div class="cell"><b>新卒難易度</b>大手SIer ★★★★（学歴フィルターがある会社も。専門卒は応募可否を個別確認。4年制・高度専門士は大卒同等扱いが多い）、中堅・ユーザー系 ★★★、Web受託中小 ★★〜★★★。</div>
-  </div></div></details>
+<article class="form">
+<svg class="art" viewBox="0 0 320 118" role="img" aria-label="派遣会社から派遣先へ行くイラスト"><rect width="320" height="118" fill="#fde8e7"/><rect x="26" y="30" width="84" height="78" rx="6" fill="#e0524d"/><rect x="40" y="44" width="56" height="26" rx="4" fill="#fff"/><path d="M48 57h40" stroke="#e0524d" stroke-width="5" stroke-linecap="round"/><rect x="58" y="82" width="20" height="26" fill="#fff"/><path d="M128 66h52" stroke="#e0524d" stroke-width="6" stroke-linecap="round"/><path d="M168 52l18 14-18 14z" fill="#e0524d"/><circle cx="152" cy="38" r="12" fill="#f2c49b"/><path d="M136 84c2-16 8-24 16-24s14 8 16 24z" fill="#33477e"/><rect x="216" y="22" width="80" height="86" rx="6" fill="#33477e"/><g fill="#d6e5ff"><rect x="230" y="36" width="15" height="15"/><rect x="254" y="36" width="15" height="15"/><rect x="230" y="60" width="15" height="15"/></g><rect x="247" y="82" width="18" height="26" fill="#fff"/></svg>
+<span class="tag coral">派遣</span>
+<h3>派遣会社から、行く</h3>
+<p class="one">派遣会社に雇われて、別の会社で働く。指示は働く先の会社から出る。</p>
+<div class="row"><b>働く場所</b><span>派遣先の会社</span></div>
+<div class="row"><b>入りやすさ</b><span class="stars">★★★★☆</span></div>
+<div class="row"><b>注意</b><span>同じ派遣先は原則3年まで</span></div>
+</article>
+</div>
 
- <details open><summary><span class="tag amber">SES</span> 入口は最も広いが、会社差が最大</summary><div class="body">
-  <p>エンジニアを客先プロジェクトに常駐させ、技術力を提供する形態。中小が非常に多く、富士ソフト、システナ、DTS、NSDなど大手・上場企業も常駐型の事業を大きく持ちます（多くは受託・SIと併営で「純SES」と言い切れる大手は少ない）。</p>
-  <div class="kv">
-   <div class="cell"><b>強み</b>未経験・専門卒の入口として最も門戸が広い。案件が変われば業界・技術の幅が広がる。大手客先の現場経験が積める。</div>
-   <div class="cell"><b>弱み・注意</b>案件ガチャ（希望と違う技術・工程・運用だけ等）、客先で孤立しやすい、評価者が見えにくい、単価に対する還元率が低い会社は給与が伸びない、待機期間の給与扱い。</div>
-   <div class="cell"><b>報酬</b>未経験入社の初年度は280〜350万円程度が相場とされる。経験と単価が上がれば400万円台以上も可能だが、上限は還元率と上流移行で決まる。</div>
-   <div class="cell"><b>新卒難易度</b>★〜★★（大手・研修充実型は★★★）。入りやすい分、<strong>会社選びの目利きが最も重要</strong>な形態。</div>
-  </div></div></details>
+<div class="callout warn"><b class="ttl">SESと派遣の違いは「指示を出す人」</b>
+SES＝指示は本来、自分の会社。派遣＝指示は働く先の会社。SESなのに相手から直接指示され続けるのは、ルール違反（偽装請負）のおそれ。面接で聞いてよいポイントです。</div>
 
- <details open><summary><span class="tag coral">派遣（技術者派遣）</span> 指揮命令は派遣先</summary><div class="body">
-  <div class="companies"><b>代表例</b>　テクノプロ・デザイン（テクノプロ・ホールディングス傘下）、メイテック、オープンアップグループ、アルトナー、夢真ホールディングスなど。機械・電気電子系も多く、IT専業とは限りません。</div>
-  <div class="kv">
-   <div class="cell"><b>強み</b>大手グループは配属先の選択肢が多い、正社員型なら雇用は安定、派遣先が大手メーカー・大手SIerの現場になることも多い。</div>
-   <div class="cell"><b>弱み・注意</b>指揮命令は派遣先。派遣先の社員との待遇差を感じやすい。3年ルールとその後の扱い、派遣先が変わるたびの環境変化。登録型は雇用自体が案件依存。</div>
-   <div class="cell"><b>報酬</b>正社員型の大手は初任給20万円台前半〜中盤が中心。残業代が全額出る会社が多い点はSES・受託と比べる材料になる。</div>
-   <div class="cell"><b>新卒難易度</b>★★（大手）。理系・専門卒の採用枠が比較的ある。</div>
-  </div></div></details>
+<details><summary>形ごとの詳しい話と、代表的な会社<span class="plus">＋</span></summary><div class="body">
+<h4>自社開発（中身の幅が広い）</h4>
+<p>強み：製品を長く育てる経験、技術の選び方の自由、お客さんの反応が見える。在宅・フレックスが多い。<br>
+注意：人気企業は選考が最難関。できたばかりの会社（スタートアップ）は、事業が当たらないと会社自体が傾く。「自社開発」と言いながら実は受託・常駐中心の会社もある。</p>
+<div class="chips"><span class="chip">メルカリ</span><span class="chip">LINEヤフー</span><span class="chip">楽天グループ</span><span class="chip">サイバーエージェント</span><span class="chip">DeNA</span><span class="chip">freee</span><span class="chip">SmartHR</span><span class="chip">Sansan</span><span class="chip">サイボウズ</span><span class="chip">マネーフォワード</span><span class="chip">ラクス</span><span class="chip">ジャストシステム</span><span class="chip">トレンドマイクロ</span></div>
+<p class="small">SaaS＝ネットで使える業務ソフトを月額で貸す形。人気SaaS・メガベンチャーは初任給40万円前後の例もあるが、多くは固定残業代込み。平均年収700〜800万円台の会社が多い（全従業員の平均）。新卒難易度 ★★★★〜★★★★★。</p>
 
- <div class="grid2">
-  <div class="mini"><h4>社内SE（事業会社の情報システム部門）</h4>
-   <p>メーカー・小売・金融など一般企業の情シス。自社の業務システム運用・改善、ベンダー管理。腰を据えやすくワークライフバランスが良い会社が多いが、開発の最前線からは離れやすく、少人数部門だと教育が薄い。新卒枠は少ない。</p>
-   <p class="ex">例：各大手事業会社の情シス部門</p></div>
-  <div class="mini"><h4>ITコンサルティング</h4>
-   <p>経営・業務改革＋IT導入の上流。報酬は高いが選考は最難関級で、労働強度も高い。</p>
-   <p class="ex">アクセンチュア、デロイト、PwC、ベイカレントなど</p></div>
- </div>
+<h4>受託開発・SIer（エスアイヤー＝お客さんのシステムをまるごと引き受ける会社）</h4>
+<p>強み：大手は研修・福利厚生・安定が最上位。要件定義（何を作るか決める）や設計など、上流の仕事が身につく。<br>
+注意：納期のプレッシャー、配属ガチャ。大手ほど自分でコードを書く期間が短い場合も。下請け（孫請け）の下の層ほど単価も自由も減る。「元請けか下請けか」が大事。</p>
+<div class="chips"><span class="chip">メーカー系：富士通・NEC・日立</span><span class="chip">ユーザー系：SCSK・日鉄ソリューションズ・トヨタシステムズ・電通総研</span><span class="chip">通信系：NTTデータ</span><span class="chip">独立系：野村総合研究所・TIS・BIPROGY・大塚商会</span><span class="chip">外資系：日本IBM・アクセンチュア</span></div>
+<p class="small">ユーザー系＝大きな会社の情報システム部門が分かれてできた会社。親会社向けの仕事が中心で安定しやすい。分類は慣用で、法令上の区分ではありません。<br>
+大手SIerの初任給は学部卒で29〜34万円程度が目安（例：NRI 33.65万円＝住宅手当6万円含む、NTTデータ 30.0万円、TIS 29.46万円＝固定残業20時間分含む）。平均年収はNRI約1,300万円台、NTTデータ・富士通・NEC約900〜1,000万円台、TIS・SCSK約800万円台（全従業員の平均で、新卒の額ではない）。難易度：大手 ★★★★、中堅・ユーザー系 ★★★、Web受託の中小 ★★〜★★★。</p>
 
- <h3>1-3. 専門特化型・その他の会社分類（見落としやすい）</h3>
- <p>4形態は「契約・事業モデル」の軸で、これとは別に「何に特化しているか」の軸があります。実際は両方が重なります（例：QA専門の受託会社、セキュリティ専門のSES）。</p>
- <div class="grid2">
-  <div class="mini"><h4>QA・テスト専門</h4><p>テスト設計・自動化の専門性が積める。実行だけの案件に固定されないか確認。</p><p class="ex">SHIFT、VALTES、ベリサーブ、AGEST</p></div>
-  <div class="mini"><h4>ゲームデバッグ専門</h4><p>ゲーム業界の入口だが、テスター実行はAI自動化が進む領域。リーダー・テスト設計へ進めるかが鍵。</p><p class="ex">ポールトゥウィン、デジタルハーツ</p></div>
-  <div class="mini"><h4>セキュリティ専門</h4><p>SOC・診断・コンサル。専門性と単価が高いが新卒枠は少なめ。</p><p class="ex">ラック、NRIセキュアテクノロジーズ、GSX</p></div>
-  <div class="mini"><h4>インフラ・MSP・運用専門</h4><p>クラウド・ネットワーク運用受託。夜勤・オンコールの有無を確認。</p><p class="ex">IIJ、NTTコミュニケーションズ系、各種MSP事業者</p></div>
-  <div class="mini"><h4>通信キャリア</h4><p>事業会社＋自社開発＋インフラの複合。安定度・報酬は高いが選考は難関。</p><p class="ex">NTTドコモ、KDDI、ソフトバンク、楽天モバイル</p></div>
-  <div class="mini"><h4>AI・データ専門</h4><p>研究開発色が強い会社は院卒・数学が前提。LLMアプリ開発型はWeb開発に近い。</p><p class="ex">Preferred Networks、PKSHA Technology、AI inside、EQUES等</p></div>
-  <div class="mini"><h4>ERP・パッケージ導入専門</h4><p>SAP・Salesforce・Dynamics等の導入コンサル。製品知識が資産になるが、特定製品への固定と表裏一体。</p><p class="ex">テラスカイ（Salesforce）、各種SAP導入パートナー</p></div>
-  <div class="mini"><h4>BPO・ヘルプデスク専門</h4><p>問い合わせ対応・事務運用のアウトソーシング。IT職というより運用職に近い場合がある。</p><p class="ex">トランスコスモス、ベルシステム24、パーソル系</p></div>
-  <div class="mini"><h4>ゲーム会社</h4><p>自社開発の一種。ヒット依存と開発期間の長さ、職種分化（プランナー／アーティスト／プログラマ）が特徴。</p><p class="ex">任天堂、セガ、バンダイナムコ、スクウェア・エニックス、Cygames、DeNA、MIXI等</p></div>
-  <div class="mini"><h4>ゲーム受託・協力会社</h4><p>大手タイトルの一部工程を担う。技術力は高い会社も多いが、クレジット・裁量は案件次第。</p><p class="ex">ヘキサドライブ、トーセ、各種受託スタジオ</p></div>
-  <div class="mini"><h4>外資系IT（製品・クラウド）</h4><p>報酬は最高水準（RSU含む）だが、英語・成果主義・レイオフのリスク。新卒枠は極小。</p><p class="ex">Google、Microsoft、Amazon（AWS）、Apple、Metaの日本法人</p></div>
-  <div class="mini"><h4>事業会社DX子会社・金融本体・官公庁</h4><p>社内SEの発展形。安定度は高いが、新卒枠と技術の新しさは組織次第。</p><p class="ex">大手事業会社のDX子会社、銀行・証券のIT部門、独立行政法人・自治体の情報部門</p></div>
-  <div class="mini"><h4>Web制作会社</h4><p>サイト制作中心で、システム開発とは別物。コーダー・デザイナーの入口。</p><p class="ex">中小制作会社全般</p></div>
-  <div class="mini"><h4>人材・フリーランスエージェント</h4><p>会社に就職するのではなく案件紹介を受ける形。新卒直行は非推奨（後述）。</p><p class="ex">レバテック、Midworks等</p></div>
- </div>
+<h4>SES（入口は一番広い。でも会社差も一番大きい）</h4>
+<p>強み：未経験・専門卒の入口として門戸が一番広い。案件が変われば業界・技術の幅が広がる。<br>
+注意：案件ガチャ（希望と違う技術・運用だけ等）、客先で孤立しやすい、評価する人が見えにくい。単価（お客さんが払う金額）に対する給料の割合＝還元率が低い会社は給料が伸びない。案件がない期間（待機）の給料も確認。</p>
+<div class="chips"><span class="chip">富士ソフト</span><span class="chip">システナ</span><span class="chip">DTS</span><span class="chip">NSD</span></div>
+<p class="small">大手・上場企業も常駐型の事業を大きく持つ（多くは受託と併営）。未経験入社の初年度は280〜350万円程度が相場とされる。難易度 ★〜★★（大手・研修充実型は★★★）。</p>
 
- <h3>1-4. 雇用形態の分類（会社形態とは別軸）</h3>
- <div class="grid2">
-  <div class="mini"><h4>正社員（無期雇用）</h4><p>期限のない雇用。SES・受託・自社開発の新卒は基本これ。</p><p class="ex">注意：試用期間の条件を確認</p></div>
-  <div class="mini"><h4>無期雇用派遣（正社員型派遣）</h4><p>派遣会社に正社員雇用され派遣先で働く。</p><p class="ex">注意：派遣先が変わっても雇用は継続。待機時の扱いを確認</p></div>
-  <div class="mini"><h4>登録型派遣</h4><p>案件がある期間だけ派遣会社と雇用契約。</p><p class="ex">注意：案件が終わると収入が止まる。新卒の第一選択にはしない</p></div>
-  <div class="mini"><h4>紹介予定派遣</h4><p>一定期間派遣で働き、双方合意で派遣先の正社員へ。</p><p class="ex">注意：正社員化が保証されるわけではない。実績率を確認</p></div>
-  <div class="mini"><h4>契約社員</h4><p>期間の定めのある直接雇用。</p><p class="ex">注意：更新上限・正社員登用の実績を確認</p></div>
-  <div class="mini"><h4>フリーランス（業務委託）</h4><p>個人事業主として案件を受ける。報酬単価は高いが社会保険・有給・教育は自己負担。</p><p class="ex">注意：実務経験と貯蓄がない新卒には不向き。経験3年以降の選択肢</p></div>
-  <div class="mini"><h4>アルバイト・インターン登用</h4><p>在学中から働きそのまま入社。</p><p class="ex">注意：労働条件が学生向けのままになっていないか確認</p></div>
- </div>
+<h4>派遣（技術者派遣）</h4>
+<p>派遣会社に正社員として雇われる「無期雇用派遣（正社員型）」と、案件ごとに雇われる「登録型派遣」がある。新卒で入る大手はほぼ前者。同じ派遣先は原則3年まで（無期雇用派遣は例外あり）。「3年後に社内プロジェクトへ」は約束かどうか、会社ごとに確認。</p>
+<div class="chips"><span class="chip">テクノプロ・デザイン</span><span class="chip">メイテック</span><span class="chip">オープンアップグループ</span><span class="chip">アルトナー</span><span class="chip">夢真ホールディングス</span></div>
+<p class="small">機械・電気電子系も多く、IT専業とは限らない。初任給は20万円台前半〜中盤が中心。残業代が全額出る会社が多い。難易度 ★★。</p>
 
- <h3>1-5. 形態比較表（ざっくり）</h3>
- <div class="cmp" role="table" aria-label="形態比較表">
-  <div class="row head"><div style="background:#33477e">観点</div><div style="background:var(--teal)">自社開発</div><div style="background:var(--blue)">受託・SIer</div><div style="background:var(--amber)">SES</div><div style="background:var(--coral)">派遣（正社員型）</div></div>
-  <div class="row"><div class="axis">働く場所</div><div data-l="自社開発">自社・リモート</div><div data-l="受託・SIer">自社中心</div><div data-l="SES">客先常駐</div><div data-l="派遣">派遣先</div></div>
-  <div class="row"><div class="axis">作るもの</div><div data-l="自社開発">自社プロダクト</div><div data-l="受託・SIer">顧客システム</div><div data-l="SES">客先プロジェクト</div><div data-l="派遣">派遣先の業務</div></div>
-  <div class="row"><div class="axis">技術裁量</div><div data-l="自社開発">高い</div><div data-l="受託・SIer">中（元請けほど高い）</div><div data-l="SES">案件次第</div><div data-l="派遣">派遣先次第</div></div>
-  <div class="row"><div class="axis">上流工程の機会</div><div data-l="自社開発">プロダクト企画から</div><div data-l="受託・SIer">多い（大手）</div><div data-l="SES">少なめ〜案件次第</div><div data-l="派遣">派遣先次第</div></div>
-  <div class="row"><div class="axis">安定度</div><div data-l="自社開発">会社次第（大手高・スタートアップ低）</div><div data-l="受託・SIer">大手は高い</div><div data-l="SES">大手は中〜高、中小は会社次第</div><div data-l="派遣">大手グループは中〜高</div></div>
-  <div class="row"><div class="axis">報酬上限</div><div data-l="自社開発">高い</div><div data-l="受託・SIer">大手は高い</div><div data-l="SES">還元率と工程で決まる</div><div data-l="派遣">中程度</div></div>
-  <div class="row"><div class="axis">研修・教育</div><div data-l="自社開発">即戦力前提が多め</div><div data-l="受託・SIer">大手は充実</div><div data-l="SES">会社差が最大</div><div data-l="派遣">大手は研修あり</div></div>
-  <div class="row"><div class="axis">新卒難易度</div><div data-l="自社開発">高い</div><div data-l="受託・SIer">大手高い・中小中</div><div data-l="SES">低い</div><div data-l="派遣">低〜中</div></div>
-  <div class="row"><div class="axis">最大のリスク</div><div data-l="自社開発">事業の成否・選考の狭さ</div><div data-l="受託・SIer">配属ガチャ・下請け構造</div><div data-l="SES">案件ガチャ・還元率</div><div data-l="派遣">派遣先依存・3年ルール</div></div>
- </div>
+<h4>そのほかの形</h4>
+<ul>
+<li><b>社内SE</b>：一般企業の情報システム部門。腰を据えやすいが、新卒枠は少ない。</li>
+<li><b>ITコンサル</b>：経営・業務改革＋IT導入の上流。給料は高いが選考は最難関級（アクセンチュア、デロイト、PwC、ベイカレント等）。</li>
+</ul>
+</div></details>
+
+<details><summary>専門に特化した会社・雇われ方<span class="plus">＋</span></summary><div class="body">
+<p>4つの形とは別に、「何に特化しているか」の軸もあります。実際は両方が重なります。</p>
+<div class="chips">
+<span class="chip">QA・テスト専門：SHIFT、VALTES、ベリサーブ、AGEST</span>
+<span class="chip">ゲームデバッグ：ポールトゥウィン、デジタルハーツ</span>
+<span class="chip">セキュリティ専門：ラック、NRIセキュア</span>
+<span class="chip">インフラ・運用専門：IIJ など</span>
+<span class="chip">通信キャリア：NTTドコモ、KDDI、ソフトバンク</span>
+<span class="chip">AI・データ専門：Preferred Networks、PKSHA</span>
+<span class="chip">ERP導入専門（SAP・Salesforce等）</span>
+<span class="chip">BPO・ヘルプデスク：トランスコスモス等</span>
+<span class="chip">ゲーム会社：任天堂、セガ、Cygames等</span>
+<span class="chip">ゲーム受託：ヘキサドライブ、トーセ</span>
+<span class="chip">外資系IT：Google、Microsoft、AWS等</span>
+<span class="chip">Web制作会社</span></div>
+<h4>雇われ方（雇用形態）</h4>
+<ul>
+<li><b>正社員</b>：期限のない雇用。新卒は基本これ。</li>
+<li><b>無期雇用派遣</b>：派遣会社に正社員雇用。派遣先が変わっても雇用は続く。</li>
+<li><b>登録型派遣</b>：案件がある期間だけ雇用。終わると収入が止まる。新卒の第一選択にはしない。</li>
+<li><b>紹介予定派遣</b>：一定期間のあと双方合意で派遣先の正社員へ。保証ではない。</li>
+<li><b>契約社員</b>：期間の定めのある直接雇用。更新上限と正社員登用の実績を確認。</li>
+<li><b>フリーランス</b>：個人で案件を受ける。保険・有給・教育は自己負担。新卒には不向き（経験3年以降の選択肢）。</li>
+</ul>
+</div></details>
+
+<h3>会社の大きさ</h3>
+<div class="scale">
+<div class="s"><svg viewBox="0 0 64 74"><rect x="14" y="4" width="36" height="66" rx="3" fill="#2f6fed"/><g fill="#fff"><rect x="20" y="12" width="7" height="7"/><rect x="31" y="12" width="7" height="7"/><rect x="42" y="12" width="7" height="7" transform="translate(-5 0)"/><rect x="20" y="25" width="7" height="7"/><rect x="31" y="25" width="7" height="7"/><rect x="20" y="38" width="7" height="7"/><rect x="31" y="38" width="7" height="7"/></g></svg><b>超大手</b><span>1万人超<br>研修・安定は最上位</span></div>
+<div class="s"><svg viewBox="0 0 64 74"><rect x="16" y="16" width="32" height="54" rx="3" fill="#7a4fd0"/><g fill="#fff"><rect x="22" y="24" width="7" height="7"/><rect x="34" y="24" width="7" height="7"/><rect x="22" y="37" width="7" height="7"/><rect x="34" y="37" width="7" height="7"/></g></svg><b>大手</b><span>1,000〜1万人<br>人気と難しさが比例</span></div>
+<div class="s"><svg viewBox="0 0 64 74"><rect x="17" y="28" width="30" height="42" rx="3" fill="#0e8a7b"/><g fill="#fff"><rect x="23" y="36" width="7" height="7"/><rect x="34" y="36" width="7" height="7"/><rect x="23" y="49" width="7" height="7"/></g></svg><b>中堅</b><span>300〜1,000人<br>バランス型・穴場も</span></div>
+<div class="s"><svg viewBox="0 0 64 74"><rect x="18" y="40" width="28" height="30" rx="3" fill="#d9820b"/><g fill="#fff"><rect x="24" y="48" width="7" height="7"/><rect x="35" y="48" width="7" height="7"/></g></svg><b>中小</b><span>30〜300人<br>早く任される</span></div>
+<div class="s"><svg viewBox="0 0 64 74"><path d="M18 52 32 38l14 14z" fill="#e0524d"/><rect x="22" y="52" width="20" height="18" fill="#e0524d"/><rect x="29" y="58" width="7" height="12" fill="#fff"/></svg><b>小さい会社</b><span>〜30人<br>自由は最大、リスクも</span></div>
+</div>
+<div class="callout info"><b class="ttl">大きい ＝ 安定、ではない</b>
+見るのは「お金の入り方」。毎月入るお金（SaaS利用料・保守契約）が多い会社 ＞ お客さんが分散した受託 ＞ お客さん1社に頼る会社。</div>
 </section>
 
-<!-- 2 -->
-<section id="scale">
- <div class="sec-head"><span class="no" style="background:var(--blue)">2</span>
- <div><h2>規模感で見る</h2><p>大きい＝安定、ではありません。売上源の分散で見ます。</p></div></div>
- <div class="grid2">
-  <div class="mini"><h4>超大手 <span class="small">従業員1万人超、売上数千億円〜</span></h4>
-   <p>研修・福利厚生・安定度は最上位。</p><p class="ex">NTTデータ、富士通、NEC、楽天、LINEヤフー等<br>注意：配属・転勤の幅が広い。意思決定が遅い。学歴フィルター</p></div>
-  <div class="mini"><h4>大手・メガベンチャー <span class="small">1,000〜1万人</span></h4>
-   <p>人気と難易度が比例。平均年収700〜1,300万円台。</p><p class="ex">NRI、TIS、SCSK、freee、SmartHR、Sansan、サイボウズ、メルカリ等</p></div>
-  <div class="mini"><h4>中堅 <span class="small">300〜1,000人</span></h4>
-   <p>独立系SIer、ユーザー系子会社、成長SaaS。バランス型で穴場も多い。</p><p class="ex">注意：会社ごとの差が大きい。事業内容の確認必須</p></div>
-  <div class="mini"><h4>中小 <span class="small">30〜300人</span></h4>
-   <p>Web受託、SES、地域SIer。早期から任される、経営者との距離が近い。</p><p class="ex">注意：教育が先輩依存、案件・顧客集中のリスク</p></div>
-  <div class="mini"><h4>小規模・スタートアップ <span class="small">〜30人</span></h4>
-   <p>裁量最大、成長速度最大。</p><p class="ex">注意：倒産・事業転換リスク、給与・福利厚生は薄めが多い</p></div>
- </div>
- <div class="callout info"><b class="ttl">規模より見るべきもの</b>
- 「売上源が分散しているか」「ストック型（SaaS利用料・保守契約）かフロー型（単発受託）か」「顧客1社への依存度」「自己資本比率・営業利益率」「離職率・平均勤続年数」。</div>
-</section>
-
-<!-- 3 -->
+<!-- 仕事 -->
 <section id="jobs">
- <div class="sec-head"><span class="no" style="background:var(--violet)">3</span>
- <div><h2>職種の全体像</h2><p>年収は doda「平均年収ランキング2025年版」（転職サービス登録者、全年齢平均）などを目安として併記。新卒初年度の額ではありません。</p></div></div>
+<div class="sec-head"><span class="ic" style="background:var(--violet)"><svg><use href="#i-code"/></svg></span>
+<div><h2>仕事の種類</h2><p>まずは9つに分けて覚えよう</p></div></div>
 
- <div class="bars"><h4>職種別 平均年収の目安（全年齢平均）</h4>
-  <p class="note">doda「平均年収ランキング2025年版」など。工程・層が上がるほど年収が上がることが分かります。</p>
-  <div class="bar-row"><span class="name">PM</span><span class="track"><span class="fill f-coral" style="width:100%"></span></span><span class="val">707万円</span></div>
-  <div class="bar-row"><span class="name">ITコンサルタント</span><span class="track"><span class="fill f-violet" style="width:85%"></span></span><span class="val">601万円</span></div>
-  <div class="bar-row"><span class="name">データサイエンティスト</span><span class="track"><span class="fill f-blue" style="width:76%"></span></span><span class="val">539万円</span></div>
-  <div class="bar-row"><span class="name">セキュリティエンジニア</span><span class="track"><span class="fill f-teal" style="width:70%"></span></span><span class="val">497万円</span></div>
-  <div class="bar-row"><span class="name">サーバーエンジニア</span><span class="track"><span class="fill f-teal" style="width:66%"></span></span><span class="val">469万円</span></div>
-  <div class="bar-row"><span class="name">ネットワークエンジニア</span><span class="track"><span class="fill f-teal" style="width:64%"></span></span><span class="val">455万円</span></div>
-  <div class="bar-row"><span class="name">SE／プログラマ</span><span class="track"><span class="fill f-navy" style="width:62%"></span></span><span class="val">435万円</span></div>
-  <div class="bar-row"><span class="name">ヘルプデスク</span><span class="track"><span class="fill f-amber" style="width:51%"></span></span><span class="val">362万円</span></div>
-  <div class="bar-row"><span class="name">運用オペレーター（派遣目安）</span><span class="track"><span class="fill f-amber" style="width:54%"></span></span><span class="val">280〜380万円</span></div>
- </div>
+<div class="jobs">
+<div class="job"><span class="ic" style="background:var(--blue-bg);color:var(--blue)"><svg><use href="#i-code"/></svg></span>
+<h3>作る人<br>SE・プログラマー</h3><p>設計して、コードを書く</p><span class="badge easy">専門卒の主戦場</span></div>
+<div class="job"><span class="ic" style="background:var(--pink-bg);color:var(--pink)"><svg><use href="#i-screen"/></svg></span>
+<h3>画面を作る人<br>フロントエンド</h3><p>Webサイトやアプリの見た目</p><span class="badge mid">作品が大事</span></div>
+<div class="job"><span class="ic" style="background:var(--violet-bg);color:var(--violet)"><svg><use href="#i-game"/></svg></span>
+<h3>ゲームを作る人</h3><p>Unity / Unreal で実装</p><span class="badge hard">人気で競争率高</span></div>
+<div class="job"><span class="ic" style="background:var(--teal-bg);color:var(--teal)"><svg><use href="#i-net"/></svg></span>
+<h3>つなぐ人<br>ネットワーク</h3><p>会社のネット回線を作る・守る</p><span class="badge easy">未経験枠あり・資格が効く</span></div>
+<div class="job"><span class="ic" style="background:var(--teal-bg);color:var(--teal)"><svg><use href="#i-server"/></svg></span>
+<h3>土台を作る人<br>サーバー・クラウド</h3><p>システムが動く土台を用意する</p><span class="badge easy">未経験枠あり・資格が効く</span></div>
+<div class="job"><span class="ic" style="background:var(--coral-bg);color:var(--coral)"><svg><use href="#i-shield"/></svg></span>
+<h3>守る人<br>セキュリティ</h3><p>攻撃や弱点を見つけて防ぐ</p><span class="badge hard">枠は少なめ</span></div>
+<div class="job"><span class="ic" style="background:var(--blue-bg);color:var(--blue)"><svg><use href="#i-chart"/></svg></span>
+<h3>数字を読む人<br>データ・AI</h3><p>データを分析して、AIを作る</p><span class="badge hard">数学が必須・難関</span></div>
+<div class="job"><span class="ic" style="background:var(--amber-bg);color:var(--amber)"><svg><use href="#i-eye"/></svg></span>
+<h3>見守る人<br>運用・監視</h3><p>画面を見て、異常に対応する</p><span class="badge easy">一番入りやすい</span></div>
+<div class="job"><span class="ic" style="background:var(--amber-bg);color:var(--amber)"><svg><use href="#i-help"/></svg></span>
+<h3>助ける人<br>ヘルプデスク</h3><p>困った人の問い合わせ対応</p><span class="badge easy">入りやすい</span></div>
+</div>
 
- <h3>3-0. 職種を見る前に：工程・技術・業界の3軸</h3>
- <div class="card"><h4 style="margin-top:0">工程軸（V字モデル）</h4>
-  <p><strong>企画 → 要件定義 → 基本設計 → 詳細設計 → 実装 → 単体テスト → 結合テスト → 総合テスト → 運用・保守</strong></p>
-  <ul>
-   <li>上流＝企画〜基本設計、中流＝詳細設計〜実装、下流＝テスト〜運用、という言い方をします。</li>
-   <li>新卒は下流から入るのが普通で、問題は「何年でどこまで上がれるか」と「下流に固定されないか」。</li>
-   <li>自社開発では工程を分けないアジャイル開発が主流で、企画から運用まで同じチームが回します。</li>
-  </ul></div>
- <div class="grid2">
-  <div class="mini"><h4>技術軸</h4><p>扱う技術で市場価値と将来性が変わります。</p>
-   <ul>
-    <li><strong>レガシー系</strong>：メインフレーム、COBOL、VB、オンプレミス中心。単価は安定するが、転職先が狭まりやすい。ただし金融・公共では今も需要が大きい。</li>
-    <li><strong>オープン系・Web系</strong>：Java、C#、PHP、Ruby、Python、JavaScript/TypeScript等。求人数が最も多い。</li>
-    <li><strong>モダン系</strong>：クラウドネイティブ、コンテナ、IaC、SRE、AI/LLM活用。単価は高いが経験者中心。</li>
-    <li><strong>組み込み系</strong>：C/C++、リアルタイムOS、車載・産業機器。メーカー・派遣大手に多い。</li>
-   </ul></div>
-  <div class="mini"><h4>業界軸（顧客業界）</h4>
-   <p>金融、公共・自治体、医療、製造、流通・小売、通信、自動車・モビリティ、建設、エンタメ・ゲームなど。</p>
-   <ul>
-    <li>業界知識はキャリア資産になる（例：金融系SEは金融業界内で転職しやすい）。</li>
-    <li>規制の厳しい業界（金融・医療・公共）は品質・文書が重く、技術の新しさは遅め。逆にエンタメ・Webは速いが変動も大きい。</li>
-    <li>BtoB（企業向け）／BtoC（消費者向け）／BtoG（官公庁向け）の違いも、求められる品質・速度・折衝の性質を変える。</li>
-   </ul></div>
- </div>
+<div class="bars"><h3>仕事ごとの平均年収（全年齢の平均）</h3>
+<p class="note">doda「平均年収ランキング2025年版」など。新卒1年目の額ではありません。「まとめる・決める」仕事ほど高い。</p>
+<div class="bar-row"><span class="name">PM（まとめ役）</span><span class="track"><span class="fill f-coral" style="width:100%"></span></span><span class="val">707万円</span></div>
+<div class="bar-row"><span class="name">ITコンサルタント</span><span class="track"><span class="fill f-violet" style="width:85%"></span></span><span class="val">601万円</span></div>
+<div class="bar-row"><span class="name">データサイエンティスト</span><span class="track"><span class="fill" style="width:76%"></span></span><span class="val">539万円</span></div>
+<div class="bar-row"><span class="name">セキュリティ</span><span class="track"><span class="fill f-teal" style="width:70%"></span></span><span class="val">497万円</span></div>
+<div class="bar-row"><span class="name">サーバー</span><span class="track"><span class="fill f-teal" style="width:66%"></span></span><span class="val">469万円</span></div>
+<div class="bar-row"><span class="name">ネットワーク</span><span class="track"><span class="fill f-teal" style="width:64%"></span></span><span class="val">455万円</span></div>
+<div class="bar-row"><span class="name">SE・プログラマー</span><span class="track"><span class="fill" style="width:62%"></span></span><span class="val">435万円</span></div>
+<div class="bar-row"><span class="name">ヘルプデスク</span><span class="track"><span class="fill f-amber" style="width:51%"></span></span><span class="val">362万円</span></div>
+<div class="bar-row"><span class="name">運用オペレーター（派遣目安）</span><span class="track"><span class="fill f-amber" style="width:54%"></span></span><span class="val">280〜380万円</span></div>
+</div>
 
- <h3>開発系</h3>
- <div class="job"><h4>SE（システムエンジニア）</h4><span class="pay">435万円※</span>
-  <p class="desc">要件定義・設計・進行管理。会社により実装も含む。</p>
-  <p class="need">求められる能力：業務理解、設計力、顧客折衝、文書力</p>
-  <p class="entry"><b>新卒入口</b>　大手SIerは文系含め大量採用</p></div>
- <div class="job"><h4>PG（プログラマー）</h4><span class="pay">435万円※</span>
-  <p class="desc">設計書に基づく実装・テスト。</p>
-  <p class="need">求められる能力：プログラミング基礎、正確さ</p>
-  <p class="entry"><b>新卒入口</b>　専門卒の主戦場</p></div>
- <div class="job"><h4>フロントエンド</h4><span class="pay">求人ベースでは高め</span>
-  <p class="desc">Web画面・UI実装（React等）。</p>
-  <p class="need">求められる能力：HTML/CSS/JS、UI感覚、作品</p>
-  <p class="entry"><b>新卒入口</b>　ポートフォリオ重視</p></div>
- <div class="job"><h4>バックエンド</h4><span class="pay">同上</span>
-  <p class="desc">サーバー側ロジック・API・DB。</p>
-  <p class="need">求められる能力：言語＋DB＋設計、性能・セキュリティ</p>
-  <p class="entry"><b>新卒入口</b>　求人は多いが基礎力必須</p></div>
- <div class="job"><h4>モバイルアプリ</h4><span class="pay">同上</span>
-  <p class="desc">iOS/Android開発。</p>
-  <p class="need">求められる能力：Swift/Kotlin等、ストア運用</p>
-  <p class="entry"><b>新卒入口</b>　枠は少なめ</p></div>
- <div class="job"><h4>ゲームエンジニア</h4><span class="pay">会社差大</span>
-  <p class="desc">ゲーム実装（Unity/Unreal等）。</p>
-  <p class="need">求められる能力：数学・物理、作品、チーム制作経験</p>
-  <p class="entry"><b>新卒入口</b>　人気で競争率高</p></div>
- <div class="job"><h4>組み込み・制御</h4><span class="pay">中〜高</span>
-  <p class="desc">家電・車載・産業機器の制御。</p>
-  <p class="need">求められる能力：C言語、ハード知識、理系素養</p>
-  <p class="entry"><b>新卒入口</b>　メーカー・派遣大手に枠</p></div>
- <div class="job"><h4>QA・テスター</h4><span class="pay">テスター低め／QA中〜高</span>
-  <p class="desc">テスト設計・実行、品質保証。</p>
-  <p class="need">求められる能力：丁寧さ、仕様理解、自動化できると強い</p>
-  <p class="entry"><b>新卒入口</b>　入りやすい入口</p></div>
- <div class="job"><h4>PM／PL</h4><span class="pay">707万円</span>
-  <p class="desc">プロジェクト全体の責任者・リーダー。</p>
-  <p class="need">求められる能力：計画・予算・人員・折衝、技術理解</p>
-  <p class="entry"><b>新卒入口</b>　新卒直行はほぼ無い（経験後）。年収は最高水準</p></div>
- <div class="job"><h4>ITコンサルタント</h4><span class="pay">601万円</span>
-  <p class="desc">経営・業務課題の解決提案。</p>
-  <p class="need">求められる能力：論理思考、業界知識、プレゼン</p>
-  <p class="entry"><b>新卒入口</b>　難関、学歴重視傾向</p></div>
- <p class="small">※SE／プログラマ 435万円（全年齢平均）。</p>
+<div class="callout warn"><b class="ttl">仕事の「名前」にだまされない</b>
+「SE募集」なのに実は運用だけ、「開発」なのにテストだけ、がある。必ず聞くこと：<strong>「1年目に、実際にやる作業は何ですか？」</strong></div>
 
- <h3>インフラ系</h3>
- <div class="job"><h4>ネットワークエンジニア</h4><span class="pay">455万円</span>
-  <p class="desc">NW設計・構築・運用（ルーター、FW等）。</p>
-  <p class="need">求められる能力：CCNA等の資格、論理的切り分け</p>
-  <p class="entry"><b>新卒入口</b>　未経験枠あり、資格が効く</p></div>
- <div class="job"><h4>サーバーエンジニア</h4><span class="pay">469万円</span>
-  <p class="desc">サーバー構築・運用（Linux/Windows）。</p>
-  <p class="need">求められる能力：OS・仮想化、LinuC等</p>
-  <p class="entry"><b>新卒入口</b>　未経験枠あり、資格が効く</p></div>
- <div class="job"><h4>クラウドエンジニア</h4><span class="pay">高め</span>
-  <p class="desc">AWS/Azure/GCP設計・構築。</p>
-  <p class="need">求められる能力：クラウド資格、自動化（IaC）</p>
-  <p class="entry"><b>新卒入口</b>　経験者中心、新卒は研修型から</p></div>
- <div class="job"><h4>SRE／DevOps</h4><span class="pay">高い</span>
-  <p class="desc">信頼性・自動化・開発基盤。</p>
-  <p class="need">求められる能力：開発＋インフラ両方</p>
-  <p class="entry"><b>新卒入口</b>　新卒直行は稀</p></div>
- <div class="job"><h4>セキュリティエンジニア</h4><span class="pay">497万円</span>
-  <p class="desc">脆弱性診断、SOC、対策設計。</p>
-  <p class="need">求められる能力：NW・OS基礎＋専門知識</p>
-  <p class="entry"><b>新卒入口</b>　枠少なめ、専門性高い</p></div>
- <div class="job"><h4>データベースエンジニア</h4><span class="pay">中〜高</span>
-  <p class="desc">DB設計・チューニング。</p>
-  <p class="need">求められる能力：SQL、DB製品知識</p>
-  <p class="entry"><b>新卒入口</b>　専門職として中途中心</p></div>
-
- <h3>データ・AI系</h3>
- <div class="job"><h4>データエンジニア</h4><span class="pay">高め</span>
-  <p class="desc">データ基盤・パイプライン構築。</p>
-  <p class="need">求められる能力：SQL、Python、クラウド</p>
-  <p class="entry"><b>新卒入口</b>　少なめ</p></div>
- <div class="job"><h4>データサイエンティスト／アナリスト</h4><span class="pay">539万円</span>
-  <p class="desc">分析・機械学習・意思決定支援。</p>
-  <p class="need">求められる能力：統計・数学、ビジネス理解</p>
-  <p class="entry"><b>新卒入口</b>　難関（院卒有利）</p></div>
- <div class="job"><h4>AI／機械学習エンジニア</h4><span class="pay">高い</span>
-  <p class="desc">モデル開発・組み込み。</p>
-  <p class="need">求められる能力：数学、Python、論文読解</p>
-  <p class="entry"><b>新卒入口</b>　難関</p></div>
-
- <h3>運用・サポート系</h3>
- <div class="job"><h4>運用オペレーター／監視</h4><span class="pay">派遣目安280〜380万円</span>
-  <p class="desc">監視画面の確認、アラート一次対応、手順書作業、バッチ実行確認。</p>
-  <p class="need">求められる能力：正確さ、シフト・夜勤対応、報告力</p>
-  <p class="entry"><b>新卒入口</b>　最も入りやすい。夜勤手当で年収が上がる場合も</p></div>
- <div class="job"><h4>運用保守エンジニア</h4><span class="pay">中程度</span>
-  <p class="desc">障害対応、改修、運用改善、構築補助。</p>
-  <p class="need">求められる能力：ログ読解、切り分け、シェル・SQL</p>
-  <p class="entry"><b>新卒入口</b>　運用からインフラ・開発への足がかり</p></div>
- <div class="job"><h4>ヘルプデスク</h4><span class="pay">362万円</span>
-  <p class="desc">社内外ユーザー問い合わせ対応、PC設定。</p>
-  <p class="need">求められる能力：コミュニケーション、幅広い基礎知識</p>
-  <p class="entry"><b>新卒入口</b>　入りやすい</p></div>
- <div class="job"><h4>社内SE</h4><span class="pay">中〜高</span>
-  <p class="desc">自社のシステム企画・運用・ベンダー管理。</p>
-  <p class="need">求められる能力：業務知識、調整力、幅広さ</p>
-  <p class="entry"><b>新卒入口</b>　新卒枠は少ない</p></div>
-
- <h3>その他</h3>
- <div class="grid2">
-  <div class="mini"><h4>UI／UXデザイナー</h4><p>画面設計・体験設計。作品必須。開発会社・自社開発に多い。</p></div>
-  <div class="mini"><h4>IT営業／プリセールス</h4><p>提案・受注、技術面の提案支援。SE経験が活きる。報酬は成果連動の会社も。</p></div>
-  <div class="mini"><h4>カスタマーサクセス／サポート</h4><p>SaaS導入支援・活用支援。SaaS企業で増加中。技術＋対人。</p></div>
-  <div class="mini"><h4>テクニカルライター／ドキュメント</h4><p>マニュアル・技術文書。枠は少ない。</p></div>
- </div>
-
- <details><summary>追加職種（漏れやすいもの）を開く</summary><div class="body">
-  <div class="grid2">
-   <div class="mini"><h4>プロダクトマネージャー（PdM）</h4><p>自社プロダクトの企画・優先順位・成果責任。プロジェクトマネージャー（進行責任）とは別職種。自社開発に多い。新卒直行は稀。</p></div>
-   <div class="mini"><h4>PMO</h4><p>プロジェクト管理の支援・統制。コンサル・大手SIerに多い。調整・文書が中心。</p></div>
-   <div class="mini"><h4>アーキテクト</h4><p>システム全体の技術設計（ソリューション／クラウド／テクニカル）。経験者職。設計の最上流。</p></div>
-   <div class="mini"><h4>テックリード／エンジニアリングマネージャー（EM）</h4><p>技術面のリード／エンジニア組織のマネジメント。スペシャリストとマネジメントの分岐点。CTO・VPoEはその上。</p></div>
-   <div class="mini"><h4>ERP・パッケージ導入コンサルタント</h4><p>SAP・Salesforce等の導入・設定・業務適合。製品知識＋業務知識。単価が高い領域。</p></div>
-   <div class="mini"><h4>ビジネスアナリスト／業務コンサルタント</h4><p>業務分析・要件整理・改革提案。ITコンサルの業務寄り。</p></div>
-   <div class="mini"><h4>マークアップエンジニア／コーダー</h4><p>HTML/CSS実装、Web制作。Web制作会社の入口。フロントエンドとの境界は会社次第。</p></div>
-   <div class="mini"><h4>ゲームプランナー／レベルデザイナー</h4><p>仕様・レベル・バランス設計。作品・企画書が選考材料。</p></div>
-   <div class="mini"><h4>2D／3Dアーティスト、テクニカルアーティスト（TA）</h4><p>グラフィックス制作／アートと技術の橋渡し。TAはシェーダー・ツール開発で需要が高い。</p></div>
-   <div class="mini"><h4>サウンドクリエイター</h4><p>BGM・効果音制作。枠は極小。</p></div>
-   <div class="mini"><h4>SOCアナリスト／NOCオペレーター</h4><p>セキュリティ監視／ネットワーク監視。シフト勤務が多い。セキュリティ・インフラへの入口。</p></div>
-   <div class="mini"><h4>フィールドエンジニア／カスタマーエンジニア（CE）</h4><p>機器の設置・保守・修理で顧客先を回る。ハードウェア寄り。メーカー・保守会社に多い。</p></div>
-   <div class="mini"><h4>データセンターエンジニア</h4><p>DC設備・サーバーの物理運用。夜勤あり。インフラの現場経験になる。</p></div>
-   <div class="mini"><h4>FDE（Forward Deployed Engineer）</h4><p>顧客先に入り込み製品を実装・適合させる。AI企業で増加中の新しい職種。開発＋折衝の両方が必要。</p></div>
-   <div class="mini"><h4>LLM／AIアプリ開発エンジニア</h4><p>生成AIを使ったアプリ・業務組み込み。Web開発＋AI API活用。2020年代後半の成長領域。</p></div>
-   <div class="mini"><h4>RPA／ローコード開発</h4><p>UiPath、kintone、Power Platform等の業務自動化。社内SE・BPO系で需要。専門開発とは別スキル。</p></div>
-   <div class="mini"><h4>CAD／CAE・機械／電気電子設計エンジニア</h4><p>製造業の設計開発（技術者派遣の大手はここが中心）。IT職ではないが、派遣大手の求人では大半を占める。混同注意。</p></div>
-   <div class="mini"><h4>営業SE／プリセールス</h4><p>提案・見積もり・技術説明を担う営業支援。SE経験が活きる。メーカー・SIerに多い。</p></div>
-   <div class="mini"><h4>インサイドセールス</h4><p>電話・オンラインでの営業。SaaS企業で新卒枠が多い。エンジニア職ではない。</p></div>
-   <div class="mini"><h4>DevRel／テクニカルサポートエンジニア</h4><p>開発者支援・製品の技術サポート。外資・SaaSに多い。英語が活きる。</p></div>
-  </div>
- </div></details>
-
- <div class="callout warn"><b class="ttl">職種選びの注意</b>
- 求人票の職種名は会社ごとに意味が違います。「SE募集」でも実態は運用オペレーター、「開発エンジニア」でもテストだけ、ということがあります。<strong>最初の1年で実際にやる作業</strong>を必ず聞くこと。</div>
+<details><summary>仕事の全体像（工程・技術・業界と、全職種）<span class="plus">＋</span></summary><div class="body">
+<h4>仕事の流れ（工程）</h4>
+<p><strong>企画 → 要件定義 → 基本設計 → 詳細設計 → 実装 → テスト → 運用・保守</strong><br>
+左側を「上流」、右側を「下流」と言います。新卒は下流から入るのが普通。大事なのは「何年でどこまで上がれるか」「下流に固定されないか」。自社開発では工程を分けない進め方（アジャイル）が主流です。</p>
+<h4>技術の種類</h4>
+<ul>
+<li><b>レガシー系</b>：古い大型コンピュータ、COBOL等。金融・公共では今も需要大。ただし転職先は狭まりやすい。</li>
+<li><b>オープン系・Web系</b>：Java、C#、PHP、Python、TypeScript等。求人が一番多い。</li>
+<li><b>モダン系</b>：クラウド、コンテナ、SRE、AI活用。単価は高いが経験者中心。</li>
+<li><b>組み込み系</b>：C/C++、車載・産業機器。メーカー・派遣大手に多い。</li>
+</ul>
+<h4>お客さんの業界</h4>
+<p>金融・公共・医療は品質と文書が重く、技術の新しさは遅め。エンタメ・Webは速いが変動も大きい。業界知識はキャリアの資産になります。</p>
+<h4>全職種リスト</h4>
+<div class="joblist">
+<div><b>SE</b><span>要件定義・設計・進行管理。大手SIerは文系含め大量採用</span></div>
+<div><b>プログラマー（PG）</b><span>設計書に基づく実装・テスト</span></div>
+<div><b>フロントエンド</b><span>Web画面・UI実装（React等）</span></div>
+<div><b>バックエンド</b><span>サーバー側の処理・API・DB</span></div>
+<div><b>モバイルアプリ</b><span>iOS/Android開発。枠は少なめ</span></div>
+<div><b>ゲームエンジニア</b><span>数学・物理、作品、チーム制作経験</span></div>
+<div><b>組み込み・制御</b><span>家電・車載・産業機器。C言語とハード知識</span></div>
+<div><b>QA・テスター</b><span>テスト設計・実行。入りやすい入口。自動化できると強い</span></div>
+<div><b>PM／PL</b><span>プロジェクトの責任者。新卒直行はほぼ無い</span></div>
+<div><b>ITコンサルタント</b><span>課題解決の提案。難関、学歴重視の傾向</span></div>
+<div><b>ネットワーク</b><span>設計・構築・運用。CCNA等の資格が効く</span></div>
+<div><b>サーバー</b><span>構築・運用。LinuC等の資格が効く</span></div>
+<div><b>クラウド</b><span>AWS/Azure/GCP。経験者中心</span></div>
+<div><b>SRE／DevOps</b><span>信頼性・自動化。開発＋インフラ両方</span></div>
+<div><b>セキュリティ</b><span>弱点診断、SOC、対策設計</span></div>
+<div><b>データベース</b><span>DB設計・調整。SQL必須</span></div>
+<div><b>データエンジニア</b><span>データ基盤の構築。SQL・Python</span></div>
+<div><b>データサイエンティスト</b><span>分析・機械学習。院卒が有利</span></div>
+<div><b>AI／機械学習</b><span>モデル開発。数学・Python</span></div>
+<div><b>運用オペレーター／監視</b><span>監視、アラート対応、手順書作業。夜勤手当で年収が上がる場合も</span></div>
+<div><b>運用保守</b><span>障害対応・改修。インフラ・開発への足がかり</span></div>
+<div><b>ヘルプデスク</b><span>問い合わせ対応、PC設定</span></div>
+<div><b>社内SE</b><span>自社のシステム企画・運用。新卒枠は少ない</span></div>
+<div><b>UI／UXデザイナー</b><span>画面・体験の設計。作品必須</span></div>
+<div><b>IT営業／プリセールス</b><span>提案・受注の技術支援</span></div>
+<div><b>カスタマーサクセス</b><span>SaaSの導入・活用支援。増加中</span></div>
+<div><b>プロダクトマネージャー（PdM）</b><span>自社製品の企画・成果責任。新卒直行は稀</span></div>
+<div><b>PMO／アーキテクト／テックリード</b><span>管理支援／全体設計／技術リード。経験者職</span></div>
+<div><b>ゲームプランナー／アーティスト／TA</b><span>仕様・レベル設計／グラフィックス／技術とアートの橋渡し</span></div>
+<div><b>SOC・NOC／フィールドエンジニア</b><span>セキュリティ・ネット監視／機器の設置・保守</span></div>
+<div><b>LLM／AIアプリ開発</b><span>生成AIを使ったアプリ開発。成長領域</span></div>
+<div><b>RPA／ローコード</b><span>kintone、Power Platform等で業務自動化</span></div>
+<div><b>CAD・機械／電気電子設計</b><span>製造業の設計。派遣大手の求人の大半。IT職と混同注意</span></div>
+</div>
+</div></details>
 </section>
 
-<!-- 4 -->
-<section id="pay">
- <div class="sec-head"><span class="no" style="background:var(--amber)">4</span>
- <div><h2>報酬の見方</h2><p>額面ではなく「内訳」で比べます。</p></div></div>
- <div class="grid2">
-  <div class="mini"><h4>1. 初任給の内訳</h4><p>固定残業代（みなし残業）が何時間分含まれるか、住宅手当・地域手当を含むか。40万円提示でも固定残業45時間込みなら実質は別物。超過分が支払われるかも確認。</p></div>
-  <div class="mini"><h4>2. 賞与</h4><p>年何ヶ月か、業績連動か、1年目は満額か。</p></div>
-  <div class="mini"><h4>3. 昇給・評価</h4><p>年1回か2回か、評価者は誰か（SES・派遣では客先評価がどう反映されるか）、昇格要件に資格・単価がどう効くか。</p></div>
-  <div class="mini"><h4>4. SESの還元率</h4><p>自分の単価（客先請求額）の何%が給与になるか。単価開示がある会社は透明性が高い。</p></div>
-  <div class="mini"><h4>5. 待機期間の給与</h4><p>案件と案件の間で給与が満額か、減額か。</p></div>
-  <div class="mini"><h4>6. 手当</h4><p>夜勤・シフト手当、資格手当（基本情報・応用情報・CCNA・AWS等）、住宅・通勤手当の上限。</p></div>
-  <div class="mini"><h4>7. 平均年収の読み方</h4><p>有価証券報告書の平均年収は全従業員（平均年齢40歳前後）の平均。新卒がその額をもらえるわけではない。平均年齢とセットで見る。</p></div>
- </div>
+<!-- お金・安定 -->
+<section id="money">
+<div class="sec-head"><span class="ic" style="background:var(--amber)"><svg><use href="#i-coin"/></svg></span>
+<div><h2>お金と、安定と、AI</h2><p>額ではなく「中身」を見る</p></div></div>
+
+<div class="big3">
+<div class="big"><span class="ic" style="background:var(--amber-bg);color:var(--amber)"><svg><use href="#i-coin"/></svg></span>
+<div><h3>初任給は「中身」を見る</h3><p>「月40万円」でも、残業45時間分が最初から入っていたら話は別。</p>
+<div class="payvis" aria-label="初任給の内訳の例"><div class="a">基本給</div><div class="b">固定残業代<br>（何時間分？）</div><div class="c">住宅手当<br>など</div></div>
+</div></div>
+<div class="big"><span class="ic" style="background:var(--teal-bg);color:var(--teal)"><svg><use href="#i-shield"/></svg></span>
+<div><h3>安定は「お金の入り方」で見る</h3><p>毎月入るお金が多い会社、親会社がしっかりした会社は倒れにくい。離職率（辞める人の割合）も見る。</p></div></div>
+<div class="big"><span class="ic" style="background:var(--violet-bg);color:var(--violet)"><svg><use href="#i-bot"/></svg></span>
+<div><h3>AIに取られる仕事、価値が上がる仕事</h3><p>決まった作業（単純なコード、テスト実行、監視）は自動化が進む。「何を作るか決める」「原因を突き止める」仕事は価値が上がる。</p></div></div>
+</div>
+
+<details><summary>お金の詳しい見方（7つの確認）<span class="plus">＋</span></summary><div class="body">
+<ul>
+<li><b>初任給の内訳</b>：固定残業代が何時間分入っているか、住宅手当を含むか。超えた分の残業代は出るか。</li>
+<li><b>賞与（ボーナス）</b>：年何ヶ月か。1年目は満額か。</li>
+<li><b>昇給・評価</b>：年何回か。評価するのは誰か（SES・派遣では客先の評価がどう反映されるか）。</li>
+<li><b>SESの還元率</b>：自分の単価の何%が給料になるか。単価を見せてくれる会社は透明性が高い。</li>
+<li><b>待機期間の給料</b>：案件と案件の間で満額か、減るか。</li>
+<li><b>手当</b>：夜勤手当、資格手当（基本情報・CCNA・AWS等）、住宅・通勤手当の上限。</li>
+<li><b>平均年収の読み方</b>：全従業員（平均年齢40歳前後）の平均。新卒がその額をもらえるわけではない。</li>
+</ul>
+<h4>給料の仕組みの種類</h4>
+<ul>
+<li>月給＋賞与（日系大手の標準）／年俸制（外資・コンサル。賞与込みか確認）</li>
+<li>ストックオプション・RSU（株でもらう報酬）：現金とは別枠で、価値は株価次第</li>
+<li>退職金・企業年金：大手ほど厚い。一生の合計では大きな差</li>
+<li>ジョブ型（仕事と成果で評価）vs メンバーシップ型（年次で上がる）</li>
+</ul>
+</div></details>
+
+<details><summary>安定とAIの詳しい話<span class="plus">＋</span></summary><div class="body">
+<ul>
+<li><b>売上源</b>：毎月入る型（SaaS・保守・運用）＞分散した受託＞顧客集中の受託・SES</li>
+<li><b>親会社</b>：ユーザー系・メーカー系の子会社は親会社の業績に連動するが、倒産リスクは低い</li>
+<li><b>財務</b>：営業利益率、自己資本比率（上場企業は有価証券報告書で見られる）</li>
+<li><b>人</b>：新卒3年以内の離職率、平均勤続年数。SES・派遣は勤続が短くなりがちで、大手でも6〜15年と幅がある</li>
+<li><b>AI</b>：社内でAIツールを仕事に使えるかも確認材料。禁止一辺倒の会社は、スキル形成で不利になりやすい。新卒の入口（下流作業）が細る分、在学中の作品・資格・AI活用経験の比重が上がっている</li>
+</ul>
+</div></details>
 </section>
 
-<!-- 5 -->
-<section id="stability">
- <div class="sec-head"><span class="no" style="background:var(--pink)">5</span>
- <div><h2>安定度の見方とAI時代の変化</h2><p>会社の「売上源」と「人」の数字で見ます。</p></div></div>
- <div class="grid2">
-  <div class="mini"><h4>売上源</h4><p>ストック型（SaaS・保守・運用契約）＞分散した受託＞顧客集中の受託・SES。</p></div>
-  <div class="mini"><h4>親会社・グループ</h4><p>ユーザー系・メーカー系子会社は親会社の業績に連動するが、倒産リスクは低い。</p></div>
-  <div class="mini"><h4>財務</h4><p>営業利益率、自己資本比率（上場企業は有価証券報告書で確認可能）。</p></div>
-  <div class="mini"><h4>人</h4><p>離職率（特に新卒3年以内）、平均勤続年数、平均年齢。SES・派遣は勤続が短くなりがちで、大手でも6〜15年と幅がある。</p></div>
-  <div class="mini"><h4>事業の将来性</h4><p>特定技術・特定業界への依存、AIで代替されやすい定型作業中心かどうか。</p></div>
- </div>
-
- <h3>5-2. AI時代の変化と、報酬体系・選考の分類</h3>
- <div class="card"><h4 style="margin-top:0">AIで価値が変わる仕事</h4>
-  <ul>
-   <li>定型コーディング、単純テスト実行、監視の一次対応、問い合わせの一次回答は自動化が進む。ゲームデバッグでもAI自動化の目標が公表されている。</li>
-   <li>逆に、要件定義・設計・顧客折衝・障害の切り分け・セキュリティ判断・「何を作るべきか」の判断は価値が上がる。</li>
-   <li>会社選びでは「社内でAIツールを業務利用できるか」「AI活用を前提に工程を変えているか」も確認材料になる。禁止一辺倒の会社は、スキル形成で不利になりやすい。</li>
-   <li>新卒の入口（下流作業）が細る分、在学中の作品・資格・AI活用経験の比重が上がっている。</li>
-  </ul></div>
- <div class="grid2">
-  <div class="mini"><h4>報酬体系の分類</h4>
-   <ul>
-    <li>月給制＋賞与（日系大手の標準）、年俸制（外資・コンサル・スタートアップに多い。賞与込みか別か確認）。</li>
-    <li>ストックオプション（未上場スタートアップ）／RSU（外資・上場企業）：現金給与とは別枠で、価値は株価次第。額面だけで比べない。</li>
-    <li>退職金・企業年金（確定拠出年金）：大手ほど厚い。生涯年収では無視できない差になる。</li>
-    <li>ジョブ型（職務・成果で評価、外資・メガベンチャー・大手の一部）vs メンバーシップ型（年次・総合評価、日系大手の標準）。若手で高収入を狙うならジョブ型、安定して上がるならメンバーシップ型。</li>
-   </ul></div>
-  <div class="mini"><h4>選考方法の分類</h4>
-   <ul>
-    <li>適性検査（SPI等）＋面接：大手SIer・通信・メーカー系の標準。</li>
-    <li>コーディングテスト＋技術面接＋作品：自社開発・メガベンチャー・外資。</li>
-    <li>インターン経由の早期選考：Web系・ゲーム・SaaSは本選考より前に枠が埋まることがある。3月の広報解禁を待つと遅い会社が多い。</li>
-    <li>資格・学歴フィルター：大手SIer・コンサルで存在する会社がある。専門卒は応募資格（高度専門士可否）を最初に確認する。</li>
-   </ul></div>
- </div>
-</section>
-
-<!-- 6 -->
+<!-- 難易度 -->
 <section id="difficulty">
- <div class="sec-head"><span class="no" style="background:var(--coral)">6</span>
- <div><h2>新卒難易度と、専門学校生の戦い方</h2><p>難易度の目安と、専門卒の武器です。</p></div></div>
- <div class="diff">
-  <div class="row"><span class="stars">★★★★★</span><p><b class="t">人気メガベンチャー、人気SaaS、外資・コンサル</b>求められるもの：開発経験・作品・インターン成果、学歴、英語</p></div>
-  <div class="row"><span class="stars">★★★★☆</span><p><b class="t">大手SIer、通信大手、大手ゲーム</b>求められるもの：学歴フィルターの有無を確認、適性検査・面接対策</p></div>
-  <div class="row"><span class="stars">★★★☆☆</span><p><b class="t">中堅SIer、ユーザー系子会社、成長中SaaS、Web受託</b>求められるもの：基礎力、資格（基本情報等）、作品</p></div>
-  <div class="row"><span class="stars">★★☆☆☆</span><p><b class="t">SES大手、技術者派遣大手、地域SIer</b>求められるもの：学習意欲、基礎知識、コミュニケーション</p></div>
-  <div class="row"><span class="stars">★☆☆☆☆</span><p><b class="t">SES中小、運用・監視中心</b>求められるもの：人柄・継続力。ただし会社選びの目利きが最重要</p></div>
- </div>
- <div class="card"><ul style="margin:0">
-  <li>専門卒（2年制）は大卒と初任給テーブルが分かれる会社がある。<strong>4年制・高度専門士は大卒同等扱いが多い。</strong></li>
-  <li>専門卒の強みは「実装経験の量」と「作品で説明できること」。技術選定の理由まで語れる作品が評価の分かれ目。</li>
-  <li>資格は入口で効く：基本情報技術者（開発・SE系）、CCNA（ネットワーク）、LinuC（サーバー）、AWS認定（クラウド）。</li>
-  <li>文系・未経験でも大手SIerのSE職は門戸が広い。逆に自社開発エンジニア職は経験・作品がほぼ必須。</li>
- </ul></div>
+<div class="sec-head"><span class="ic" style="background:var(--coral)"><svg><use href="#i-ladder"/></svg></span>
+<div><h2>入る難しさと、専門生の武器</h2><p>星が多いほど難しい</p></div></div>
+<div class="ladder">
+<div class="row"><span class="stars">★★★★★</span><p>人気メガベンチャー・人気SaaS・外資・コンサル<small>開発経験・作品・インターン成果、学歴、英語</small></p></div>
+<div class="row"><span class="stars">★★★★☆</span><p>大手SIer・通信大手・大手ゲーム<small>学歴フィルターの有無を確認。適性検査・面接対策</small></p></div>
+<div class="row"><span class="stars">★★★☆☆</span><p>中堅SIer・ユーザー系子会社・成長中SaaS・Web受託<small>基礎力、資格（基本情報等）、作品</small></p></div>
+<div class="row"><span class="stars">★★☆☆☆</span><p>SES大手・技術者派遣大手・地域SIer<small>学習意欲、基礎知識、コミュニケーション</small></p></div>
+<div class="row"><span class="stars">★☆☆☆☆</span><p>SES中小・運用・監視中心<small>人柄・継続力。ただし会社選びの目利きが最重要</small></p></div>
+</div>
+<div class="chips" style="margin-top:14px">
+<span class="chip">武器1：作った作品を「なぜそう作ったか」まで説明できる</span>
+<span class="chip">武器2：資格（基本情報／CCNA／LinuC／AWS認定）</span>
+<span class="chip">武器3：実装した量そのもの</span>
+</div>
+<p class="small">専門卒（2年制）は大卒と初任給が分かれる会社があります。4年制・高度専門士は大卒同等扱いが多い。文系・未経験でも大手SIerのSE職は門戸が広く、逆に自社開発エンジニア職は経験・作品がほぼ必須です。選考は、適性検査＋面接（大手SIer等）、コーディングテスト＋作品（自社開発・外資）、インターン経由の早期選考（Web系・ゲーム・SaaSは3月を待つと遅い会社が多い）に分かれます。</p>
 </section>
 
-<!-- 7 -->
+<!-- 質問 -->
 <section id="questions">
- <div class="sec-head"><span class="no" style="background:var(--teal)">7</span>
- <div><h2>会社説明会・面接で聞くべき質問リスト</h2><p>この12項目は、そのままメモして持っていけます。</p></div></div>
- <ol class="qlist">
-  <li>新卒の配属先はどう決まるか。希望はどの程度反映されるか（実績の割合）。</li>
-  <li>客先常駐の割合はどれくらいか（SES・受託の場合）。常駐先の決め方、希望・拒否はできるか。</li>
-  <li>入社1年目に実際にやる作業は何か（開発／テスト／運用の割合）。</li>
-  <li>研修の期間・内容・有給かどうか。研修後に案件が決まらない場合の扱い。</li>
-  <li>待機期間中の給与はどうなるか。</li>
-  <li>自分の単価は開示されるか。評価は誰がどう決めるか。</li>
-  <li>平均残業時間、有給取得日数、固定残業の時間数と超過分の支払い。</li>
-  <li>新卒の3年以内離職率、平均勤続年数。</li>
-  <li>上流工程（要件定義・設計）に進んだ若手の実例。何年目で、どういう条件か。</li>
-  <li>転勤の範囲、勤務地の変更頻度（SES・派遣は案件ごとに変わる）。</li>
-  <li>資格取得支援・資格手当、勉強会・副業の可否。</li>
-  <li>試用期間中の給与・条件は本採用と同じか。</li>
- </ol>
- <div class="callout danger"><b class="ttl">危険信号</b>
- 研修名目の無給期間、退職時の違約金・研修費返還の脅し、案件・配属の説明が曖昧なまま「3年後に社内へ」等の口約束だけ、求人票と面接で職種・勤務地の話が食い違う、固定残業45時間超が常態、離職率を答えない。</div>
+<div class="sec-head"><span class="ic" style="background:var(--teal)"><svg><use href="#i-q"/></svg></span>
+<div><h2>説明会で聞く質問</h2><p>メモして持っていこう</p></div></div>
+<ol class="qlist">
+<li>1年目に、実際にやる作業は何ですか？</li>
+<li>配属先はどう決まりますか？希望は通りますか？</li>
+<li>客先常駐の割合は？常駐先は選べますか？</li>
+<li>研修はどれくらい？その間、給料は出ますか？</li>
+<li>案件がない期間（待機）の給料はどうなりますか？</li>
+<li>残業は月どれくらい？有給は何日取れていますか？</li>
+</ol>
+<details><summary>残りの質問（全部で12個）<span class="plus">＋</span></summary><div class="body">
+<ol start="7">
+<li>自分の単価は見せてもらえますか。評価は誰がどう決めますか。</li>
+<li>新卒の3年以内離職率、平均勤続年数は。</li>
+<li>上流工程（要件定義・設計）に進んだ若手の実例。何年目で、どういう条件か。</li>
+<li>転勤の範囲、勤務地の変更頻度（SES・派遣は案件ごとに変わる）。</li>
+<li>資格取得支援・資格手当、勉強会・副業の可否。</li>
+<li>試用期間中の給与・条件は本採用と同じか。</li>
+</ol>
+</div></details>
+<div class="callout danger"><b class="ttl">危険信号（こんな会社は注意）</b>
+研修なのに無給／辞めるときに研修費を返せと言われる／配属や案件の説明があいまいなまま口約束だけ／求人票と面接で話が食い違う／固定残業45時間超が当たり前／離職率を答えない。</div>
 </section>
 
-<!-- 8 -->
+<!-- ルート -->
 <section id="routes">
- <div class="sec-head"><span class="no" style="background:var(--blue)">8</span>
- <div><h2>タイプ別おすすめルート（3〜5年設計）</h2><p>最初の会社が最終到達点ではありません。</p></div></div>
- <div class="grid2">
-  <div class="mini"><h4>安定＋上流志向</h4><p>大手・中堅SIer／ユーザー系 → 業界知識＋設計・PMへ。資格は応用情報・PMP方向。</p></div>
-  <div class="mini"><h4>プロダクト志向</h4><p>在学中に作品を作り自社開発へ。届かなければWeb受託・SESで実務2年＋作品を磨いて再挑戦。</p></div>
-  <div class="mini"><h4>インフラ志向</h4><p>運用・監視／ネットワーク構築 → CCNA・LinuC → クラウド・SRE・セキュリティへ。夜勤の有無と年収のバランスを確認。</p></div>
-  <div class="mini"><h4>地元志向</h4><p>地域SIer、ユーザー系子会社、自治体・地場企業の社内SE。東京本社のSESは勤務地が流動的なので注意。</p></div>
-  <div class="mini"><h4>収入上限志向</h4><p>PM、ITコンサル、専門領域（セキュリティ・クラウド・データ）への移行を前提に、最初の会社で「説明できる成果」を作る。</p></div>
-  <div class="mini"><h4>ワークライフ重視</h4><p>社内SE、ユーザー系、SaaSのカスタマーサクセス、運用でも日勤固定の会社。残業・有給の実績数字で判断。</p></div>
- </div>
- <div class="callout good"><b class="ttl">どのルートでも共通する武器</b>
- <strong>「自分が何を作り、何を改善したか」を具体的に説明できる成果</strong>と、<strong>資格・作品・実績の記録</strong>。最初の会社が最終到達点ではありません。</div>
+<div class="sec-head"><span class="ic" style="background:var(--blue)"><svg><use href="#i-map"/></svg></span>
+<div><h2>タイプ別・おすすめの道</h2><p>3〜5年先まで考えよう</p></div></div>
+<div class="routes">
+<div class="route"><span class="ic" style="background:var(--teal-bg);color:var(--teal)"><svg><use href="#i-shield"/></svg></span><h3>安定＋上流志向</h3><p>大手・中堅SIer／ユーザー系 → 業界知識＋設計・PMへ</p></div>
+<div class="route"><span class="ic" style="background:var(--pink-bg);color:var(--pink)"><svg><use href="#i-heart"/></svg></span><h3>プロダクト志向</h3><p>在学中に作品を作って自社開発へ。届かなければ実務2年＋作品で再挑戦</p></div>
+<div class="route"><span class="ic" style="background:var(--blue-bg);color:var(--blue)"><svg><use href="#i-net"/></svg></span><h3>インフラ志向</h3><p>運用・ネットワーク構築 → 資格 → クラウド・セキュリティへ</p></div>
+<div class="route"><span class="ic" style="background:var(--amber-bg);color:var(--amber)"><svg><use href="#i-home"/></svg></span><h3>地元志向</h3><p>地域SIer、ユーザー系子会社、地場企業の社内SE</p></div>
+<div class="route"><span class="ic" style="background:var(--coral-bg);color:var(--coral)"><svg><use href="#i-rocket"/></svg></span><h3>収入上限志向</h3><p>PM・コンサル・専門領域へ。最初の会社で「説明できる成果」を作る</p></div>
+<div class="route"><span class="ic" style="background:var(--violet-bg);color:var(--violet)"><svg><use href="#i-people"/></svg></span><h3>ワークライフ重視</h3><p>社内SE、ユーザー系、SaaSのサポート。残業・有給の実績数字で判断</p></div>
+</div>
+<div class="callout good"><b class="ttl">どの道でも共通の武器</b>
+「自分が何を作り、何を良くしたか」を具体的に説明できる成果と、その記録。最初の会社が最終到達点ではありません。</div>
 </section>
 
-<!-- 9 -->
+<!-- 先輩の進路 -->
 <section id="record">
- <div class="sec-head"><span class="no" style="background:var(--amber)">9</span>
- <div><h2>国際理工カレッジの過去実績から見る現実</h2><p>2022〜2027年卒。先輩たちが実際にどこへ行っているか。</p></div></div>
+<div class="sec-head"><span class="ic" style="background:var(--blue)"><svg><use href="#i-people"/></svg></span>
+<div><h2>先輩たちは、どこへ行った？</h2><p>国際理工カレッジ 2022〜2027年卒の記録</p></div></div>
 
- <h3>9-1. データの前提（ここを外すと読み間違える）</h3>
- <div class="callout warn">
-  <ul style="margin:0">
-   <li>出典は就職管理表（2022〜2027年卒、2026年11月23日集計）から抽出した内定企業記入 <strong>全学科1,406件・539社</strong>。学生個人名は含まない集計値のみ。</li>
-   <li>学科対応はクラス記号からの推定：A＝ITスペシャリスト科、B・C＝情報処理科、D・E＝ゲームクリエイター科、F＝デザイン科、G〜K＝建築系、N＝未特定。</li>
-   <li><strong>2024年卒は管理表ファイルが1クラス分しか残っておらず欠落が大きい。</strong>年別比較には使えない。2027年卒は2026年11月時点の途中経過。</li>
-   <li>したがって以下は「卒業生全体の進路割合」ではなく、<strong>「管理表に残った内定記入の分布」</strong>。割合は目安として読む。</li>
-   <li>公表値では、2025年3月卒業生の就職率は学校全体で96.7%（卒業生214名／就職者207名、マイナビ進学掲載値）。</li>
-  </ul>
- </div>
+<div class="vs">
+<div class="card"><div class="num" style="color:var(--blue)">428件</div><p>IT系（ITスペシャリスト科＋情報処理科）<br>約131社</p></div>
+<div class="card"><div class="num" style="color:var(--pink)">259件</div><p>ゲームクリエイター科<br>約115社</p></div>
+</div>
 
- <h3>9-2. IT系（ITスペシャリスト科＋情報処理科）：428件・約131社</h3>
- <p>上位20社で全体の約58%を占めます。実績は特定の会社群に集中しています。</p>
- <div class="bars"><h4>IT系 内定記入の上位企業（件数）</h4>
-  <p class="note">428件中の件数と割合。形態は主事業による分類。</p>
-  <div class="bar-row"><span class="name">1. NID・MI（海浜幕張）</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">27件 <small>6.3%</small></span></div>
-  <div class="bar-row"><span class="name">2. 日本情報産業（NII）</span><span class="track"><span class="fill" style="width:93%"></span></span><span class="val">25件 <small>5.8%</small></span></div>
-  <div class="bar-row"><span class="name">3. アソウ・アルファ</span><span class="track"><span class="fill f-coral" style="width:78%"></span></span><span class="val">21件 <small>4.9%</small></span></div>
-  <div class="bar-row"><span class="name">4. 富士ソフト</span><span class="track"><span class="fill" style="width:63%"></span></span><span class="val">17件 <small>4.0%</small></span></div>
-  <div class="bar-row"><span class="name">5. TOPPANエッジITソリューション</span><span class="track"><span class="fill f-violet" style="width:59%"></span></span><span class="val">16件 <small>3.7%</small></span></div>
-  <div class="bar-row"><span class="name">6. 共立ソリューションズ</span><span class="track"><span class="fill f-amber" style="width:56%"></span></span><span class="val">15件 <small>3.5%</small></span></div>
-  <div class="bar-row"><span class="name">7. 第一情報システムズ</span><span class="track"><span class="fill f-coral" style="width:48%"></span></span><span class="val">13件 <small>3.0%</small></span></div>
-  <div class="bar-row"><span class="name">8. イーエスケイ（木更津）</span><span class="track"><span class="fill" style="width:44%"></span></span><span class="val">12件 <small>2.8%</small></span></div>
-  <div class="bar-row"><span class="name">8. メイテックフィルダーズ</span><span class="track"><span class="fill f-coral" style="width:44%"></span></span><span class="val">12件 <small>2.8%</small></span></div>
-  <div class="bar-row"><span class="name">8. ニッコクソフト</span><span class="track"><span class="fill" style="width:44%"></span></span><span class="val">12件 <small>2.8%</small></span></div>
-  <div class="bar-row"><span class="name">11. アルプスビジネスサービス</span><span class="track"><span class="fill f-coral" style="width:41%"></span></span><span class="val">11件 <small>2.6%</small></span></div>
-  <div class="bar-row"><span class="name">12. オープンアップ系</span><span class="track"><span class="fill f-coral" style="width:37%"></span></span><span class="val">10件 <small>2.3%</small></span></div>
-  <div class="bar-row"><span class="name">13. NSD</span><span class="track"><span class="fill" style="width:33%"></span></span><span class="val">9件 <small>2.1%</small></span></div>
-  <div class="bar-row"><span class="name">13. テクノプロ系</span><span class="track"><span class="fill f-coral" style="width:33%"></span></span><span class="val">9件 <small>2.1%</small></span></div>
-  <div class="bar-row"><span class="name">15. 明治安田システム・テクノロジー</span><span class="track"><span class="fill f-violet" style="width:30%"></span></span><span class="val">8件 <small>1.9%</small></span></div>
-  <p class="note" style="margin:14px 0 0">色の目安：青＝受託・SIer系、赤＝技術者派遣・SES・常駐中心、紫＝ユーザー系SI・運用、黄＝運用中心。形態の詳細：NID・MI＝受託・SIer＋自社製品、日本情報産業・富士ソフト・イーエスケイ・ニッコクソフト＝受託・SIer（常駐併営）、アソウ・アルファ＝技術者派遣・SES、TOPPANエッジITソリューション＝ユーザー系SI・運用、共立ソリューションズ＝運用中心、第一情報システムズ＝SES・常駐中心、メイテックフィルダーズ・オープンアップ系・テクノプロ系＝技術者派遣、アルプスビジネスサービス＝技術者派遣（無期雇用）、NSD＝受託・SIer、明治安田システム・テクノロジー＝ユーザー系SIer。</p>
- </div>
+<div class="big3">
+<div class="big"><span class="ic" style="background:var(--blue-bg);color:var(--blue)"><svg><use href="#i-building"/></svg></span>
+<div><h3>IT系の中心は「受託＋常駐・派遣」</h3><p>純粋な自社開発は例外。学校とつながりのある中堅SIer・派遣大手に枠が集中しています。</p></div></div>
+<div class="big"><span class="ic" style="background:var(--pink-bg);color:var(--pink)"><svg><use href="#i-game"/></svg></span>
+<div><h3>ゲーム科も、大半はIT系へ</h3><p>ゲーム会社は「1社に1人ずつ、多くの会社へ」。ゲーム本命は作品で勝ち取る進路、IT系は学校の実績枠で進む進路。</p></div></div>
+<div class="big"><span class="ic" style="background:var(--amber-bg);color:var(--amber)"><svg><use href="#i-eye"/></svg></span>
+<div><h3>件数 ＝ 入りやすさ。待遇の良さではない</h3><p>派遣・SES大手は毎年たくさん採用するから件数が多い。「みんなが行くから」ではなく、自分に合うかで判断。</p></div></div>
+</div>
 
- <div class="bars"><h4>IT系 形態別の割合（全体比）</h4>
-  <p class="note">形態分類できた約70%の内訳。残り約30%は1〜数件の企業に分散。</p>
-  <div class="bar-row"><span class="name">受託・SIer系（常駐併営・自社製品・ユーザー系含む）</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">約38%</span></div>
-  <div class="bar-row"><span class="name">技術者派遣・SES・常駐中心</span><span class="track"><span class="fill f-coral" style="width:63%"></span></span><span class="val">約24%</span></div>
-  <div class="bar-row"><span class="name">運用・BPO中心</span><span class="track"><span class="fill f-amber" style="width:11%"></span></span><span class="val">約4%</span></div>
-  <div class="bar-row"><span class="name">自社開発・パッケージ</span><span class="track"><span class="fill f-teal" style="width:3%"></span></span><span class="val">1%未満</span></div>
-  <div class="bar-row"><span class="name">残り（1〜数件の企業に分散）</span><span class="track"><span class="fill f-gray" style="width:79%"></span></span><span class="val">約30%</span></div>
- </div>
- <div class="callout info"><b class="ttl">読み取り（IT系）</b>
- IT系の就職先の実態は「受託・SIer＋常駐・派遣」が中心で、純粋な自社開発は例外。学校とつながりのある中堅SIer・派遣大手に枠が集中しています。千葉県内本社（NID・MI、イーエスケイ等）も上位に入ります。</div>
+<h3>IT系（428件）— 会社の形の割合</h3>
+<div class="bars">
+<p class="note">形が分類できた約70%の内訳。残り約30%は1〜数件の企業に分散。</p>
+<div class="bar-row"><span class="name">受託・SIer系</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">約38%</span></div>
+<div class="bar-row"><span class="name">派遣・SES・常駐中心</span><span class="track"><span class="fill f-coral" style="width:63%"></span></span><span class="val">約24%</span></div>
+<div class="bar-row"><span class="name">運用・BPO中心</span><span class="track"><span class="fill f-amber" style="width:11%"></span></span><span class="val">約4%</span></div>
+<div class="bar-row"><span class="name">自社開発・パッケージ</span><span class="track"><span class="fill f-teal" style="width:3%"></span></span><span class="val">1%未満</span></div>
+<div class="bar-row"><span class="name">残り（分散）</span><span class="track"><span class="fill f-gray" style="width:79%"></span></span><span class="val">約30%</span></div>
+</div>
 
- <h4>IT系学科ごとの内訳</h4>
- <div class="grid2">
-  <div class="mini"><h4>ITスペシャリスト科（A）：91件・約54社</h4>
-   <p class="small">管理表に残るのは2024・2026・2027年卒分のみで、他学科より母集団が小さい点に注意。</p>
-   <p>上位は各4件で並びます：NSD、明治安田システム・テクノロジー（ユーザー系SIer）、メイテックフィルダーズ（派遣）、DIT（SIer＋自社製品）、テクノプロ系（派遣）、ベオスアイティーホールディングス（SES）、NID・MI、アウトソーシング／BREXA系、トランスコスモス（BPO）。次いでアルプスビジネスサービス3件。</p>
-   <p>1件のみの企業が36社・39.6%と分散が大きく、特定企業への集中は情報処理科より弱い。ユーザー系SIerや上場SIer（NSD、DIT）の名前が上位に並ぶのが特徴です。</p></div>
-  <div class="mini"><h4>情報処理科（B・C）：337件・約101社</h4>
-   <p>上位：日本情報産業 23件（6.8%）、NID・MI 23件（6.8%）、アソウ・アルファ 20件（5.9%）、富士ソフト 15件、共立ソリューションズ 15件、TOPPANエッジITソリューション 15件、第一情報システムズ 12件、ニッコクソフト 12件、イーエスケイ 11件。</p>
-   <p>上位10社で45.7%。学校とつながりのある中堅SIer・常駐型・派遣大手への集中が最もはっきり出る学科です。</p></div>
- </div>
- <div class="bars"><h4>情報処理科 上位企業の件数（337件中）</h4>
-  <p class="note">上位10社で45.7%。</p>
-  <div class="bar-row"><span class="name">日本情報産業</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">23件 <small>6.8%</small></span></div>
-  <div class="bar-row"><span class="name">NID・MI</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">23件 <small>6.8%</small></span></div>
-  <div class="bar-row"><span class="name">アソウ・アルファ</span><span class="track"><span class="fill f-coral" style="width:87%"></span></span><span class="val">20件 <small>5.9%</small></span></div>
-  <div class="bar-row"><span class="name">富士ソフト</span><span class="track"><span class="fill" style="width:65%"></span></span><span class="val">15件</span></div>
-  <div class="bar-row"><span class="name">共立ソリューションズ</span><span class="track"><span class="fill f-amber" style="width:65%"></span></span><span class="val">15件</span></div>
-  <div class="bar-row"><span class="name">TOPPANエッジITソリューション</span><span class="track"><span class="fill f-violet" style="width:65%"></span></span><span class="val">15件</span></div>
-  <div class="bar-row"><span class="name">第一情報システムズ</span><span class="track"><span class="fill f-coral" style="width:52%"></span></span><span class="val">12件</span></div>
-  <div class="bar-row"><span class="name">ニッコクソフト</span><span class="track"><span class="fill" style="width:52%"></span></span><span class="val">12件</span></div>
-  <div class="bar-row"><span class="name">イーエスケイ</span><span class="track"><span class="fill" style="width:48%"></span></span><span class="val">11件</span></div>
- </div>
- <div class="card"><p style="margin:0"><strong>国際ITビジネス科（1G）</strong>：新設学科で、管理表に内定記入はまだ0件。実績データはないため、判断は他学科の実績と求人内容から行います。</p></div>
+<div class="bars"><h3>IT系 — 内定が多い会社（428件中）</h3>
+<p class="note">上位20社で全体の約58%。青＝受託・SIer系、赤＝派遣・SES・常駐中心、紫＝ユーザー系SI・運用、黄＝運用中心。</p>
+<div class="bar-row"><span class="name">1. NID・MI（海浜幕張）</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">27件 <small>6.3%</small></span></div>
+<div class="bar-row"><span class="name">2. 日本情報産業（NII）</span><span class="track"><span class="fill" style="width:93%"></span></span><span class="val">25件 <small>5.8%</small></span></div>
+<div class="bar-row"><span class="name">3. アソウ・アルファ</span><span class="track"><span class="fill f-coral" style="width:78%"></span></span><span class="val">21件 <small>4.9%</small></span></div>
+<div class="bar-row"><span class="name">4. 富士ソフト</span><span class="track"><span class="fill" style="width:63%"></span></span><span class="val">17件 <small>4.0%</small></span></div>
+<div class="bar-row"><span class="name">5. TOPPANエッジITソリューション</span><span class="track"><span class="fill f-violet" style="width:59%"></span></span><span class="val">16件 <small>3.7%</small></span></div>
+<div class="bar-row"><span class="name">6. 共立ソリューションズ</span><span class="track"><span class="fill f-amber" style="width:56%"></span></span><span class="val">15件 <small>3.5%</small></span></div>
+<div class="bar-row"><span class="name">7. 第一情報システムズ</span><span class="track"><span class="fill f-coral" style="width:48%"></span></span><span class="val">13件 <small>3.0%</small></span></div>
+<div class="bar-row"><span class="name">8. イーエスケイ（木更津）</span><span class="track"><span class="fill" style="width:44%"></span></span><span class="val">12件 <small>2.8%</small></span></div>
+<div class="bar-row"><span class="name">8. メイテックフィルダーズ</span><span class="track"><span class="fill f-coral" style="width:44%"></span></span><span class="val">12件 <small>2.8%</small></span></div>
+<div class="bar-row"><span class="name">8. ニッコクソフト</span><span class="track"><span class="fill" style="width:44%"></span></span><span class="val">12件 <small>2.8%</small></span></div>
+<div class="bar-row"><span class="name">11. アルプスビジネスサービス</span><span class="track"><span class="fill f-coral" style="width:41%"></span></span><span class="val">11件 <small>2.6%</small></span></div>
+<div class="bar-row"><span class="name">12. オープンアップ系</span><span class="track"><span class="fill f-coral" style="width:37%"></span></span><span class="val">10件 <small>2.3%</small></span></div>
+<div class="bar-row"><span class="name">13. NSD</span><span class="track"><span class="fill" style="width:33%"></span></span><span class="val">9件 <small>2.1%</small></span></div>
+<div class="bar-row"><span class="name">13. テクノプロ系</span><span class="track"><span class="fill f-coral" style="width:33%"></span></span><span class="val">9件 <small>2.1%</small></span></div>
+<div class="bar-row"><span class="name">15. 明治安田システム・テクノロジー</span><span class="track"><span class="fill f-violet" style="width:30%"></span></span><span class="val">8件 <small>1.9%</small></span></div>
+<p class="note" style="margin:14px 0 0">千葉県内本社（NID・MI、イーエスケイ等）も上位に入ります。</p>
+</div>
 
- <h3>9-3. ゲームクリエイター科：259件・約115社</h3>
- <p>上位20社で約58%。ただし上位はゲーム会社ではありません。</p>
- <div class="bars"><h4>ゲームクリエイター科 内定記入の上位企業（件数）</h4>
-  <p class="note">259件中の件数と割合。</p>
-  <div class="bar-row"><span class="name">1. アソウ・アルファ</span><span class="track"><span class="fill f-coral" style="width:100%"></span></span><span class="val">27件 <small>10.3%</small></span></div>
-  <div class="bar-row"><span class="name">2. 平山</span><span class="track"><span class="fill f-gray" style="width:56%"></span></span><span class="val">15件 <small>5.7%</small></span></div>
-  <div class="bar-row"><span class="name">3. 日本情報産業（NII）</span><span class="track"><span class="fill" style="width:41%"></span></span><span class="val">11件 <small>4.2%</small></span></div>
-  <div class="bar-row"><span class="name">3. イーエスケイ</span><span class="track"><span class="fill" style="width:41%"></span></span><span class="val">11件 <small>4.2%</small></span></div>
-  <div class="bar-row"><span class="name">5. アウトソーシング／BREXA系</span><span class="track"><span class="fill f-coral" style="width:37%"></span></span><span class="val">10件 <small>3.8%</small></span></div>
-  <div class="bar-row"><span class="name">6. アルプスビジネスサービス</span><span class="track"><span class="fill f-coral" style="width:33%"></span></span><span class="val">9件 <small>3.4%</small></span></div>
-  <div class="bar-row"><span class="name">6. 共立ソリューションズ</span><span class="track"><span class="fill f-amber" style="width:33%"></span></span><span class="val">9件 <small>3.4%</small></span></div>
-  <div class="bar-row"><span class="name">8. 富士ソフト</span><span class="track"><span class="fill" style="width:30%"></span></span><span class="val">8件 <small>3.1%</small></span></div>
-  <div class="bar-row"><span class="name">9. NID・MI</span><span class="track"><span class="fill" style="width:22%"></span></span><span class="val">6件 <small>2.3%</small></span></div>
-  <div class="bar-row"><span class="name">9. エイジェック</span><span class="track"><span class="fill f-coral" style="width:22%"></span></span><span class="val">6件 <small>2.3%</small></span></div>
-  <div class="bar-row"><span class="name">11. アプリケーションプロダクト</span><span class="track"><span class="fill f-teal" style="width:19%"></span></span><span class="val">5件 <small>1.9%</small></span></div>
-  <div class="bar-row"><span class="name">11. メディア22世紀</span><span class="track"><span class="fill f-pink" style="width:19%"></span></span><span class="val">5件 <small>1.9%</small></span></div>
-  <p class="note" style="margin:14px 0 0">形態：アソウ・アルファ＝技術者派遣・SES、平山＝製造請負・派遣（IT専業ではない）、日本情報産業・イーエスケイ・富士ソフト＝受託・SIer、アウトソーシング／BREXA系＝技術者・製造派遣、アルプスビジネスサービス＝技術者派遣、共立ソリューションズ＝運用中心、NID・MI＝受託・SIer＋自社製品、エイジェック＝人材派遣、アプリケーションプロダクト＝自社開発・パッケージ、メディア22世紀＝ゲーム・エンタメ系。</p>
- </div>
- <div class="bars"><h4>ゲームクリエイター科 形態別の割合（全体比）</h4>
-  <p class="note">形態分類できた約65%の内訳。残り約35%は1〜数件の企業に分散。</p>
-  <div class="bar-row"><span class="name">技術者派遣・SES・常駐中心</span><span class="track"><span class="fill f-coral" style="width:71%"></span></span><span class="val">約25%</span></div>
-  <div class="bar-row"><span class="name">受託・SIer系</span><span class="track"><span class="fill" style="width:57%"></span></span><span class="val">約20%</span></div>
-  <div class="bar-row"><span class="name">製造請負・派遣</span><span class="track"><span class="fill f-gray" style="width:29%"></span></span><span class="val">約10%</span></div>
-  <div class="bar-row"><span class="name">ゲーム・エンタメ系</span><span class="track"><span class="fill f-pink" style="width:11%"></span></span><span class="val">約4%</span></div>
-  <div class="bar-row"><span class="name">運用中心</span><span class="track"><span class="fill f-amber" style="width:9%"></span></span><span class="val">約3%</span></div>
-  <div class="bar-row"><span class="name">自社開発・パッケージ</span><span class="track"><span class="fill f-teal" style="width:6%"></span></span><span class="val">約2%</span></div>
-  <div class="bar-row"><span class="name">残り（1〜数件の企業に分散）</span><span class="track"><span class="fill f-gray" style="width:100%"></span></span><span class="val">約35%</span></div>
-  <p class="note" style="margin:12px 0 0">この分散部分にゲーム会社（セガ、プラチナゲームズ、キャメロット等、公表の主な就職先に名前が出る会社）が含まれます。</p>
- </div>
- <div class="callout info"><b class="ttl">読み取り（ゲーム科）</b>
- ゲーム科でも、人数ベースでは大半がIT系（SIer・派遣・SES・運用）へ進んでいます。ゲーム会社への就職は「1社に何人も」ではなく「1社に1人ずつ、多くの会社へ分散」する形。つまりゲーム本命は学校の枠ではなく、個人の作品・ポートフォリオで勝ち取る進路であり、IT系は学校の実績枠で進む進路、という二層構造になっています。</div>
+<details><summary>学科ごとの内訳（ITスペシャリスト科／情報処理科／国際ITビジネス科）<span class="plus">＋</span></summary><div class="body">
+<h4>ITスペシャリスト科：91件・約54社</h4>
+<p>上位は各4件で並びます：NSD、明治安田システム・テクノロジー（ユーザー系SIer）、メイテックフィルダーズ（派遣）、DIT（SIer＋自社製品）、テクノプロ系（派遣）、ベオスアイティーホールディングス（SES）、NID・MI、アウトソーシング／BREXA系、トランスコスモス（BPO）。次いでアルプスビジネスサービス3件。</p>
+<p>1件のみの企業が36社・39.6%と分散が大きく、特定企業への集中は情報処理科より弱い。ユーザー系SIerや上場SIer（NSD、DIT）の名前が上位に並ぶのが特徴です。管理表に残るのは2024・2026・2027年卒分のみで、他学科より母集団が小さい点に注意。</p>
+<h4>情報処理科：337件・約101社（上位10社で45.7%）</h4>
+<div class="bars" style="box-shadow:none">
+<div class="bar-row"><span class="name">日本情報産業</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">23件 <small>6.8%</small></span></div>
+<div class="bar-row"><span class="name">NID・MI</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">23件 <small>6.8%</small></span></div>
+<div class="bar-row"><span class="name">アソウ・アルファ</span><span class="track"><span class="fill f-coral" style="width:87%"></span></span><span class="val">20件 <small>5.9%</small></span></div>
+<div class="bar-row"><span class="name">富士ソフト</span><span class="track"><span class="fill" style="width:65%"></span></span><span class="val">15件</span></div>
+<div class="bar-row"><span class="name">共立ソリューションズ</span><span class="track"><span class="fill f-amber" style="width:65%"></span></span><span class="val">15件</span></div>
+<div class="bar-row"><span class="name">TOPPANエッジITソリューション</span><span class="track"><span class="fill f-violet" style="width:65%"></span></span><span class="val">15件</span></div>
+<div class="bar-row"><span class="name">第一情報システムズ</span><span class="track"><span class="fill f-coral" style="width:52%"></span></span><span class="val">12件</span></div>
+<div class="bar-row"><span class="name">ニッコクソフト</span><span class="track"><span class="fill" style="width:52%"></span></span><span class="val">12件</span></div>
+<div class="bar-row"><span class="name">イーエスケイ</span><span class="track"><span class="fill" style="width:48%"></span></span><span class="val">11件</span></div>
+</div>
+<p>学校とつながりのある中堅SIer・常駐型・派遣大手への集中が最もはっきり出る学科です。</p>
+<h4>国際ITビジネス科（1G）</h4>
+<p>新設学科で、管理表に内定記入はまだ0件。実績データはないため、判断は他学科の実績と求人内容から行います。</p>
+</div></details>
 
- <h3>9-4. 実績データの正しい使い方</h3>
- <div class="concl">
-  <div class="item"><span class="n">1</span><p><strong>実績件数＝入りやすさと採用枠の大きさの指標</strong>であって、待遇や適性の指標ではない。派遣・SES大手は毎年大量採用するため件数が多くなる。</p></div>
-  <div class="item"><span class="n">2</span><p>実績が多い会社は、先輩がいて相談でき、選考情報が学校に蓄積しているという利点がある。逆に実績ゼロの会社は情報が薄い分、自分で調べる必要がある。</p></div>
-  <div class="item"><span class="n">3</span><p>「みんなが行っているから」ではなく、「その形態・職種・勤務地が自分の希望と合うか」で判断する。特にゲーム科から製造請負・派遣へ進む場合は、職種が希望と合っているかの確認が必須。</p></div>
-  <div class="item"><span class="n">4</span><p>説明会リストの◎推薦は実績とほぼ一致していた（2026年12月照合）。学校の推薦には根拠があるが、最終判断は配属・案件・勤務地の確認後に行う。</p></div>
- </div>
+<h3>ゲーム科（259件）— 会社の形の割合</h3>
+<div class="bars">
+<p class="note">形が分類できた約65%の内訳。残り約35%は1〜数件の企業に分散し、この中にゲーム会社（セガ、プラチナゲームズ、キャメロット等）が含まれます。</p>
+<div class="bar-row"><span class="name">派遣・SES・常駐中心</span><span class="track"><span class="fill f-coral" style="width:71%"></span></span><span class="val">約25%</span></div>
+<div class="bar-row"><span class="name">受託・SIer系</span><span class="track"><span class="fill" style="width:57%"></span></span><span class="val">約20%</span></div>
+<div class="bar-row"><span class="name">製造請負・派遣</span><span class="track"><span class="fill f-gray" style="width:29%"></span></span><span class="val">約10%</span></div>
+<div class="bar-row"><span class="name">ゲーム・エンタメ系</span><span class="track"><span class="fill f-pink" style="width:11%"></span></span><span class="val">約4%</span></div>
+<div class="bar-row"><span class="name">運用中心</span><span class="track"><span class="fill f-amber" style="width:9%"></span></span><span class="val">約3%</span></div>
+<div class="bar-row"><span class="name">自社開発・パッケージ</span><span class="track"><span class="fill f-teal" style="width:6%"></span></span><span class="val">約2%</span></div>
+<div class="bar-row"><span class="name">残り（分散）</span><span class="track"><span class="fill f-gray" style="width:100%"></span></span><span class="val">約35%</span></div>
+</div>
+
+<div class="bars"><h3>ゲーム科 — 内定が多い会社（259件中）</h3>
+<p class="note">上位20社で約58%。ただし上位はゲーム会社ではありません。</p>
+<div class="bar-row"><span class="name">1. アソウ・アルファ</span><span class="track"><span class="fill f-coral" style="width:100%"></span></span><span class="val">27件 <small>10.3%</small></span></div>
+<div class="bar-row"><span class="name">2. 平山</span><span class="track"><span class="fill f-gray" style="width:56%"></span></span><span class="val">15件 <small>5.7%</small></span></div>
+<div class="bar-row"><span class="name">3. 日本情報産業（NII）</span><span class="track"><span class="fill" style="width:41%"></span></span><span class="val">11件 <small>4.2%</small></span></div>
+<div class="bar-row"><span class="name">3. イーエスケイ</span><span class="track"><span class="fill" style="width:41%"></span></span><span class="val">11件 <small>4.2%</small></span></div>
+<div class="bar-row"><span class="name">5. アウトソーシング／BREXA系</span><span class="track"><span class="fill f-coral" style="width:37%"></span></span><span class="val">10件 <small>3.8%</small></span></div>
+<div class="bar-row"><span class="name">6. アルプスビジネスサービス</span><span class="track"><span class="fill f-coral" style="width:33%"></span></span><span class="val">9件 <small>3.4%</small></span></div>
+<div class="bar-row"><span class="name">6. 共立ソリューションズ</span><span class="track"><span class="fill f-amber" style="width:33%"></span></span><span class="val">9件 <small>3.4%</small></span></div>
+<div class="bar-row"><span class="name">8. 富士ソフト</span><span class="track"><span class="fill" style="width:30%"></span></span><span class="val">8件 <small>3.1%</small></span></div>
+<div class="bar-row"><span class="name">9. NID・MI</span><span class="track"><span class="fill" style="width:22%"></span></span><span class="val">6件 <small>2.3%</small></span></div>
+<div class="bar-row"><span class="name">9. エイジェック</span><span class="track"><span class="fill f-coral" style="width:22%"></span></span><span class="val">6件 <small>2.3%</small></span></div>
+<div class="bar-row"><span class="name">11. アプリケーションプロダクト</span><span class="track"><span class="fill f-teal" style="width:19%"></span></span><span class="val">5件 <small>1.9%</small></span></div>
+<div class="bar-row"><span class="name">11. メディア22世紀</span><span class="track"><span class="fill f-pink" style="width:19%"></span></span><span class="val">5件 <small>1.9%</small></span></div>
+<p class="note" style="margin:14px 0 0">平山＝製造請負・派遣（IT専業ではない）、エイジェック＝人材派遣、アプリケーションプロダクト＝自社開発・パッケージ、メディア22世紀＝ゲーム・エンタメ系。ゲーム科から製造請負・派遣へ進む場合は、職種が希望と合っているかの確認が必須です。</p>
+</div>
+
+<div class="callout warn"><b class="ttl">この数字の読み方（大事）</b>
+これは「卒業生全体の進路割合」ではなく、<strong>就職管理表に残った内定記入の分布</strong>です。割合は目安として読んでください。</div>
+<details><summary>データの前提を詳しく<span class="plus">＋</span></summary><div class="body">
+<ul>
+<li>出典は就職管理表（2022〜2027年卒、2026年11月23日集計）から抽出した内定企業記入 <strong>全学科1,406件・539社</strong>。学生個人名は含まない集計値のみ。</li>
+<li>学科対応はクラス記号からの推定：A＝ITスペシャリスト科、B・C＝情報処理科、D・E＝ゲームクリエイター科、F＝デザイン科、G〜K＝建築系、N＝未特定。</li>
+<li><strong>2024年卒は管理表ファイルが1クラス分しか残っておらず欠落が大きい。</strong>年別比較には使えない。2027年卒は2026年11月時点の途中経過。</li>
+<li>公表値では、2025年3月卒業生の就職率は学校全体で96.7%（卒業生214名／就職者207名、マイナビ進学掲載値）。</li>
+<li>実績が多い会社は、先輩がいて相談でき、選考情報が学校に蓄積している利点がある。実績ゼロの会社は、自分で調べる必要がある。</li>
+<li>説明会リストの◎推薦は実績とほぼ一致していた（2026年12月照合）。学校の推薦には根拠があるが、最終判断は配属・案件・勤務地の確認後に。</li>
+</ul>
+</div></details>
 </section>
 
-<!-- 10 -->
+<!-- チェック -->
 <section id="sheet">
- <div class="sec-head"><span class="no" style="background:var(--coral)">10</span>
- <div><h2>学生向け判断基準チェックシート</h2><p>印象ではなく、10項目を点数化して比べます。</p></div></div>
- <p>会社を比べるときは、次の10項目を点数化します（各10点、合計100点）。分からない項目は0点ではなく「未確認」として、説明会・面接で聞く質問に変えます。下のシートでその場で入力できます（入力はこのページを開いている間だけ保持され、保存はされません）。2社まで切り替えて比べられます。</p>
+<div class="sec-head"><span class="ic" style="background:var(--pink)"><svg><use href="#i-check"/></svg></span>
+<div><h2>会社チェックシート</h2><p>気になる会社を、点数で比べよう</p></div></div>
+<p style="font-weight:700">10項目をスライダーで点数付け（各10点・合計100点）。分からない項目は「未確認」を押す。それが説明会で聞く質問になります。2社まで比べられます。入力は保存されません。</p>
 
- <div class="sheet" id="checksheet">
-  <div class="company-tabs" role="group" aria-label="比べる会社">
-   <button type="button" id="tabA" aria-pressed="true">会社A</button>
-   <button type="button" id="tabB" aria-pressed="false">会社B</button>
-  </div>
-  <label class="cname" for="companyName">会社名（任意）</label>
-  <input type="text" id="companyName" placeholder="例：気になっている会社名" autocomplete="off">
-  <div id="checkItems"></div>
-  <div class="sheet-result" aria-live="polite">
-   <div class="total"><b id="totalScore">0</b><span>／ 100点（確認済み <span id="confirmedCount">0</span>／10項目）</span></div>
-   <div class="meter"><div class="fill" id="meterFill" style="width:0%"></div></div>
-   <div class="flags" id="resultFlags"></div>
-   <div class="sheet-actions">
-    <button type="button" class="primary" id="copyBtn">結果をコピー</button>
-    <button type="button" id="resetBtn">この会社をリセット</button>
-   </div>
-   <p class="small" id="copyMsg" style="margin:8px 0 0"></p>
-  </div>
- </div>
+<div class="sheet">
+<div class="company-tabs" role="group" aria-label="比べる会社">
+<button type="button" id="tabA" aria-pressed="true">会社A</button>
+<button type="button" id="tabB" aria-pressed="false">会社B</button>
+</div>
+<label class="cname" for="companyName">会社名（書かなくてもOK）</label>
+<input type="text" id="companyName" placeholder="例：気になっている会社名" autocomplete="off">
+<div id="checkItems"></div>
+<div class="sheet-result" aria-live="polite">
+<div class="total"><b id="totalScore">0</b><span>／ 100点（答えた項目 <span id="confirmedCount">0</span>／10）</span></div>
+<div class="meter"><div class="fill" id="meterFill" style="width:0%"></div></div>
+<div id="resultFlags" style="font-weight:700"></div>
+<div class="sheet-actions">
+<button type="button" class="primary" id="copyBtn">結果をコピー</button>
+<button type="button" id="resetBtn">この会社をリセット</button>
+</div>
+<p class="small" id="copyMsg" style="margin:8px 0 0"></p>
+</div>
+</div>
 
- <div class="card compare-box"><h4 style="margin-top:0">2社の比較</h4>
-  <table><thead><tr><th></th><th id="cmpNameA">会社A</th><th id="cmpNameB">会社B</th></tr></thead>
-  <tbody>
-   <tr><td>合計点</td><td id="cmpTotalA">0点</td><td id="cmpTotalB">0点</td></tr>
-   <tr><td>未確認の項目数</td><td id="cmpUnknownA">0項目</td><td id="cmpUnknownB">0項目</td></tr>
-   <tr><td>項目1 職種の一致</td><td id="cmpJobA">—</td><td id="cmpJobB">—</td></tr>
-   <tr><td>項目3 勤務地</td><td id="cmpPlaceA">—</td><td id="cmpPlaceB">—</td></tr>
-  </tbody></table>
- </div>
+<div class="compare"><h3 style="margin-top:0">2社のくらべっこ</h3>
+<table><thead><tr><th></th><th id="cmpNameA">会社A</th><th id="cmpNameB">会社B</th></tr></thead>
+<tbody>
+<tr><td>合計点</td><td id="cmpTotalA">0点</td><td id="cmpTotalB">0点</td></tr>
+<tr><td>未確認の数</td><td id="cmpUnknownA">0項目</td><td id="cmpUnknownB">0項目</td></tr>
+<tr><td>1. 仕事が合う？</td><td id="cmpJobA">—</td><td id="cmpJobB">—</td></tr>
+<tr><td>3. 通える？</td><td id="cmpPlaceA">—</td><td id="cmpPlaceB">—</td></tr>
+</tbody></table></div>
 
- <div class="callout warn"><b class="ttl">使い方のルール</b>
-  <ul style="margin:0">
-   <li>合計点だけでなく、項目1（職種）と項目3（勤務地）が極端に低い会社は、合計が高くても慎重に。毎日通い、毎日やる作業だから。</li>
-   <li>「未確認」が3項目以上ある会社は、内定承諾の前に必ず確認する。確認できないこと自体が情報。</li>
-   <li>実績件数（項目9）は10点満点中の一部に過ぎない。実績が多い派遣大手が、希望と合わない職種なら高得点にはならない。</li>
-   <li>2社で迷ったら、3年後の自分が説明できる成果（作品・資格・担当工程）を作れる方を選ぶ。</li>
-  </ul></div>
+<div class="callout warn"><b class="ttl">使い方のルール</b>
+<ul style="margin:0;padding-left:1.3em">
+<li>合計点だけでなく、1（仕事）と3（通える場所）が極端に低い会社は慎重に。毎日通って、毎日やる作業だから。</li>
+<li>「未確認」が3つ以上ある会社は、内定を承諾する前に必ず確認。確認できないこと自体が情報。</li>
+<li>実績の多さ（項目9）は一部だけ。実績が多い派遣大手でも、希望と合わない職種なら高得点にはならない。</li>
+<li>2社で迷ったら、3年後の自分が説明できる成果を作れる方を選ぶ。</li>
+</ul></div>
 </section>
 
-<!-- sources -->
-<section id="sources">
- <div class="sec-head"><span class="no" style="background:#8b96b0">※</span>
- <div><h2>出典・参考</h2><p>2026年12月確認</p></div></div>
- <div class="card sources"><ul style="margin:0">
-  <li>SES・受託・自社開発の契約形態と年収傾向：<a href="https://k7s.biz/Aria/ses-jutaku-jisha-chigai/">https://k7s.biz/Aria/ses-jutaku-jisha-chigai/</a></li>
-  <li>未経験入社の年収目安・難易度：<a href="https://be-shine.jp/blog/b464/">https://be-shine.jp/blog/b464/</a></li>
-  <li>職種別平均年収（doda平均年収ランキング2025年版）：<a href="https://doda.jp/guide/heikin/syokusyu/index.html">https://doda.jp/guide/heikin/syokusyu/index.html</a></li>
-  <li>大手SIerの初任給・平均年収：<a href="https://media.campiapp.com/it-strong-universities/">https://media.campiapp.com/it-strong-universities/</a> ほか各社有価証券報告書・採用ページ</li>
-  <li>大手SES・技術者派遣の比較：<a href="https://tech-go.jp/it-engineer/ses/major-company">https://tech-go.jp/it-engineer/ses/major-company</a></li>
-  <li>自社開発・SaaS企業の代表例：<a href="https://tech-go.jp/it-engineer/company">https://tech-go.jp/it-engineer/company</a></li>
-  <li>運用オペレーター・ヘルプデスクの年収目安：<a href="https://www.itcross.jp/media/3601/">https://www.itcross.jp/media/3601/</a></li>
-  <li>専門学校卒の就職実態：<a href="https://optionsnowboards.com/employment-reality">https://optionsnowboards.com/employment-reality</a></li>
-  <li>SIerの系統分類（メーカー系・ユーザー系・独立系・外資系・コンサル系）：<a href="https://tech-go.jp/it-engineer/sier/company-list">https://tech-go.jp/it-engineer/sier/company-list</a></li>
-  <li>SIer分類と親会社関係の確認：<a href="https://middle-engineer.com/knowledge/sier-types/">https://middle-engineer.com/knowledge/sier-types/</a></li>
-  <li>QA・ゲームデバッグ専門会社の顔ぶれ：<a href="https://betterqa.co/top-10-software-qa-companies-in-japan/">https://betterqa.co/top-10-software-qa-companies-in-japan/</a></li>
-  <li>本校内定実績：就職管理表2022〜2027年卒の集計（2026年11月23日、全学科1,406件・539社。集計値のみ使用）</li>
-  <li>本校就職率（2025年3月卒・学校全体96.7%）：<a href="https://shingaku.mynavi.jp/gakkou/gk000664/">https://shingaku.mynavi.jp/gakkou/gk000664/</a></li>
-  <li>ゲームクリエイター科の主な就職先（2025年3月卒）：<a href="https://shingakunet.com/gakko/SC001598/gakubugakka/00000000000210011/">https://shingakunet.com/gakko/SC001598/gakubugakka/00000000000210011/</a></li>
- </ul>
- <p class="small" style="margin-bottom:0">※年収・初任給は調査時点の目安。応募時は各社の最新の募集要項で確認すること。</p></div>
-</section>
+<details><summary>出典・参考（2026年12月確認）<span class="plus">＋</span></summary><div class="body">
+<ul style="word-break:break-all;font-size:14.5px">
+<li>SES・受託・自社開発の契約形態と年収傾向：<a href="https://k7s.biz/Aria/ses-jutaku-jisha-chigai/">https://k7s.biz/Aria/ses-jutaku-jisha-chigai/</a></li>
+<li>未経験入社の年収目安・難易度：<a href="https://be-shine.jp/blog/b464/">https://be-shine.jp/blog/b464/</a></li>
+<li>職種別平均年収（doda平均年収ランキング2025年版）：<a href="https://doda.jp/guide/heikin/syokusyu/index.html">https://doda.jp/guide/heikin/syokusyu/index.html</a></li>
+<li>大手SIerの初任給・平均年収：<a href="https://media.campiapp.com/it-strong-universities/">https://media.campiapp.com/it-strong-universities/</a> ほか各社有価証券報告書・採用ページ</li>
+<li>大手SES・技術者派遣の比較：<a href="https://tech-go.jp/it-engineer/ses/major-company">https://tech-go.jp/it-engineer/ses/major-company</a></li>
+<li>自社開発・SaaS企業の代表例：<a href="https://tech-go.jp/it-engineer/company">https://tech-go.jp/it-engineer/company</a></li>
+<li>運用オペレーター・ヘルプデスクの年収目安：<a href="https://www.itcross.jp/media/3601/">https://www.itcross.jp/media/3601/</a></li>
+<li>専門学校卒の就職実態：<a href="https://optionsnowboards.com/employment-reality">https://optionsnowboards.com/employment-reality</a></li>
+<li>SIerの系統分類：<a href="https://tech-go.jp/it-engineer/sier/company-list">https://tech-go.jp/it-engineer/sier/company-list</a>／<a href="https://middle-engineer.com/knowledge/sier-types/">https://middle-engineer.com/knowledge/sier-types/</a></li>
+<li>QA・ゲームデバッグ専門会社：<a href="https://betterqa.co/top-10-software-qa-companies-in-japan/">https://betterqa.co/top-10-software-qa-companies-in-japan/</a></li>
+<li>本校内定実績：就職管理表2022〜2027年卒の集計（2026年11月23日、全学科1,406件・539社。集計値のみ使用）</li>
+<li>本校就職率（2025年3月卒・学校全体96.7%）：<a href="https://shingaku.mynavi.jp/gakkou/gk000664/">https://shingaku.mynavi.jp/gakkou/gk000664/</a></li>
+<li>ゲームクリエイター科の主な就職先（2025年3月卒）：<a href="https://shingakunet.com/gakko/SC001598/gakubugakka/00000000000210011/">https://shingakunet.com/gakko/SC001598/gakubugakka/00000000000210011/</a></li>
+</ul>
+<p class="small">※年収・初任給は調査時点の目安。応募時は各社の最新の募集要項で確認すること。</p>
+</div></details>
 
-<footer>
- <p>IT系企業の選び方（2026年12月15日版 v4）／ 自社開発・受託開発・SES・派遣と、職種・規模・報酬・安定度の見方</p>
-</footer>
+<footer><p>IT系企業の選び方（2026年12月15日版 v4・図解版）</p></footer>
 </div>
 
 <script>
 (function(){
- var ITEMS=[
-  {t:"職種の一致",what:"確認すること：1年目に実際にやる作業（開発／テスト／運用の割合）",good:"希望職種の作業が中心"},
-  {t:"形態の一致",what:"確認すること：自社／受託／SES／派遣、常駐比率、案件・配属の決め方",good:"希望形態と合い、選択・希望反映の仕組みがある"},
-  {t:"勤務地",what:"確認すること：配属先の範囲、転勤・案件ごとの移動、通勤時間",good:"生活圏内で安定"},
-  {t:"雇用と安定",what:"確認すること：正社員か無期雇用派遣か、待機時給与、離職率・平均勤続",good:"無期雇用、待機満額、離職率が低い"},
-  {t:"報酬の内訳",what:"確認すること：初任給に含まれる固定残業・手当、賞与、昇給、単価還元率",good:"内訳が開示され、固定残業が少ない"},
-  {t:"労働時間",what:"確認すること：平均残業、有給取得日数、夜勤・オンコールの有無",good:"残業20時間以下、有給取得実績あり"},
-  {t:"教育・研修",what:"確認すること：研修期間・内容・有給か、資格支援、メンター制度",good:"有給研修＋資格手当＋相談相手がいる"},
-  {t:"技術の将来性",what:"確認すること：扱う技術（レガシー／モダン）、AIツール利用可否、上流へ進む実例",good:"市場性のある技術＋AI活用＋上流実例"},
-  {t:"実績と情報",what:"確認すること：本校からの内定実績、先輩の在籍、選考情報の蓄積",good:"実績があり先輩に聞ける"},
-  {t:"3年後の姿",what:"確認すること：3年目に何をしていて、次にどこへ行けるか説明できるか",good:"具体的なキャリア像が描ける"}
- ];
- function fresh(){return {name:"",scores:ITEMS.map(function(){return null;}),unknown:ITEMS.map(function(){return false;})};}
- var companies={A:fresh(),B:fresh()};
- var current="A";
- var wrap=document.getElementById("checkItems");
- var nameInput=document.getElementById("companyName");
-
+var ITEMS=[
+{t:"仕事が合う？",what:"1年目に実際にやる作業は、やりたい仕事？（開発／テスト／運用の割合）"},
+{t:"形が合う？",what:"自社／受託／SES／派遣。常駐の割合、案件・配属の決め方は？"},
+{t:"通える？",what:"配属先の範囲、転勤、通勤時間は無理がない？"},
+{t:"安定してる？",what:"正社員か無期雇用派遣か。待機時の給料、離職率は？"},
+{t:"お金の中身",what:"初任給に固定残業・手当がどれだけ入っている？賞与・昇給は？"},
+{t:"休める？",what:"平均残業、有給の日数、夜勤・オンコールはある？"},
+{t:"教えてくれる？",what:"研修の期間・内容・給料、資格支援、相談できる人はいる？"},
+{t:"技術が伸びる？",what:"扱う技術は市場性がある？AIツールは使える？上流へ進んだ先輩はいる？"},
+{t:"先輩がいる？",what:"本校からの内定実績、先輩の在籍、選考情報はある？"},
+{t:"3年後が見える？",what:"3年目に何をしていて、次にどこへ行けるか説明できる？"}
+];
+function fresh(){return{name:"",scores:ITEMS.map(function(){return null;}),unknown:ITEMS.map(function(){return false;})};}
+var companies={A:fresh(),B:fresh()},current="A";
+var wrap=document.getElementById("checkItems"),nameInput=document.getElementById("companyName");
+ITEMS.forEach(function(item,i){
+ var div=document.createElement("div");div.className="check-item";div.id="item"+i;
+ div.innerHTML='<div class="head"><span class="num">'+(i+1)+'</span><h3>'+item.t+'</h3>'+
+ '<span class="score" id="score'+i+'">—<small> / 10点</small></span></div>'+
+ '<p class="what">'+item.what+'</p>'+
+ '<div class="slider-row"><input type="range" min="0" max="10" step="1" value="5" id="range'+i+'" aria-label="'+item.t+'の点数（0〜10点）">'+
+ '<button type="button" class="unknown-btn" id="unknown'+i+'" aria-pressed="false">未確認</button></div>';
+ wrap.appendChild(div);
+ div.querySelector("input").addEventListener("input",function(e){
+  companies[current].scores[i]=parseInt(e.target.value,10);companies[current].unknown[i]=false;render();});
+ div.querySelector(".unknown-btn").addEventListener("click",function(){
+  var c=companies[current];c.unknown[i]=!c.unknown[i];if(c.unknown[i])c.scores[i]=null;render();});
+});
+function totals(c){var t=0,cf=0,un=0;c.scores.forEach(function(s,i){
+ if(c.unknown[i])un++;else if(s!==null){t+=s;cf++;}});return{total:t,confirmed:cf,unknown:un};}
+function label(c,k){return c.name?c.name:("会社"+k);}
+function scoreText(c,i){if(c.unknown[i])return"未確認";if(c.scores[i]===null)return"—";return c.scores[i]+"点";}
+function render(){
+ var c=companies[current];
+ if(document.activeElement!==nameInput)nameInput.value=c.name;
+ document.getElementById("tabA").setAttribute("aria-pressed",current==="A"?"true":"false");
+ document.getElementById("tabB").setAttribute("aria-pressed",current==="B"?"true":"false");
+ document.getElementById("tabA").textContent=label(companies.A,"A");
+ document.getElementById("tabB").textContent=label(companies.B,"B");
  ITEMS.forEach(function(item,i){
-  var div=document.createElement("div");
-  div.className="check-item"; div.id="item"+i;
-  div.innerHTML=
-   '<div class="head"><span class="num">'+(i+1)+'</span><h4>'+item.t+'</h4>'+
-   '<span class="score" id="score'+i+'">—<small> / 10点</small></span></div>'+
-   '<p class="what">'+item.what+'</p>'+
-   '<p class="good"><b>高得点の目安：</b>'+item.good+'</p>'+
-   '<div class="slider-row">'+
-   '<input type="range" min="0" max="10" step="1" value="5" id="range'+i+'" aria-label="'+item.t+'の点数（0〜10点）">'+
-   '<button type="button" class="unknown-btn" id="unknown'+i+'" aria-pressed="false">未確認</button>'+
-   '</div>';
-  wrap.appendChild(div);
-  var range=div.querySelector("input[type=range]");
-  var btn=div.querySelector(".unknown-btn");
-  range.addEventListener("input",function(){
-   var c=companies[current];
-   c.scores[i]=parseInt(range.value,10); c.unknown[i]=false;
-   render();
-  });
-  btn.addEventListener("click",function(){
-   var c=companies[current];
-   c.unknown[i]=!c.unknown[i];
-   if(c.unknown[i]){c.scores[i]=null;}
-   render();
-  });
+  document.getElementById("item"+i).classList.toggle("is-unknown",c.unknown[i]);
+  document.getElementById("unknown"+i).setAttribute("aria-pressed",c.unknown[i]?"true":"false");
+  var score=document.getElementById("score"+i),range=document.getElementById("range"+i);
+  if(c.unknown[i])score.textContent="未確認";
+  else if(c.scores[i]===null){score.innerHTML="—<small> / 10点</small>";range.value=5;}
+  else{score.innerHTML=c.scores[i]+"<small> / 10点</small>";range.value=c.scores[i];}
  });
-
- function totals(c){
-  var total=0,confirmed=0,unknown=0;
-  c.scores.forEach(function(s,i){
-   if(c.unknown[i]){unknown++;}
-   else if(s!==null){total+=s;confirmed++;}
-  });
-  return {total:total,confirmed:confirmed,unknown:unknown};
- }
- function label(c,key){return c.name?c.name:("会社"+key);}
- function scoreText(c,i){
-  if(c.unknown[i])return "未確認";
-  if(c.scores[i]===null)return "—";
-  return c.scores[i]+"点";
- }
-
- function render(){
-  var c=companies[current];
-  if(document.activeElement!==nameInput)nameInput.value=c.name;
-  document.getElementById("tabA").setAttribute("aria-pressed",current==="A"?"true":"false");
-  document.getElementById("tabB").setAttribute("aria-pressed",current==="B"?"true":"false");
-  document.getElementById("tabA").textContent=label(companies.A,"A");
-  document.getElementById("tabB").textContent=label(companies.B,"B");
-  ITEMS.forEach(function(item,i){
-   var div=document.getElementById("item"+i);
-   var score=document.getElementById("score"+i);
-   var range=document.getElementById("range"+i);
-   var btn=document.getElementById("unknown"+i);
-   div.classList.toggle("is-unknown",c.unknown[i]);
-   btn.setAttribute("aria-pressed",c.unknown[i]?"true":"false");
-   if(c.unknown[i]){score.innerHTML="未確認";}
-   else if(c.scores[i]===null){score.innerHTML="—<small> / 10点</small>";range.value=5;}
-   else{score.innerHTML=c.scores[i]+"<small> / 10点</small>";range.value=c.scores[i];}
-  });
-  var t=totals(c);
-  document.getElementById("totalScore").textContent=t.total;
-  document.getElementById("confirmedCount").textContent=t.confirmed;
-  document.getElementById("meterFill").style.width=t.total+"%";
-  var flags=[];
-  if(t.unknown>=3){
-   flags.push("<p><strong>「未確認」が"+t.unknown+"項目あります。</strong>未確認が3項目以上ある会社は、内定承諾の前に必ず確認しましょう。確認できないこと自体が情報です。</p>");
-  }else if(t.unknown>0){
-   flags.push("<p>「未確認」が"+t.unknown+"項目あります。説明会・面接で聞く質問に変えましょう（第7章の質問リスト参照）。</p>");
-  }
-  flags.push("<p>項目1（職種の一致）：<strong>"+scoreText(c,0)+"</strong>　／　項目3（勤務地）：<strong>"+scoreText(c,2)+"</strong><br>この2つが極端に低い会社は、合計が高くても慎重に。毎日通い、毎日やる作業です。</p>");
-  if(t.confirmed+t.unknown<10){
-   flags.push("<p class='small'>まだ入力していない項目があります。スライダーで点数を付けるか、分からない項目は「未確認」を押してください。</p>");
-  }
-  document.getElementById("resultFlags").innerHTML=flags.join("");
-  ["A","B"].forEach(function(k){
-   var cc=companies[k],tt=totals(cc);
-   document.getElementById("cmpName"+k).textContent=label(cc,k);
-   document.getElementById("cmpTotal"+k).textContent=tt.total+"点（確認済み"+tt.confirmed+"／10項目）";
-   document.getElementById("cmpUnknown"+k).textContent=tt.unknown+"項目";
-   document.getElementById("cmpJob"+k).textContent=scoreText(cc,0);
-   document.getElementById("cmpPlace"+k).textContent=scoreText(cc,2);
-  });
- }
-
- document.getElementById("tabA").addEventListener("click",function(){current="A";render();});
- document.getElementById("tabB").addEventListener("click",function(){current="B";render();});
- nameInput.addEventListener("input",function(){companies[current].name=nameInput.value.trim();render();});
- document.getElementById("resetBtn").addEventListener("click",function(){
-  companies[current]=fresh();document.getElementById("copyMsg").textContent="";render();
+ var t=totals(c);
+ document.getElementById("totalScore").textContent=t.total;
+ document.getElementById("confirmedCount").textContent=t.confirmed;
+ document.getElementById("meterFill").style.width=t.total+"%";
+ var flags=[];
+ if(t.unknown>=3)flags.push("<p>「未確認」が"+t.unknown+"項目あります。内定を承諾する前に、必ず確認しましょう。</p>");
+ else if(t.unknown>0)flags.push("<p>「未確認」が"+t.unknown+"項目。説明会・面接で聞いてみましょう。</p>");
+ [0,2].forEach(function(i){
+  if(c.scores[i]!==null&&c.scores[i]<=3)
+   flags.push("<p>項目"+(i+1)+"「"+ITEMS[i].t+"」が"+c.scores[i]+"点と低め。合計が高くても慎重に。</p>");});
+ document.getElementById("resultFlags").innerHTML=flags.join("");
+ ["A","B"].forEach(function(k){
+  var cc=companies[k],tt=totals(cc);
+  document.getElementById("cmpName"+k).textContent=label(cc,k);
+  document.getElementById("cmpTotal"+k).textContent=tt.total+"点";
+  document.getElementById("cmpUnknown"+k).textContent=tt.unknown+"項目";
+  document.getElementById("cmpJob"+k).textContent=scoreText(cc,0);
+  document.getElementById("cmpPlace"+k).textContent=scoreText(cc,2);
  });
- document.getElementById("copyBtn").addEventListener("click",function(){
-  var lines=["IT系企業の選び方 チェックシート結果",""];
-  ["A","B"].forEach(function(k){
-   var c=companies[k],t=totals(c);
-   lines.push("■ "+label(c,k)+"：合計 "+t.total+"／100点（確認済み"+t.confirmed+"／10項目、未確認"+t.unknown+"項目）");
-   ITEMS.forEach(function(item,i){
-    lines.push("  "+(i+1)+". "+item.t+"："+scoreText(c,i));
-   });
-   lines.push("");
-  });
-  var text=lines.join("\n");
-  var msg=document.getElementById("copyMsg");
-  function done(){msg.textContent="コピーしました。メモアプリなどに貼り付けて保存できます。";}
-  function fail(){msg.textContent="コピーできませんでした。画面の点数をメモしてください。";}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-   navigator.clipboard.writeText(text).then(done,fail);
-  }else{
-   var ta=document.createElement("textarea");
-   ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
-   document.body.appendChild(ta);ta.select();
-   try{document.execCommand("copy");done();}catch(e){fail();}
-   document.body.removeChild(ta);
-  }
+}
+nameInput.addEventListener("input",function(){companies[current].name=nameInput.value.trim();render();});
+document.getElementById("tabA").addEventListener("click",function(){current="A";render();});
+document.getElementById("tabB").addEventListener("click",function(){current="B";render();});
+document.getElementById("resetBtn").addEventListener("click",function(){
+ companies[current]=fresh();document.getElementById("copyMsg").textContent="";render();});
+document.getElementById("copyBtn").addEventListener("click",function(){
+ var lines=["IT系企業の選び方 チェックシート結果",""];
+ ["A","B"].forEach(function(k){
+  var c=companies[k],t=totals(c);
+  if(k==="B"&&!c.name&&t.confirmed===0&&t.unknown===0)return;
+  lines.push("■ "+label(c,k)+"："+t.total+"点／100点（未確認 "+t.unknown+"項目）");
+  ITEMS.forEach(function(item,i){lines.push((i+1)+". "+item.t+"："+scoreText(c,i));});
+  lines.push("");
  });
- render();
+ var text=lines.join("\n"),msg=document.getElementById("copyMsg");
+ function done(){msg.textContent="コピーしました。メモアプリなどに貼ってください。";}
+ function fail(){msg.textContent="コピーできませんでした。画面を見ながらメモしてください。";}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(done,fail);
+ }else{
+  var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+  ta.select();try{document.execCommand("copy");done();}catch(e){fail();}
+  document.body.removeChild(ta);
+ }
+});
+render();
 })();
 </script>
 </body>
