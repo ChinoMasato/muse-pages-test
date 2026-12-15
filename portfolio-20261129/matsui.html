@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 松井杏介</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 松井杏介</h1>
+<h2>アピールポイント</h2>
+<ul>
+<li>音波を放って周囲を浮かび上がらせながら迷宮を脱出する3D音響探索ゲーム『ECHO』を、単一HTMLファイル（1,675行）で制作しています</li>
+<li>Three.jsによる3D描画とWeb Audio APIによる発射音・反響音・心音を組み合わせ、音波が当たった範囲だけが見える表現にしています</li>
+<li>2026-12-15に報告スレッドへ作品名とリポジトリのURLを投稿し、報告が確認できています</li>
+</ul>
+<h2>ここが強み</h2>
+<ul>
+<li>音波を4種類（通常音波／強音波／微弱音波／特殊音波）に分け、半径、速度、持続時間、敵に気づかれる範囲、クールダウン、周波数をそれぞれ数値で定義しています。強く広く見るほど敵に気づかれる、という駆け引きが数値設計になっています</li>
+<li>迷宮は自動生成で、敵の経路探索にはBFS（幅優先探索）を使っています。特殊音波で開く扉、音波が当たると一時的に下がる壁、デコイ（囮）といった仕掛けも実装されています</li>
+<li>敵の警戒状態（安全／警告／危険）や危険時の画面周辺のビネットなど、状況が伝わるHUDがそろっています</li>
+</ul>
+<h2>入社後に役立つこと</h2>
+<ul>
+<li>描画、音、敵AI、迷宮生成を単一ファイルで組み立てる実装力は、試作を短期間で遊べる形にする場面で活かせます</li>
+<li>仕様を数値テーブル（音波の半径・速度・警戒範囲など）で定義する形は、バランス調整をチームで回すときに役立ちます</li>
+</ul>
+<h2>他の学生との違い</h2>
+<p>「暗闇を音波で見る」という表現を、シェーダー側の反響マテリアルとWeb Audioの反響音の両方で作っている点が特徴です。見るための音波が敵にも届くため、探索とステルスが同じ操作で結び付いています。</p>
+<h2>代表作品</h2>
+<h2>作品: ECHO（3D音響探索ゲーム）</h2>
+<ul>
+<li>ジャンル: 3D音響探索・ステルス</li>
+<li>プラットフォーム／使用技術: HTML／JavaScript（単一ファイル、1,675行）、Three.js、Web Audio API</li>
+<li>開発規模: コミット3回（2026-12-15）。ステージは進むごとに迷宮が大きくなります</li>
+</ul>
+<p>音波を放って周囲を確認しながら、出口（緑の光）を探して脱出します。音波は4種類あり、広く見える音波ほど敵に気づかれやすくなっています。デコイで敵の注意を逸らすこともできます。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：音波による可視化と、敵の警戒を結び付けた数値設計</p>
+<ul>
+<li>課題：開発記録（リポジトリ・提出資料）からは確認できませんでした</li>
+<li>選択肢：開発記録（リポジトリ・提出資料）からは確認できませんでした</li>
+<li>仕組み：音波の種類ごとに半径・速度・持続時間・警戒範囲・クールダウン・周波数をテーブルで定義し、emitPulseで波紋を広げて反響マテリアルで壁面を浮かび上がらせる。敵はBFSで経路を探して追跡する。迷宮は再帰的な掘削で自動生成する</li>
+<li>検証結果：検証結果は未確認です（補足情報が未提出のため）。コミット記録では、CDNフォールバック、危険表示、性能、敵速度の上限の修正が行われています</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>音波4種類（通常／強／微弱／特殊）とクールダウン管理</li>
+<li>反響マテリアルによる壁面の可視化</li>
+<li>迷宮の自動生成とステージ進行</li>
+<li>BFSによる敵の経路探索、警戒状態の表示</li>
+<li>特殊音波で開く扉、音波で下がる壁、デコイ</li>
+<li>Web Audio APIによる発射音・反響音・心音</li>
+<li>HUD（ステージ情報、敵警戒インジケーター、音波スロット、ログ表示）</li>
+</ul>
+<h2>開発で学んだこと</h2>
+<ul>
+<li>本人の補足情報が未提出のため、開発で学んだことは確認できませんでした</li>
+</ul>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/kyo0308/ECHO</li>
+<li>公開リポジトリです（2026-12-15確認）</li>
+</ul>
+<h2>状態（2026-12-15時点）</h2>
+<ul>
+<li>報告：2026-12-15に報告スレッドへ投稿し、報告が確認できています</li>
+<li>素材：スクリーンショット・プレイ動画の提出は確認できていません</li>
+<li>補足情報（7項目）：未提出です</li>
+</ul>
+<h2>先生からのアドバイス</h2>
+<ul>
+<li>報告ありがとうございます。単一ファイルでここまで組めているのは強いです</li>
+<li>ゲーム画面のスクリーンショットとプレイ動画を素材フォルダへ提出してください。音波で壁が浮かび上がる場面が分かると、表現の良さが伝わります</li>
+<li>補足情報の7項目（一言アピール／一番見てほしい工夫／試行錯誤と失敗／検証の結果／AIとの役割分担／作品の基本情報／志望職種と入社後に活かしたいこと）を、補足情報スレッドへ投稿してください。分からない項目は「未計測」「なし」で大丈夫です</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>

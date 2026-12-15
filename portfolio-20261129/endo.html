@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ポートフォリオ — 遠藤誠也</title>
+<style>
+:root{--ink:#1c2430;--mut:#5b6a7a;--acc:#0f5fa8;--line:#dde4ea;--bg:#f4f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header.site{background:#10263f;color:#fff;padding:34px 20px 26px}
+header.site .wrap{max-width:1080px;margin:0 auto}
+header.site h1{margin:0 0 6px;font-size:26px}
+header.site p{margin:0;color:#bcd2e8;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:26px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#223}
+.card .noimg{height:180px;display:flex;align-items:center;justify-content:center;background:#e8edf1;color:var(--mut);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .work{font-weight:700;color:var(--acc);font-size:14px;margin:0 0 4px}
+.card .tech{color:var(--mut);font-size:13px;margin:0}
+.card .appeal-line{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.appeal{background:#eef5fc;border:1px solid #bcd6ef;border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px;font-size:16px;margin:16px 0}
+main.page{max-width:860px;margin:0 auto;padding:26px 20px 50px;background:#fff}
+main.page h1{font-size:25px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+main.page h2{font-size:19px;margin-top:30px;border-left:5px solid var(--acc);padding-left:10px}
+main.page h3{font-size:16px;margin-top:22px}
+main.page img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+main.page figure{margin:14px 0}
+main.page figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.back{display:inline-block;margin:18px 0 0;color:var(--acc);text-decoration:none;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style></head>
+<body><main class="page">
+<a class="back" href="index.html">← 一覧へ戻る</a>
+<h1>ポートフォリオ — 遠藤誠也</h1>
+<h2>アピールポイント</h2>
+<ul>
+<li>箱を4個積んだトレイを運び、落とさないように90秒以内にゴールへ届ける3D物理ゲーム『バランスデリバリー』を制作しています</li>
+<li>コース、プレイヤー、箱、カメラ追従、タイマー、結果表示までを、スクリプト1本（DeliveryGame.cs、580行）で生成する構成にしています。シーンに手でオブジェクトを置く必要がなく、空のGameObjectにスクリプトを付けて再生するだけで遊べます</li>
+<li>2026-12-15に報告スレッドへ作品名とリポジトリのURLを投稿し、報告が確認できています</li>
+</ul>
+<h2>ここが強み</h2>
+<ul>
+<li>ぐらつきゲージ、警告表示、落としたときの画面の揺れ、ゴールまでの距離と進み具合の表示など、プレイヤーが状況を判断できるHUDをそろえています</li>
+<li>歩く／ダッシュ（速いが箱が揺れる）／そっと歩くの3段階の移動速度で、「速さと安定のトレードオフ」を操作そのものに組み込んでいます</li>
+<li>READMEにルール、操作、セットアップ手順、調整できる数値（移動速度、制限時間、箱の数と初期値）まで書かれていて、第三者が再現・調整できます</li>
+</ul>
+<h2>入社後に役立つこと</h2>
+<ul>
+<li>スクリプト1本でコースからUIまでを生成する構成は、試作を素早く形にして遊べる状態にする進め方として活かせます</li>
+<li>調整値をInspectorに出し、READMEに初期値と調整の目安を書く形は、チームで数値を詰めるときの受け渡しに役立ちます</li>
+</ul>
+<h2>他の学生との違い</h2>
+<p>Unityのシーンを手で組むのではなく、コース・プレイヤー・箱・カメラ・UIをすべてコードで生成する点が特徴です。壁、カラーコーン、段差、左右に動く障害物といったコース要素も生成側で配置しています。</p>
+<h2>代表作品</h2>
+<h2>作品: バランスデリバリー</h2>
+<ul>
+<li>ジャンル: 3D物理ゲーム（箱運び）</li>
+<li>プラットフォーム／使用技術: Unity、C#（スクリプト1本、580行）</li>
+<li>開発規模: コミット3回（2026-12-15）。リポジトリは非公開で、招待により確認できています</li>
+</ul>
+<p>制限時間90秒の中で、トレイに積まれた箱4個を落とさないように、障害物を避けて緑のゴールへ運びます。ゴール時点で残っている箱の数がスコアになり、タイムと自己ベスト（箱の数優先、同数なら速い方）が表示されます。箱を全部落とすか時間切れで終了します。</p>
+<h2>技術の掘り下げ</h2>
+<p>技術テーマ：スクリプト1本によるコース・プレイヤー・UIの生成と、物理のぐらつきの可視化</p>
+<ul>
+<li>課題：シーンを手で組むと、試作のたびに配置作業が必要になる</li>
+<li>選択肢：シーンに配置する方式と、コードで生成する方式</li>
+<li>仕組み：BuildCourse、BuildPlayerAndBoxes、SetupCameraAndLightでコースと登場物を生成し、UpdateWobbleで箱のぐらつきを測ってHUDのゲージと警告に反映する。CheckFallenBoxesで落下を判定し、Finishで結果表示に切り替える</li>
+<li>検証結果：検証結果は未確認です（補足情報が未提出のため）</li>
+</ul>
+<h2>実装した要素・機能</h2>
+<ul>
+<li>コース生成（壁、カラーコーン、段差、左右に動く障害物、ゴール）</li>
+<li>トレイと箱4個の物理挙動、落下判定</li>
+<li>3段階の移動（歩く／ダッシュ／そっと歩く）とやり直し</li>
+<li>HUD（残りの箱、ぐらつきゲージ、警告、ゴールまでの距離と進み具合）</li>
+<li>タイマー、結果表示、自己ベスト表示</li>
+<li>Inspectorで調整できる数値（移動速度3種、制限時間、箱の数）</li>
+</ul>
+<h2>開発で学んだこと</h2>
+<ul>
+<li>本人の補足情報が未提出のため、開発で学んだことは確認できませんでした</li>
+</ul>
+<h2>リポジトリ</h2>
+<ul>
+<li>https://github.com/Siro-05/balance-delivery</li>
+<li>非公開リポジトリで、招待により中身を確認できています（2026-12-15確認）</li>
+</ul>
+<h2>状態（2026-12-15時点）</h2>
+<ul>
+<li>報告：2026-12-15に報告スレッドへ投稿し、報告が確認できています</li>
+<li>素材：スクリーンショット・プレイ動画の提出は確認できていません</li>
+<li>補足情報（7項目）：未提出です</li>
+</ul>
+<h2>先生からのアドバイス</h2>
+<ul>
+<li>報告ありがとうございます。READMEまで丁寧に書けていて、再現手順があるのは強いです</li>
+<li>ゲーム画面のスクリーンショットとプレイ動画を素材フォルダへ提出してください。ぐらつきゲージと警告が出ている場面が分かると、工夫が伝わります</li>
+<li>補足情報の7項目（一言アピール／一番見てほしい工夫／試行錯誤と失敗／検証の結果／AIとの役割分担／作品の基本情報／志望職種と入社後に活かしたいこと）を、補足情報スレッドへ投稿してください。分からない項目は「未計測」「なし」で大丈夫です</li>
+</ul>
+<a class="back" href="index.html">← 一覧へ戻る</a>
+</main></body></html>
