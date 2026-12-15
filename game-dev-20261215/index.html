@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>ゲーム開発｜2026.12.15｜仮置きをゼロに近づける（2D・3D）</title>
+<title>ゲーム開発｜2026.12.15｜画面の中で一番弱いところを直す（2D・3D）</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:,">
@@ -89,17 +89,17 @@
 <p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:.85em;letter-spacing:.12em;margin:0 0 .4em;width:100%;box-sizing:border-box;padding-right:min(38vw,17em);text-align:center">2026.12.15（火）　ゲーム開発（2D・3Dクラス）</p>
 <div style="max-width:46em;width:100%">
 <p style="color:#aab;margin:0 0 .2em">ゲーム開発（チーム制作）</p>
-<h1 style="margin-bottom:.25em!important">仮置きを、<br>ゼロに近づける。<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">アセット入れ替えの続きと、未提出・未報告の回収。</span></h1>
+<h1 style="margin-bottom:.25em!important">画面の中で、<br>一番弱いところを直す。<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">アセット入れ替えの続きと、未提出・未報告の回収。</span></h1>
 </div>
 <aside class="notes">今日は12月11日のアセット入れ替えの続き。中心作業は入れ替えを進めること。動画未提出・報告なしのチームは、まず回収から始める。</aside>
 </section>
 
 <section id="goal">
 <div class="kicker"><span class="no">01</span>今日のゴール</div>
-<h2>仮置きを、ゼロに近づける</h2>
-<p class="lead">残っている仮置きを、面積の大きい順に置き換える。</p>
+<h2>画面の中で、一番弱いところを直す</h2>
+<p class="lead">見劣りする部分を、面積の大きい順に置き換える。</p>
 <div class="banner pink">未提出・未報告のチームは、まず回収から。締めに通し動画を提出する。</div>
-<aside class="notes">今日のゴール。前回に続いてアセット入れ替えを進め、仮置きをゼロに近づける。動画未提出・報告なしのチームは回収を先に済ませ、最後に通し動画を提出する。</aside>
+<aside class="notes">今日のゴール。前回に続いてアセット入れ替えを進め、画面の中で一番弱いところを直していく。動画未提出・報告なしのチームは回収を先に済ませ、最後に通し動画を提出する。</aside>
 </section>
 
 <section id="continue">
@@ -191,22 +191,38 @@
 <h2>「未完了」の申告を、完了に変える</h2>
 <p class="lead">2D-08 と 2D-11 は、12/11の申告のまま止まっている。</p>
 <div class="grid2">
-<div class="glass-card yel"><span class="t">2D-08『ドパっとNOW』</span><p>「仮置きなし・内容更新作業中」の続きを、今日終わらせる。</p></div>
+<div class="glass-card yel"><span class="t">2D-08『ドパっとNOW』</span><p>内容更新を作業中と申告した続きを、今日終わらせる。</p></div>
 <div class="glass-card yel"><span class="t">2D-11『深淵の錬金探査』</span><p>「アセット変更が間に合っていない」分を、今日入れる。</p></div>
 </div>
 <aside class="notes">回収3。2D-08と2D-11は12月11日に未完了と申告したまま、追加報告がない。今日その続きを終わらせて、完了報告に変える。</aside>
 </section>
 
+<section id="target">
+<div class="kicker"><span class="no">13</span>直す対象</div>
+<h2>仮のつもりかどうかは、関係ない</h2>
+<p class="lead">本気で作ったものでも、画面全体の中で見劣りしていれば直す対象。</p>
+<div class="banner pink">判定するのは作った人の意図ではなく、遊ぶ人の目で見た画面の印象。</div>
+<aside class="notes">直す対象の定義。仮のつもりで置いたかどうかは関係ない。本気で作ったものでも、画面全体の中で見劣りしていれば直す対象になる。判定するのは作った人の意図ではなく、遊ぶ人の目で見た画面の印象。</aside>
+</section>
+
+<section id="yardstick">
+<div class="kicker"><span class="no">14</span>直す対象の物差し</div>
+<h2>一番弱いところの、見つけ方</h2>
+<p class="lead">画面を眺めて、次に当てはまる要素を探す。</p>
+<div class="glass-card mint"><ul><li>フォント・ボタン・UI枠がデフォルトのまま</li><li>背景とキャラで画風や解像度が合っていない</li><li>色が浮いていて安っぽく見える</li><li>ただの四角、単色の塗りつぶし</li><li>面積が大きいのに手が入っていない</li></ul></div>
+<aside class="notes">一番弱いところの見つけ方。デフォルトのままのフォント・ボタン・UI枠、背景とキャラの画風や解像度のずれ、浮いた色、ただの四角や単色の塗りつぶし、面積が大きいのに手が入っていない部分。当てはまる要素が直す対象になる。</aside>
+</section>
+
 <section id="inventory">
-<div class="kicker"><span class="no">13</span>入れ替えの続き ①</div>
+<div class="kicker"><span class="no">15</span>入れ替えの続き ①</div>
 <h2>棚卸しリストを、見直す</h2>
-<p class="lead">画面に出てくる要素すべてに、仮置きの印が付いているか。</p>
-<div class="glass-card mint"><ul><li>タイトル・プレイ中・結果画面まで、画面ごとに見る</li><li>置き換え済みは消し込み、残りの仮置きを数える</li><li>リストに無い要素が画面にあったら、書き足す</li><li>置き換える前に、今の画面を撮っておく（報告の before になる）</li></ul></div>
-<aside class="notes">入れ替えの続き1。棚卸しリストを最初に見直し、残りの仮置きがいくつあるかを数える。今日の作業範囲はこのリストで決まる。報告にはビフォーアフターのビジュアルが要るので、置き換える前に今の画面を撮っておく。</aside>
+<p class="lead">画面に出てくる要素すべてに、直す対象の印が付いているか。</p>
+<div class="glass-card mint"><ul><li>タイトル・プレイ中・結果画面まで、画面ごとに見る</li><li>置き換え済みは消し込み、残りの直す対象を数える</li><li>リストに無い要素が画面にあったら、書き足す</li><li>置き換える前に、今の画面を撮っておく（報告の before になる）</li></ul></div>
+<aside class="notes">入れ替えの続き1。棚卸しリストを最初に見直し、残りの直す対象がいくつあるかを数える。今日の作業範囲はこのリストで決まる。報告にはビフォーアフターのビジュアルが要るので、置き換える前に今の画面を撮っておく。</aside>
 </section>
 
 <section id="order">
-<div class="kicker"><span class="no">14</span>入れ替えの続き ②</div>
+<div class="kicker"><span class="no">16</span>入れ替えの続き ②</div>
 <h2>面積の大きい順に、置き換える</h2>
 <p class="lead">画面の印象は、大きい要素で決まる。</p>
 <div class="timeline-bar">
@@ -221,18 +237,18 @@
 </section>
 
 <section id="big">
-<div class="kicker"><span class="no">15</span>入れ替えの続き ③</div>
+<div class="kicker"><span class="no">17</span>入れ替えの続き ③</div>
 <h2>背景とキャラが、先</h2>
 <p class="lead">この2つで、画面の半分以上が決まる。</p>
 <div class="grid2">
 <div class="glass-card mint"><span class="t">背景</span><p>単色・市松模様・既定の空を、世界の絵に替える。</p></div>
 <div class="glass-card pink"><span class="t">キャラ</span><p>図形・カプセル・仮モデルを、本来の姿に替える。</p></div>
 </div>
-<aside class="notes">入れ替えの続き3。背景とキャラは面積が大きく、動画の第一印象を決める。ここが仮置きのままだと、他を直しても画面は新しく見えない。</aside>
+<aside class="notes">入れ替えの続き3。背景とキャラは面積が大きく、動画の第一印象を決める。ここが見劣りしたままだと、他を直しても画面は新しく見えない。</aside>
 </section>
 
 <section id="ui">
-<div class="kicker"><span class="no">16</span>入れ替えの続き ④</div>
+<div class="kicker"><span class="no">18</span>入れ替えの続き ④</div>
 <h2>次に、UI枠・ボタン・フォント</h2>
 <p class="lead">既定の見た目のままのUIは、画面の中で浮く。</p>
 <div class="glass-card mint"><ul><li>UI枠とボタン：世界の色と形に合わせる</li><li>フォント：既定フォントを、作品に合う書体に替える</li><li>アイコンとエフェクトは、その後でよい</li></ul></div>
@@ -240,16 +256,16 @@
 </section>
 
 <section id="agent">
-<div class="kicker"><span class="no">17</span>入れ替えの続き ⑤</div>
+<div class="kicker"><span class="no">19</span>入れ替えの続き ⑤</div>
 <h2>AIエージェントに、置き換えさせる</h2>
 <p class="lead">棚卸しリストを渡して、1要素ずつ指示する。</p>
-<div class="prompt">「背景（仮置き）」を、この画像に置き換えて。他は変えないで。確認方法も教えて。</div>
+<div class="prompt">「背景の絵」を、この画像に置き換えて。他は変えないで。確認方法も教えて。</div>
 <div class="banner warn">一度に全部を頼まない。1要素 → 確認 → 次の要素。</div>
 <aside class="notes">入れ替えの続き5。AIエージェントをリポジトリにつないで置き換えさせる。指示は1要素ずつ、置き換え先の素材を指定し、他は変えないことと確認方法まで含める。</aside>
 </section>
 
 <section id="check">
-<div class="kicker"><span class="no">18</span>入れ替えの続き ⑥</div>
+<div class="kicker"><span class="no">20</span>入れ替えの続き ⑥</div>
 <h2>置き換えたら、画面で見る</h2>
 <p class="lead">ファイルが入ったことと、画面に出ることは別。</p>
 <div class="glass-card mint"><ul><li>実際に遊んで、その要素が画面に出ているか見る</li><li>大きさ・位置・当たり判定がずれていないか見る</li><li>確認できたら push して、リストを消し込む</li></ul></div>
@@ -257,7 +273,7 @@
 </section>
 
 <section id="flow">
-<div class="kicker"><span class="no">19</span>今日の流れ</div>
+<div class="kicker"><span class="no">21</span>今日の流れ</div>
 <h2>流れは、4つ</h2>
 <p class="lead">回収 → 入れ替え → 報告 → 通し動画提出。</p>
 <div class="timeline-bar">
@@ -270,7 +286,7 @@
 </section>
 
 <section id="report">
-<div class="kicker"><span class="no">20</span>報告の形</div>
+<div class="kicker"><span class="no">22</span>報告の形</div>
 <h2>置き換え完了報告スレッドへ、報告する</h2>
 <p class="lead">Slack #ゲーム開発「12月11日　ゲーム開発　置き換え完了報告スレッド」</p>
 <div class="glass-card mint"><ul><li>チーム名＋ビフォーアフターのビジュアルがわかるもの</li><li>置き換えた要素と、何に置き換えたか一言</li><li>例：「2D-04『貯めて解放』背景を星空の絵に置き換えた」＋ before / after の画面</li><li>置き換えた件数が分かる形で、1件ずつ報告する</li></ul></div>
@@ -278,7 +294,7 @@
 </section>
 
 <section id="shoot">
-<div class="kicker"><span class="no">21</span>撮影と提出</div>
+<div class="kicker"><span class="no">23</span>撮影と提出</div>
 <h2>最後に、通し動画を提出する</h2>
 <p class="lead">タイトルから終わりまで、音入りで。</p>
 <div class="glass-card mint"><ul><li>タイトル画面から、クリアかゲームオーバーまで通しで遊ぶ</li><li>音も入れる（ミュートで撮らない）。途中で切らない・早送りしない</li><li>撮った後に置き換えたら、撮り直す。push した版と動画の版をそろえる</li><li>提出先：「ゲーム開発 通し動画 2026-12-11」フォルダの自チーム分</li></ul><p><a href="https://drive.google.com/drive/folders/1IxLdwoNLf7eGn32NS20JU0e5kIWQrQHM" target="_blank" rel="noopener">提出フォルダを開く（Drive）</a></p></div>
@@ -286,19 +302,19 @@
 </section>
 
 <section id="close">
-<div class="kicker"><span class="no">22</span>終了チェック</div>
+<div class="kicker"><span class="no">24</span>終了チェック</div>
 <h2>終わりに、全チームで確認</h2>
-<p class="lead">仮置きは、ゼロに近づいたか。</p>
-<div class="glass-card mint"><ul class="checks"><li>動画未提出の4チームが、通し動画を提出した</li><li>置き換え報告が、未報告チームからも出た</li><li>残りの仮置きが何件か、チームで分かっている</li><li>通し動画が、最新の push の版で撮れている</li></ul></div>
-<aside class="notes">終了チェック。動画の回収、報告、残りの仮置きの把握、動画と版の一致が今日の確認ポイント。</aside>
+<p class="lead">一番弱いところは、直ったか。</p>
+<div class="glass-card mint"><ul class="checks"><li>動画未提出の4チームが、通し動画を提出した</li><li>置き換え報告が、未報告チームからも出た</li><li>残りの直す対象が何件か、チームで分かっている</li><li>通し動画が、最新の push の版で撮れている</li></ul></div>
+<aside class="notes">終了チェック。動画の回収、報告、残りの直す対象の把握、動画と版の一致が今日の確認ポイント。</aside>
 </section>
 
 <section id="next">
-<div class="kicker"><span class="no">23</span>次回以降</div>
-<h2>仮置きがゼロになるまで、続ける</h2>
+<div class="kicker"><span class="no">25</span>次回以降</div>
+<h2>一番弱いところがなくなるまで、続ける</h2>
 <p class="lead">棚卸しリストが、残りの作業そのもの。</p>
-<div class="glass-card mint"><ul><li>次回も、残りの仮置きを面積の大きい順に置き換える</li><li>今日の動画と目標の画面を並べて、近づき具合を確認する</li></ul></div>
-<aside class="notes">次回以降。仮置きがゼロになるまで同じ進め方を続ける。今日提出した動画は、目標の画面と並べて比べる材料になる。</aside>
+<div class="glass-card mint"><ul><li>次回も、見劣りする部分を面積の大きい順に置き換える</li><li>今日の動画と目標の画面を並べて、近づき具合を確認する</li></ul></div>
+<aside class="notes">次回以降。一番弱いところがなくなるまで同じ進め方を続ける。今日提出した動画は、目標の画面と並べて比べる材料になる。</aside>
 </section>
 </div>
 </div>
