@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+<text x="60" y="100" font-family="sans-serif" font-size="38" font-weight="bold" fill="#1a1a1a">Playgroundで作って、Gogashareで試遊してもらう</text>
+<text x="60" y="148" font-family="sans-serif" font-size="23" fill="#555">共有リンク直貼りではなく、持ち出して自分のURLにするのが正解だった</text>
+<rect x="40" y="250" width="190" height="130" rx="14" fill="#1f6f5c"/>
+<text x="135" y="305" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">Playgroundで</text>
+<text x="135" y="338" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">作って公開</text>
+<path d="M 238 315 l 26 0 m -9 -9 l 9 9 l -9 9" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="272" y="250" width="190" height="130" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="367" y="305" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">ZIPで</text>
+<text x="367" y="338" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">持ち出す</text>
+<path d="M 470 315 l 26 0 m -9 -9 l 9 9 l -9 9" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="504" y="250" width="190" height="130" rx="14" fill="#ffffff" stroke="#e08a00" stroke-width="3"/>
+<text x="599" y="298" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">単体ビルド</text>
+<text x="599" y="330" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#b36b00">Tailwindを足す</text>
+<text x="599" y="356" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#b36b00">（最大の罠）</text>
+<path d="M 702 315 l 26 0 m -9 -9 l 9 9 l -9 9" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="736" y="250" width="190" height="130" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="831" y="305" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">自分のURLに</text>
+<text x="831" y="338" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">置く</text>
+<path d="M 934 315 l 26 0 m -9 -9 l 9 9 l -9 9" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="968" y="250" width="192" height="130" rx="14" fill="#1f6f5c"/>
+<text x="1064" y="305" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">Gogashareで</text>
+<text x="1064" y="338" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">試遊・感想</text>
+<text x="60" y="470" font-family="sans-serif" font-size="22" fill="#333">ZIPの中身は完成HTMLではなくReact/TypeScriptソース。package.jsonもCSSも含まれない。</text>
+<text x="60" y="512" font-family="sans-serif" font-size="22" fill="#333">Playground SDKが無い環境でも1人用本編は落ちない作りだった（実測）。</text>
+<text x="60" y="554" font-family="sans-serif" font-size="22" fill="#333">置く場所と届け先は別。生成の速さを、改善の速さに変える接続手順。</text>
+</svg>
