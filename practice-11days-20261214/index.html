@@ -30,7 +30,7 @@ li { margin: .25em 0; }
 25日に何か残っている状態を作らないこと。</p>
 <h2 id="進め方">進め方</h2>
 <ul>
-<li>言語は原則C#（普段のUnity開発で一番速く書けるため）。ただしTrackのチュートリアルで実際に書いてみて、標準入出力の読み取りで詰まるようなら言語を変えてよい。決めたら最後まで変えない。</li>
+<li>言語は原則C#（普段のUnity開発で一番速く書けるため）。ただしTrackのチュートリアルで実際に書いてみて、標準入出力の読み取りで詰まるようなら言語を変えてよい。決めたら最後まで変えない。<strong>C++を選んだ人は、下の「C++テンプレート」と読み替え表を使い、練習も最初からC++で統一すること。</strong>このページのC#前提の記述（テンプレート・AIプロンプト・paizaリンク）はC++に読み替える。</li>
 <li>コーディングは1問ごとに時間を測る。A問題20分、B問題35分が目安。時間を超えたら解答編の「考え方」だけ見て、コードは自分で書く。</li>
 <li>解けたら必ず端のケースを自分で3つ作って試す（0件・1件、最大値、負の数、重複、未ソートなど）。</li>
 <li>クイズは1問2分以内。SPIは1日分を15分で。解けない問題は飛ばす練習も兼ねる。</li>
@@ -126,13 +126,67 @@ class="sourceCode csharp"><code class="sourceCode cs"><span id="cb1-1"><a href="
 <p>覚える読み取りパターン：1行に複数個／N行のペア／文字列の行／グリッド（char配列）。
 合計が大きくなる問題では <code>int</code> でなく <code>long</code>
 を使う。</p>
+<h2 id="cppテンプレートcを選んだ人向け">C++テンプレート（C++を選んだ人向け）</h2>
+<p>C++で受ける人は、こちらを何も見ずに書けるようにする。C#版テンプレートは使わない。</p>
+<pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    if (!(cin &gt;&gt; n)) return 0;
+    vector&lt;long long&gt; a(n);
+    for (auto &amp;x : a) cin &gt;&gt; x;
+
+    long long sum = 0;
+    for (auto x : a) sum += x;
+    cout &lt;&lt; sum &lt;&lt; '\n';
+    return 0;
+}</code></pre>
+<p>注意：<code>#include &lt;bits/stdc++.h&gt;</code> が本番環境で使えるかは、Trackのチュートリアルで必ず確認すること。使えない環境では <code>#include &lt;iostream&gt;</code> <code>&lt;vector&gt;</code> <code>&lt;string&gt;</code> <code>&lt;algorithm&gt;</code> <code>&lt;map&gt;</code> <code>&lt;unordered_map&gt;</code> <code>&lt;queue&gt;</code> など必要なものを個別に書く。</p>
+<h3>読み取りパターン（C++）</h3>
+<ul>
+<li>1行に複数個／N行のペア：<code>cin &gt;&gt; a &gt;&gt; b;</code> を繰り返す。改行位置は気にしなくてよい。</li>
+<li>空白を含む文字列の行：<code>getline(cin, s);</code>。直前に <code>cin &gt;&gt;</code> を使った場合は、残った改行を <code>cin.ignore(numeric_limits&lt;streamsize&gt;::max(), '\n');</code> で捨ててから読む（ここを忘れると空文字列が読まれる）。</li>
+<li>グリッド：<code>vector&lt;string&gt; g(h); for (auto &amp;row : g) cin &gt;&gt; row;</code> で1行ずつ読める。マスは <code>g[y][x]</code>。</li>
+<li>出力の改行は <code>endl</code> でなく <code>'\n'</code>（<code>endl</code> は毎回フラッシュして遅い）。</li>
+</ul>
+<h3>C#からの読み替え表</h3>
+<table>
+<thead>
+<tr><th>C#</th><th>C++</th><th>注意</th></tr>
+</thead>
+<tbody>
+<tr><td><code>List&lt;T&gt;</code></td><td><code>vector&lt;T&gt;</code></td><td>末尾追加は <code>push_back</code></td></tr>
+<tr><td><code>Dictionary&lt;K,V&gt;</code></td><td><code>unordered_map&lt;K,V&gt;</code>／<code>map&lt;K,V&gt;</code></td><td>キー順に並べたい（辞書順出力など）ときは <code>map</code>。<code>unordered_map</code> の走査順は不定</td></tr>
+<tr><td><code>HashSet&lt;T&gt;</code></td><td><code>unordered_set&lt;T&gt;</code>／<code>set&lt;T&gt;</code></td><td>順序が要るなら <code>set</code></td></tr>
+<tr><td><code>Queue&lt;T&gt;</code>／<code>Stack&lt;T&gt;</code></td><td><code>queue&lt;T&gt;</code>／<code>stack&lt;T&gt;</code>（または <code>vector</code>）</td><td>BFSは <code>queue</code>、DFSは再帰か <code>vector</code> の末尾</td></tr>
+<tr><td>優先度付きキュー</td><td><code>priority_queue&lt;T&gt;</code></td><td>既定は最大ヒープ。最小ヒープは <code>priority_queue&lt;T, vector&lt;T&gt;, greater&lt;T&gt;&gt;</code>（ダイクストラで使う）</td></tr>
+<tr><td><code>Array.Sort</code>／<code>OrderBy</code></td><td><code>sort(v.begin(), v.end())</code></td><td>降順は <code>sort(v.rbegin(), v.rend())</code>、複数キーはラムダで比較</td></tr>
+<tr><td><code>long</code></td><td><code>long long</code></td><td>C++の <code>long</code> は環境で幅が違う。合計・積は最初から <code>long long</code></td></tr>
+<tr><td><code>string.Split</code></td><td><code>cin &gt;&gt;</code>／<code>stringstream</code></td><td>空白区切りは <code>cin</code> で足りることが多い</td></tr>
+<tr><td><code>StringBuilder</code></td><td><code>string</code> への <code>+=</code></td><td>大量連結でも通常は問題にならない</td></tr>
+</tbody>
+</table>
+<h3>C++特有の落とし穴</h3>
+<ul>
+<li><strong>intの溢れ</strong>：<code>int</code> 同士の掛け算は、<code>long long</code> に代入しても計算時点で溢れる。片方を <code>1LL * a * b</code> のように先に広げる。</li>
+<li><strong><code>map[key]</code> は無ければ要素を作る</strong>：存在確認だけのつもりで触ると件数が増える。確認は <code>count</code>／<code>find</code> で。</li>
+<li><strong>逆順ループ</strong>：<code>for (size_t i = v.size() - 1; i &gt;= 0; --i)</code> は符号なしで無限ループになる。<code>int</code> で回すか逆イテレータを使う。</li>
+<li><strong><code>vector&lt;bool&gt;</code> は特殊</strong>：参照が取れず <code>auto &amp;</code> で回せない。真偽配列は <code>vector&lt;char&gt;</code> か <code>vector&lt;int&gt;</code> にする。</li>
+<li><strong>再帰の深さ</strong>：DFS再帰が10万段になるとスタックオーバーフローで落ちる。深くなりそうなら明示スタック（<code>vector</code>）に替える。</li>
+<li><strong>浮動小数点の比較</strong>：<code>==</code> で比べない。幾何判定は整数のまま二乗比較などで処理する（上位4参照）。</li>
+</ul>
 <hr />
 <h2
 id="外部サイトとの併用paizaatcoder">外部サイトとの併用（paiza・AtCoder）</h2>
 <p>このページだけでは対策は完結しない。このページは「何を・いつ・どの順でやるか」と問題の型を示すもので、コードを実行して採点する仕組みがない。サンプル入力で合っていても、隠れたテストケースで落ちるかどうかは自分では分からない。そこで、採点は外部サイトに任せる。</p>
 <ul>
 <li><a href="https://paiza.jp/works/languages/c-sharp">paiza
-C#学習・スキルチェック</a>：標準入出力形式で、C#のまま解ける。D・Cランク問題がDay1〜3、Bランク問題がDay4〜8の型に対応する。まずは時間制限のないレベルアップ問題集で型を作り、慣れたらスキルチェックに挑戦する。ただしランクアップのチャレンジは各問題1回だけなので、練習のつもりで本番のランク問題を消費しないこと。スキルチェック本番でのAI利用は規約で禁止されている。</li>
+C#学習・スキルチェック</a>（C++を選んだ人は<a href="https://paiza.jp/works/languages/c-plus-plus">paiza
+C++学習・スキルチェック</a>）：標準入出力形式で、本番と同じ言語のまま解ける。練習の言語は本番と必ず揃えること。D・Cランク問題がDay1〜3、Bランク問題がDay4〜8の型に対応する。まずは時間制限のないレベルアップ問題集で型を作り、慣れたらスキルチェックに挑戦する。ただしランクアップのチャレンジは各問題1回だけなので、練習のつもりで本番のランク問題を消費しないこと。スキルチェック本番でのAI利用は規約で禁止されている。</li>
 <li><a href="https://atcoder.jp/contests/adt_top">AtCoder Daily
 Training</a>：ABCの過去問セット。EASY（A・B・C問題、60分5問）が模擬テスト代わりになる。Day8の模擬の代わりに、または追加で使う。こちらも生成AIに解法を聞くのは推奨されていない。</li>
 </ul>
@@ -184,6 +238,7 @@ Training</a>：ABCの過去問セット。EASY（A・B・C問題、60分5問）�
 <li>企業名・マイページURL・受検IDをAIに入力しない</li>
 <li>まず自分で時間を測って解く。AIに聞くのはその後</li>
 </ul>
+<p>以下のプロンプトはC#前提で書いてある。C++を選んだ人は、文中の「C#」をすべて「C++」に置き換えて使うこと（プロンプト3の <code>int</code> の溢れ確認は、C++では <code>long long</code> への広げ忘れと符号なし型の確認として読む）。</p>
 <h3
 id="プロンプト1家庭教師モード解けないとき">プロンプト1：家庭教師モード（解けないとき）</h3>
 <pre><code>あなたはプログラミングの家庭教師です。私は就職選考の技術テスト対策で、
@@ -772,7 +827,7 @@ type="checkbox" />SPI予約済み、性格検査完了</label></li>
 <li><label><input
 type="checkbox" />Trackチュートリアルで保存・提出の操作を確認済み</label></li>
 <li><label><input
-type="checkbox" />C#テンプレートを何も見ずに書ける</label></li>
+type="checkbox" />本番言語（C#／C++）のテンプレートを何も見ずに書ける</label></li>
 <li><label><input
 type="checkbox" />技術テストは12/22、B-LATは12/23に受ける予定が入っている</label></li>
 <li><label><input
