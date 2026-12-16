@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>中級課題（3D）自習資料 — 今日やること（2026-12-17）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main-color:#00ffcc;--accent-color:#ff00ff;--yellow:#ffea00;--bg-color:#05050a;--card-bg:rgba(15,15,30,.7);--border-color:#22223b}
+.reveal{background-color:var(--bg-color);background-image:radial-gradient(at 0% 0%,rgba(255,0,255,.08) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.08) 0px,transparent 50%);color:#f0f0f5;font-family:'Inter',"Yu Gothic","Meiryo",sans-serif}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'DotGothic16',sans-serif;text-transform:none;letter-spacing:.05em}
+.reveal h1{color:var(--accent-color);text-shadow:0 0 20px rgba(255,0,255,.6);font-size:2.3em!important;line-height:1.25}
+.reveal h2{color:var(--main-color);text-shadow:0 0 15px rgba(0,255,204,.5);font-size:1.45em!important;margin:0 0 .35em!important;line-height:1.3}
+.reveal h3{font-size:1.02em!important;margin:0 0 .35em!important}
+.reveal p,.reveal li{line-height:1.55}
+.glass-card{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.7em .9em!important;box-shadow:0 8px 32px 0 rgba(0,0,0,.37);margin:.25em 0;text-align:left;width:100%;box-sizing:border-box}
+.glass-card.mint{border-color:var(--main-color);background:rgba(0,255,204,.03)}
+.glass-card.pink{border-color:var(--accent-color);background:rgba(255,0,85,.03)}
+.glass-card.yel{border-color:var(--yellow);background:rgba(255,234,0,.03)}
+.glass-card .t{font-weight:bold;font-size:1.05em;display:block;margin-bottom:.2em}
+.mint .t,.hl{color:var(--main-color);font-weight:bold}
+.pink .t,.ac{color:var(--accent-color);font-weight:bold}
+.yel .t,.yl{color:var(--yellow);font-weight:bold}
+.glass-card p{margin:.2em 0 0;color:#ddd}
+.glass-card ul,.glass-card ol{margin:.2em 0 0 1.1em;color:#ddd}
+.glass-card li{margin:.12em 0}
+.kicker{font-family:'DotGothic16',sans-serif;font-size:.78em;color:var(--accent-color);letter-spacing:.12em;margin-bottom:.3em;align-self:flex-start}
+.kicker .no{display:inline-block;background:var(--accent-color);color:#05050a;padding:0 .45em;border-radius:4px;margin-right:.5em;font-weight:bold}
+.lead{font-size:1.02em;color:#ddd;margin:0 0 .55em!important;align-self:flex-start;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;width:100%}
+.banner{width:100%;box-sizing:border-box;border-radius:8px;padding:.55em .9em;font-weight:bold;color:#fff;margin-top:.55em;text-align:center;line-height:1.55}
+.banner.mint{background:rgba(0,255,204,.08);border:1px solid rgba(0,255,204,.35)}
+.banner.pink{background:rgba(255,0,85,.08);border:1px solid rgba(255,0,85,.35)}
+.banner.yel{background:rgba(255,234,0,.07);border:1px solid rgba(255,234,0,.35)}
+.small{font-size:.88em;color:#aab}
+.path{font-family:'DotGothic16',sans-serif;font-size:.8em;color:var(--yellow);line-height:1.7;word-break:break-all}
+ol.tight li{margin:.28em 0}
+.checkbig{font-size:.8em;font-weight:bold;text-align:center;line-height:1.5}
+.checks{list-style:none!important;margin:.2em 0 0!important;padding:0}
+.checks li{position:relative;padding-left:1.4em!important}
+.checks li::before{content:'□';position:absolute;left:0;color:var(--main-color)}
+.tags{display:flex;flex-wrap:wrap;gap:.45em;width:100%;margin:.2em 0}
+.tags span{border:2px solid var(--main-color);border-radius:999px;padding:.18em .8em;font-weight:bold;color:#f0f0f5;background:rgba(0,255,204,.05)}
+.deadline{font-family:'DotGothic16',sans-serif;color:var(--yellow)}
+.reveal-viewport{max-width:100%!important;max-height:100%!important}
+.reveal .slides{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;inset:0!important;margin:0!important;transform:none!important}
+.reveal .slides section{width:100%!important;height:100%!important;max-width:100%!important;max-height:96vh!important;box-sizing:border-box!important;padding:2.2vh 3.2vw!important;min-height:100%!important;top:0!important;left:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:clamp(16px,min(2.15vw,3.9vh),46px)}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.reveal .slides section{justify-content:flex-start!important;font-size:15px}.reveal .slides section#title{padding-top:64px!important;justify-content:flex-start!important}}
+.reveal{font-size:40px}
+.reveal section{text-align:left;padding:36px 64px;box-sizing:border-box}
+.reveal h1{font-size:2.2em!important}
+.reveal h2{font-size:1.4em!important}
+.lead{font-size:.85em}
+.glass-card p,.glass-card li{font-size:.7em;line-height:1.6}
+.glass-card .t{font-size:.78em}
+.banner{font-size:.72em}
+.small{font-size:.55em}
+.tags span{font-size:.7em}
+.grid2>*,.grid3>*{min-width:0}
+.small{word-break:break-all}
+.glass-card p,.glass-card li{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- 00 表紙 -->
+<section id="title" data-background-color="#0d0616">
+<div class="kicker"><span class="no">12/17</span>中級課題（3Dクラス）・2限</div>
+<h1>今日やること<br>自習で進める<br>ポートフォリオ完成</h1>
+<p class="lead">2026年12月17日（木）。このスライドを<span class="hl">上から順に</span>進めれば、今日の作業は終わります。<br>分からないところは、その場で聞いてください。</p>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">1．自分の状態を確認</span><p>足りないものを知る</p></div>
+<div class="glass-card mint"><span class="t">2．報告・素材・補足情報</span><p>足りない分を出す</p></div>
+<div class="glass-card yel"><span class="t">3．28卒の応募情報</span><p>明日締切の会社があります</p></div>
+</div>
+<aside class="notes">表紙。今日は3Dの中級課題・2限。先生の説明が無くても学生が自習で進められる形にした。各スライドに「やること」と「終わったら次へ」の目安を入れてある。数字は2026-12-17朝の再実測（Slack・Drive・中級リポジトリ）。</aside>
+</section>
+
+<!-- 01 今日の全体像 -->
+<section id="flow" data-background-color="#061014">
+<div class="kicker"><span class="no">01</span>今日の進め方</div>
+<h2>この順番で進めてください</h2>
+<div class="glass-card mint"><span class="t">やること（順番どおり）</span>
+<ol class="tight">
+<li><span class="hl">自分の状態を確認</span>する（一覧で自分のカードを見る）</li>
+<li>足りなければ<span class="hl">報告</span>する（報告スレッドへ投稿）</li>
+<li>足りなければ<span class="hl">素材</span>を入れる（ドライブの今日のフォルダへ）</li>
+<li>足りなければ<span class="hl">補足情報</span>を書く（補足情報スレッドへ7項目）</li>
+<li>全部そろっている人は、<span class="hl">作品を進めてpush</span>する。28卒の人は応募情報も確認する</li>
+</ol></div>
+<div class="banner mint">終わったら次へ：自分の状態が分かったら、次のスライドへ進んでください。</div>
+<aside class="notes">今日の全体像。報告・素材・補足情報の3点がそろうと「完了」。すでにそろっている学生は作品を進めてpushする時間にする。</aside>
+</section>
+
+<!-- 02 現況 -->
+<section id="status" data-background-color="#061014">
+<div class="kicker"><span class="no">02</span>ポートフォリオ現況</div>
+<h2>ここまで来ています（12月17日朝時点）</h2>
+<div class="grid3">
+<div class="glass-card mint"><span class="t">公開ポートフォリオ</span><p class="checkbig"><span class="hl">66名</span></p><p>画像ありは46名。</p></div>
+<div class="glass-card mint"><span class="t">中級課題（3D）の完了</span><p class="checkbig"><span class="hl">8名</span></p><p>報告・素材・補足情報の3点が全部そろった学生。</p></div>
+<div class="glass-card pink"><span class="t">報告が確認できていない学生</span><p class="checkbig"><span class="ac">7名</span></p><p>初級・中級あわせて。中級は2名です。</p></div>
+</div>
+<div class="glass-card yel"><span class="t">やること：自分のページを開く</span>
+<p class="path"><a href="https://chinomasato.github.io/muse-pages-test/portfolio-20261129/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">https://chinomasato.github.io/muse-pages-test/portfolio-20261129/</a></p>
+<p>一覧から自分の名前を探して、カードをクリックしてください。</p>
+</div>
+<aside class="notes">現況。数字は2026-12-17朝の再実測。公開66名（初級32＋中級34）、画像あり46名、中級の完了8名、報告が確認できていない学生7名（中級は2名）。</aside>
+</section>
+
+<!-- 03 自分の状態の見分け方 -->
+<section id="check" data-background-color="#100a06">
+<div class="kicker"><span class="no">03</span>自分の状態の見分け方</div>
+<h2>足りないものは、こう見分けます</h2>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">一覧に自分のカードが無い</span>
+<p>ページ下部の「<span class="ac">報告が確認できていない学生</span>」に名前がある場合は、<span class="ac">報告</span>が足りません。次のスライドの型で投稿してください。</p></div>
+<div class="glass-card yel"><span class="t">カードが「ゲーム画面は準備中」</span>
+<p>載せられる画像がまだありません。<span class="yl">素材</span>（スクショ・プレイ動画）の提出が必要です。</p></div>
+<div class="glass-card mint"><span class="t">自分のページの「状態」と「先生からのアドバイス」</span>
+<p>ページの下の方に、<span class="hl">報告・素材・補足情報のどれが足りないか</span>が書いてあります。まずここを読んでください。</p></div>
+<div class="glass-card mint"><span class="t">3点そろっている人</span>
+<p>アドバイス欄に次の課題が書いてあります。今日は<span class="hl">作品を進めてpush</span>してください。</p></div>
+</div>
+<div class="banner mint">終わったら次へ：足りないものが分かったら、該当するステップへ進んでください。</div>
+<aside class="notes">自分の状態の見分け方。一覧にカードが無い＝報告不足、「ゲーム画面は準備中」＝画像（素材）不足、ページ内の状態・アドバイス節に不足分が明記されている。</aside>
+</section>
+
+<!-- 04 ステップ1 報告 -->
+<section id="step1" data-background-color="#12060d">
+<div class="kicker"><span class="no">04</span>ステップ1：報告</div>
+<h2>報告スレッドへ、この型で投稿</h2>
+<div class="glass-card mint"><span class="t">投稿文の型（真似して書いてください）</span>
+<p>○○（氏名） 3D<br>中級課題リポジトリ個人製作<br>作品名：『○○○○』<br>リポジトリURL：https://github.com/○○/○○<br>chinomasato の登録まで済んでいます。</p></div>
+<div class="grid2">
+<div class="glass-card yel"><span class="t">投稿先</span>
+<p class="small"><a href="https://krc2022.slack.com/archives/C0ASGGP970X/p1795395678059619" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">https://krc2022.slack.com/archives/C0ASGGP970X/p1795395678059619</a></p>
+<p>#2d_3d_pg の報告スレッドに<span class="yl">返信</span>で投稿してください。</p></div>
+<div class="glass-card pink"><span class="t">注意</span>
+<p>招待だけでは「報告したこと」にはなりません。<span class="ac">投稿までが報告</span>です。作品が複数ある人は、全部のURLを書いてください。</p></div>
+</div>
+<div class="banner mint">終わったら次へ：投稿できたら、ステップ2（素材）へ進んでください。</div>
+<aside class="notes">ステップ1：報告。投稿文の型をそのまま真似できる形にした。招待だけでは報告にならないこと、複数作品は全部書くことを伝える。</aside>
+</section>
+
+<!-- 05 ステップ2 素材 -->
+<section id="step2" data-background-color="#100a06">
+<div class="kicker"><span class="no">05</span>ステップ2：素材</div>
+<h2>今日のフォルダへ、動画とスクショ</h2>
+<div class="grid2">
+<div class="glass-card yel"><span class="t">入れ方（この順番）</span>
+<ol class="tight">
+<li>下のリンクを開く（今日、12月17日のフォルダ）</li>
+<li><span class="yl">中級課題（3D）</span>フォルダを開く</li>
+<li><span class="yl">自分の名前のフォルダ</span>を開く</li>
+<li>ファイルをドラッグして入れる</li>
+</ol>
+<p class="small"><a href="https://drive.google.com/drive/folders/1Dju99dDvG_5C2bP4MesTGjT5ijD_XeGy" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">https://drive.google.com/drive/folders/1Dju99dDvG_5C2bP4MesTGjT5ijD_XeGy</a></p>
+</div>
+<div class="glass-card mint"><span class="t">入れるもの</span>
+<ul>
+<li><span class="hl">プレイ動画</span>：タイトル→開始→プレイ→終了（クリア／ゲームオーバー）の1周が映るもの</li>
+<li><span class="hl">スクショ</span>：タイトル画面とプレイ画面</li>
+<li>企画書・仕様書がある人は、それも入れて構いません</li>
+</ul>
+<p style="margin-top:.3em">動画は、ゲーム画面だけを映すと伝わりやすくなります。</p></div>
+</div>
+<div class="banner mint">終わったら次へ：入れ終わったら、ステップ3（補足情報）へ進んでください。</div>
+<aside class="notes">ステップ2：素材。今日2026-12-17のDriveフォルダ（中級39名・初級37名の名前フォルダ入り、anyone/writer）への入れ方を手順で示した。動画は1周通しで。</aside>
+</section>
+
+<!-- 06 ステップ3 補足情報 -->
+<section id="step3" data-background-color="#061014">
+<div class="kicker"><span class="no">06</span>ステップ3：補足情報</div>
+<h2>7項目を、この型で書く</h2>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">書く項目</span>
+<ol class="tight">
+<li>一言アピール：「○○という体験を大切にしている。そのために○○の技術・工夫を磨いている。作品の○○を見てほしい」</li>
+<li>一番見てほしい工夫（1つだけ）</li>
+<li>試行錯誤と失敗：詰まったこと → 試したこと → どう直したか</li>
+<li>検証の結果：変更前後の比較（数値があれば数値で）</li>
+<li>AIとの役割分担：AIに任せたこと／自分で決めたこと／直した・捨てた理由</li>
+<li>作品の基本情報：タイトル／ジャンル／制作期間／使用技術／遊び方</li>
+<li>志望職種と、入社後に活かしたいこと</li>
+</ol></div>
+<div class="glass-card yel"><span class="t">投稿先と書き方</span>
+<p class="small"><a href="https://krc2022.slack.com/archives/C0ASGGP970X/p1796001736735739" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">https://krc2022.slack.com/archives/C0ASGGP970X/p1796001736735739</a></p>
+<p>#2d_3d_pg の補足情報スレッドに<span class="yl">返信</span>で投稿してください。</p>
+<p style="margin-top:.3em">分からない・測っていない項目は、<span class="yl">「未計測」「なし」と正直に</span>書けば大丈夫です。空欄のまま出さないでください。</p></div>
+</div>
+<div class="banner mint">終わったら次へ：投稿できたら、3点チェックは完了です。作品を進めてpushしてください。</div>
+<aside class="notes">ステップ3：補足情報7項目。一言アピールの型と各項目の書き方を示した。未計測・なしと正直に書いてよい。</aside>
+</section>
+
+<!-- 07 進んだ学生 -->
+<section id="progress" data-background-color="#061407">
+<div class="kicker"><span class="no">07</span>進んだ学生（3年生）</div>
+<h2>この2日でも、動いています</h2>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">井出『PatchWork』</span>
+<p>main累計<span class="hl">86コミット</span>。12月15日にPR #30・#31をマージし、オンライン協力とステージまわりを更新中。</p></div>
+<div class="glass-card mint"><span class="t">齋藤『FrictionCurling』</span>
+<p>累計<span class="hl">44コミット</span>、自作<span class="hl">8ファイル・3,096行</span>。12月16日に全5ステージの生成まで進みました。</p></div>
+<div class="glass-card mint"><span class="t">飛留間『聡明ライク』ほか4作品</span>
+<p>4作品合算<span class="hl">100コミット</span>。今朝も駒の効果判定の修正（_131）が入っています。</p></div>
+<div class="glass-card mint"><span class="t">渡部（3Dアクション）</span>
+<p>累計<span class="hl">38コミット</span>。敵のターン中の入力制限とバトルループの安定化まで実装。</p></div>
+</div>
+<div class="banner mint">南蓮・吉原・松井もこの2日で更新中。ページの厚みは<span class="hl">pushした分だけ</span>増えます。</div>
+<aside class="notes">3年生の例（2026-12-17実測）。井出はmain累計86回、齋藤は44回・自作3,096行・全5ステージ生成、飛留間は4作品合算100回、渡部は38回。南蓮29回、吉原11回、松井7回も更新中。行数の大小比べにはしないこと。</aside>
+</section>
+
+<!-- 08 詰まったとき1 push -->
+<section id="trouble1" data-background-color="#160a06">
+<div class="kicker"><span class="no">08</span>詰まったとき（1）</div>
+<h2>pushできないとき</h2>
+<div class="grid2">
+<div class="glass-card yel"><span class="t">やり方が分からない人</span>
+<p>リポジトリのやり方が分からなければ、<span class="yl">GitPushAppを使ってください</span>。フォルダを選んで、名前を入れて、pushボタンを押すだけです。</p>
+<p style="margin-top:.3em">アカウントが違う場合は、アプリの<span class="yl">「アカウントを切り替える」</span>ボタンから切り替えられます。</p></div>
+<div class="glass-card pink"><span class="t">.vsフォルダのロックで失敗する</span>
+<ol class="tight">
+<li><span class="ac">Visual Studioを閉じる</span></li>
+<li>プロジェクト直下の <span class="ac">.gitignore</span> に <span class="ac">.vs/</span> の行を追加する</li>
+<li>GitPushAppで再実行する</li>
+</ol>
+<p style="margin-top:.3em">最新のGitPushAppは、この除外を自動で入れます。古い版を使っている人は入れ替えてください。</p></div>
+</div>
+<div class="banner yel">それでも直らない人は、<span class="yl">エラーのログを貼って</span>相談してください。</div>
+<aside class="notes">詰まったとき（1）。GitPushAppは「分からなければ使ってよい」という案内。アカウント切り替え機能あり。.vsロックはVisual Studioを閉じる＋.gitignoreに.vs/追加＋再実行。最新版は自動除外する。</aside>
+</section>
+
+<!-- 09 詰まったとき2 見えない -->
+<section id="trouble2" data-background-color="#12060d">
+<div class="kicker"><span class="no">09</span>詰まったとき（2）</div>
+<h2>リポジトリが見えないとき</h2>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">非公開リポジトリは、そのままでは見えません</span>
+<ul>
+<li>GitHubのリポジトリで <span class="ac">Settings → Collaborators</span> を開く</li>
+<li><span class="ac">chinomasato</span> を招待する（権限はwriteで大丈夫です）</li>
+<li>または、リポジトリを<span class="ac">公開（public）</span>に変える</li>
+</ul>
+<p style="margin-top:.3em">招待したら、報告スレッドへの投稿も忘れずに。</p></div>
+<div class="glass-card mint"><span class="t">Museで作っている人</span>
+<p>いつもMuseで作っている人は、<span class="hl">Museにリポジトリ作成を頼んでも大丈夫です</span>。招待と報告投稿まで頼んでください。</p></div>
+</div>
+<div class="banner mint">終わったら次へ：見えるようになったら、ステップ2（素材）へ進んでください。</div>
+<aside class="notes">詰まったとき（2）。非公開リポジトリはchinomasatoをコラボレーター招待するか公開に変える。Muse中心の学生はClaude Codeへの依頼でよい。</aside>
+</section>
+
+<!-- 10 28卒 明日締切 -->
+<section id="tomorrow" data-background-color="#160a06">
+<div class="kicker"><span class="no">10</span>28卒の応募情報（1）</div>
+<h2>明日12月18日の締切</h2>
+<div class="grid2">
+<div class="glass-card pink"><span class="t">Cygames 本選考 第1回</span>
+<p><span class="deadline">明日12月18日15:00締切</span>。複数の二次情報で一致していますが、公式ページ本文では未確認のため、<span class="ac">マイページで最終確認</span>してください。今日中に下書きを終わらせるつもりで進めてください。</p></div>
+<div class="glass-card yel"><span class="t">アトラス 本選考</span>
+<p>プログラマー系1次募集は<span class="deadline">明日12月18日締切</span>。課題提出があります。</p>
+<p style="margin-top:.3em">セガ フェイブ デザイナー1dayは<span class="deadline">今日12月17日締切</span>です（マイナビ2028掲載、時刻は未確認）。</p></div>
+</div>
+<div class="banner yel">28卒＝<span class="yl">2028年3月卒業予定</span>です。自分の卒業年次を確認してから応募してください。</div>
+<aside class="notes">明日12月18日の締切。Cygames本選考第1回は15:00締切とされるが二次情報のためマイページ最終確認必須。アトラスは12月18日締切で課題提出あり。セガ フェイブ デザイナー1dayは今日12月17日締切（時刻未確認）。</aside>
+</section>
+
+<!-- 11 28卒 今週末〜年末 -->
+<section id="yearend" data-background-color="#100616">
+<div class="kicker"><span class="no">11</span>28卒の応募情報（2）</div>
+<h2>今週末〜年末の締切</h2>
+<div class="grid2">
+<div class="glass-card yel"><span class="t">エポック社 本選考</span>
+<p><span class="deadline">12月19日17:00締切</span>とされていますが、<span class="yl">二次情報のみ</span>です。応募前に公式ページで必ず確認してください。</p></div>
+<div class="glass-card yel"><span class="t">コロプラ 本選考（ゲームデザイナー）</span>
+<p><span class="deadline">12月20日締切</span>（二次掲載、公式マイページで要確認）。ポートフォリオ審査があるとされています。</p></div>
+<div class="glass-card yel"><span class="t">カプコン 本選考</span>
+<p>企画第2回は<span class="deadline">12月20日</span>、総合職・開発支援スタッフ第1回は<span class="deadline">12月21日</span>（締切は二次情報のため、公式ページで要確認）。</p></div>
+<div class="glass-card mint"><span class="t">Aiming 冬季インターン</span>
+<p>エンジニア／デザイナーとも<span class="deadline">12月31日締切</span>。<span class="hl">本選考の選考スキップ</span>があります。デザイナーはポートフォリオにデッサン必須。</p></div>
+</div>
+<aside class="notes">今週末〜年末の締切。エポック社は12月19日17:00締切とされるが二次情報のみ。コロプラ デザイナーは12月20日締切（二次掲載）。カプコンは企画12月20日・総合職等12月21日（二次情報）。Aimingは12月31日締切で本選考スキップあり、デザイナーはデッサン必須。</aside>
+</section>
+
+<!-- 12 28卒 1月とリスト -->
+<section id="january" data-background-color="#061016">
+<div class="kicker"><span class="no">12</span>28卒の応募情報（3）</div>
+<h2>1月の締切と、応募リスト</h2>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">任天堂 本選考ES（第1回）</span>
+<p>理工系の締切は<span class="deadline">1月6日12:00</span>、制作企画系は<span class="deadline">1月7日12:00</span>。<span class="ac">応募は1回のみで系統変更はできません。</span></p></div>
+<div class="glass-card mint"><span class="t">ゲームフリーク 本選考 一次募集</span>
+<p><span class="deadline">1月11日23:59締切</span>。<span class="hl">専門学校生も明示的に対象</span>です。併願はできず1職種のみ。</p></div>
+<div class="glass-card mint"><span class="t">アニプレックス 本選考</span>
+<p><span class="deadline">1月13日13:00締切</span>。<span class="hl">2年制以上の専門学校生可</span>。指定ESと約20秒のエントリームービー提出があります。</p></div>
+<div class="glass-card yel"><span class="t">応募リスト（105件）</span>
+<p>今応募できるもの<span class="yl">105件</span>を締切順にまとめています。</p>
+<p class="small"><a href="https://chinomasato.github.io/muse-pages-test/28sotsu-apply-20261214/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">https://chinomasato.github.io/muse-pages-test/28sotsu-apply-20261214/</a></p></div>
+</div>
+<div class="banner yel">締切・条件は変わります。<span class="yl">応募前に必ず公式ページで最終確認</span>してください。</div>
+<aside class="notes">1月の締切と応募リスト105件。任天堂は理工系1月6日12:00・制作企画系1月7日12:00、応募1回のみ・系統変更不可。ゲームフリークは1月11日23:59締切、専門学校生も対象、併願不可。アニプレックスは1月13日13:00締切、2年制以上の専門学校生可、ES＋約20秒動画。</aside>
+</section>
+
+<!-- 13 締め -->
+<section id="closing" data-background-color="#071207">
+<div class="kicker"><span class="no">13</span>締め</div>
+<h2>今日のチェックリスト</h2>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">ポートフォリオ</span>
+<ul class="checks">
+<li><span class="hl">自分の状態を確認した</span>（一覧と自分のページ）</li>
+<li><span class="hl">報告した</span>（報告スレッドにURLと作品名）</li>
+<li><span class="hl">素材を入れた</span>（今日のフォルダへ動画とスクショ）</li>
+<li><span class="hl">補足情報を書いた</span>（7項目。「未計測」「なし」でも可）</li>
+</ul></div>
+<div class="glass-card yel"><span class="t">28卒の応募</span>
+<ul class="checks">
+<li>明日締切の会社を<span class="yl">マイページで確認した</span></li>
+<li>気になる会社の<span class="yl">マイページに登録した</span></li>
+<li>自分の<span class="yl">卒業年次</span>が対象に合っているか確認した</li>
+</ul></div>
+</div>
+<div class="banner mint">全部終わった人は、作品を進めてpush。<span class="hl">分からないところは、その場で聞いてください</span>。</div>
+<aside class="notes">締め。チェックリストはポートフォリオ（状態確認・報告・素材・補足情報）と28卒の応募準備。質問はその場で受ける。</aside>
+</section>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>20&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
+</body>
+</html>
