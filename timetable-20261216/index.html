@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>本日の全時間割｜12月16日（水）</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17202a;--muted:#66727e;--line:#dde4ea;--accent:#0b6e63;--accent2:#e7f3f1;--now:#b45309;--nowbg:#fff4e0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 10px}
+h1{font-size:22px;line-height:1.25;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.controls{max-width:760px;margin:0 auto}
+input[type=search]{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:10px 0 8px;background:#fff;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;font-size:15px;font-weight:600}
+button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:760px;margin:0 auto;padding:14px 14px calc(28px + env(safe-area-inset-bottom))}
+.period{margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}.period h2{font-size:20px;margin:0}.period span{color:var(--muted);font-size:14px}
+.nowbadge{background:var(--now);color:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}
+.dept{font-size:14px;font-weight:800;color:var(--accent);margin:16px 2px 8px;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:8px 0;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.card.now{border-color:#e8b26a;background:var(--nowbg)}
+.cls{font-size:13px;font-weight:800;color:var(--accent)}.subject{font-size:17px;font-weight:700;line-height:1.35;margin-top:2px}
+.meta{color:var(--muted);font-size:14px;margin-top:3px}.room{font-size:20px;font-weight:800;text-align:right;white-space:nowrap}.room small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.empty{color:var(--muted);text-align:center;padding:36px 0}.note{color:var(--muted);font-size:13px;line-height:1.6;margin-top:26px}
+@media(min-width:640px){.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{margin:0}}
+</style></head><body>
+<header><div class="controls">
+<h1>本日の全時間割</h1><div class="sub">2026年12月16日（水）・全学科・4限は授業なし</div>
+<input id="q" type="search" placeholder="クラス・科目・先生・教室で検索" autocomplete="off">
+<div class="chips" id="periods"></div><div class="chips" id="depts"></div>
+</div></header>
+<main id="app"></main>
+<script>
+const DATA=[{"dept": "ゲーム", "period": 1, "cls": "1D", "subject": "ゲームアート基礎", "teacher": "永野", "room": "521"}, {"dept": "ゲーム", "period": 1, "cls": "1E", "subject": "スポーツ実習", "teacher": "青木", "room": "KRC"}, {"dept": "ゲーム", "period": 1, "cls": "2D・3Dクラス選択", "subject": "即戦力ゲームプログラミング", "teacher": "山田", "room": "522"}, {"dept": "ゲーム", "period": 1, "cls": "2D・3Dクラス選択", "subject": "3DCGグラフィック基礎", "teacher": "立木", "room": "532"}, {"dept": "ゲーム", "period": 1, "cls": "4D選択", "subject": "ゲームプログラミング発展", "teacher": "鈴木", "room": "626"}, {"dept": "ゲーム", "period": 1, "cls": "4D選択", "subject": "デッサン", "teacher": "柴田", "room": "636"}, {"dept": "ゲーム", "period": 2, "cls": "1D・1E", "subject": "ゲームプログラミング入門", "teacher": "鈴木", "room": "522"}, {"dept": "ゲーム", "period": 2, "cls": "2D", "subject": "ゲーム開発2年", "teacher": "柴田", "room": "532"}, {"dept": "ゲーム", "period": 2, "cls": "3Dクラス", "subject": "プレゼンテーション", "teacher": "伊藤", "room": "624"}, {"dept": "ゲーム", "period": 2, "cls": "4D", "subject": "ゲーム開発4年", "teacher": "立木・山田", "room": "625・626"}, {"dept": "ゲーム", "period": 3, "cls": "1D", "subject": "ゲームアート基礎", "teacher": "永野", "room": "521"}, {"dept": "ゲーム", "period": 3, "cls": "1E", "subject": "プログラミング基礎", "teacher": "佐久間", "room": "531"}, {"dept": "ゲーム", "period": 3, "cls": "2D・3Dクラス選択", "subject": "デッサンⅠ", "teacher": "柴田", "room": "532"}, {"dept": "ゲーム", "period": 3, "cls": "2D・3Dクラス選択", "subject": "ゲームプログラミング中級", "teacher": "鈴木", "room": "611"}, {"dept": "ゲーム", "period": 3, "cls": "4D", "subject": "授業なし", "teacher": "", "room": ""}, {"dept": "IT", "period": 1, "cls": "2A・2B", "subject": "システム設計基礎", "teacher": "宇都宮", "room": "611"}, {"dept": "IT", "period": 1, "cls": "3A", "subject": "進級制作Ⅱ", "teacher": "小山", "room": "632"}, {"dept": "IT", "period": 1, "cls": "4A", "subject": "C言語開発演習Ⅲ", "teacher": "竹野谷", "room": "631"}, {"dept": "IT", "period": 1, "cls": "1B", "subject": "情報システム総合", "teacher": "大友", "room": "623"}, {"dept": "IT", "period": 1, "cls": "3B", "subject": "卒業制作", "teacher": "座間", "room": "621"}, {"dept": "IT", "period": 1, "cls": "1C", "subject": "情報数学", "teacher": "竹内", "room": "634"}, {"dept": "IT", "period": 1, "cls": "2C", "subject": "Javaフレームワーク", "teacher": "長﨑", "room": "635"}, {"dept": "IT", "period": 2, "cls": "2A", "subject": "情報総合Ⅱ", "teacher": "大友", "room": "633"}, {"dept": "IT", "period": 2, "cls": "3A・3B", "subject": "Linux基礎", "teacher": "小山", "room": "636"}, {"dept": "IT", "period": 2, "cls": "4A", "subject": "卒業制作", "teacher": "長﨑", "room": "631"}, {"dept": "IT", "period": 2, "cls": "1B", "subject": "情報数学", "teacher": "竹内", "room": "623"}, {"dept": "IT", "period": 2, "cls": "2B", "subject": "C言語開発演習Ⅲ", "teacher": "竹野谷", "room": "622"}, {"dept": "IT", "period": 2, "cls": "1C", "subject": "スポーツ実習Ⅰ", "teacher": "青木", "room": "KRC"}, {"dept": "IT", "period": 2, "cls": "2C", "subject": "システム設計基礎", "teacher": "宇都宮", "room": "635"}, {"dept": "IT", "period": 3, "cls": "2A", "subject": "暗号技術", "teacher": "竹野谷", "room": "633"}, {"dept": "IT", "period": 3, "cls": "3A", "subject": "情報総合Ⅲ", "teacher": "大友", "room": "632"}, {"dept": "IT", "period": 3, "cls": "1B", "subject": "アルゴリズム基礎", "teacher": "宇都宮", "room": "623"}, {"dept": "IT", "period": 3, "cls": "2B", "subject": "スポーツ実習", "teacher": "青木", "room": "KRC"}, {"dept": "IT", "period": 3, "cls": "1C", "subject": "Java開発（文法）", "teacher": "長﨑", "room": "634"}, {"dept": "IT", "period": 3, "cls": "2C", "subject": "卒業制作", "teacher": "小野", "room": "635"}, {"dept": "IT", "period": 3, "cls": "3B・4A", "subject": "授業なし", "teacher": "", "room": ""}, {"dept": "建築", "period": 1, "cls": "1H", "subject": "パースペクティブ", "teacher": "木村", "room": "123"}, {"dept": "建築", "period": 1, "cls": "1I", "subject": "構造力学Ⅰ", "teacher": "亀田", "room": "124"}, {"dept": "建築", "period": 1, "cls": "2H・2I選択", "subject": "不動産概論", "teacher": "宍倉", "room": "131"}, {"dept": "建築", "period": 1, "cls": "2H", "subject": "建築施工Ⅱ", "teacher": "加藤", "room": "133"}, {"dept": "建築", "period": 1, "cls": "2I", "subject": "建築法規Ⅲ", "teacher": "勝", "room": "134"}, {"dept": "建築", "period": 1, "cls": "K", "subject": "卒業制作", "teacher": "生沼", "room": "122"}, {"dept": "建築", "period": 2, "cls": "1H", "subject": "建築一般構造Ⅰ", "teacher": "勝", "room": "123"}, {"dept": "建築", "period": 2, "cls": "1I", "subject": "測量概論", "teacher": "加藤", "room": "124"}, {"dept": "建築", "period": 2, "cls": "2H", "subject": "建築設備Ⅱ", "teacher": "木村", "room": "134"}, {"dept": "建築", "period": 2, "cls": "2I", "subject": "建築設計", "teacher": "亀田", "room": "133"}, {"dept": "建築", "period": 2, "cls": "K", "subject": "卒業制作", "teacher": "湯浅", "room": "122"}, {"dept": "建築", "period": 3, "cls": "1H", "subject": "測量概論", "teacher": "加藤", "room": "124"}, {"dept": "建築", "period": 3, "cls": "1I", "subject": "建築設計製図", "teacher": "宍倉", "room": "123"}, {"dept": "建築", "period": 3, "cls": "2H", "subject": "建築史", "teacher": "亀田", "room": "134"}, {"dept": "建築", "period": 3, "cls": "2I", "subject": "CAD演習Ⅲ", "teacher": "生沼", "room": "133"}, {"dept": "建築", "period": 3, "cls": "K", "subject": "授業なし", "teacher": "", "room": ""}, {"dept": "デザイン", "period": 1, "cls": "1F", "subject": "就職講座Ⅱ", "teacher": "植田", "room": "331"}, {"dept": "デザイン", "period": 1, "cls": "2F・3F", "subject": "ディスプレイデザイン", "teacher": "日比野・一島", "room": "321・221"}, {"dept": "デザイン", "period": 2, "cls": "1F", "subject": "業界研究", "teacher": "植田", "room": "331"}, {"dept": "デザイン", "period": 2, "cls": "2F", "subject": "生成AI演習Ⅱ", "teacher": "一島", "room": "221"}, {"dept": "デザイン", "period": 2, "cls": "3F", "subject": "クラウド活用演習", "teacher": "日比野", "room": "321"}, {"dept": "デザイン", "period": 3, "cls": "1F", "subject": "プレゼンテーション技法", "teacher": "伊藤", "room": "331"}, {"dept": "デザイン", "period": 3, "cls": "2F", "subject": "デジタルサイネージデザイン概論", "teacher": "中野", "room": "221"}, {"dept": "デザイン", "period": 3, "cls": "3F", "subject": "授業なし", "teacher": "", "room": ""}, {"dept": "国際IT", "period": 1, "cls": "1G", "subject": "プレゼンテーション技法", "teacher": "伊藤", "room": "421"}, {"dept": "国際IT", "period": 2, "cls": "1G", "subject": "日本語リテラシーⅡ", "teacher": "小林", "room": "421"}, {"dept": "国際IT", "period": 3, "cls": "1G", "subject": "就職講座Ⅰ", "teacher": "小林", "room": "421"}];
+const TIMES={1:"9:15〜10:45",2:"11:00〜12:30",3:"13:20〜14:50"};
+const DEPTS=["すべて","ゲーム","IT","建築","デザイン","国際IT"];
+let period=0,dept="すべて",q="";
+function nowPeriod(){const n=new Date();if(n.getFullYear()!==2026||n.getMonth()!==11||n.getDate()!==16)return 0;const m=n.getHours()*60+n.getMinutes();if(m>=555&&m<645)return 1;if(m>=660&&m<750)return 2;if(m>=800&&m<890)return 3;return 0}
+function chips(id,items,get,set){const el=document.getElementById(id);el.innerHTML="";items.forEach(v=>{const b=document.createElement("button");b.textContent=v===0?"全時限":(typeof v==="number"?v+"限":v);if(get()===v)b.className="on";b.onclick=()=>{set(v);render()};el.appendChild(b)})}
+function render(){
+ chips("periods",[0,1,2,3],()=>period,v=>period=v);
+ chips("depts",DEPTS,()=>dept,v=>dept=v);
+ const np=nowPeriod(),app=document.getElementById("app");let html="",shown=0;
+ [1,2,3].forEach(p=>{if(period&&period!==p)return;let inner="";
+  DEPTS.slice(1).forEach(d=>{if(dept!=="すべて"&&dept!==d)return;
+   const rows=DATA.filter(r=>r.period===p&&r.dept===d&&(!q||(r.cls+r.subject+r.teacher+r.room+r.dept).toLowerCase().includes(q)));
+   if(!rows.length)return;shown+=rows.length;
+   inner+=`<div class="dept">${d}</div><div class="cards">`+rows.map(r=>`<article class="card${p===np?" now":""}"><div><div class="cls">${r.cls}</div><div class="subject">${r.subject}</div>${r.teacher?`<div class="meta">${r.teacher}先生</div>`:""}</div>${r.room?`<div class="room"><small>教室</small>${r.room}</div>`:""}</article>`).join("")+"</div>";
+  });
+  if(inner)html+=`<section><div class="period"><h2>${p}限</h2><span>${TIMES[p]}</span>${p===np?'<span class="nowbadge">授業中</span>':""}</div>${inner}</section>`;
+ });
+ app.innerHTML=(shown?html:'<div class="empty">該当する授業がありません</div>')+'<p class="note">後期時間割Ver9（担当・教室）とinfoClipperの2026年12月16日分の科目を照合。ITスペシャリスト科1AはinfoClipper上で対象学生0名のため科目を表示していません。</p>';
+}
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+render();setInterval(render,60000);
+</script></body></html>
