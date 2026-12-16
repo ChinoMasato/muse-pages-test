@@ -1,0 +1,1316 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Naniteの仕組みを目で見る ─ Cluster LOD 教材デモ</title>
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #0e1218;
+    color: #eef2f6;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", sans-serif;
+    line-height: 1.6;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 20px 20px 40px; }
+  header { margin-bottom: 16px; }
+  h1 { font-size: clamp(22px, 3.4vw, 34px); line-height: 1.3; margin: 0 0 6px; letter-spacing: .01em; }
+  h1 .accent { color: #f2b33d; }
+  .lede { margin: 0; color: #b9c6d4; font-size: clamp(14px, 1.6vw, 16.5px); max-width: 62em; }
+  .lede strong { color: #eef2f6; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 352px; gap: 18px; align-items: start; }
+  @media (max-width: 1020px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---- stage ---- */
+  .stage {
+    position: relative;
+    background: #12181f;
+    border: 1px solid #2a3542;
+    border-radius: 14px;
+    overflow: hidden;
+    height: min(70vh, 740px);
+    min-height: 440px;
+  }
+  @media (max-width: 640px) { .stage { height: 58vh; min-height: 380px; } }
+  canvas#gl { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+  canvas#gl:active { cursor: grabbing; }
+  canvas#gl:focus-visible { box-shadow: inset 0 0 0 2px #f2b33d; }
+  .vignette { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 42%, transparent 55%, rgba(0,0,0,.38) 100%); }
+  .split-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px;
+    background: rgba(242,179,61,.9); pointer-events: none; display: none; }
+  .split-label { position: absolute; top: 10px; pointer-events: none; display: none;
+    font-size: 13px; font-weight: 700; color: #0e1218; background: rgba(242,179,61,.92);
+    padding: 2px 10px; border-radius: 999px; }
+  .split-label.left { left: 12px; }
+  .split-label.right { right: 12px; }
+  .stage.split .split-divider, .stage.split .split-label { display: block; }
+
+  .telemetry {
+    position: absolute; top: 12px; left: 12px; pointer-events: none;
+    background: rgba(10, 14, 19, .78); border: 1px solid rgba(255,255,255,.14);
+    border-radius: 12px; padding: 10px 14px 9px; backdrop-filter: blur(6px);
+    min-width: 228px;
+  }
+  .telemetry .cap { font-size: 12px; color: #a9b6c4; letter-spacing: .06em; }
+  .telemetry .big {
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: clamp(30px, 4.4vw, 44px); font-weight: 700; line-height: 1.12; color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .telemetry .big .unit { font-size: 14px; font-weight: 600; color: #a9b6c4; margin-left: 4px; }
+  .telemetry .rows { font-size: 13.5px; color: #cfdae6; font-variant-numeric: tabular-nums; }
+  .telemetry .rows b { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-weight: 700; color: #fff; }
+  .telemetry .reduction { color: #43d17c; font-weight: 800; }
+  @media (max-width: 640px) {
+    .telemetry { min-width: 0; padding: 8px 11px 7px; top: 8px; left: 8px; }
+    .telemetry .rows { font-size: 12.5px; }
+  }
+
+  .stage-tools { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .stage-tools button {
+    min-height: 40px; min-width: 52px; padding: 6px 12px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.22); background: rgba(10,14,19,.78); color: #eef2f6;
+    font-size: 13.5px; font-weight: 700; cursor: pointer; backdrop-filter: blur(6px);
+  }
+  .stage-tools button:hover { border-color: #f2b33d; color: #f2b33d; }
+  .hint { position: absolute; left: 12px; bottom: 10px; pointer-events: none;
+    font-size: 12.5px; color: rgba(220,230,240,.75); text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+  @media (max-width: 640px) { .hint { display: none; } }
+
+  .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #cfdae6; font-size: 15px; background: #12181f; z-index: 3; text-align: center; padding: 20px; }
+  .loading.done { display: none; }
+  .errbox { position: absolute; left: 12px; right: 12px; bottom: 56px; z-index: 4; display: none;
+    background: #4a1710; border: 1px solid #f0644f; color: #ffd9d2; border-radius: 10px; padding: 10px 14px; font-size: 13.5px; }
+
+  /* ---- mode stepper ---- */
+  .modes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+  @media (max-width: 760px) { .modes { grid-template-columns: repeat(auto-fit, minmax(102px, 1fr)); } }
+  .modes button {
+    min-height: 56px; padding: 8px 8px 7px; border-radius: 12px; cursor: pointer; text-align: left;
+    border: 1px solid #2a3542; background: #171e27; color: #cfdae6; font-family: inherit;
+  }
+  .modes button .step { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; color: #7f8fa1; }
+  .modes button .name { display: block; font-size: 15px; font-weight: 800; color: #eef2f6; line-height: 1.35; }
+  .modes button:hover { border-color: #f2b33d; }
+  .modes button[aria-pressed="true"] { border-color: #f2b33d; background: #2a2113; }
+  .modes button[aria-pressed="true"] .step { color: #f2b33d; }
+
+  /* ---- aside panels ---- */
+  .panel { background: #171e27; border: 1px solid #2a3542; border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
+  .panel h2 { font-size: 16px; margin: 0 0 8px; }
+  .panel h2 .step { color: #f2b33d; margin-right: 6px; }
+  .panel p { margin: 0 0 8px; font-size: 14.5px; color: #cfdae6; }
+  .panel p:last-child { margin-bottom: 0; }
+  .panel .try { font-size: 13.5px; color: #f2b33d; font-weight: 700; }
+
+  .ctl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: 44px; padding: 4px 0; font-size: 14.5px; }
+  .ctl-row + .ctl-row { border-top: 1px solid #232e3b; }
+  .ctl-row .sub { display: block; font-size: 12px; color: #8fa0b3; line-height: 1.45; }
+  .switch { flex: none; display: inline-flex; align-items: center; min-height: 36px; cursor: pointer; }
+  .switch input { appearance: none; -webkit-appearance: none; width: 52px; height: 30px; margin: 0;
+    border-radius: 999px; background: #2a3542; position: relative; cursor: pointer; flex: none;
+    transition: background .15s; }
+  .switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px;
+    border-radius: 50%; background: #cfdae6; transition: transform .15s, background .15s; }
+  .switch input:checked { background: #b97f16; }
+  .switch input:checked::after { transform: translateX(22px); background: #fff; }
+  .switch input:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
+  .switch .track { display: none; }
+
+  .slider-row { padding: 6px 0 2px; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 14.5px; margin-bottom: 2px; }
+  .slider-row output { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-weight: 800; color: #f2b33d; }
+  .slider-row input[type="range"] { width: 100%; height: 36px; accent-color: #f2b33d; margin: 0; cursor: pointer; }
+  .slider-scale { display: flex; justify-content: space-between; font-size: 11.5px; color: #7f8fa1; margin-top: -4px; }
+
+  .btn {
+    min-height: 44px; padding: 8px 16px; border-radius: 10px; cursor: pointer; font-family: inherit;
+    border: 1px solid #f2b33d; background: #2a2113; color: #f6c96a; font-size: 14.5px; font-weight: 800; width: 100%;
+  }
+  .btn:hover { background: #3a2d16; }
+  .btn.ghost { border-color: #2a3542; background: #1c2530; color: #cfdae6; }
+  .btn.ghost:hover { border-color: #7f8fa1; }
+  .btn-row { display: grid; gap: 8px; margin-top: 10px; }
+
+  .level-bar { display: flex; height: 16px; border-radius: 6px; overflow: hidden; background: #232e3b; margin: 8px 0 10px; }
+  .level-bar div { height: 100%; min-width: 0; transition: width .18s; }
+  .legend { list-style: none; margin: 0; padding: 0; font-size: 13.5px; color: #cfdae6; }
+  .legend li { display: flex; align-items: center; gap: 8px; min-height: 26px; font-variant-numeric: tabular-nums; }
+  .legend .chip { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+  .legend .cnt { margin-left: auto; font-family: ui-monospace, "SF Mono", Consolas, monospace; color: #fff; }
+  .cull-stats { font-size: 13.5px; color: #cfdae6; border-top: 1px solid #232e3b; margin-top: 10px; padding-top: 10px; font-variant-numeric: tabular-nums; }
+  .cull-stats div { display: flex; justify-content: space-between; min-height: 24px; }
+  .cull-stats b { font-family: ui-monospace, "SF Mono", Consolas, monospace; color: #fff; }
+
+  .honesty { font-size: 12.5px; color: #8fa0b3; line-height: 1.65; }
+  .honesty strong { color: #b9c6d4; }
+
+  /* ---- below: mechanism ---- */
+  section.mechanism { margin-top: 30px; }
+  section.mechanism > h2 { font-size: clamp(19px, 2.6vw, 25px); margin: 0 0 14px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+  .step-card { background: #171e27; border: 1px solid #2a3542; border-radius: 14px; padding: 18px; }
+  .step-card .num { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 13px; font-weight: 800; color: #f2b33d; letter-spacing: .1em; }
+  .step-card h3 { margin: 4px 0 8px; font-size: 17px; }
+  .step-card p { margin: 0; font-size: 14.5px; color: #cfdae6; }
+  .step-card code, .formula {
+    font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 13px;
+    background: #0e1218; border: 1px solid #2a3542; border-radius: 6px; padding: 1px 6px; color: #f6c96a;
+  }
+  .formula { display: block; padding: 10px 12px; margin-top: 10px; overflow-wrap: anywhere; line-height: 1.7; }
+
+  .compare { margin-top: 22px; background: #171e27; border: 1px solid #2a3542; border-radius: 14px; padding: 18px; }
+  .compare h3 { margin: 0 0 10px; font-size: 17px; }
+  .compare table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .compare th, .compare td { text-align: left; vertical-align: top; padding: 9px 10px; border-top: 1px solid #232e3b; color: #cfdae6; overflow-wrap: anywhere; }
+  .compare thead th { border-top: none; color: #eef2f6; font-size: 13.5px; }
+  .compare td:first-child { color: #f6c96a; font-weight: 700; white-space: nowrap; }
+  @media (max-width: 560px) {
+    .compare table { font-size: 13px; }
+    .compare th, .compare td { padding: 8px 6px; }
+    .compare td:first-child { white-space: normal; }
+  }
+  .compare .note { font-size: 13.5px; color: #a9b6c4; margin: 12px 0 0; }
+
+  footer { margin-top: 26px; font-size: 12.5px; color: #7f8fa1; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Naniteの仕組みを目で見る <span class="accent">─ Cluster LOD 教材デモ</span></h1>
+    <p class="lede">ねじれた彫刻と石柱6本、合わせて<strong id="ledeTotal">約54万ポリゴン</strong>のシーンです。ところが実際に描画へ送られるのは、その数％ほどしかありません。下の <strong>1 → 5</strong> の順にボタンを押すと、「見えない部分を描かない」「遠い部分は粗く描く」という Nanite の考え方が目で追えます。</p>
+  </header>
+
+  <div class="layout">
+    <div>
+      <div class="stage" id="stage">
+        <canvas id="gl" tabindex="0" aria-label="3Dシーン。ドラッグで回転、ホイールまたはピンチでズームできます"></canvas>
+        <div class="vignette"></div>
+        <div class="split-divider"></div>
+        <div class="split-label left">通常描画</div>
+        <div class="split-label right">Cluster色分け</div>
+        <div class="telemetry" aria-live="off">
+          <div class="cap">描画ポリゴン数</div>
+          <div class="big"><span id="statDrawn">―</span><span class="unit">ポリゴン</span></div>
+          <div class="rows">
+            総ポリゴン数 <b id="statTotal">―</b>　削減率 <span class="reduction" id="statReduction">―</span><br>
+            描画Cluster <b id="statClusters">―</b>　<b id="statFps">―</b> fps
+          </div>
+        </div>
+        <div class="hint">ドラッグで回転 ／ ホイール・ピンチで寄る・引く</div>
+        <div class="stage-tools">
+          <button type="button" id="btnRotL" aria-label="左へ回す">左回転</button>
+          <button type="button" id="btnRotR" aria-label="右へ回す">右回転</button>
+          <button type="button" id="btnZoomIn" aria-label="寄る">寄る ＋</button>
+          <button type="button" id="btnZoomOut" aria-label="引く">引く −</button>
+        </div>
+        <div class="errbox" id="errbox"></div>
+        <div class="loading" id="loading">Clusterを生成しています…<br>（全メッシュを128ポリゴン単位に分割し、粗さごとの誤差を計算中）</div>
+      </div>
+
+      <nav class="modes" aria-label="表示モード">
+        <button type="button" data-mode="1" aria-pressed="true"><span class="step">STEP 1</span><span class="name">通常描画</span></button>
+        <button type="button" data-mode="2" aria-pressed="false"><span class="step">STEP 2</span><span class="name">分屏（左右比較）</span></button>
+        <button type="button" data-mode="3" aria-pressed="false"><span class="step">STEP 3</span><span class="name">Cluster表示</span></button>
+        <button type="button" data-mode="4" aria-pressed="false"><span class="step">STEP 4</span><span class="name">LODヒートマップ</span></button>
+        <button type="button" data-mode="5" aria-pressed="false"><span class="step">STEP 5</span><span class="name">Freeze Culling</span></button>
+      </nav>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h2><span class="step" id="descStep">STEP 1</span><span id="descTitle">通常描画</span></h2>
+        <p id="descBody"></p>
+        <p class="try" id="descTry"></p>
+        <div class="btn-row" id="refreezeRow" style="display:none">
+          <button type="button" class="btn" id="btnRefreeze">今の視点で固定し直す</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>操作とパラメータ</h2>
+        <div class="slider-row">
+          <label for="tolSlider">許容する画面ピクセル誤差 <output id="tolOut">1.00 px</output></label>
+          <input type="range" id="tolSlider" min="0.25" max="4" step="0.05" value="1">
+          <div class="slider-scale"><span>0.25px（精密）</span><span>4px（大胆に粗く）</span></div>
+        </div>
+        <div class="ctl-row">
+          <span>Clusterカリング<span class="sub">視錐台の外と、裏を向いたClusterを描かない</span></span>
+          <label class="switch"><input type="checkbox" id="tglCull" checked aria-label="Clusterカリング"><span class="track"></span></label>
+        </div>
+        <div class="ctl-row">
+          <span>全量描画（比較用）<span class="sub">カリングもLODもせず、全Clusterを最細で描く</span></span>
+          <label class="switch"><input type="checkbox" id="tglFull" aria-label="全量描画"><span class="track"></span></label>
+        </div>
+        <div class="ctl-row">
+          <span>自動回転</span>
+          <label class="switch"><input type="checkbox" id="tglSpin" checked aria-label="自動回転"><span class="track"></span></label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn ghost" id="btnReset">視点をリセット</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>選ばれた粗さの内訳</h2>
+        <div class="level-bar" aria-hidden="true">
+          <div id="bar0" style="background:#43d17c"></div>
+          <div id="bar1" style="background:#f2d13d"></div>
+          <div id="bar2" style="background:#f08a2e"></div>
+          <div id="bar3" style="background:#f0644f"></div>
+        </div>
+        <ul class="legend">
+          <li><span class="chip" style="background:#43d17c"></span>最細 128ポリゴン<span class="cnt" id="cnt0">―</span></li>
+          <li><span class="chip" style="background:#f2d13d"></span>32ポリゴン<span class="cnt" id="cnt1">―</span></li>
+          <li><span class="chip" style="background:#f08a2e"></span>8ポリゴン<span class="cnt" id="cnt2">―</span></li>
+          <li><span class="chip" style="background:#f0644f"></span>最粗 2ポリゴン<span class="cnt" id="cnt3">―</span></li>
+        </ul>
+        <div class="cull-stats">
+          <div><span>視錐台カリングで除外</span><b id="statFrustumCull">―</b></div>
+          <div><span>背面カリングで除外</span><b id="statBackCull">―</b></div>
+          <div><span>描画Cluster数</span><b id="statDrawnClusters">―</b></div>
+        </div>
+      </div>
+
+      <div class="panel honesty">
+        <strong>このデモについて（正直な注記）</strong><br>
+        本物の Nanite は、GPU駆動パイプライン＋Software Rasterizer＋Visibility Buffer を持ち、Cluster の選択から描画までをほぼGPU側で処理します。このデモは同じ考え方を、CPUでのCluster選択＋通常のWebGL描画で再現した教材モデルです。数字はすべてこのページの実測値です。
+      </div>
+    </aside>
+  </div>
+
+  <section class="mechanism">
+    <h2>仕組みは3つの部品でできている</h2>
+    <div class="steps">
+      <div class="step-card">
+        <div class="num">PART 1</div>
+        <h3>128ポリゴンのClusterに割る</h3>
+        <p>全メッシュを、8×8マスのパッチ＝<code>128ポリゴン</code>のClusterに分割します。Clusterごとに「境界の球」「法線の向きの広がり（法線円錐）」を持たせ、描くかどうかの判定をCluster単位で一括して行えるようにします。このシーンでは <span id="clusterTotalText">―</span> 個のClusterができました。</p>
+      </div>
+      <div class="step-card">
+        <div class="num">PART 2</div>
+        <h3>粗さと誤差を事前に計算する</h3>
+        <p>各Clusterに4段階の粗さ（<code>128 / 32 / 8 / 2</code>ポリゴン）を用意し、最細の面からどれだけずれるか（幾何誤差）を読み込み時に測っておきます。境界の頂点は段階によらず共有するので、隣と粗さが違っても割れ目は目立ちません。本物のNaniteでは、複数Clusterをグループ化して簡略化・再分割を繰り返し、階層（Cluster DAG）を作ります。</p>
+      </div>
+      <div class="step-card">
+        <div class="num">PART 3</div>
+        <h3>毎フレーム、画面の誤差で選ぶ</h3>
+        <p>視錐台の外と裏向きのClusterを除いたうえで、残りは「画面上で何ピクセルずれるか」が許容値未満になる最も粗い段階を選びます。遠いものほど粗くて済むので、描画コストはシーンの複雑さではなく画面解像度に比例するようになります。</p>
+        <span class="formula">画面ピクセル誤差 ＝ 幾何誤差 × 画面高さ ÷ (2 × 距離 × tan(視野角/2))</span>
+      </div>
+    </div>
+
+    <div class="compare">
+      <h3>このデモと本物のNaniteの違い</h3>
+      <table>
+        <thead><tr><th>項目</th><th>このデモ</th><th>本物のNanite（UE5）</th></tr></thead>
+        <tbody>
+          <tr><td>Clusterの選択</td><td>CPUで毎フレーム判定</td><td>GPUのComputeシェーダで判定</td></tr>
+          <tr><td>描画</td><td>通常のWebGLラスタライザ</td><td>小さいポリゴンはSoftware Rasterizer、結果は64bit Visibility Bufferへ</td></tr>
+          <tr><td>階層の作り方</td><td>パッチ内で4段階に間引く簡略版</td><td>8〜32 Clusterのグループを約半分に簡略化して再分割し、DAGを構築</td></tr>
+          <tr><td>得意・不得意</td><td>不透明な石材シーンで効果を可視化</td><td>半透明や変形が多い場面、もともと低ポリゴンな画面では負の最適化になり得る</td></tr>
+        </tbody>
+      </table>
+      <p class="note">設計目標は「ジオメトリ描画コストを、シーンの複雑さではなく画面解像度に比例させる」こと（Karis, Stubbe &amp; Wihlidal, SIGGRAPH 2021「A Deep Dive into Nanite Virtualized Geometry」）。画面のピクセル数より多くのポリゴンを描いても、見た目はほぼ変わりません。</p>
+    </div>
+  </section>
+
+  <footer>
+    着想元：Xで紹介されていた「UE5 NaniteをWebGLでミニ再現したデモ」の見せ方（分屏・LODヒートマップ・Freeze Culling）。コードと素材は使わず、仕組みに着想を得たオリジナル実装です。外部ライブラリ・外部画像・外部フォントは使っていないので、オフラインでも開けます。
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var errbox = document.getElementById('errbox');
+  function showError(msg) {
+    errbox.style.display = 'block';
+    errbox.textContent = 'エラーが発生しました: ' + msg;
+  }
+  window.addEventListener('error', function (e) { showError(e.message || '不明なエラー'); });
+
+  /* ================= 小さな数学ヘルパー ================= */
+  function clamp(x, a, b) { return x < a ? a : (x > b ? b : x); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smoothstep(e0, e1, x) {
+    var t = clamp((x - e0) / (e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+  function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+  function cross(a, b) {
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function len(a) { return Math.sqrt(dot(a, a)); }
+  function norm(a) { var l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+
+  /* 点と面（3頂点）の最短距離の2乗（Ericson, Real-Time Collision Detection） */
+  function pointTriDistSq(p, a, b, c) {
+    var ab = sub(b, a), ac = sub(c, a), ap = sub(p, a);
+    var d1 = dot(ab, ap), d2 = dot(ac, ap);
+    if (d1 <= 0 && d2 <= 0) return dot(ap, ap);
+    var bp = sub(p, b);
+    var d3 = dot(ab, bp), d4 = dot(ac, bp);
+    if (d3 >= 0 && d4 <= d3) return dot(bp, bp);
+    var vc = d1 * d4 - d3 * d2;
+    if (vc <= 0 && d1 >= 0 && d3 <= 0) {
+      var v = d1 / (d1 - d3);
+      var q = [a[0] + v * ab[0] - p[0], a[1] + v * ab[1] - p[1], a[2] + v * ab[2] - p[2]];
+      return dot(q, q);
+    }
+    var cp = sub(p, c);
+    var d5 = dot(ab, cp), d6 = dot(ac, cp);
+    if (d6 >= 0 && d5 <= d6) return dot(cp, cp);
+    var vb = d5 * d2 - d1 * d6;
+    if (vb <= 0 && d2 >= 0 && d6 <= 0) {
+      var w = d2 / (d2 - d6);
+      var q2 = [a[0] + w * ac[0] - p[0], a[1] + w * ac[1] - p[1], a[2] + w * ac[2] - p[2]];
+      return dot(q2, q2);
+    }
+    var va = d3 * d6 - d5 * d4;
+    if (va <= 0 && (d4 - d3) >= 0 && (d5 - d6) >= 0) {
+      var w2 = (d4 - d3) / ((d4 - d3) + (d5 - d6));
+      var bc = sub(c, b);
+      var q3 = [b[0] + w2 * bc[0] - p[0], b[1] + w2 * bc[1] - p[1], b[2] + w2 * bc[2] - p[2]];
+      return dot(q3, q3);
+    }
+    var denom = 1 / (va + vb + vc);
+    var vv = vb * denom, ww = vc * denom;
+    var q4 = [
+      a[0] + ab[0] * vv + ac[0] * ww - p[0],
+      a[1] + ab[1] * vv + ac[1] * ww - p[1],
+      a[2] + ab[2] * vv + ac[2] * ww - p[2]
+    ];
+    return dot(q4, q4);
+  }
+
+  /* ================= シーン定義（プロシージャル生成） =================
+     各オブジェクトは u×v の格子。8×8マス = 128ポリゴンが1 Cluster。 */
+
+  /* 中央のねじれた彫刻（トーラスノット） */
+  function makeKnotPos() {
+    var NU = 640, P = 2, Q = 3, R = 1.85, R2 = 0.70, Y0 = 3.55, TUBE = 0.60;
+    var C = [], T = [], N = [], B = [], i, t;
+    for (i = 0; i < NU; i++) {
+      t = (i / NU) * Math.PI * 2;
+      var rad = R + R2 * Math.cos(Q * t);
+      C.push([rad * Math.cos(P * t), Y0 + R2 * Math.sin(Q * t), rad * Math.sin(P * t)]);
+    }
+    for (i = 0; i < NU; i++) {
+      T.push(norm(sub(C[(i + 1) % NU], C[(i - 1 + NU) % NU])));
+    }
+    /* 平行移動フレーム */
+    var n0 = norm(cross([0, 1, 0], T[0]));
+    if (len(n0) < 0.1) n0 = norm(cross([1, 0, 0], T[0]));
+    N.push(n0);
+    for (i = 1; i < NU; i++) {
+      var prev = N[i - 1], ti = T[i], d = dot(prev, ti);
+      N.push(norm([prev[0] - ti[0] * d, prev[1] - ti[1] * d, prev[2] - ti[2] * d]));
+    }
+    /* 一周したときのねじれを均して閉じる */
+    var last = N[NU - 1], t0 = T[0], d0 = dot(last, t0);
+    var endN = norm([last[0] - t0[0] * d0, last[1] - t0[1] * d0, last[2] - t0[2] * d0]);
+    var twist = Math.atan2(dot(cross(N[0], endN), t0), dot(N[0], endN));
+    for (i = 0; i < NU; i++) {
+      var ang = -twist * (i / NU), ti2 = T[i], ni = N[i];
+      var cosA = Math.cos(ang), sinA = Math.sin(ang);
+      var cr = cross(ti2, ni), dt = dot(ti2, ni);
+      N[i] = norm([
+        ni[0] * cosA + cr[0] * sinA + ti2[0] * dt * (1 - cosA),
+        ni[1] * cosA + cr[1] * sinA + ti2[1] * dt * (1 - cosA),
+        ni[2] * cosA + cr[2] * sinA + ti2[2] * dt * (1 - cosA)
+      ]);
+      B.push(norm(cross(ti2, N[i])));
+    }
+    return function (u, v, out) {
+      var fu = (((u % 1) + 1) % 1) * NU;
+      var i0 = Math.floor(fu) % NU, i1 = (i0 + 1) % NU, f = fu - Math.floor(fu);
+      var cx = lerp(C[i0][0], C[i1][0], f), cy = lerp(C[i0][1], C[i1][1], f), cz = lerp(C[i0][2], C[i1][2], f);
+      var nx = lerp(N[i0][0], N[i1][0], f), ny = lerp(N[i0][1], N[i1][1], f), nz = lerp(N[i0][2], N[i1][2], f);
+      var bx = lerp(B[i0][0], B[i1][0], f), by = lerp(B[i0][1], B[i1][1], f), bz = lerp(B[i0][2], B[i1][2], f);
+      var nl = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+      var bl = Math.sqrt(bx * bx + by * by + bz * bz) || 1; bx /= bl; by /= bl; bz /= bl;
+      var s = v * Math.PI * 2;
+      var a = TUBE * (1 + 0.07 * Math.cos(6 * s));
+      var cs = Math.cos(s) * a, sn = Math.sin(s) * a;
+      out[0] = cx + cs * nx + sn * bx;
+      out[1] = cy + cs * ny + sn * by;
+      out[2] = cz + cs * nz + sn * bz;
+    };
+  }
+
+  /* 縦溝のある石柱（柱身） */
+  function pillarScale(v) {
+    var taper = 1.06 - 0.13 * v;
+    var bulge = 0.02 * Math.sin(v * Math.PI);
+    var baseFlare = 0.22 * smoothstep(0.055, 0.0, v);
+    var capFlare = 0.20 * smoothstep(0.93, 1.0, v);
+    return taper + bulge + baseFlare + capFlare;
+  }
+  function makePillarPos(cx, cz, height, radius, phase) {
+    return function (u, v, out) {
+      var theta = u * Math.PI * 2 + phase;
+      var groove = Math.pow(0.5 + 0.5 * Math.cos(theta * 12), 1.6);
+      var fluteFade = smoothstep(0.04, 0.10, v) * smoothstep(1.0, 0.94, v);
+      var r = radius * pillarScale(v) * (1 - 0.115 * groove * fluteFade);
+      out[0] = cx + r * Math.cos(theta);
+      out[1] = v * height;
+      out[2] = cz + r * Math.sin(theta);
+    };
+  }
+  /* 石柱の天面（円盤） */
+  function makeCapPos(cx, cz, height, radius, phase) {
+    var topR = radius * pillarScale(1);
+    return function (u, v, out) {
+      var theta = u * Math.PI * 2 + phase;
+      var r = v * topR;
+      out[0] = cx + r * Math.cos(theta);
+      out[1] = height + 0.06 * (1 - v * v);
+      out[2] = cz + r * Math.sin(theta);
+    };
+  }
+  /* 地面 */
+  function makeGroundPos(size) {
+    return function (u, v, out) {
+      out[0] = (u - 0.5) * size;
+      out[1] = 0;
+      out[2] = (v - 0.5) * size;
+    };
+  }
+
+  /* 彫刻の台座 */
+  function makePedestalPos() {
+    return function (u, v, out) {
+      var theta = u * Math.PI * 2;
+      var r = 1.45 + 0.45 * smoothstep(0.08, 0.0, v) + 0.30 * smoothstep(0.88, 1.0, v);
+      r *= 1 + 0.012 * Math.cos(theta * 24);
+      out[0] = r * Math.cos(theta);
+      out[1] = v * 2.1;
+      out[2] = r * Math.sin(theta);
+    };
+  }
+
+  function buildObjects() {
+    var objects = [];
+    objects.push({ nu: 640, nv: 160, mat: 0, flip: false, pos: makeKnotPos() });
+    objects.push({ nu: 128, nv: 32, mat: 1, flip: false, pos: makePedestalPos() });
+    objects.push({ nu: 64, nv: 8, mat: 1, flip: true, pos: makeCapPos(0, 0, 2.1, 1.55, 0) });
+    var heights = [6.4, 5.2, 6.8, 4.6, 6.1, 5.6];
+    for (var k = 0; k < 6; k++) {
+      var ang = (k / 6) * Math.PI * 2 + Math.PI / 6;
+      var cx = Math.cos(ang) * 6.9, cz = Math.sin(ang) * 6.9;
+      var phase = k * 0.37;
+      objects.push({ nu: 192, nv: 128, mat: 1, flip: false, pos: makePillarPos(cx, cz, heights[k], 0.82, phase) });
+      objects.push({ nu: 64, nv: 8, mat: 1, flip: true, pos: makeCapPos(cx, cz, heights[k], 0.82, phase) });
+    }
+    objects.push({ nu: 128, nv: 128, mat: 2, flip: false, pos: makeGroundPos(46) });
+    return objects;
+  }
+
+  /* ================= Cluster構築 =================
+     1 Cluster = 8×8マス = 128ポリゴン。粗さ4段階（間引き幅1/2/4/8）。 */
+  var LEVEL_POLYS = [128, 32, 8, 2];
+  var LEVEL_STEPS = [1, 2, 4, 8];
+  var LEVEL_INDEX_COUNT = [384, 96, 24, 6];
+
+  function buildClusters(objects) {
+    var totalClusters = 0, oi;
+    for (oi = 0; oi < objects.length; oi++) {
+      totalClusters += (objects[oi].nu / 8) * (objects[oi].nv / 8);
+    }
+    var vertsPerCluster = 81;
+    var vertexData = new Float32Array(totalClusters * vertsPerCluster * 8);
+    var allIndices = new Uint32Array(totalClusters * 510); /* 384+96+24+6 */
+    var clusters = [];
+    var clusterId = 0;
+    var p = [0, 0, 0], pu1 = [0, 0, 0], pu0 = [0, 0, 0], pv1 = [0, 0, 0], pv0 = [0, 0, 0];
+
+    for (oi = 0; oi < objects.length; oi++) {
+      var obj = objects[oi];
+      var cuCount = obj.nu / 8, cvCount = obj.nv / 8;
+      for (var cv = 0; cv < cvCount; cv++) {
+        for (var cu = 0; cu < cuCount; cu++) {
+          var baseVert = clusterId * vertsPerCluster;
+          var localPos = new Float32Array(81 * 3);
+          var localNrm = new Float32Array(81 * 3);
+          var minX = 1e9, minY = 1e9, minZ = 1e9, maxX = -1e9, maxY = -1e9, maxZ = -1e9;
+          var avgNx = 0, avgNy = 0, avgNz = 0;
+          var epsU = 0.35 / obj.nu, epsV = 0.35 / obj.nv;
+
+          for (var j = 0; j <= 8; j++) {
+            for (var i = 0; i <= 8; i++) {
+              var u = (cu * 8 + i) / obj.nu;
+              var v = (cv * 8 + j) / obj.nv;
+              obj.pos(u, v, p);
+              obj.pos(u + epsU, v, pu1); obj.pos(u - epsU, v, pu0);
+              obj.pos(u, v + epsV, pv1); obj.pos(u, v - epsV, pv0);
+              var du = sub(pu1, pu0), dv = sub(pv1, pv0);
+              var n = obj.flip ? cross(du, dv) : cross(dv, du);
+              var nl = len(n);
+              if (nl < 1e-9) { n = [0, 1, 0]; } else { n = [n[0] / nl, n[1] / nl, n[2] / nl]; }
+              var vi = j * 9 + i;
+              localPos[vi * 3] = p[0]; localPos[vi * 3 + 1] = p[1]; localPos[vi * 3 + 2] = p[2];
+              localNrm[vi * 3] = n[0]; localNrm[vi * 3 + 1] = n[1]; localNrm[vi * 3 + 2] = n[2];
+              if (p[0] < minX) minX = p[0]; if (p[0] > maxX) maxX = p[0];
+              if (p[1] < minY) minY = p[1]; if (p[1] > maxY) maxY = p[1];
+              if (p[2] < minZ) minZ = p[2]; if (p[2] > maxZ) maxZ = p[2];
+              avgNx += n[0]; avgNy += n[1]; avgNz += n[2];
+
+              var off = (baseVert + vi) * 8;
+              vertexData[off] = p[0]; vertexData[off + 1] = p[1]; vertexData[off + 2] = p[2];
+              vertexData[off + 3] = n[0]; vertexData[off + 4] = n[1]; vertexData[off + 5] = n[2];
+              vertexData[off + 6] = clusterId;
+              vertexData[off + 7] = obj.mat;
+            }
+          }
+
+          var center = [(minX + maxX) / 2, (minY + maxY) / 2, (minZ + maxZ) / 2];
+          var radius = 0;
+          for (var q = 0; q < 81; q++) {
+            var dx = localPos[q * 3] - center[0], dy = localPos[q * 3 + 1] - center[1], dz = localPos[q * 3 + 2] - center[2];
+            var dd = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            if (dd > radius) radius = dd;
+          }
+          var axis = norm([avgNx, avgNy, avgNz]);
+          var minDot = 1;
+          for (var q2 = 0; q2 < 81; q2++) {
+            var d = localNrm[q2 * 3] * axis[0] + localNrm[q2 * 3 + 1] * axis[1] + localNrm[q2 * 3 + 2] * axis[2];
+            if (d < minDot) minDot = d;
+          }
+          /* 法線円錐：半角のsin。円錐が90度を超える場合は背面カリングしない */
+          var sinCone = minDot <= 0 ? 1 : Math.sqrt(Math.max(0, 1 - minDot * minDot));
+
+          /* 各段階の幾何誤差：最細頂点から粗い面までの最大距離 */
+          var errors = [0, 0, 0, 0];
+          for (var lv = 1; lv < 4; lv++) {
+            var step = LEVEL_STEPS[lv];
+            var cells = 8 / step;
+            var maxErrSq = 0;
+            for (var fj = 0; fj <= 8; fj++) {
+              for (var fi = 0; fi <= 8; fi++) {
+                var ci = Math.min(Math.floor(fi / step), cells - 1);
+                var cj = Math.min(Math.floor(fj / step), cells - 1);
+                var aIdx = (cj * step) * 9 + ci * step;
+                var bIdx = (cj * step) * 9 + (ci + 1) * step;
+                var cIdx = ((cj + 1) * step) * 9 + (ci + 1) * step;
+                var dIdx = ((cj + 1) * step) * 9 + ci * step;
+                var fp = [localPos[(fj * 9 + fi) * 3], localPos[(fj * 9 + fi) * 3 + 1], localPos[(fj * 9 + fi) * 3 + 2]];
+                var pa = [localPos[aIdx * 3], localPos[aIdx * 3 + 1], localPos[aIdx * 3 + 2]];
+                var pb = [localPos[bIdx * 3], localPos[bIdx * 3 + 1], localPos[bIdx * 3 + 2]];
+                var pc = [localPos[cIdx * 3], localPos[cIdx * 3 + 1], localPos[cIdx * 3 + 2]];
+                var pd = [localPos[dIdx * 3], localPos[dIdx * 3 + 1], localPos[dIdx * 3 + 2]];
+                var e = Math.min(pointTriDistSq(fp, pa, pb, pc), pointTriDistSq(fp, pa, pc, pd));
+                if (e > maxErrSq) maxErrSq = e;
+              }
+            }
+            errors[lv] = Math.sqrt(maxErrSq);
+            if (errors[lv] < errors[lv - 1]) errors[lv] = errors[lv - 1];
+          }
+
+          /* 各段階のインデックス */
+          var idxOffsets = [0, 0, 0, 0];
+          var writePos = clusterId * 510;
+          for (var lv2 = 0; lv2 < 4; lv2++) {
+            idxOffsets[lv2] = writePos;
+            var st = LEVEL_STEPS[lv2], cl = 8 / st;
+            for (var cj2 = 0; cj2 < cl; cj2++) {
+              for (var ci2 = 0; ci2 < cl; ci2++) {
+                var a = baseVert + (cj2 * st) * 9 + ci2 * st;
+                var b = baseVert + (cj2 * st) * 9 + (ci2 + 1) * st;
+                var c = baseVert + ((cj2 + 1) * st) * 9 + (ci2 + 1) * st;
+                var d = baseVert + ((cj2 + 1) * st) * 9 + ci2 * st;
+                if (obj.flip) {
+                  allIndices[writePos++] = a; allIndices[writePos++] = b; allIndices[writePos++] = c;
+                  allIndices[writePos++] = a; allIndices[writePos++] = c; allIndices[writePos++] = d;
+                } else {
+                  allIndices[writePos++] = a; allIndices[writePos++] = c; allIndices[writePos++] = b;
+                  allIndices[writePos++] = a; allIndices[writePos++] = d; allIndices[writePos++] = c;
+                }
+              }
+            }
+          }
+
+          clusters.push({
+            center: center, radius: radius, axis: axis, sinCone: sinCone,
+            errors: errors, idxOffsets: idxOffsets
+          });
+          clusterId++;
+        }
+      }
+    }
+    return { vertexData: vertexData, allIndices: allIndices, clusters: clusters, totalClusters: totalClusters };
+  }
+
+  /* ================= 行列 ================= */
+  function mat4Perspective(fovY, aspect, near, far) {
+    var f = 1 / Math.tan(fovY / 2);
+    var m = new Float32Array(16);
+    m[0] = f / aspect; m[5] = f;
+    m[10] = (far + near) / (near - far); m[11] = -1;
+    m[14] = (2 * far * near) / (near - far);
+    return m;
+  }
+  function mat4LookAt(eye, target, up) {
+    var z = norm(sub(eye, target));
+    var x = norm(cross(up, z));
+    var y = cross(z, x);
+    var m = new Float32Array(16);
+    m[0] = x[0]; m[1] = y[0]; m[2] = z[0];
+    m[4] = x[1]; m[5] = y[1]; m[6] = z[1];
+    m[8] = x[2]; m[9] = y[2]; m[10] = z[2];
+    m[12] = -dot(x, eye); m[13] = -dot(y, eye); m[14] = -dot(z, eye);
+    m[15] = 1;
+    return m;
+  }
+  function mat4Multiply(a, b) { /* a * b（列優先） */
+    var out = new Float32Array(16);
+    for (var col = 0; col < 4; col++) {
+      for (var row = 0; row < 4; row++) {
+        var s = 0;
+        for (var k = 0; k < 4; k++) s += a[k * 4 + row] * b[col * 4 + k];
+        out[col * 4 + row] = s;
+      }
+    }
+    return out;
+  }
+  /* VP行列から視錐台の6平面を取り出す */
+  function frustumPlanes(vp) {
+    var rows = [
+      [vp[0], vp[4], vp[8], vp[12]],
+      [vp[1], vp[5], vp[9], vp[13]],
+      [vp[2], vp[6], vp[10], vp[14]],
+      [vp[3], vp[7], vp[11], vp[15]]
+    ];
+    var combos = [
+      [rows[3], rows[0], 1], [rows[3], rows[0], -1],
+      [rows[3], rows[1], 1], [rows[3], rows[1], -1],
+      [rows[3], rows[2], 1], [rows[3], rows[2], -1]
+    ];
+    return combos.map(function (c) {
+      var a = c[0][0] + c[2] * c[1][0], b = c[0][1] + c[2] * c[1][1];
+      var cc = c[0][2] + c[2] * c[1][2], d = c[0][3] + c[2] * c[1][3];
+      var l = Math.sqrt(a * a + b * b + cc * cc) || 1;
+      return [a / l, b / l, cc / l, d / l];
+    });
+  }
+
+  /* ================= シェーダ ================= */
+  var VERT_SRC = [
+    '#version 300 es',
+    'layout(location=0) in vec3 aPos;',
+    'layout(location=1) in vec3 aNormal;',
+    'layout(location=2) in float aCluster;',
+    'layout(location=3) in float aMat;',
+    'uniform mat4 uMVP;',
+    'out vec3 vPos; out vec3 vNormal; out float vCluster; out float vMat;',
+    'void main() {',
+    '  vPos = aPos; vNormal = aNormal; vCluster = aCluster; vMat = aMat;',
+    '  gl_Position = uMVP * vec4(aPos, 1.0);',
+    '}'
+  ].join('\n');
+
+  var FRAG_SRC = [
+    '#version 300 es',
+    'precision highp float;',
+    'in vec3 vPos; in vec3 vNormal; in float vCluster; in float vMat;',
+    'uniform vec3 uCamPos;',
+    'uniform int uMode;', /* 0=通常 2=Cluster色分け 3=ヒートマップ */
+    'uniform vec3 uHeatColor;',
+    'uniform vec3 uBg;',
+    'out vec4 fragColor;',
+    'float hash1(float n) { return fract(sin(n) * 43758.5453123); }',
+    'float hash3(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453123); }',
+    'vec3 hsv2rgb(vec3 c) {',
+    '  vec3 p = abs(fract(c.xxx + vec3(0.0, 2.0/3.0, 1.0/3.0)) * 6.0 - 3.0);',
+    '  return c.z * mix(vec3(1.0), clamp(p - 1.0, 0.0, 1.0), c.y);',
+    '}',
+    'vec3 clusterColor(float id) {',
+    '  float h = hash1(id * 0.1031 + 0.7);',
+    '  float s = 0.55 + 0.35 * hash1(id * 0.2713 + 1.3);',
+    '  float v = 0.72 + 0.28 * hash1(id * 0.5177 + 2.1);',
+    '  return hsv2rgb(vec3(h, s, v));',
+    '}',
+    'vec3 stoneColor() {',
+    '  float speckle = hash3(floor(vPos * 16.0)) * 0.07 - 0.035;',
+    '  if (vMat < 0.5) {', /* 彫刻：大理石 */
+    '    vec3 base = vec3(0.84, 0.78, 0.67);',
+    '    float veinWave = abs(sin(dot(vPos, vec3(2.1, 3.7, 1.3)) + hash3(floor(vPos * 2.0)) * 3.0));',
+    '    float vein = smoothstep(0.10, 0.0, veinWave) * 0.16;',
+    '    return base - vein + speckle;',
+    '  } else if (vMat < 1.5) {', /* 石柱 */
+    '    vec3 base = vec3(0.62, 0.60, 0.54);',
+    '    float strata = sin(vPos.y * 6.0) * 0.022;',
+    '    return base + strata + speckle;',
+    '  }', /* 地面：石畳の広場 */
+    '  float r = length(vPos.xz);',
+    '  vec3 plaza = vec3(0.33, 0.32, 0.30);',
+    '  vec3 outer = vec3(0.20, 0.22, 0.24);',
+    '  vec3 base = mix(plaza, outer, smoothstep(8.6, 9.5, r));',
+    '  float ring = smoothstep(0.42, 0.5, abs(fract(r * 0.55) - 0.5)) * 0.05;',
+    '  float checker = mod(floor(vPos.x * 0.55) + floor(vPos.z * 0.55), 2.0) * 0.018;',
+    '  return base + ring + checker + speckle * 0.6;',
+    '}',
+    'void main() {',
+    '  vec3 N = normalize(vNormal);',
+    '  if (!gl_FrontFacing) N = -N;',
+    '  vec3 L = normalize(vec3(0.55, 0.85, 0.35));',
+    '  vec3 L2 = normalize(vec3(-0.6, 0.3, -0.5));',
+    '  vec3 V = normalize(uCamPos - vPos);',
+    '  float diff = max(dot(N, L), 0.0);',
+    '  float fill = max(dot(N, L2), 0.0);',
+    '  vec3 base;',
+    '  float shade;',
+    '  if (uMode == 2) { base = clusterColor(vCluster); shade = 0.42 + 0.62 * diff + 0.12 * fill; }',
+    '  else if (uMode == 3) { base = uHeatColor; shade = 0.45 + 0.60 * diff + 0.12 * fill; }',
+    '  else { base = stoneColor(); shade = 0.34 + 0.16 * max(N.y, 0.0) + 0.78 * diff + 0.16 * fill; }',
+    '  vec3 col = base * shade;',
+    '  if (uMode == 0) {',
+    '    vec3 H = normalize(L + V);',
+    '    float spec = pow(max(dot(N, H), 0.0), 42.0) * (vMat < 1.5 ? 0.16 : 0.04);',
+    '    float rim = pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.10;',
+    '    col += spec * vec3(1.0, 0.95, 0.85) + rim * vec3(0.55, 0.65, 0.8);',
+    '  }',
+    '  float dist = length(uCamPos - vPos);',
+    '  float fog = smoothstep(26.0, 58.0, dist);',
+    '  col = mix(col, uBg, fog);',
+    '  fragColor = vec4(col, 1.0);',
+    '}'
+  ].join('\n');
+
+  var LINE_VERT = [
+    '#version 300 es',
+    'layout(location=0) in vec3 aPos;',
+    'uniform mat4 uMVP;',
+    'void main() { gl_Position = uMVP * vec4(aPos, 1.0); }'
+  ].join('\n');
+  var LINE_FRAG = [
+    '#version 300 es',
+    'precision highp float;',
+    'uniform vec4 uColor;',
+    'out vec4 fragColor;',
+    'void main() { fragColor = uColor; }'
+  ].join('\n');
+
+  function compileProgram(gl, vertSrc, fragSrc) {
+    function shader(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        throw new Error('シェーダのコンパイルに失敗: ' + gl.getShaderInfoLog(s));
+      }
+      return s;
+    }
+    var prog = gl.createProgram();
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER, vertSrc));
+    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fragSrc));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      throw new Error('シェーダのリンクに失敗: ' + gl.getProgramInfoLog(prog));
+    }
+    return prog;
+  }
+
+  /* ================= モード説明 ================= */
+  var MODE_INFO = {
+    1: {
+      title: '通常描画',
+      body: 'まず見た目を確認してください。裏側ではClusterごとに粗さが選ばれ、総ポリゴン数の数％ほどしか描画へ送られていないのに、彫刻の輪郭も石柱の縦溝も保たれています。',
+      tryText: 'やってみる：寄ったり引いたりして、左上の描画ポリゴン数が増減するのを見てください。'
+    },
+    2: {
+      title: '分屏（左右比較）',
+      body: '左が通常描画、右が同じ選択結果をClusterごとに色分けしたものです。右の色の粒ひとつが128ポリゴンのClusterで、描かれているのは選ばれたClusterだけです。',
+      tryText: 'やってみる：回転させて、左右で同じ形が保たれているか見比べてください。'
+    },
+    3: {
+      title: 'Cluster表示',
+      body: '全画面をClusterごとに色分けしました。粒の大きさの違いは距離による見かけのもので、単位はすべて128ポリゴンです。裏を向いたClusterと視錐台の外のClusterは、そもそも描かれていません。',
+      tryText: 'やってみる：「Clusterカリング」をOFFにすると、裏側まで描いて描画数が跳ね上がります。'
+    },
+    4: {
+      title: 'LODヒートマップ',
+      body: '選ばれた粗さを色で表します。緑＝最細128、黄＝32、橙＝8、赤＝最粗2ポリゴン。遠くの石柱や平らな地面は赤（2ポリゴン）でも、画面上のずれは許容ピクセル未満です。',
+      tryText: 'やってみる：許容ピクセル誤差のスライダーを動かすと、緑と赤の境界が動きます。'
+    },
+    5: {
+      title: 'Freeze Culling',
+      body: 'ボタンを押した瞬間の視錐台（黄色の枠）を固定し、カリングとLOD選択はその固定視点のまま、カメラだけが回ります。回り込むと石柱や彫刻の裏側が欠けていて、普段は見えない部分を描いていないことが分かります。',
+      tryText: 'やってみる：「左回転」を何回か押して、真裏から見てください。'
+    }
+  };
+
+  /* ================= 初期化 ================= */
+  var canvas = document.getElementById('gl');
+  var stage = document.getElementById('stage');
+  var gl = canvas.getContext('webgl2', { antialias: true });
+  if (!gl) {
+    showError('このブラウザはWebGL2に対応していないため、デモを表示できません。');
+    document.getElementById('loading').textContent = 'WebGL2に対応したブラウザで開いてください。';
+    return;
+  }
+
+  var state = {
+    mode: 1,
+    tol: 1.0,
+    culling: true,
+    full: false,
+    autoRotate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    az: 0.52, el: 0.30, dist: 16.5,
+    frozen: null,
+    dragging: false
+  };
+  var TARGET = [0, 2.9, 0];
+  var FOV = 42 * Math.PI / 180;
+  var BG = [0.07, 0.09, 0.12];
+
+  var scene = null;         /* {clusters, allIndices, totalClusters} */
+  var totalPolys = 0;
+  var dynIndices = null;    /* 選択結果を詰める作業用 */
+  var selectedLevel = null; /* Clusterごとの選択段階（-1=除外） */
+  var stats = { drawnPolys: 0, drawnClusters: 0, frustumCulled: 0, backCulled: 0, levelCounts: [0, 0, 0, 0] };
+  var groupOffsets = [0, 0, 0, 0], groupCounts = [0, 0, 0, 0];
+
+  var prog = null, lineProg = null, vao = null, dynIndexBuffer = null, fullIndexBuffer = null;
+  var frustumLineBuffer = null, frustumFaceBuffer = null, frustumLineCount = 0, frustumFaceCount = 0;
+  var uni = {}, lineUni = {};
+
+  function defaultDist() {
+    var aspect = canvas.clientWidth / Math.max(canvas.clientHeight, 1);
+    return aspect < 0.9 ? 24 : (aspect < 1.25 ? 19.5 : 16.5);
+  }
+
+  function initGL() {
+    prog = compileProgram(gl, VERT_SRC, FRAG_SRC);
+    lineProg = compileProgram(gl, LINE_VERT, LINE_FRAG);
+    uni = {
+      mvp: gl.getUniformLocation(prog, 'uMVP'),
+      camPos: gl.getUniformLocation(prog, 'uCamPos'),
+      mode: gl.getUniformLocation(prog, 'uMode'),
+      heat: gl.getUniformLocation(prog, 'uHeatColor'),
+      bg: gl.getUniformLocation(prog, 'uBg')
+    };
+    lineUni = {
+      mvp: gl.getUniformLocation(lineProg, 'uMVP'),
+      color: gl.getUniformLocation(lineProg, 'uColor')
+    };
+
+    vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    var vbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    gl.bufferData(gl.ARRAY_BUFFER, scene.vertexData, gl.STATIC_DRAW);
+    var stride = 8 * 4;
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, stride, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, stride, 12);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.FLOAT, false, stride, 24);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, stride, 28);
+
+    dynIndexBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, dynIndexBuffer);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, dynIndices.byteLength, gl.DYNAMIC_DRAW);
+
+    /* 全量描画用：全Clusterの最細インデックス */
+    var fullIndices = new Uint32Array(scene.totalClusters * 384);
+    for (var i = 0; i < scene.totalClusters; i++) {
+      var off = scene.clusters[i].idxOffsets[0];
+      fullIndices.set(scene.allIndices.subarray(off, off + 384), i * 384);
+    }
+    fullIndexBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, fullIndexBuffer);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, fullIndices, gl.STATIC_DRAW);
+
+    frustumLineBuffer = gl.createBuffer();
+    frustumFaceBuffer = gl.createBuffer();
+    gl.bindVertexArray(null);
+  }
+
+  /* ================= カメラ ================= */
+  function cameraPos() {
+    var ce = Math.cos(state.el);
+    return [
+      TARGET[0] + state.dist * ce * Math.sin(state.az),
+      TARGET[1] + state.dist * Math.sin(state.el),
+      TARGET[2] + state.dist * ce * Math.cos(state.az)
+    ];
+  }
+  function computeVP() {
+    var aspect = canvas.clientWidth / Math.max(canvas.clientHeight, 1);
+    var eye = cameraPos();
+    var view = mat4LookAt(eye, TARGET, [0, 1, 0]);
+    var proj = mat4Perspective(FOV, aspect, 0.1, 140);
+    return { eye: eye, aspect: aspect, vp: mat4Multiply(proj, view) };
+  }
+
+  /* ================= Freeze Culling ================= */
+  function captureFreeze() {
+    var cam = computeVP();
+    var forward = norm(sub(TARGET, cam.eye));
+    var right = norm(cross(forward, [0, 1, 0]));
+    var up = cross(right, forward);
+    state.frozen = {
+      eye: cam.eye,
+      planes: frustumPlanes(cam.vp),
+      aspect: cam.aspect
+    };
+    /* 黄色い視錐台ワイヤーフレーム（近2.2〜遠30で切り取って表示） */
+    var corners = [];
+    [2.2, 30].forEach(function (d) {
+      var halfH = Math.tan(FOV / 2) * d;
+      var halfW = halfH * cam.aspect;
+      var c = [
+        cam.eye[0] + forward[0] * d,
+        cam.eye[1] + forward[1] * d,
+        cam.eye[2] + forward[2] * d
+      ];
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (s) {
+        corners.push([
+          c[0] + right[0] * halfW * s[0] + up[0] * halfH * s[1],
+          c[1] + right[1] * halfW * s[0] + up[1] * halfH * s[1],
+          c[2] + right[2] * halfW * s[0] + up[2] * halfH * s[1]
+        ]);
+      });
+    });
+    var edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+    var lineVerts = [];
+    edges.forEach(function (e) { lineVerts.push.apply(lineVerts, corners[e[0]]); lineVerts.push.apply(lineVerts, corners[e[1]]); });
+    var faces = [[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
+    var faceVerts = [];
+    faces.forEach(function (f) {
+      [f[0], f[1], f[2], f[0], f[2], f[3]].forEach(function (idx) { faceVerts.push.apply(faceVerts, corners[idx]); });
+    });
+    gl.bindBuffer(gl.ARRAY_BUFFER, frustumLineBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(lineVerts), gl.DYNAMIC_DRAW);
+    frustumLineCount = lineVerts.length / 3;
+    gl.bindBuffer(gl.ARRAY_BUFFER, frustumFaceBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(faceVerts), gl.DYNAMIC_DRAW);
+    frustumFaceCount = faceVerts.length / 3;
+  }
+
+  /* ================= Cluster選択（毎フレーム） ================= */
+  function selectClusters(selEye, planes) {
+    var clusters = scene.clusters;
+    stats.drawnPolys = 0; stats.drawnClusters = 0;
+    stats.frustumCulled = 0; stats.backCulled = 0;
+    stats.levelCounts = [0, 0, 0, 0];
+
+    if (state.full) {
+      for (var i = 0; i < clusters.length; i++) selectedLevel[i] = 0;
+      stats.drawnClusters = clusters.length;
+      stats.drawnPolys = totalPolys;
+      stats.levelCounts[0] = clusters.length;
+      return;
+    }
+
+    /* 画面ピクセル誤差 = 誤差 × 画面高さ / (2 × 距離 × tan(fov/2)) */
+    var factor = canvas.clientHeight / (2 * Math.tan(FOV / 2));
+
+    for (var i2 = 0; i2 < clusters.length; i2++) {
+      var cl = clusters[i2];
+      var dx = selEye[0] - cl.center[0], dy = selEye[1] - cl.center[1], dz = selEye[2] - cl.center[2];
+      var distC = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+      if (state.culling) {
+        /* 視錐台カリング（境界球 vs 6平面） */
+        var outside = false;
+        for (var pi = 0; pi < 6; pi++) {
+          var pl = planes[pi];
+          if (pl[0] * cl.center[0] + pl[1] * cl.center[1] + pl[2] * cl.center[2] + pl[3] < -cl.radius) {
+            outside = true; break;
+          }
+        }
+        if (outside) { selectedLevel[i2] = -1; stats.frustumCulled++; continue; }
+        /* 背面カリング（法線円錐がまるごと裏を向いていたら除外） */
+        var inv = 1 / (distC || 1);
+        var facing = (cl.axis[0] * dx + cl.axis[1] * dy + cl.axis[2] * dz) * inv;
+        if (facing < -cl.sinCone) { selectedLevel[i2] = -1; stats.backCulled++; continue; }
+      }
+
+      /* 許容誤差未満になる最も粗い段階を選ぶ */
+      var dist = Math.max(distC - cl.radius, 0.5);
+      var level = 0;
+      for (var lv = 3; lv >= 1; lv--) {
+        if (cl.errors[lv] * factor / dist < state.tol) { level = lv; break; }
+      }
+      selectedLevel[i2] = level;
+      stats.levelCounts[level]++;
+      stats.drawnClusters++;
+      stats.drawnPolys += LEVEL_POLYS[level];
+    }
+
+    /* 段階ごとにまとめて動的インデックスバッファへ詰める（描画は最大4回） */
+    var write = 0;
+    for (var lv2 = 0; lv2 < 4; lv2++) {
+      groupOffsets[lv2] = write;
+      for (var i3 = 0; i3 < clusters.length; i3++) {
+        if (selectedLevel[i3] !== lv2) continue;
+        var off = clusters[i3].idxOffsets[lv2];
+        var cnt = LEVEL_INDEX_COUNT[lv2];
+        dynIndices.set(scene.allIndices.subarray(off, off + cnt), write);
+        write += cnt;
+      }
+      groupCounts[lv2] = write - groupOffsets[lv2];
+    }
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, dynIndexBuffer);
+    gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER, 0, dynIndices.subarray(0, write));
+  }
+
+  /* ================= 描画 ================= */
+  var HEAT_COLORS = [
+    [0.26, 0.82, 0.49], [0.95, 0.82, 0.24], [0.94, 0.54, 0.18], [0.94, 0.39, 0.31]
+  ];
+
+  function drawScene(shaderMode, vp, eye) {
+    gl.useProgram(prog);
+    gl.bindVertexArray(vao);
+    gl.uniformMatrix4fv(uni.mvp, false, vp);
+    gl.uniform3fv(uni.camPos, eye);
+    gl.uniform1i(uni.mode, shaderMode);
+    gl.uniform3fv(uni.bg, BG);
+    if (state.full) {
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, fullIndexBuffer);
+      if (shaderMode === 3) gl.uniform3fv(uni.heat, HEAT_COLORS[0]);
+      gl.drawElements(gl.TRIANGLES, scene.totalClusters * 384, gl.UNSIGNED_INT, 0);
+    } else {
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, dynIndexBuffer);
+      for (var lv = 0; lv < 4; lv++) {
+        if (groupCounts[lv] === 0) continue;
+        if (shaderMode === 3) gl.uniform3fv(uni.heat, HEAT_COLORS[lv]);
+        gl.drawElements(gl.TRIANGLES, groupCounts[lv], gl.UNSIGNED_INT, groupOffsets[lv] * 4);
+      }
+    }
+    gl.bindVertexArray(null);
+  }
+
+  function drawFrustum(vp) {
+    if (!state.frozen || frustumLineCount === 0) return;
+    gl.useProgram(lineProg);
+    gl.uniformMatrix4fv(lineUni.mvp, false, vp);
+    /* 半透明の面 */
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);
+    gl.bindBuffer(gl.ARRAY_BUFFER, frustumFaceBuffer);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    gl.uniform4f(lineUni.color, 0.95, 0.75, 0.20, 0.07);
+    gl.drawArrays(gl.TRIANGLES, 0, frustumFaceCount);
+    /* 枠線は深度テストなしで常に見せる */
+    gl.disable(gl.DEPTH_TEST);
+    gl.bindBuffer(gl.ARRAY_BUFFER, frustumLineBuffer);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    gl.uniform4f(lineUni.color, 0.98, 0.80, 0.22, 0.9);
+    gl.drawArrays(gl.LINES, 0, frustumLineCount);
+    gl.disableVertexAttribArray(0);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+  }
+
+  function resizeIfNeeded() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.round(canvas.clientWidth * dpr);
+    var h = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w; canvas.height = h;
+    }
+  }
+
+  /* ================= テレメトリ表示 ================= */
+  var el = {};
+  ['statDrawn','statTotal','statReduction','statClusters','statFps','cnt0','cnt1','cnt2','cnt3',
+   'bar0','bar1','bar2','bar3','statFrustumCull','statBackCull','statDrawnClusters'].forEach(function (id) {
+    el[id] = document.getElementById(id);
+  });
+  function fmt(n) { return n.toLocaleString('ja-JP'); }
+  var lastTelemetry = 0, fpsEma = 60;
+  function updateTelemetry(now) {
+    if (now - lastTelemetry < 140) return;
+    lastTelemetry = now;
+    el.statDrawn.textContent = fmt(stats.drawnPolys);
+    var reduction = totalPolys > 0 ? (1 - stats.drawnPolys / totalPolys) * 100 : 0;
+    el.statReduction.textContent = reduction.toFixed(1) + '%';
+    el.statClusters.textContent = fmt(stats.drawnClusters) + ' / ' + fmt(scene.totalClusters);
+    el.statFps.textContent = String(Math.round(fpsEma));
+    for (var lv = 0; lv < 4; lv++) {
+      el['cnt' + lv].textContent = fmt(stats.levelCounts[lv]) + ' 個';
+      var pct = stats.drawnClusters > 0 ? (stats.levelCounts[lv] / stats.drawnClusters) * 100 : 0;
+      el['bar' + lv].style.width = pct + '%';
+    }
+    el.statFrustumCull.textContent = state.full || !state.culling ? '―' : fmt(stats.frustumCulled) + ' 個';
+    el.statBackCull.textContent = state.full || !state.culling ? '―' : fmt(stats.backCulled) + ' 個';
+    el.statDrawnClusters.textContent = fmt(stats.drawnClusters) + ' / ' + fmt(scene.totalClusters) + ' 個';
+  }
+
+  /* ================= メインループ ================= */
+  var lastTime = performance.now();
+  function frame(now) {
+    requestAnimationFrame(frame);
+    var dt = Math.min((now - lastTime) / 1000, 0.1);
+    lastTime = now;
+    if (dt > 0) fpsEma = fpsEma * 0.92 + (1 / Math.max(dt, 1e-4)) * 0.08;
+    if (state.autoRotate && !state.dragging) state.az += dt * 0.10;
+
+    resizeIfNeeded();
+    var cam = computeVP();
+
+    var selEye = cam.eye, planes = frustumPlanes(cam.vp);
+    if (state.mode === 5 && state.frozen) {
+      selEye = state.frozen.eye;
+      planes = state.frozen.planes;
+    }
+    selectClusters(selEye, planes);
+
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(BG[0], BG[1], BG[2], 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.enable(gl.CULL_FACE);
+    gl.cullFace(gl.BACK);
+
+    if (state.mode === 2) {
+      var halfW = Math.floor(canvas.width / 2);
+      gl.enable(gl.SCISSOR_TEST);
+      gl.scissor(0, 0, halfW, canvas.height);
+      drawScene(0, cam.vp, cam.eye);
+      gl.scissor(halfW, 0, canvas.width - halfW, canvas.height);
+      drawScene(2, cam.vp, cam.eye);
+      gl.disable(gl.SCISSOR_TEST);
+    } else {
+      var shaderMode = state.mode === 3 ? 2 : (state.mode === 4 ? 3 : 0);
+      drawScene(shaderMode, cam.vp, cam.eye);
+    }
+    if (state.mode === 5) drawFrustum(cam.vp);
+
+    updateTelemetry(now);
+  }
+
+  /* ================= UI ================= */
+  function setMode(mode) {
+    var entering = mode !== state.mode;
+    state.mode = mode;
+    document.querySelectorAll('.modes button').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(Number(btn.dataset.mode) === mode));
+    });
+    var info = MODE_INFO[mode];
+    document.getElementById('descStep').textContent = 'STEP ' + mode;
+    document.getElementById('descTitle').textContent = info.title;
+    document.getElementById('descBody').textContent = info.body;
+    document.getElementById('descTry').textContent = info.tryText;
+    stage.classList.toggle('split', mode === 2);
+    document.getElementById('refreezeRow').style.display = mode === 5 ? 'grid' : 'none';
+    if (mode === 5 && (entering || !state.frozen)) captureFreeze();
+  }
+  document.querySelectorAll('.modes button').forEach(function (btn) {
+    btn.addEventListener('click', function () { setMode(Number(btn.dataset.mode)); });
+  });
+  document.getElementById('btnRefreeze').addEventListener('click', function () { captureFreeze(); });
+
+  var tolSlider = document.getElementById('tolSlider');
+  var tolOut = document.getElementById('tolOut');
+  tolSlider.addEventListener('input', function () {
+    state.tol = Number(tolSlider.value);
+    tolOut.textContent = state.tol.toFixed(2) + ' px';
+  });
+  document.getElementById('tglCull').addEventListener('change', function (e) { state.culling = e.target.checked; });
+  document.getElementById('tglFull').addEventListener('change', function (e) { state.full = e.target.checked; });
+  var tglSpin = document.getElementById('tglSpin');
+  tglSpin.checked = state.autoRotate;
+  tglSpin.addEventListener('change', function (e) { state.autoRotate = e.target.checked; });
+  document.getElementById('btnReset').addEventListener('click', function () {
+    state.az = 0.52; state.el = 0.30; state.dist = defaultDist();
+    if (state.mode === 5) captureFreeze();
+  });
+  document.getElementById('btnRotL').addEventListener('click', function () { state.az -= Math.PI / 6; });
+  document.getElementById('btnRotR').addEventListener('click', function () { state.az += Math.PI / 6; });
+  document.getElementById('btnZoomIn').addEventListener('click', function () { state.dist = clamp(state.dist * 0.78, 7, 34); });
+  document.getElementById('btnZoomOut').addEventListener('click', function () { state.dist = clamp(state.dist * 1.28, 7, 34); });
+
+  /* ドラッグ回転＋ピンチズーム */
+  var pointers = new Map();
+  var pinchDist = 0;
+  canvas.addEventListener('pointerdown', function (e) {
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    state.dragging = true;
+    if (pointers.size === 2) {
+      var pts = Array.from(pointers.values());
+      pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    }
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!pointers.has(e.pointerId)) return;
+    var prev = pointers.get(e.pointerId);
+    var dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      state.az -= dx * 0.0055;
+      state.el = clamp(state.el + dy * 0.0055, 0.05, 1.25);
+    } else if (pointers.size === 2) {
+      var pts = Array.from(pointers.values());
+      var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (pinchDist > 0) state.dist = clamp(state.dist * (pinchDist / d), 7, 34);
+      pinchDist = d;
+    }
+  });
+  function endPointer(e) {
+    pointers.delete(e.pointerId);
+    if (pointers.size === 0) state.dragging = false;
+  }
+  canvas.addEventListener('pointerup', endPointer);
+  canvas.addEventListener('pointercancel', endPointer);
+  canvas.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    state.dist = clamp(state.dist * Math.exp(e.deltaY * 0.0011), 7, 34);
+  }, { passive: false });
+  canvas.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { state.az -= 0.12; e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { state.az += 0.12; e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { state.el = clamp(state.el + 0.06, 0.05, 1.25); e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { state.el = clamp(state.el - 0.06, 0.05, 1.25); e.preventDefault(); }
+    else if (e.key === '+' || e.key === '=') { state.dist = clamp(state.dist * 0.88, 7, 34); e.preventDefault(); }
+    else if (e.key === '-') { state.dist = clamp(state.dist * 1.14, 7, 34); e.preventDefault(); }
+  });
+
+  /* ================= 起動（生成は初回描画の後） ================= */
+  setMode(1);
+  requestAnimationFrame(function () {
+    setTimeout(function () {
+      try {
+        scene = buildClusters(buildObjects());
+        totalPolys = scene.totalClusters * 128;
+        dynIndices = new Uint32Array(scene.totalClusters * 384);
+        selectedLevel = new Int8Array(scene.totalClusters);
+        initGL();
+        state.dist = defaultDist();
+        el.statTotal.textContent = fmt(totalPolys);
+        document.getElementById('ledeTotal').textContent = fmt(totalPolys) + 'ポリゴン';
+        document.getElementById('clusterTotalText').textContent = fmt(scene.totalClusters);
+        document.getElementById('loading').classList.add('done');
+        lastTime = performance.now();
+        requestAnimationFrame(frame);
+      } catch (err) {
+        showError(err && err.message ? err.message : String(err));
+        document.getElementById('loading').textContent = '生成に失敗しました。';
+      }
+    }, 30);
+  });
+})();
+</script>
+</body>
+</html>
