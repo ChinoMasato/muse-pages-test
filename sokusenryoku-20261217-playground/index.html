@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>即戦力ゲームプログラミング ─ 作って、公開して、感想をもらう｜Google Playground×Gogashare 2026.12.17</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main-color:#00ffcc;--accent-color:#ff00ff;--yellow:#ffea00;--bg-color:#05050a;--card-bg:rgba(15,15,30,.7);--border-color:#22223b}
+.reveal{background-color:var(--bg-color);background-image:radial-gradient(at 0% 0%,rgba(255,0,255,.08) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.08) 0px,transparent 50%);color:#f0f0f5;font-family:'Inter',"Yu Gothic","Meiryo",sans-serif}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'DotGothic16',sans-serif;text-transform:none;letter-spacing:.05em}
+.reveal h1{color:var(--accent-color);text-shadow:0 0 20px rgba(255,0,255,.6);font-size:2.3em!important;line-height:1.25}
+.reveal h2{color:var(--main-color);text-shadow:0 0 15px rgba(0,255,204,.5);font-size:1.45em!important;margin:0 0 .35em!important;line-height:1.3}
+.reveal h3{font-size:1.02em!important;margin:0 0 .35em!important}
+.reveal p,.reveal li{line-height:1.55}
+.glass-card{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.7em .9em!important;box-shadow:0 8px 32px 0 rgba(0,0,0,.37);margin:.25em 0;text-align:left;width:100%;box-sizing:border-box}
+.glass-card.mint{border-color:var(--main-color);background:rgba(0,255,204,.03)}
+.glass-card.pink{border-color:var(--accent-color);background:rgba(255,0,85,.03)}
+.glass-card.yel{border-color:var(--yellow);background:rgba(255,234,0,.03)}
+.glass-card .t{font-weight:bold;font-size:1.05em;display:block;margin-bottom:.2em}
+.mint .t,.hl{color:var(--main-color);font-weight:bold}
+.pink .t,.ac{color:var(--accent-color);font-weight:bold}
+.yel .t,.yl{color:var(--yellow);font-weight:bold}
+.glass-card p{margin:.2em 0 0;color:#ddd}
+.glass-card ul,.glass-card ol{margin:.2em 0 0 1.1em;color:#ddd}
+.glass-card li{margin:.12em 0}
+.kicker{font-family:'DotGothic16',sans-serif;font-size:.78em;color:var(--accent-color);letter-spacing:.12em;margin-bottom:.3em;align-self:flex-start}
+.kicker .no{display:inline-block;background:var(--accent-color);color:#05050a;padding:0 .45em;border-radius:4px;margin-right:.5em;font-weight:bold}
+.lead{font-size:1.02em;color:#ddd;margin:0 0 .55em!important;align-self:flex-start;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;width:100%}
+.banner{width:100%;box-sizing:border-box;border-radius:8px;padding:.55em .9em;font-weight:bold;color:#fff;margin-top:.55em;text-align:center;line-height:1.55}
+.banner.mint{background:rgba(0,255,204,.08);border:1px solid rgba(0,255,204,.35)}
+.banner.pink{background:rgba(255,0,85,.08);border:1px solid rgba(255,0,85,.35)}
+.banner.yel{background:rgba(255,234,0,.07);border:1px solid rgba(255,234,0,.35)}
+.small{font-size:.88em;color:#aab}
+.reveal table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:.92em;margin:.2em 0;background:rgba(0,0,0,.35);border:1px solid var(--border-color);border-radius:10px;overflow:hidden}
+.reveal table.gt th,.reveal table.gt td{border:none;border-bottom:1px solid var(--border-color);padding:.42em .7em;text-align:left;vertical-align:top;line-height:1.5}
+.reveal table.gt th{background:rgba(0,255,204,.1);color:var(--main-color);font-family:'DotGothic16',sans-serif;font-weight:normal}
+.reveal table.gt tr:last-child td{border-bottom:none}
+.reveal table.gt td:first-child{white-space:nowrap;color:var(--yellow);font-weight:bold}
+.reveal table.gt td.wrap{white-space:normal}
+.tag{display:inline-block;font-family:'DotGothic16',sans-serif;background:rgba(255,234,0,.15);border:1px solid var(--yellow);color:var(--yellow);border-radius:4px;padding:0 .35em;margin-right:.35em;font-size:.95em}
+.timeline-bar{display:flex;justify-content:space-between;align-items:stretch;margin:.3em 0 .5em;background:rgba(255,255,255,.02);padding:.45em;border-radius:10px;border:1px solid var(--border-color);width:100%;box-sizing:border-box}
+.timeline-step{text-align:center;padding:.35em;border-radius:6px;background:rgba(0,0,0,.5);border:1px solid var(--border-color);flex:1;display:flex;flex-direction:column;justify-content:center}
+.step-time{font-size:.85em;color:var(--accent-color);font-weight:bold;margin-bottom:2px;font-family:'DotGothic16',sans-serif}
+.step-name{font-size:.82em;font-weight:bold;line-height:1.35}
+.timeline-arrow{color:var(--main-color);font-weight:bold;font-size:1.2em;display:flex;align-items:center;justify-content:center;padding:0 .2em}
+.prompt{font-family:'Inter',"Yu Gothic",sans-serif;background:rgba(0,0,0,.55);border:1px dashed var(--main-color);border-radius:8px;padding:.5em .8em;color:#e8fffa;margin:.25em 0 0;line-height:1.6;font-size:.92em}
+.prompt::before{content:'▶ COPY';display:block;font-family:'DotGothic16',sans-serif;font-size:.72em;color:var(--main-color);letter-spacing:.15em;margin-bottom:.15em}
+.checks{list-style:none!important;margin:.2em 0 0!important;padding:0}
+.checks li{position:relative;padding-left:1.4em!important}
+.checks li::before{content:'□';position:absolute;left:0;color:var(--main-color)}
+.checks.ng li::before{content:none}
+.steps li::marker{color:var(--main-color);font-weight:bold}
+.jump{display:inline-block;font-family:'DotGothic16',sans-serif;font-size:.72em;font-weight:normal;color:#05050a!important;background:var(--main-color);border-radius:999px;padding:.05em .7em;margin:.1em .15em;text-decoration:none!important;white-space:nowrap;box-shadow:0 0 8px rgba(0,255,204,.45);vertical-align:middle;letter-spacing:.03em}
+.jump:hover{background:#fff;box-shadow:0 0 14px rgba(0,255,204,.9)}
+.backline{margin-top:.5em!important;text-align:center}.backline .jump{background:var(--accent-color);box-shadow:0 0 8px rgba(255,0,255,.45);font-size:.85em}
+.quicknav{position:fixed;top:10px;right:14px;z-index:50;display:flex;gap:8px}
+.quicknav a{font-family:'DotGothic16',sans-serif;font-size:clamp(12px,1vw,18px);color:#fff!important;text-decoration:none;background:rgba(15,15,30,.85);border:1px solid var(--accent-color);border-radius:6px;padding:4px 10px;box-shadow:0 0 8px rgba(255,0,255,.35)}
+.quicknav a:hover{background:var(--accent-color);color:#05050a!important}
+.backbtn{position:fixed;left:14px;bottom:14px;z-index:60;font-family:'DotGothic16',sans-serif;font-size:clamp(14px,1.25vw,24px);color:#05050a;background:var(--yellow);border:none;border-radius:8px;padding:.35em .9em;cursor:pointer;box-shadow:0 0 14px rgba(255,234,0,.6);max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:backPulse 1.6s ease-in-out 2}
+.backbtn:hover{background:#fff}
+.backbtn[hidden]{display:none}
+@keyframes backPulse{50%{box-shadow:0 0 26px rgba(255,234,0,1)}}
+.slack{background:#1a1d21;border:1px solid #3a3f45;border-radius:10px;text-align:left;overflow:hidden;font-family:"Yu Gothic","Meiryo",sans-serif;width:100%;box-sizing:border-box}
+.slack-h{background:#2c2f33;color:#d1d2d3;font-weight:bold;padding:.3em .7em;font-size:.82em}
+.slack-m{padding:.4em .8em;font-size:.8em;color:#d1d2d3;line-height:1.55;border-top:1px solid #2c2f33}
+.slack-name{display:block;font-weight:bold;color:#fff;margin-bottom:.1em}
+.slack .lnk{color:#1d9bd1;text-decoration:underline}
+.reveal-viewport{max-width:100%!important;max-height:100%!important}
+.reveal .slides{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;inset:0!important;margin:0!important;transform:none!important}
+.reveal .slides section{width:100%!important;height:100%!important;max-width:100%!important;max-height:96vh!important;box-sizing:border-box!important;padding:2.2vh 3.2vw!important;min-height:100%!important;top:0!important;left:0!important;display:flex!important;flex-direction:column!important;justify-content:safe center!important;align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:clamp(16px,min(2.15vw,3.9vh),46px)}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.timeline-bar{flex-wrap:wrap}.timeline-arrow{display:none}.reveal .slides section{justify-content:flex-start!important;font-size:15px}.reveal table.gt td:first-child{white-space:normal}.quicknav{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}.reveal .slides section#title{padding-top:64px!important;justify-content:flex-start!important}}
+
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;width:100%;margin:.3em 0}
+.shots figure{margin:0}.shots img{width:100%;height:19vh;object-fit:cover;border-radius:10px;border:2px solid var(--border-color);display:block}
+.shots figcaption{font-size:.72em;color:#aab;margin-top:.25em;text-align:left}
+.shots.two{grid-template-columns:1fr 1fr}.shots.two img{height:24vh}
+.heroimg{width:100%;height:34vh;object-fit:cover;border-radius:12px;border:2px solid var(--main-color);display:block;box-shadow:0 0 18px rgba(0,255,204,.35)}
+.sideimg{width:100%;height:100%;max-height:52vh;object-fit:cover;border-radius:12px;border:2px solid var(--border-color);display:block}
+.charimg{height:30vh;border-radius:12px;border:2px solid var(--yellow);background:rgba(255,234,0,.05);display:block;margin:0 auto;padding:.3em}
+.flowimg{width:100%;height:30vh;object-fit:cover;border-radius:12px;border:2px solid var(--accent-color);display:block;box-shadow:0 0 18px rgba(255,0,255,.3)}
+.layer-view{position:relative;width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2px solid var(--border-color);overflow:hidden;background:#0a0f1e}
+canvas.relief-view{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2px solid var(--border-color);display:block;background:#0a0f1e}
+img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2px solid var(--border-color);display:block;object-fit:cover}
+.layer-hero{width:46%;max-height:34vh;margin:0 auto;border-color:var(--main-color);box-shadow:0 0 18px rgba(0,255,204,.35)}
+@media (max-width:760px){.shots{grid-template-columns:1fr}.shots img,.shots.two img{height:auto}}
+</style>
+</head>
+<body>
+<button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
+<nav class="quicknav"><a href="#/playground">🎮 Playground</a><a href="#/flow">🔁 フロー</a><a href="#/today">🎯 演習</a><a href="#/order">📋 発注文</a><a href="#/export">📦 持ち出し</a><a href="#/gogashare">💬 Gogashare</a><a href="#/steps">⏱ 進め方</a><a href="#/submit">✅ 提出</a></nav>
+<div class="reveal">
+<div class="slides">
+<!-- 01 表紙 -->
+<section id="title"><div class="kicker"><span class="no">00</span>即戦力ゲームプログラミング</div>
+<img class="coverimg" src="assets/hub_diffuse.webp" alt="AIエージェントが道具を呼び出すハブのイラスト">
+<h1>作って、公開して、<span class="ac">感想をもらう</span></h1>
+<p class="sub">今日の課題：Google Playgroundで1本作り、Gogashareに登録するまで</p>
+<p class="meta">2026.12.17（木）1限　4Dクラス・626教室　担当：千野正登（ゲームクリエイター科）</p>
+<aside class="notes">即戦力ゲームプログラミング第6回。11/12作る→11/19見た目→11/26連携→12/03フローをつなぐ→12/10 Pillowfort反復、と来た。今日は「作る→公開→遊ばれる→感想が戻る→直す」の循環を、Google PlaygroundとGogashareで1周回す。Playgroundの期間限定プロモが今日15:00で終わるので、無料で回せる最後の授業でもある。</aside>
+</section>
+
+<!-- 01 前回 -->
+<section id="recap"><div class="kicker"><span class="no">01</span>前回の復習 ─ 12/10 Pillowfort反復</div>
+<h2>提出13件・10人。反復の型が効いた。</h2>
+<div class="grid3">
+<div class="glass-card mint"><h3>🎮 改良テーマの分布</h3><p>戦闘演出（田母神君）、空（鈴木君・新山さん）、タイトル画面と言語選択（柏木君）、操作性＝カメラと攻撃の分離（茂木君）、日英切替（村石さん）、剣の当たり判定（小田切君）など。1点を選ぶ課題は手が動いた。</p></div>
+<div class="glass-card"><h3>🧪 Nano Banana 3 実測</h3><p>田母神君が7項目を全実測：<span class="hl">成功4・一部成功3</span>。透過・レイヤー分離・ロゴ文字は実用級。HEXの厳密指定・画素単位の維持・人型の手足の交互は課題、という総評まで書けた。</p></div>
+<div class="glass-card yel"><h3>⚠️ 限界も見えた</h3><p>動作が重くてテストプレイがままならない（新山さん）。空を直したら3Dシーンが真っ黒になるバグ（鈴木君）。発光が強すぎてキャラが見えにくい（田母神君）。<span class="yl">直すと壊れる</span>が前提。</p></div>
+</div>
+<div class="banner mint">今日も同じ型を使う：<span class="hl">1点を選ぶ→指示文で直す→Before/Afterで評価→次を決める</span>。ただし今日の舞台は「公開」まで含む。</div>
+<aside class="notes">数字の出典：#4dプログラマの12/10課題提出スレッド（13件・10人）。これまでの提出が1〜2件だったのと比べると大きく跳ねた。「チープな1点を選んで反復する」課題設計が効いたと読める。今日はその型を、公開と感想まで含む循環に広げる。</aside>
+</section>
+
+<!-- 02 問い -->
+<section id="thesis"><div class="kicker"><span class="no">02</span>今日の問い</div>
+<h2>作ったゲームは、誰に届いているか。</h2>
+<p class="lead">卒業制作の公開先は決まった（Steam／Google Play／東京ゲームダンジョン）。でも、置く場所と届け先は別だ。ストアに置いただけでは、試遊も感想も自動では戻ってこない。<span class="hl">作る→公開→遊ばれる→感想が戻る→直す</span>の循環を、今日1周回して体験する。道具はGoogle Playground（作る）とGogashare（届ける）。</p>
+<aside class="notes">卒業制作の提出締切は2/15。公開先の手続きは12/15の授業で段取りに入った。今日の即戦力では、その先にある「感想が戻る循環」を小さなゲームで先に体験しておく。自分の作品に感想が付く経験が、仕上げの判断基準になる。</aside>
+</section>
+
+<!-- 03 Playgroundとは -->
+<section id="playground"><div class="kicker"><span class="no">03</span>Google Playground ─ 実測の数字</div>
+<h2>プロンプトでゲームを生成する。今日15時が区切り。</h2>
+<table class="gt"><tr><th>項目</th><th>実測（12/15〜16）</th></tr>
+<tr><td>生成時間</td><td class="wrap">1本あたり約16分。単体ビルド・動作確認・Gogashare登録まで含めて1本30分弱</td></tr>
+<tr><td>量産の実績</td><td class="wrap">2日で53本（競走馬育成、3Dドローン配達、光学パズル、深夜ベーカリー経営、ピクセルアートRPGなど）</td></tr>
+<tr><td>持ち出し</td><td class="wrap">ZIPで書き出せる。ただし中身は完成HTMLではなくReact/TypeScriptソースで、ビルドが必要</td></tr>
+<tr><td>期間限定プロモ</td><td class="wrap"><span class="yl">本日12/17 15:00で終了</span>。授業時間はその直前で、無料で回せる最後の機会</td></tr>
+<tr><td>利用条件の注意</td><td class="wrap">公式は米国18歳以上向けで、日本は対象外。先生のアカウントでは公開まで通ったが、学生のアカウントで使えるかは未確認</td></tr>
+</table>
+<div class="banner yel">使えない場合は代替ルートで同じ目標を達成する（後述）。<span class="yl">止まったら、止まった事実と切り分けを記録して次へ</span>。</div>
+<aside class="notes">数字は12/15〜16の量産実測から。プロモ終了は12/17 15:00。利用条件は公式表記と実測が食い違う状態で、学生アカウントでの可否は授業で初めて分かる。だから代替ルートを最初から用意する。地域制限の回避を指示するものではないので、使えない場合は代替に切り替えるのが正しい動き。</aside>
+</section>
+
+<!-- 04 全体の流れ -->
+<section id="flow"><div class="kicker"><span class="no">04</span>今日のフロー ─ 循環を1周回す</div>
+<h2>発注から感想まで、5区間。</h2>
+<table class="gt"><tr><th>区間</th><th>やること</th><th>証拠</th></tr>
+<tr><td>1. 発注</td><td class="wrap">作りたいゲームを発注文（プロンプト）で書く。ジャンル・操作・勝敗条件・見た目</td><td class="wrap">発注文そのもの</td></tr>
+<tr><td>2. 生成</td><td class="wrap">Playgroundで生成。待ち時間に紹介文とサムネの案を考える</td><td class="wrap">生成されたゲームの画面</td></tr>
+<tr><td>3. 反復</td><td class="wrap">遊んで、チープな1点を選んで直す（12/10の型）</td><td class="wrap">Before/After</td></tr>
+<tr><td>4. 公開</td><td class="wrap">単体化してGogashareに登録。URLを取る</td><td class="wrap">作品ページのURL</td></tr>
+<tr><td>5. 感想</td><td class="wrap">他の人の作品を遊んで感想を書く。自分の作品への感想を待つ</td><td class="wrap">書いた感想の作品名</td></tr>
+</table>
+<div class="banner mint">完成条件は2段階：<span class="hl">前半＝Playgroundで遊べるゲームができた／後半＝Gogashareに登録してURLが取れた</span>。</div>
+<aside class="notes">5区間は「作る→公開→遊ばれる→感想が戻る→直す」の循環の前半。感想が戻る所は今日中には完結しないかもしれないが、書く側を体験することで循環の仕組みが分かる。証拠の列は提出物と対応している。</aside>
+</section>
+
+<!-- 05 今日の演習 -->
+<section id="today"><div class="kicker"><span class="no">05</span>今日の演習</div>
+<h2>目標：自分のゲームを1本、公開してURLを提出する。</h2>
+<div class="grid2">
+<div class="glass-card mint"><h3>🎮 本ルート</h3><p>Playgroundで新規に1本作る。ジャンルは自由だが、<span class="hl">スマホでも遊べる・1プレイが短い・勝敗がはっきりする</span>ものが公開と感想に向く。生成後は必ず自分で遊んで、1点だけ直す。</p></div>
+<div class="glass-card"><h3>🔀 代替ルート（使えない場合）</h3><p>Playgroundが使えなければ、①自分の卒業制作や過去のデモをGogashareに登録する、②PillowfortのELDERVALE反復の続き、のどちらかで同じ提出物（URL＋発注文 or 指示文＋直した1点）を出す。</p></div>
+</div>
+<div class="banner mint">大事なのは道具ではなく循環。<span class="hl">公開して、感想を書いて、自分の作品にも感想が付く状態</span>まで持っていくこと。</div>
+<aside class="notes">代替ルートを用意する理由は利用条件の未確認。どちらでも提出物の形は同じにして、評価の公平を保つ。ジャンルの条件はGogashareのフィードで遊ばれる形（短く、タッチで遊べる）から来ている。</aside>
+</section>
+
+<!-- 06 発注文の型 -->
+<section id="order"><div class="kicker"><span class="no">06</span>発注文の型 ─ 最初の1通で決まる</div>
+<h2>「面白いゲームを作って」では届かない。</h2>
+<div class="prompt">何をするゲームか、面白さの核を1行で
+タップ／スワイプ／キーなど、入力を具体的に
+何をしたら勝ち・負けか、1プレイの長さ
+画風、色、画面の向き（縦／横）、スマホ対応
+BGMと効果音の有無と雰囲気
+入れないもの（ログイン必須、課金、長い説明文など）</div>
+<div class="banner mint">生成が外れたら、全部書き直す前に<span class="hl">どの項目の指定が弱かったか</span>を切り分ける。それが反復の1点になる。</div>
+<aside class="notes">発注文テンプレートは今日の演習用に用意した型。量産実測でも、ジャンル・操作・勝敗条件を具体的に書いた方が1回で遊べる形になった。スマホ対応と短い1プレイは、公開後にフィードで遊ばれるための条件。</aside>
+</section>
+
+<!-- 07 実例 -->
+<section id="examples"><div class="kicker"><span class="no">07</span>実例 ─ 2日で53本の中身</div>
+<h2>方向性の違うものが、同じ手順で出てくる。</h2>
+<div class="grid3">
+<div class="glass-card mint"><h3>🐎 蒼天牧場カップ</h3><p>競走馬育成。Playgroundで作って単体化し、Gogashare登録まで実証した第1号。</p></div>
+<div class="glass-card"><h3>🧩 光学パズル／深夜ベーカリー</h3><p>パズルと経営シミュレーション。生成画像とBGMがZIPに含まれる場合があり、持ち出し時にアセット複写が必要だった。</p></div>
+<div class="glass-card yel"><h3>⚔️ 蒼穹のエルドラール</h3><p>ピクセルアートのファンタジーRPG。NPCや家、宝箱に触れない版が出て、開幕の物語・目的表示・BGMの追加を反復で直した。</p></div>
+</div>
+<div class="banner yel">量産できることと、遊べることは別。<span class="yl">生成直後の版は「触れない・目的が分からない」ことがある</span>ので、遊んで確かめる区間を省かない。</div>
+<aside class="notes">実例は12/15〜16の量産から。エルドラールは「NPC・家・宝箱がインタラクトできない」問題を先生が実際に遊んで見つけ、反復で直した例。生成AIの「できました」は報告であって証拠ではない、という前回までの原則がここでも効く。</aside>
+</section>
+
+<!-- 08 持ち出し -->
+<section id="export"><div class="kicker"><span class="no">08</span>持ち出し ─ 共有リンク直貼りではだめな理由</div>
+<h2>ZIPはソース。ビルドして単体化する。</h2>
+<div class="grid2">
+<div class="glass-card"><h3>🔗 共有リンクの問題</h3><p>Playgroundの共有リンクをそのまま登録すると、地域制限で日本の試遊者が開けない恐れがある。届け先で開けない公開は、公開していないのと同じ。</p></div>
+<div class="glass-card mint"><h3>📦 正しい持ち出し</h3><p>ZIPを書き出す → 中身はReact/TypeScriptソース → ビルドして単体HTML化 → 生成画像・BGMのアセット複写を確認 → 動作確認してから登録。</p></div>
+</div>
+<div class="banner mint">手順の詳細は記事化済み：「Google Playgroundの作品を持ち出してGogashareで試遊してもらう手順」。詰まったらそちらを見る。</div>
+<aside class="notes">持ち出し手順は12/15に実測して記事化した（u-zu.co.jp/lab-notes/playground-to-gogashare-playtest/）。ビルド環境が無い学生は、先生の画面で手順を見ながら、自分のZIPを渡して単体化を手伝ってもらう形でもよい。ここで止まって提出がゼロになるのが一番もったいない。</aside>
+</section>
+
+<!-- 09 Gogashare -->
+<section id="gogashare"><div class="kicker"><span class="no">09</span>Gogashare ─ 感想が戻る仕組み</div>
+<h2>作り手どうしで遊び合う場所。</h2>
+<div class="grid3">
+<div class="glass-card mint"><h3>📮 登録</h3><p>作り手入口から作品URL、サムネ、紹介文を登録。「AIにも遊んでもらう」をオンにすると、AIの試遊と感想も付く。</p></div>
+<div class="glass-card"><h3>💬 感想の互恵</h3><p>感想を書いた分だけ、自分の作品も見てもらえる仕組み。ワンタップ感想と文章感想の両方がある。感想は自分の言葉で書く（AIに書かせない）。</p></div>
+<div class="glass-card yel"><h3>🏅 ポイントの意味</h3><p>ポイントや称号は、試遊して感想を書いた人の貢献への報酬。作品の点数や順位ではない。<span class="yl">感想とプレイは同じくらい大事</span>。</p></div>
+</div>
+<aside class="notes">Gogashareの位置づけは「作りかけのゲームを、作り手どうしで遊び合う場所」。感想互恵は、書いた分が自分の作品の表示に充てられる形で本番入りしている。ポイントは評価者の貢献に対するもので、作品を点数化するものではないことを明言する。</aside>
+</section>
+
+<!-- 10 反復の型 -->
+<section id="iterate"><div class="kicker"><span class="no">10</span>反復の型 ─ 12/10で効いた書き方</div>
+<h2>1点集中、変更禁止を明記、Before/Afterで判定。</h2>
+<div class="grid3">
+<div class="glass-card mint"><h3>🎯 1点に絞る</h3><p>「戦闘演出」「空」「操作性」のように、直す対象を1つに決める。全部直そうとすると、どこが変わったか分からなくなる。</p></div>
+<div class="glass-card"><h3>🚫 変更禁止を書く</h3><p>田母神君の指示文は「既存のダメージ計算、敵AI、操作方法、マップ、クエストは変更しないこと」まで書いていた。茂木君も「その間は絶対に攻撃しない」と境界を明記した。</p></div>
+<div class="glass-card yel"><h3>📸 Before/After</h3><p>直す前と後を動画かスクショで残し、「何が変わって、何がまだ足りないか」を自分の言葉で評価する。変わらなくなったら、それが道具の限界の判定。</p></div>
+</div>
+<aside class="notes">型の出典は12/10の提出ログそのもの。田母神君の戦闘演出と茂木君の操作性分離は、変更禁止と境界の明記が効いた好例。今日の反復区間でも同じ書き方を使わせる。卒業制作の仕上げにもそのまま転用できる。</aside>
+</section>
+
+<!-- 11 進め方 -->
+<section id="steps"><div class="kicker"><span class="no">11</span>進め方 ─ 約75分</div>
+<h2>生成の待ち時間を、無駄にしない。</h2>
+<table class="gt"><tr><th>時間</th><th>やること</th><th>詰まったら</th></tr>
+<tr><td>〜20分</td><td class="wrap">発注文を書いて生成開始。待ち時間に紹介文とサムネ案、感想を書く作品の候補決め</td><td class="wrap">Playgroundが使えなければ、この時点で代替ルートへ切り替える</td></tr>
+<tr><td>〜45分</td><td class="wrap">遊んで確認し、チープな1点を反復で直す（Before/Afterを残す）</td><td class="wrap">直すと壊れる場合は、変更禁止を足して再指示。それでも無理なら限界として記録</td></tr>
+<tr><td>〜65分</td><td class="wrap">単体化してGogashareに登録し、作品URLを取る</td><td class="wrap">ビルドで止まったら手順記事を見る。先生にZIPを渡して手伝ってもらうのも可</td></tr>
+<tr><td>〜75分</td><td class="wrap">提出＋他の人の作品を1本遊んで感想を書く</td><td class="wrap">感想はワンタップでもよい。まず書くことが循環の入口</td></tr>
+</table>
+<aside class="notes">生成に約16分かかるので、待ち時間の使い方を先に決めておくのが肝。12/10は待ち時間にNano Banana 3のテストを置いた。今日は紹介文・サムネ案と、感想を書く作品選びを置く。</aside>
+</section>
+
+<!-- 12 分担ルール -->
+<section id="rules"><div class="kicker"><span class="no">12</span>分担ルール ─ 人が残る場所</div>
+<h2>任せる範囲が広がっても、人の場所は残る。</h2>
+<div class="grid3">
+<div class="glass-card mint"><h3>🔑 ログイン・公開</h3><p>本人確認が要る画面と、公開の判断は人がやる。使えないサービスを無理に通そうとしない。代替ルートへ切り替えるのが正しい動き。</p></div>
+<div class="glass-card"><h3>💬 感想は自分で書く</h3><p>感想は作り手への手紙。AIに書かせた感想は循環を壊す。短くても、自分の言葉で書く。</p></div>
+<div class="glass-card yel"><h3>👂 最後の検証</h3><p>「遊べるか」「目的が伝わるか」は自分で遊んで確かめる。AIの「できました」は報告であって証拠ではない。</p></div>
+</div>
+<aside class="notes">分担ルールはシリーズ共通。今日追加されるのは感想の扱い。感想互恵の仕組みは、書く側が本気で遊んで書くことで成立する。ここを自動化すると場所そのものが壊れる。</aside>
+</section>
+
+<!-- 13 提出 -->
+<section id="submit"><div class="kicker"><span class="no">13</span>提出</div>
+<h2>提出は #4dプログラマ のスレッドへ。</h2>
+<div class="glass-card mint"><h3>📮 提出物（4点セット）</h3><p>① 作品URL（Gogashareの作品ページ。代替ルートの人はそのURL）　② 発注文そのまま（代替ルートの人は指示文）　③ 直した1点とBefore/After、結果の評価　④ 感想を書いた作品名（1本以上）。前半クリアの人は、生成できた所までの画面＋発注文＋止まった所の切り分けでよい。</p></div>
+<div class="banner yel">卒業制作の提出締切は<span class="yl">2/15</span>。今日回した循環（公開→感想→直す）を、卒業制作でも回せるようにしておくこと。次回までに、自分の作品に付いた感想を確認してくること。</div>
+<aside class="notes">提出先は#4dプログラマ（C05U2L6VBMF）の今日の課題スレッド。発注文をそのまま提出させるのは、型の良し悪しを後から比較できるようにするため。感想を書いた作品名を提出物に入れるのは、循環の両側を体験した証拠になるから。</aside>
+</section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>14&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+const backStack=[];const backBtn=document.getElementById('backbtn');
+function slideName(sec){const k=sec&&sec.querySelector('.kicker');if(!k)return 'タイトル';const no=k.querySelector('.no');return (no?no.textContent+' ':'')+k.textContent.replace(no?no.textContent:'','').trim().split(' ─ ')[0].slice(0,18)}
+function updateBack(){if(!backStack.length){backBtn.hidden=true;return}const t=backStack[backStack.length-1];backBtn.hidden=false;backBtn.textContent='◀ 戻る（'+t.name+'）'+(backStack.length>1?' ×'+backStack.length:'')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a)return;const cur=Reveal.getCurrentSlide();if('#/'+cur.id===a.getAttribute('href'))return;backStack.push({idx:Reveal.getIndices(),name:slideName(cur)});if(backStack.length>20)backStack.shift();updateBack()},true);
+function goBack(){const t=backStack.pop();if(!t)return;Reveal.slide(t.idx.h,t.idx.v);updateBack()}
+backBtn.addEventListener('click',goBack);
+addEventListener('keydown',e=>{if(e.key==='Backspace'&&backStack.length){e.preventDefault();goBack()}});
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
+<script src="assets/relief-viewer.js?v=20261123-relief6"></script>
+</body>
+</html>
