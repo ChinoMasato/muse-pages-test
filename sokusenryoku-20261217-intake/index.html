@@ -212,8 +212,20 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 <aside class="notes">デモURLは nanite-cluster-lod-20261217（noindex、学生用）。投稿の主張と再現の実測を並べたのがこの表。速さの理由は、ステップの順番と残すものが決まっていて、迷う時間が無いこと。</aside>
 </section>
 
+<!-- 実例1の証拠 -->
+<section id="ex-nanite-evidence"><div class="kicker"><span class="no">10</span>実例1の証拠 ─ どう試したか（Nanite）</div>
+<h2>主張の再現は、画面と数字で残す。</h2>
+<video src="assets/nanite_demo.mp4" controls muted loop playsinline style="width:64%;max-height:36vh;border-radius:12px;border:2px solid var(--border-color);display:block;margin:0 auto"></video>
+<div class="shots">
+<figure><img src="assets/nanite_mode1.jpg" alt="Nanite教材デモ 通常描画"><figcaption>STEP1 通常描画：見た目は普通のシーン。左上に描画ポリゴン数と削減率を常時表示</figcaption></figure>
+<figure><img src="assets/nanite_mode3.jpg" alt="Nanite教材デモ Cluster表示"><figcaption>STEP3 Cluster表示：128ポリゴン単位で色分け。描画29,758／総547,840、削減率94.6%を実測表示</figcaption></figure>
+<figure><img src="assets/nanite_mode4.jpg" alt="Nanite教材デモ LODヒートマップ"><figcaption>STEP4 LODヒートマップ：遠い部分ほど粗いClusterが選ばれる様子を色で確認</figcaption></figure>
+</div>
+<aside class="notes">動画は教材デモの実画面（通常描画→Cluster表示→LODヒートマップ→分屏の順に切り替え）。スクショの数字は画面内に常時表示される実測値で、主張の数字（描画約16万〜19万ポリゴン）と並べて判定した。デモ本体は公開済みなので、授業後に各自で触って確かめられる。</aside>
+</section>
+
 <!-- 09 実例 Talos -->
-<section id="ex-talos"><div class="kicker"><span class="no">10</span>実例2 ─ Talos Engine（保留の判定）</div>
+<section id="ex-talos"><div class="kicker"><span class="no">11</span>実例2 ─ Talos Engine（保留の判定）</div>
 <h2>実在する。でも、性能はまだ自己申告。</h2>
 <div class="grid2">
 <div class="glass-card mint"><h3>✅ 裏が取れたこと</h3><p>AIエージェント専用ゲームエンジンを名乗る製品で、公式サイトにFAQ・料金・ベータ規約まで揃い、運営会社も実在。招待制ベータとして実際に配られている。</p></div>
@@ -223,8 +235,19 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 <aside class="notes">Talos Engineは12/16夜に調査した実例。表示83万回・いいね1.4万と伸びていたが、伸びは正しさの証拠ではない。実在確認と性能確認を分けること、記載の食い違いを見つけることが精査の仕事。</aside>
 </section>
 
+<!-- 実例2の証拠 -->
+<section id="ex-talos-evidence"><div class="kicker"><span class="no">12</span>実例2の証拠 ─ どう試したか（Talos）</div>
+<h2>公式サイトの中で、記載が食い違っていた。</h2>
+<div class="shots two">
+<figure><img src="assets/talos_licensing.jpg" alt="Talos Engine 料金・ライセンスページ" style="height:32vh"><figcaption>料金ページ：「The beta is free for commercial and non-commercial use（商用も無料）」</figcaption></figure>
+<figure><img src="assets/talos_faq.jpg" alt="Talos Engine FAQページ" style="height:32vh"><figcaption>FAQ：「During the beta, use is non-commercial（ベータ中は非商用）」─ 同じ公式サイトで正反対</figcaption></figure>
+</div>
+<div class="banner yel">性能の主張（2〜3倍速い、トークン半分以下）は条件非公開の自己申告で、第三者の実測なし。<span class="yl">食い違いを見つけるのが精査の仕事</span>で、判定は保留。</div>
+<aside class="notes">スクショは公式サイト（talosengine.ai）の料金ページとFAQを実際に開いて撮ったもの。表示回数83万回・いいね1.4万と伸びた投稿でも、一次情報を開くとこういう食い違いが見つかる。実在確認と性能確認を分ける実例。</aside>
+</section>
+
 <!-- 10 実例 条件付き採用 -->
-<section id="ex-tools"><div class="kicker"><span class="no">11</span>実例3 ─ 条件付きで置く道具たち</div>
+<section id="ex-tools"><div class="kicker"><span class="no">13</span>実例3 ─ 条件付きで置く道具たち</div>
 <h2>全部入りか、全部なしではない。</h2>
 <div class="grid3">
 <div class="glass-card mint"><h3>📦 Repomix</h3><p>コード一式をAIへ渡す1ファイルにまとめる道具。実測で圧縮効果を確認して採用。ただし秘密検査の表示を過信せず、渡す前に人手で確認する条件つき。</p></div>
@@ -234,8 +257,25 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 <aside class="notes">3つとも「条件付き採用」の実例。道具の長所だけでなく、使わない場面と、結果を鵜呑みにしない確認手順までセットで決めるのが型。条件を書けない採用は、後で事故になる。</aside>
 </section>
 
+<!-- 実例3の証拠 -->
+<section id="ex-tools-evidence"><div class="kicker"><span class="no">14</span>実例3の証拠 ─ どう試したか（Repomix）</div>
+<h2>実測のログが、そのまま判定材料になる。</h2>
+<div class="prompt">$ npx repomix （自作ツールのフォルダに対して実行）
+✔ Packing completed successfully!
+📊 Pack Summary:
+  Total Files: 3 files
+  Total Tokens: 4,422 tokens
+  Total Chars: 14,145 chars
+🔎 Security Check: ✔ No suspicious files detected</div>
+<div class="grid2">
+<div class="glass-card mint"><h3>✅ 実測で分かったこと</h3><p>コード一式が1ファイルにまとまり、トークン数まで出る。圧縮オプションでは実測で約35%減。AIへ渡す形として成立する。</p></div>
+<div class="glass-card yel"><h3>⚠️ 条件が付いた理由</h3><p>秘密検査の「✔」表示でも、AWS風のキーパターンが素通りした実測がある。<span class="yl">渡す前に人手で確認する</span>条件つきで採用した。</p></div>
+</div>
+<aside class="notes">ログは実際にコマンドを実行した出力。道具の長所（1ファイル化とトークン表示）と弱点（秘密検査の過信）の両方が実測で出て、条件付き採用という判定になった。ログを残すと、後から判定の根拠を辿れる。</aside>
+</section>
+
 <!-- 11 今日の演習 -->
-<section id="today"><div class="kicker"><span class="no">12</span>今日の演習</div>
+<section id="today"><div class="kicker"><span class="no">15</span>今日の演習</div>
 <h2>技術を1つ見つけて、判定までやる。</h2>
 <div class="grid2">
 <div class="glass-card mint"><h3>🔍 見つける</h3><p>X、ニュース、動画、記事のどこからでもよい。ゲーム開発に関係する技術・道具・手法を1つ選ぶ。卒業制作に効きそうなものが望ましいが、必須ではない。</p></div>
@@ -246,7 +286,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 12 判定シート -->
-<section id="sheet"><div class="kicker"><span class="no">13</span>判定シートの型</div>
+<section id="sheet"><div class="kicker"><span class="no">16</span>判定シートの型</div>
 <h2>この形で書けば、判定になる。</h2>
 <div class="prompt">出どころのURLと、見つけた日付
 何ができると言っているか、一文で（数字があれば数字も）
@@ -260,7 +300,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 13 進め方 -->
-<section id="steps"><div class="kicker"><span class="no">14</span>進め方 ─ 約75分</div>
+<section id="steps"><div class="kicker"><span class="no">17</span>進め方 ─ 約75分</div>
 <h2>見つける時間に上限を付ける。</h2>
 <table class="gt"><tr><th>時間</th><th>やること</th><th>詰まったら</th></tr>
 <tr><td>〜15分</td><td class="wrap">技術を1つ見つけて、主張と出どころを書く</td><td class="wrap">見つからなければ、最近見たニュースや動画から1つ選ぶ。完璧な題材を探さない</td></tr>
@@ -272,7 +312,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 14 境界 -->
-<section id="rules"><div class="kicker"><span class="no">15</span>境界 ─ 型でも越えない線</div>
+<section id="rules"><div class="kicker"><span class="no">18</span>境界 ─ 型でも越えない線</div>
 <h2>便利そうでも、止まる場所がある。</h2>
 <div class="grid3">
 <div class="glass-card mint"><h3>🔑 課金・アカウント・公開</h3><p>お金と本人確認と公開の判断は、判定がきれいでも自動で進めない。試す前に止まって考える。</p></div>
@@ -283,7 +323,7 @@ img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2
 </section>
 
 <!-- 15 提出 -->
-<section id="submit"><div class="kicker"><span class="no">16</span>提出</div>
+<section id="submit"><div class="kicker"><span class="no">19</span>提出</div>
 <h2>提出は #4dプログラマ のスレッドへ。</h2>
 <div class="glass-card mint"><h3>📮 提出物</h3><p>判定シート1枚（リンク／主張／出どころ／照合／安全／実測または実測計画／判定と理由）をスレッドに共有投稿。実測した人は、数字が分かるスクショも添える。あわせて、他の人のシートで「自分の作品に使えそう」と思ったものを1つ挙げる。途中で止まった人は、止まった所と切り分けまででよい。</p></div>
 <div class="banner yel">卒業制作の提出締切は<span class="yl">2/15</span>。今日の型は、卒業制作で新しい道具を入れるか迷ったときにもそのまま使える。次回までに、判定した技術を卒業制作に入れるかどうか決めてくること。</div>
