@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>即戦力ゲームプログラミング ─ 技術を、見つけて、試して、蓄積する 2026.12.17</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main-color:#00ffcc;--accent-color:#ff00ff;--yellow:#ffea00;--bg-color:#05050a;--card-bg:rgba(15,15,30,.7);--border-color:#22223b}
+.reveal{background-color:var(--bg-color);background-image:radial-gradient(at 0% 0%,rgba(255,0,255,.08) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.08) 0px,transparent 50%);color:#f0f0f5;font-family:'Inter',"Yu Gothic","Meiryo",sans-serif}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'DotGothic16',sans-serif;text-transform:none;letter-spacing:.05em}
+.reveal h1{color:var(--accent-color);text-shadow:0 0 20px rgba(255,0,255,.6);font-size:2.3em!important;line-height:1.25}
+.reveal h2{color:var(--main-color);text-shadow:0 0 15px rgba(0,255,204,.5);font-size:1.45em!important;margin:0 0 .35em!important;line-height:1.3}
+.reveal h3{font-size:1.02em!important;margin:0 0 .35em!important}
+.reveal p,.reveal li{line-height:1.55}
+.glass-card{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.7em .9em!important;box-shadow:0 8px 32px 0 rgba(0,0,0,.37);margin:.25em 0;text-align:left;width:100%;box-sizing:border-box}
+.glass-card.mint{border-color:var(--main-color);background:rgba(0,255,204,.03)}
+.glass-card.pink{border-color:var(--accent-color);background:rgba(255,0,85,.03)}
+.glass-card.yel{border-color:var(--yellow);background:rgba(255,234,0,.03)}
+.glass-card .t{font-weight:bold;font-size:1.05em;display:block;margin-bottom:.2em}
+.mint .t,.hl{color:var(--main-color);font-weight:bold}
+.pink .t,.ac{color:var(--accent-color);font-weight:bold}
+.yel .t,.yl{color:var(--yellow);font-weight:bold}
+.glass-card p{margin:.2em 0 0;color:#ddd}
+.glass-card ul,.glass-card ol{margin:.2em 0 0 1.1em;color:#ddd}
+.glass-card li{margin:.12em 0}
+.kicker{font-family:'DotGothic16',sans-serif;font-size:.78em;color:var(--accent-color);letter-spacing:.12em;margin-bottom:.3em;align-self:flex-start}
+.kicker .no{display:inline-block;background:var(--accent-color);color:#05050a;padding:0 .45em;border-radius:4px;margin-right:.5em;font-weight:bold}
+.lead{font-size:1.02em;color:#ddd;margin:0 0 .55em!important;align-self:flex-start;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;width:100%}
+.banner{width:100%;box-sizing:border-box;border-radius:8px;padding:.55em .9em;font-weight:bold;color:#fff;margin-top:.55em;text-align:center;line-height:1.55}
+.banner.mint{background:rgba(0,255,204,.08);border:1px solid rgba(0,255,204,.35)}
+.banner.pink{background:rgba(255,0,85,.08);border:1px solid rgba(255,0,85,.35)}
+.banner.yel{background:rgba(255,234,0,.07);border:1px solid rgba(255,234,0,.35)}
+.small{font-size:.88em;color:#aab}
+.reveal table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:.92em;margin:.2em 0;background:rgba(0,0,0,.35);border:1px solid var(--border-color);border-radius:10px;overflow:hidden}
+.reveal table.gt th,.reveal table.gt td{border:none;border-bottom:1px solid var(--border-color);padding:.42em .7em;text-align:left;vertical-align:top;line-height:1.5}
+.reveal table.gt th{background:rgba(0,255,204,.1);color:var(--main-color);font-family:'DotGothic16',sans-serif;font-weight:normal}
+.reveal table.gt tr:last-child td{border-bottom:none}
+.reveal table.gt td:first-child{white-space:nowrap;color:var(--yellow);font-weight:bold}
+.reveal table.gt td.wrap{white-space:normal}
+.tag{display:inline-block;font-family:'DotGothic16',sans-serif;background:rgba(255,234,0,.15);border:1px solid var(--yellow);color:var(--yellow);border-radius:4px;padding:0 .35em;margin-right:.35em;font-size:.95em}
+.timeline-bar{display:flex;justify-content:space-between;align-items:stretch;margin:.3em 0 .5em;background:rgba(255,255,255,.02);padding:.45em;border-radius:10px;border:1px solid var(--border-color);width:100%;box-sizing:border-box}
+.timeline-step{text-align:center;padding:.35em;border-radius:6px;background:rgba(0,0,0,.5);border:1px solid var(--border-color);flex:1;display:flex;flex-direction:column;justify-content:center}
+.step-time{font-size:.85em;color:var(--accent-color);font-weight:bold;margin-bottom:2px;font-family:'DotGothic16',sans-serif}
+.step-name{font-size:.82em;font-weight:bold;line-height:1.35}
+.timeline-arrow{color:var(--main-color);font-weight:bold;font-size:1.2em;display:flex;align-items:center;justify-content:center;padding:0 .2em}
+.prompt{font-family:'Inter',"Yu Gothic",sans-serif;background:rgba(0,0,0,.55);border:1px dashed var(--main-color);border-radius:8px;padding:.5em .8em;color:#e8fffa;margin:.25em 0 0;line-height:1.6;font-size:.92em}
+.prompt::before{content:'▶ COPY';display:block;font-family:'DotGothic16',sans-serif;font-size:.72em;color:var(--main-color);letter-spacing:.15em;margin-bottom:.15em}
+.checks{list-style:none!important;margin:.2em 0 0!important;padding:0}
+.checks li{position:relative;padding-left:1.4em!important}
+.checks li::before{content:'□';position:absolute;left:0;color:var(--main-color)}
+.checks.ng li::before{content:none}
+.steps li::marker{color:var(--main-color);font-weight:bold}
+.jump{display:inline-block;font-family:'DotGothic16',sans-serif;font-size:.72em;font-weight:normal;color:#05050a!important;background:var(--main-color);border-radius:999px;padding:.05em .7em;margin:.1em .15em;text-decoration:none!important;white-space:nowrap;box-shadow:0 0 8px rgba(0,255,204,.45);vertical-align:middle;letter-spacing:.03em}
+.jump:hover{background:#fff;box-shadow:0 0 14px rgba(0,255,204,.9)}
+.backline{margin-top:.5em!important;text-align:center}.backline .jump{background:var(--accent-color);box-shadow:0 0 8px rgba(255,0,255,.45);font-size:.85em}
+.quicknav{position:fixed;top:10px;right:14px;z-index:50;display:flex;gap:8px}
+.quicknav a{font-family:'DotGothic16',sans-serif;font-size:clamp(12px,1vw,18px);color:#fff!important;text-decoration:none;background:rgba(15,15,30,.85);border:1px solid var(--accent-color);border-radius:6px;padding:4px 10px;box-shadow:0 0 8px rgba(255,0,255,.35)}
+.quicknav a:hover{background:var(--accent-color);color:#05050a!important}
+.backbtn{position:fixed;left:14px;bottom:14px;z-index:60;font-family:'DotGothic16',sans-serif;font-size:clamp(14px,1.25vw,24px);color:#05050a;background:var(--yellow);border:none;border-radius:8px;padding:.35em .9em;cursor:pointer;box-shadow:0 0 14px rgba(255,234,0,.6);max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:backPulse 1.6s ease-in-out 2}
+.backbtn:hover{background:#fff}
+.backbtn[hidden]{display:none}
+@keyframes backPulse{50%{box-shadow:0 0 26px rgba(255,234,0,1)}}
+.slack{background:#1a1d21;border:1px solid #3a3f45;border-radius:10px;text-align:left;overflow:hidden;font-family:"Yu Gothic","Meiryo",sans-serif;width:100%;box-sizing:border-box}
+.slack-h{background:#2c2f33;color:#d1d2d3;font-weight:bold;padding:.3em .7em;font-size:.82em}
+.slack-m{padding:.4em .8em;font-size:.8em;color:#d1d2d3;line-height:1.55;border-top:1px solid #2c2f33}
+.slack-name{display:block;font-weight:bold;color:#fff;margin-bottom:.1em}
+.slack .lnk{color:#1d9bd1;text-decoration:underline}
+.reveal-viewport{max-width:100%!important;max-height:100%!important}
+.reveal .slides{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;inset:0!important;margin:0!important;transform:none!important}
+.reveal .slides section{width:100%!important;height:100%!important;max-width:100%!important;max-height:96vh!important;box-sizing:border-box!important;padding:2.2vh 3.2vw!important;min-height:100%!important;top:0!important;left:0!important;display:flex!important;flex-direction:column!important;justify-content:safe center!important;align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:clamp(16px,min(2.15vw,3.9vh),46px)}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.timeline-bar{flex-wrap:wrap}.timeline-arrow{display:none}.reveal .slides section{justify-content:flex-start!important;font-size:15px}.reveal table.gt td:first-child{white-space:normal}.quicknav{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}.reveal .slides section#title{padding-top:64px!important;justify-content:flex-start!important}}
+
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;width:100%;margin:.3em 0}
+.shots figure{margin:0}.shots img{width:100%;height:19vh;object-fit:cover;border-radius:10px;border:2px solid var(--border-color);display:block}
+.shots figcaption{font-size:.72em;color:#aab;margin-top:.25em;text-align:left}
+.shots.two{grid-template-columns:1fr 1fr}.shots.two img{height:24vh}
+.heroimg{width:100%;height:34vh;object-fit:cover;border-radius:12px;border:2px solid var(--main-color);display:block;box-shadow:0 0 18px rgba(0,255,204,.35)}
+.sideimg{width:100%;height:100%;max-height:52vh;object-fit:cover;border-radius:12px;border:2px solid var(--border-color);display:block}
+.charimg{height:30vh;border-radius:12px;border:2px solid var(--yellow);background:rgba(255,234,0,.05);display:block;margin:0 auto;padding:.3em}
+.flowimg{width:100%;height:30vh;object-fit:cover;border-radius:12px;border:2px solid var(--accent-color);display:block;box-shadow:0 0 18px rgba(255,0,255,.3)}
+.layer-view{position:relative;width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2px solid var(--border-color);overflow:hidden;background:#0a0f1e}
+canvas.relief-view{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2px solid var(--border-color);display:block;background:#0a0f1e}
+img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2px solid var(--border-color);display:block;object-fit:cover}
+.layer-hero{width:46%;max-height:34vh;margin:0 auto;border-color:var(--main-color);box-shadow:0 0 18px rgba(0,255,204,.35)}
+@media (max-width:760px){.shots{grid-template-columns:1fr}.shots img,.shots.two img{height:auto}}
+</style>
+</head>
+<body>
+<button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
+<nav class="quicknav"><a href="#/flow">🧭 型の全体</a><a href="#/ex-nanite">🌙 実例Nanite</a><a href="#/today">🎯 演習</a><a href="#/sheet">📋 判定シート</a><a href="#/steps">⏱ 進め方</a><a href="#/submit">✅ 提出</a></nav>
+<div class="reveal">
+<div class="slides">
+<!-- 01 表紙 -->
+<section id="title"><div class="kicker"><span class="no">00</span>即戦力ゲームプログラミング</div>
+<img class="coverimg" src="assets/hub_diffuse.webp" alt="AIエージェントが道具を呼び出すハブのイラスト">
+<h1>技術を、見つけて、試して、<span class="ac">蓄積する</span></h1>
+<p class="sub">今日の課題：Xやニュースの技術を、自分の武器に変える型を身につける</p>
+<p class="meta">2026.12.17（木）1限　4Dクラス・626教室　担当：千野正登（ゲームクリエイター科）</p>
+<aside class="notes">即戦力ゲームプログラミング第6回。これまでは個別の技術や道具を扱ってきた。今日は一段メタに、先生自身が普段やっている「Xやニュースで技術を見つけて、試させて、蓄積していく」フロー自体を教える。個別技術は半年で陳腐化するが、この型は卒業後も使える。</aside>
+</section>
+
+<!-- 01 前回と昨夜 -->
+<section id="recap"><div class="kicker"><span class="no">01</span>前回の復習と、昨夜の出来事</div>
+<h2>見つけてから公開まで、一晩だった。</h2>
+<div class="grid3">
+<div class="glass-card mint"><h3>🎮 12/10 Pillowfort反復</h3><p>提出13件・10人。「チープな1点を選んで反復し、ログを残す」型が効いた。今日はその型を、技術の収集にも広げる。</p></div>
+<div class="glass-card"><h3>🌙 昨夜のNaniteデモ</h3><p>Xで見つけた「UE5 Naniteをブラウザでミニ再現したデモ」の投稿から、主張の記録→一次情報で照合→教材デモを再現→学生用に公開まで、<span class="hl">一晩</span>で終わった。</p></div>
+<div class="glass-card yel"><h3>📚 蓄積の実績</h3><p>Repomix、Lightpanda、Nano Banana 3、Playground量産、Pillowfort反復。ここ数週間の授業ネタは全部、同じ型で取り込んだもの。</p></div>
+</div>
+<div class="banner mint">今日教えるのは個別技術ではなく、<span class="hl">技術を取り込む型そのもの</span>。演習では各自が技術を1つ見つけて、判定までやる。</div>
+<aside class="notes">Naniteデモは12/16夜にXで見つけ、12/17未明に学生用Pagesへ公開済み（nanite-cluster-lod-20261217、noindex）。総ポリゴン数547,840を128ポリゴンClusterに分割し、削減率94.6%を実測表示する。この速さは型があるからで、今日はその型を分解して見せる。</aside>
+</section>
+
+<!-- 02 問い -->
+<section id="thesis"><div class="kicker"><span class="no">02</span>今日の問い</div>
+<h2>新しい技術を、どうやって自分の武器にするか。</h2>
+<p class="lead">ゲーム開発の技術は毎週のように新しいものが出る。全部を追うことはできないし、宣伝文句を鵜呑みにすると痛い目を見る。必要なのは、<span class="hl">見つける→裏を取る→小さく試す→採用するか決める→書き残す</span>という型だ。型があれば、知らない技術が来ても同じ手順で処理できる。今日はその型を、実例つきで身につける。</p>
+<aside class="notes">4Dは就職と公開を控えた学年。会社に入れば、知らない道具や手法を渡されて「使えるか調べて」と言われる場面が必ず来る。そのときの処理手順が今日の型。技術はどんどん陳腐化するので、今出せるもの・今試せるものは今試す、という姿勢も含む。</aside>
+</section>
+
+<!-- 03 型の全体 -->
+<section id="flow"><div class="kicker"><span class="no">03</span>型の全体 ─ 6つのステップ</div>
+<h2>リンク1本から始めて、判定で終わる。</h2>
+<table class="gt"><tr><th>ステップ</th><th>やること</th><th>残すもの</th></tr>
+<tr><td>1. 受け付け</td><td class="wrap">Xやニュースで見つけたリンクを1本、受け付ける</td><td class="wrap">リンクと、見つけた日付</td></tr>
+<tr><td>2. 主張の記録</td><td class="wrap">出どころ（誰が言っているか）と主張（何ができると言っているか）を分けて書く</td><td class="wrap">主張の一文</td></tr>
+<tr><td>3. 照合と精査</td><td class="wrap">一次情報（公式・原典）で裏を取り、安全面を見る</td><td class="wrap">裏が取れた点／取れなかった点</td></tr>
+<tr><td>4. 小さな実測</td><td class="wrap">隔離した環境で、小さく試して数字を取る</td><td class="wrap">実測値とスクショ</td></tr>
+<tr><td>5. 判定</td><td class="wrap">本導入／限定試行／見送りを、理由つきで決める</td><td class="wrap">判定と理由</td></tr>
+<tr><td>6. 蓄積と共有</td><td class="wrap">使い方を自分の言葉で書き直し、再現できる形で共有する</td><td class="wrap">手順書（前提・最小手順・失敗の見分け方）</td></tr>
+</table>
+<div class="banner mint">見送ったものも記録に残す。<span class="hl">「なぜ見送ったか」が次の判断材料になる</span>からだ。</div>
+<aside class="notes">この6ステップは先生が実際に運用しているノウハウ取り込みの標準手順。ポイントは、結論だけでなく「やり方」まで残すことと、見送りも判定として記録すること。今日の演習はステップ1〜5を各自で回し、6は提出の形で体験する。</aside>
+</section>
+
+<!-- 04 主張の記録 -->
+<section id="claim"><div class="kicker"><span class="no">04</span>ステップ1〜2 ─ 主張を切り分ける</div>
+<h2>「すごい」と「何がすごいか」は別物。</h2>
+<div class="grid2">
+<div class="glass-card mint"><h3>✍️ 主張を一文で書く</h3><p>例：「154万ポリゴンのシーンを、128ポリゴン単位のCluster分割と画面誤差LODで、描画は約16万〜19万ポリゴンに抑えて見た目を保てる」。数字と仕組みが入った一文にする。</p></div>
+<div class="glass-card"><h3>👤 出どころを書く</h3><p>誰の投稿か、本人の作例か、第三者の紹介か。作った本人の主張と、紹介者の盛り方は分けて読む。表示回数やいいね数は、技術の正しさとは無関係。</p></div>
+</div>
+<div class="banner mint">主張が一文で書けない技術は、まだ理解できていない。<span class="hl">書けないこと自体が記録になる</span>。</div>
+<aside class="notes">Nanite投稿の例では、投稿者自身が「本物のNaniteとの差（GPU駆動・Software Rasterizer・Visibility Bufferが無い）」と「低ポリゴン画面では負の最適化になり得る警告」まで書いていた。限界を自分で書ける主張は信用度が高い、という読み方も教える。</aside>
+</section>
+
+<!-- 05 照合と精査 -->
+<section id="verify"><div class="kicker"><span class="no">05</span>ステップ3 ─ 一次情報と安全の精査</div>
+<h2>宣伝文句と、確認できた事実を分ける。</h2>
+<div class="grid3">
+<div class="glass-card mint"><h3>📖 一次情報で照合</h3><p>公式サイト、ドキュメント、原典のコードや仕様で主張を裏取る。紹介記事の孫引きで判断しない。</p></div>
+<div class="glass-card"><h3>🛡 安全の精査</h3><p>課金・アカウント作成・外部公開・個人情報に触れるものは、判定がきれいでも自動で進めない。ライセンスもここで見る。</p></div>
+<div class="glass-card yel"><h3>❓ 未確認を明記</h3><p>裏が取れなかった点は「未確認」と書く。分からないことを、分かったように書かない。<span class="yl">未確認の明記が判定の質を決める</span>。</p></div>
+</div>
+<aside class="notes">安全の精査は、道具を入れる前に必ず通す門。特に、認証情報を渡す・課金が発生する・学生や他人の情報を扱うものは、便利そうでも止まって判断する。ライセンス不明の素材やコードは、自分の作品に入れない。</aside>
+</section>
+
+<!-- 06 実測 -->
+<section id="measure"><div class="kicker"><span class="no">06</span>ステップ4 ─ 小さく実測する</div>
+<h2>主張の数字は、自分の手で取り直す。</h2>
+<div class="grid2">
+<div class="glass-card mint"><h3>🔬 小さく、隔離して</h3><p>本番のプロジェクトに直接入れない。試すための小さな環境で、主張の核だけを再現する。Naniteデモも、彫刻と石柱だけのシーンでCluster分割とLODを実装して測った。</p></div>
+<div class="glass-card"><h3>🔢 数字で残す</h3><p>「速かった」ではなく「総ポリゴン数547,840→描画約29,600、削減率94.6%」。比較の条件（何と比べて、どう測ったか）も一緒に書く。</p></div>
+</div>
+<div class="banner mint">実測できない場合は、実測の計画（何をどう測れば判定できるか）を書く。<span class="hl">計画がある保留と、ただの保留は違う</span>。</div>
+<aside class="notes">実測の数字は、主張の数字と並べて初めて意味を持つ。投稿の主張は削減率約85〜90%水準で、再現デモの実測は94.6%。条件が違うので単純比較はできないが、「仕組みは本当に効く」ことは確認できた。ここまで言えれば判定に進める。</aside>
+</section>
+
+<!-- 07 判定と蓄積 -->
+<section id="judge"><div class="kicker"><span class="no">07</span>ステップ5〜6 ─ 判定して、書き残す</div>
+<h2>判定は3つ。理由までが判定。</h2>
+<table class="gt"><tr><th>判定</th><th>意味</th><th>例</th></tr>
+<tr><td>✅ 本導入</td><td class="wrap">日常の道具として使い、使い方を手順書にする</td><td class="wrap">Naniteデモ→教材として公開</td></tr>
+<tr><td>🔶 限定試行</td><td class="wrap">条件つきで使う。条件を明記して、破ったら止める</td><td class="wrap">Repomix（秘密検査は過信しない）、Lightpanda（読むだけの収集）</td></tr>
+<tr><td>⏸ 見送り・保留</td><td class="wrap">今は使わない。理由と、再検討の条件を残す</td><td class="wrap">主張が自己申告のみで実測がないもの</td></tr>
+</table>
+<div class="banner mint">蓄積は「結論＋やり方」。前提・最小手順・判断基準・失敗の見分け方・検証方法まで書いて、<span class="hl">他の人が再現できる形</span>にする。</div>
+<aside class="notes">判定の3分類は実際に運用している形。限定試行は「条件付きで置く」という判断で、条件を破る使い方はしない。蓄積の形は、結論だけのメモでは再現できないので、手順まで含める。見送りの記録も同じ場所に残す。</aside>
+</section>
+
+<!-- 08 実例 Nanite -->
+<section id="ex-nanite"><div class="kicker"><span class="no">08</span>実例1 ─ Naniteデモ（一晩で教材化）</div>
+<h2>型を回すと、この速さになる。</h2>
+<table class="gt"><tr><th>ステップ</th><th>実際にやったこと</th></tr>
+<tr><td>受け付け</td><td class="wrap">Xの投稿1本（UE5 Naniteのブラウザ再現デモ、25秒動画）</td></tr>
+<tr><td>主張の記録</td><td class="wrap">128ポリゴンCluster＋DAG＋画面誤差LOD＋Cluster単位カリング。描画は約16万〜19万ポリゴンで安定</td></tr>
+<tr><td>照合</td><td class="wrap">Naniteの仕組みとして中核の説明は正確。本物との差も投稿者自身が明記していた</td></tr>
+<tr><td>実測</td><td class="wrap">教材デモを再現：総ポリゴン数547,840（4,280 Cluster）、通常描画約29,600、削減率94.6%</td></tr>
+<tr><td>判定・蓄積</td><td class="wrap">本導入（教材として）。5モードのデモを学生用に公開し、数字と注記まで画面内に入れた</td></tr>
+</table>
+<div class="banner mint">デモは公開済み。授業の後で触って、<span class="hl">削減率と見え方を自分の目で確かめる</span>こと。</div>
+<aside class="notes">デモURLは nanite-cluster-lod-20261217（noindex、学生用）。投稿の主張と再現の実測を並べたのがこの表。速さの理由は、ステップの順番と残すものが決まっていて、迷う時間が無いこと。</aside>
+</section>
+
+<!-- 09 実例 Talos -->
+<section id="ex-talos"><div class="kicker"><span class="no">09</span>実例2 ─ Talos Engine（保留の判定）</div>
+<h2>実在する。でも、性能はまだ自己申告。</h2>
+<div class="grid2">
+<div class="glass-card mint"><h3>✅ 裏が取れたこと</h3><p>AIエージェント専用ゲームエンジンを名乗る製品で、公式サイトにFAQ・料金・ベータ規約まで揃い、運営会社も実在。招待制ベータとして実際に配られている。</p></div>
+<div class="glass-card yel"><h3>❓ 取れなかったこと</h3><p>「AAA級の見た目」「速くてトークン半分以下」は本人の自己申告で、第三者の実測なし。商用可否の記載がサイト内で食い違い、ドキュメントの整形も未完成だった。</p></div>
+</div>
+<div class="banner yel">判定は<span class="yl">保留</span>。実在性と性能は別の話で、実測が出るまでは授業や制作の前提にしない。</div>
+<aside class="notes">Talos Engineは12/16夜に調査した実例。表示83万回・いいね1.4万と伸びていたが、伸びは正しさの証拠ではない。実在確認と性能確認を分けること、記載の食い違いを見つけることが精査の仕事。</aside>
+</section>
+
+<!-- 10 実例 条件付き採用 -->
+<section id="ex-tools"><div class="kicker"><span class="no">10</span>実例3 ─ 条件付きで置く道具たち</div>
+<h2>全部入りか、全部なしではない。</h2>
+<div class="grid3">
+<div class="glass-card mint"><h3>📦 Repomix</h3><p>コード一式をAIへ渡す1ファイルにまとめる道具。実測で圧縮効果を確認して採用。ただし秘密検査の表示を過信せず、渡す前に人手で確認する条件つき。</p></div>
+<div class="glass-card"><h3>🐼 Lightpanda</h3><p>軽量ブラウザ。ログイン不要・描画不要の「読むだけの収集」に限定して採用。結果が薄いときは通常経路で裏取りする。</p></div>
+<div class="glass-card yel"><h3>🎮 Playground量産</h3><p>2日で53本を量産し、持ち出しと登録まで実証。ただし公式の利用条件と実測が食い違うので、<span class="yl">前提にしすぎない</span>付き合い方をする。</p></div>
+</div>
+<aside class="notes">3つとも「条件付き採用」の実例。道具の長所だけでなく、使わない場面と、結果を鵜呑みにしない確認手順までセットで決めるのが型。条件を書けない採用は、後で事故になる。</aside>
+</section>
+
+<!-- 11 今日の演習 -->
+<section id="today"><div class="kicker"><span class="no">11</span>今日の演習</div>
+<h2>技術を1つ見つけて、判定までやる。</h2>
+<div class="grid2">
+<div class="glass-card mint"><h3>🔍 見つける</h3><p>X、ニュース、動画、記事のどこからでもよい。ゲーム開発に関係する技術・道具・手法を1つ選ぶ。卒業制作に効きそうなものが望ましいが、必須ではない。</p></div>
+<div class="glass-card"><h3>🧭 型を回す</h3><p>主張の記録→一次情報照合→小さな実測（無理なら実測計画）→判定（本導入／限定試行／見送り）までを、判定シート1枚にまとめる。</p></div>
+</div>
+<div class="banner mint">評価するのは技術の新しさではなく、<span class="hl">判定の根拠</span>。見送りの判定でも、理由が書けていれば満点になる。</div>
+<aside class="notes">演習の狙いは型の体験。見つけた技術が大したことなくても、主張の切り分けと照合と判定ができていれば目的達成。逆に、すごそうな技術を持ってきても、主張の丸写しでは評価しない。</aside>
+</section>
+
+<!-- 12 判定シート -->
+<section id="sheet"><div class="kicker"><span class="no">12</span>判定シートの型</div>
+<h2>この形で書けば、判定になる。</h2>
+<div class="prompt">出どころのURLと、見つけた日付
+何ができると言っているか、一文で（数字があれば数字も）
+誰の主張か。本人か、紹介者か
+一次情報で裏が取れた点／取れなかった点
+課金・アカウント・公開・個人情報・ライセンスに触れるか
+小さく試した結果と数字（無理なら実測計画）
+本導入／限定試行（条件）／見送り・保留（理由と再検討の条件）</div>
+<div class="banner mint">シートはそのまま提出物になる。<span class="hl">空欄は「未確認」と書く</span>。埋めるために想像で書かない。</div>
+<aside class="notes">判定シートは今日の演習用に、標準手順を学生向けに圧縮した型。空欄を想像で埋めるのが一番悪い癖で、未確認と書く方が判定として正しい。</aside>
+</section>
+
+<!-- 13 進め方 -->
+<section id="steps"><div class="kicker"><span class="no">13</span>進め方 ─ 約75分</div>
+<h2>見つける時間に上限を付ける。</h2>
+<table class="gt"><tr><th>時間</th><th>やること</th><th>詰まったら</th></tr>
+<tr><td>〜15分</td><td class="wrap">技術を1つ見つけて、主張と出どころを書く</td><td class="wrap">見つからなければ、最近見たニュースや動画から1つ選ぶ。完璧な題材を探さない</td></tr>
+<tr><td>〜35分</td><td class="wrap">一次情報で照合し、安全面を見る</td><td class="wrap">公式が見つからないこと自体を「未確認」として記録する</td></tr>
+<tr><td>〜60分</td><td class="wrap">小さく実測する（または実測計画を書く）</td><td class="wrap">課金やアカウント作成が要るものは試さず、計画に切り替える</td></tr>
+<tr><td>〜75分</td><td class="wrap">判定を決めて、シートを提出する</td><td class="wrap">迷ったら限定試行か保留にし、迷った理由を書く</td></tr>
+</table>
+<aside class="notes">見つける時間に上限を付けるのは、題材選びで授業が終わるのを防ぐため。型の体験が目的なので、題材の当たり外れより、手順を最後まで回すことを優先する。</aside>
+</section>
+
+<!-- 14 境界 -->
+<section id="rules"><div class="kicker"><span class="no">14</span>境界 ─ 型でも越えない線</div>
+<h2>便利そうでも、止まる場所がある。</h2>
+<div class="grid3">
+<div class="glass-card mint"><h3>🔑 課金・アカウント・公開</h3><p>お金と本人確認と公開の判断は、判定がきれいでも自動で進めない。試す前に止まって考える。</p></div>
+<div class="glass-card"><h3>©️ 権利</h3><p>他人のコード、アート、アセットをライセンスや許可なく取り込まない。仕組みに着想を得たオリジナルを作る。</p></div>
+<div class="glass-card yel"><h3>🔢 数字は実測で</h3><p>表示回数、いいね、宣伝の数字は証拠ではない。<span class="yl">自分の手で取り直した数字</span>だけが判定の根拠になる。</p></div>
+</div>
+<aside class="notes">境界はシリーズ共通の分担ルールと地続き。型を身につけると試す速度が上がるので、止まる場所も一緒に覚える必要がある。</aside>
+</section>
+
+<!-- 15 提出 -->
+<section id="submit"><div class="kicker"><span class="no">15</span>提出</div>
+<h2>提出は #4dプログラマ のスレッドへ。</h2>
+<div class="glass-card mint"><h3>📮 提出物</h3><p>判定シート1枚（リンク／主張／出どころ／照合／安全／実測または実測計画／判定と理由）。実測した人は、数字が分かるスクショも添える。途中で止まった人は、止まった所と切り分けまででよい。</p></div>
+<div class="banner yel">卒業制作の提出締切は<span class="yl">2/15</span>。今日の型は、卒業制作で新しい道具を入れるか迷ったときにもそのまま使える。次回までに、判定した技術を卒業制作に入れるかどうか決めてくること。</div>
+<aside class="notes">提出先は#4dプログラマ（C05U2L6VBMF）の今日の課題スレッド。シートの形を提出物にすることで、型そのものが成果物になる。見送り判定も正規の提出として扱うことを明言する。</aside>
+</section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>14&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+const backStack=[];const backBtn=document.getElementById('backbtn');
+function slideName(sec){const k=sec&&sec.querySelector('.kicker');if(!k)return 'タイトル';const no=k.querySelector('.no');return (no?no.textContent+' ':'')+k.textContent.replace(no?no.textContent:'','').trim().split(' ─ ')[0].slice(0,18)}
+function updateBack(){if(!backStack.length){backBtn.hidden=true;return}const t=backStack[backStack.length-1];backBtn.hidden=false;backBtn.textContent='◀ 戻る（'+t.name+'）'+(backStack.length>1?' ×'+backStack.length:'')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a)return;const cur=Reveal.getCurrentSlide();if('#/'+cur.id===a.getAttribute('href'))return;backStack.push({idx:Reveal.getIndices(),name:slideName(cur)});if(backStack.length>20)backStack.shift();updateBack()},true);
+function goBack(){const t=backStack.pop();if(!t)return;Reveal.slide(t.idx.h,t.idx.v);updateBack()}
+backBtn.addEventListener('click',goBack);
+addEventListener('keydown',e=>{if(e.key==='Backspace'&&backStack.length){e.preventDefault();goBack()}});
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
+<script src="assets/relief-viewer.js?v=20261123-relief6"></script>
+</body>
+</html>
