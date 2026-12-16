@@ -81,7 +81,7 @@
 </head>
 <body>
 <button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
-<nav class="quicknav"><a href="#/fact">📊 前回の結果</a><a href="#/teams1">📋 全チーム一覧</a><a href="#/goal">🎯 今日のゴール</a><a href="#/recover-video">📥 回収</a><a href="#/yardstick">🔍 見つけ方</a><a href="#/flow">🎮 今日の流れ</a><a href="#/schedule">🗓 スケジュール</a><a href="#/close">✅ 終了チェック</a></nav>
+<nav class="quicknav"><a href="#/fact">📊 前回の結果</a><a href="#/teams1">📋 全チーム一覧</a><a href="#/goal">🎯 今日のゴール</a><a href="#/recover-video">📥 回収</a><a href="#/yardstick">🔍 見つけ方</a><a href="#/flow">🎮 今日の流れ</a><a href="#/schedule">🗓 スケジュール</a><a href="#/skills-intro">🧰 道具の共有</a><a href="#/close">✅ 終了チェック</a></nav>
 <div class="reveal">
 <div class="slides">
 
@@ -245,8 +245,108 @@
 <aside class="notes">スケジュール。2027年1月8日に相互試遊会、2月12日に学内1次提出、3月15日23:59がコンテスト締切。エントリーのとき学校名は任意表示でも必ず入力すること。単位要件。</aside>
 </section>
 
+<section id="skills-intro">
+<div class="kicker"><span class="no">17</span>道具の共有</div>
+<h2>すぐ使える道具を、共有する</h2>
+<p class="lead">Muse用skills 102件を、みんなに共有する。</p>
+<div class="glass-card mint"><ul>
+<li>skillは、AIエージェントに専門の手順を覚えさせるファイル一式</li>
+<li>自分のAIエージェントに入れると、ドット絵作りやレビューを決まった手順でやってくれる</li>
+<li>制作ツール16件、文章・調査・レビュー8件、レジェンド視点78件</li>
+<li>今日の作業（一番弱いところを直す）に直結するものから紹介する</li>
+</ul></div>
+<aside class="notes">道具の共有。先生が普段使っているClaude用skills 102件を学生に共有する。skillはAIエージェントに専門の手順を覚えさせるファイルで、入れるとその作業を決まった手順で進めてくれる。今日の置き換え作業に直結するものから紹介する。受け取り方と入れ方は最後のスライドで。</aside>
+</section>
+
+<section id="skills-pixel">
+<div class="kicker"><span class="no">18</span>道具 ① 絵を作る・直す</div>
+<h2>ドット絵は、この2つ</h2>
+<p class="lead">キャラの歩行アニメと、ドットの整列。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">nb3-pixel-character-animation</span><p>キャラ画像から、4方向の歩行・待機・走りアニメーションを生成してスプライトシート化する。</p><p>頼み方：「このキャラで4方向の歩行アニメを作って」</p></div>
+<div class="glass-card mint"><span class="t">pixel-artify</span><p>AI生成の「ドット絵風」画像を、グリッドに揃った正確なドット絵に変換する。ドットの大きさがばらばらな絵を直す。</p><p>頼み方：「この画像をドット絵にして」</p></div>
+</div>
+<aside class="notes">ドット絵系2つ。nb3-pixel-character-animationはキャラの4方向アニメーション生成。pixel-artifyはドット絵風の生成画像をグリッド整列・減色して正確なドット絵にする。背景とキャラで解像度が合っていない画面の底上げに使える。</aside>
+</section>
+
+<section id="skills-illust">
+<div class="kicker"><span class="no">19</span>道具 ② 絵を作る・直す</div>
+<h2>イラストの仕上げは、この4つ</h2>
+<p class="lead">塗りの統一、高画質化、汚れ修正、プロンプト逆算。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">flat-illustify</span><p>生成イラストをベタ塗りに直し、塗りを面で統一する。画風がばらつく素材を揃えるとき。</p></div>
+<div class="glass-card mint"><span class="t">illust-upscale</span><p>Real-CUGAN超解像で、ぼやけた絵のにじみを消して輪郭を作り直す。本体は公式配布から入手。</p></div>
+<div class="glass-card mint"><span class="t">artifact-fix</span><p>生成イラストに入ったシミや破片状の汚れを見つけて、個別に修正する。</p></div>
+<div class="glass-card mint"><span class="t">get-prompt-from-image</span><p>参考画像から、画像生成のプロンプトを逆算する。「この絵みたいなのを生成したい」とき。</p></div>
+</div>
+<aside class="notes">イラスト仕上げ系4つ。flat-illustifyで塗りを統一、illust-upscaleでぼやけを直す（Real-CUGAN本体は未同梱で公式配布から入手）、artifact-fixで生成絵の汚れを修正、get-prompt-from-imageで参考画像からプロンプトを逆算する。色が浮いて安っぽく見える画面の直しに効く。</aside>
+</section>
+
+<section id="skills-sound">
+<div class="kicker"><span class="no">20</span>道具 ③ 音を作る</div>
+<h2>効果音は、lumina-sfx</h2>
+<p class="lead">オフラインで動く効果音スタジオ。2,882種から選んで加工する。</p>
+<div class="glass-card mint"><ul>
+<li>ジャンプ、決定、キャンセル、爆発、コインなど、ゲームのSEを生成・加工して書き出せる</li>
+<li>Unity / Godot / UE との連携手順つき</li>
+<li>頼み方：「ジャンプと着地の効果音を作って。軽くて短い音で」</li>
+<li>音がない画面は、それだけで弱く見える。まず主要な操作に音を付ける</li>
+</ul></div>
+<aside class="notes">音はlumina-sfx。2,882種の編集可能な効果音から選んで加工・書き出しできるオフラインスタジオで、エンジン連携の手順も入っている。無音のゲームは印象が弱いので、決定・ジャンプ・ダメージなど主要操作から音を付ける。ファイルが大きいので別zipで配布する。</aside>
+</section>
+
+<section id="skills-review">
+<div class="kicker"><span class="no">21</span>道具 ④ レビューさせる</div>
+<h2>ダメ出しは、レジェンドにさせる</h2>
+<p class="lead">桜井政博、宮本茂、宮崎英高など72人の視点。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">legend-perspective-review</span><p>レジェンドクリエイターの視点で作品を評価し、「まず直す1つ」まで出す標準手順。今日の「一番弱いところ」探しにそのまま使える。</p><p>頼み方：「桜井政博の視点でこのゲームをレビューして」</p></div>
+<div class="glass-card mint"><span class="t">game-creator-perspectives</span><p>72人の視点スキルを束ねるハブ。どの人の視点で見るかの選び方つき。作曲家、作家、技術・デザイン・建築の視点もある。</p><p>頼み方：「この画面、誰の視点で見ると一番効く？」</p></div>
+</div>
+<div class="banner warn">視点は公開資料から作った「考え方の物差し」。本人の見解ではない。</div>
+<aside class="notes">レビュー系。legend-perspective-reviewはレジェンド視点で評価して「まず直す1つ」まで出す手順で、今日の一番弱いところ探しに直結する。game-creator-perspectivesは72人のハブで視点の選び方つき。あくまで公開資料から作った考え方の物差しで、本人の見解ではない。</aside>
+</section>
+
+<section id="skills-submit">
+<div class="kicker"><span class="no">22</span>道具 ⑤ 提出形にする</div>
+<h2>実行ファイルと動画は、この2つ</h2>
+<p class="lead">コンテスト提出に直結する道具。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">html2exe-cli</span><p>HTMLゲームをWindowsのexeに変換する。コンテストの実行ファイル提出（Windows 11で動く.exe一式）にそのまま使える。</p><p>頼み方：「このHTMLゲームをexeにして」</p></div>
+<div class="glass-card mint"><span class="t">ffmpeg-video-editing</span><p>ffmpegだけで動画の切り出し・連結・字幕焼き込み・書き出し検証。プレイ動画やPVの編集に。</p><p>頼み方：「この録画から、いい場面だけ30秒に切り出して」</p></div>
+</div>
+<aside class="notes">提出形にする道具。html2exe-cliはHTMLゲームをWindows exe化するもので、コンテストの実行ファイル提出に直結する。ffmpeg-video-editingはプレイ動画やPVの切り出し・連結・字幕・書き出し検証。企画書と動画と実行ファイルの3点セットをそろえる段階で効く。</aside>
+</section>
+
+<section id="skills-others">
+<div class="kicker"><span class="no">23</span>道具 ⑥ その他すぐ使えるもの</div>
+<h2>企画書・動き・質感にも</h2>
+<p class="lead">場面ごとに、合う道具を選ぶ。</p>
+<div class="glass-card mint"><ul>
+<li><b>humanizer-ja</b>：AIが書いた日本語のAIっぽさを消す。企画書を出す前に通す</li>
+<li><b>animation-principles-3d</b>：ディズニー12原則の数値・カーブ集。動きがロボットっぽいときに</li>
+<li><b>pbr-ify</b>：画像からPBRテクスチャ（法線・粗さ等）を自動生成。質感を付けたいときに</li>
+<li><b>lowpoly-painted-texture</b>：ローポリモデルに手描き風テクスチャを投影ベイク。小物を画風統一して量産するときに</li>
+<li><b>material-explain-illustration</b>：仕組みを説明図にするプロンプト計画。企画書の図に</li>
+</ul></div>
+<aside class="notes">その他すぐ使えるもの。humanizer-jaは企画書の文章仕上げ、animation-principles-3dは動きの固さ直し、pbr-ifyとlowpoly-painted-textureは3Dの質感と画風統一、material-explain-illustrationは企画書の説明図。全部で102件あるので、一覧を見て自分の作業に合うものを選ぶ。</aside>
+</section>
+
+<section id="skills-howto">
+<div class="kicker"><span class="no">24</span>道具の使い方</div>
+<h2>入れて、あとは普通に頼むだけ</h2>
+<p class="lead">合うskillが自動で使われる。</p>
+<div class="glass-card mint"><ul>
+<li>共有zipを受け取って解凍する（READMEと一覧入り。効果音だけ別zip）</li>
+<li>Claude Codeなら <b>~/.claude/skills/</b> に置く。Museならカスタムスキル置き場へ</li>
+<li>あとは普通に頼むだけ。作業に合うskillが自動で選ばれて、手順どおりに進む</li>
+</ul></div>
+<div class="prompt">「この画像をドット絵にして」「桜井政博の視点でレビューして」「ジャンプの効果音を作って」</div>
+<aside class="notes">使い方。共有zipを解凍し、Claude Codeなら~/.claude/skills/、Museならカスタムスキル置き場に置く。あとは普通に頼むだけで合うskillが自動で使われる。効果音のlumina-sfxだけ大きいので別zip。今日の作業で早速1つ使ってみること。</aside>
+</section>
+
 <section id="close">
-<div class="kicker"><span class="no">17</span>終了チェック</div>
+<div class="kicker"><span class="no">25</span>終了チェック</div>
 <h2>終わりに、全チームで確認</h2>
 <p class="lead">一番弱いところは、直ったか。</p>
 <div class="glass-card mint"><ul class="checks"><li>全11チームが、置き換え報告を出した</li><li>全11チームが、通し動画を提出した</li><li>報告した分は、push まで済んでいる</li><li>残りの直す対象が何件か、チームで分かっている</li></ul></div>
