@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ゲーム開発｜2026.12.18｜一番弱いところを、今日も直す（2D・3D）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main-color:#00ffcc;--accent-color:#ff00ff;--yellow:#ffea00;--bg-color:#05050a;--card-bg:rgba(15,15,30,.7);--border-color:#22223b}
+.reveal{background-color:var(--bg-color);background-image:radial-gradient(at 0% 0%,rgba(255,0,255,.08) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.08) 0px,transparent 50%);color:#f0f0f5;font-family:'Inter',"Yu Gothic","Meiryo",sans-serif}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'DotGothic16',sans-serif;text-transform:none;letter-spacing:.05em}
+.reveal h1{color:var(--accent-color);text-shadow:0 0 20px rgba(255,0,255,.6);font-size:2.3em!important;line-height:1.25}
+.reveal h2{color:var(--main-color);text-shadow:0 0 15px rgba(0,255,204,.5);font-size:1.45em!important;margin:0 0 .35em!important;line-height:1.3}
+.reveal h3{font-size:1.02em!important;margin:0 0 .35em!important}
+.reveal p,.reveal li{line-height:1.55}
+.glass-card{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.7em .9em!important;box-shadow:0 8px 32px 0 rgba(0,0,0,.37);margin:.25em 0;text-align:left;width:100%;box-sizing:border-box}
+.glass-card.mint{border-color:var(--main-color);background:rgba(0,255,204,.03)}
+.glass-card.pink{border-color:var(--accent-color);background:rgba(255,0,85,.03)}
+.glass-card.yel{border-color:var(--yellow);background:rgba(255,234,0,.03)}
+.glass-card .t{font-weight:bold;font-size:1.05em;display:block;margin-bottom:.2em}
+.mint .t,.hl{color:var(--main-color);font-weight:bold}
+.pink .t,.ac{color:var(--accent-color);font-weight:bold}
+.yel .t,.yl{color:var(--yellow);font-weight:bold}
+.glass-card p{margin:.2em 0 0;color:#ddd}
+.glass-card ul,.glass-card ol{margin:.2em 0 0 1.1em;color:#ddd}
+.glass-card li{margin:.12em 0}
+.kicker{font-family:'DotGothic16',sans-serif;font-size:.78em;color:var(--accent-color);letter-spacing:.12em;margin-bottom:.3em;align-self:flex-start}
+.kicker .no{display:inline-block;background:var(--accent-color);color:#05050a;padding:0 .45em;border-radius:4px;margin-right:.5em;font-weight:bold}
+.lead{font-size:1.02em;color:#ddd;margin:0 0 .55em!important;align-self:flex-start;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;width:100%}
+.banner{width:100%;box-sizing:border-box;border-radius:8px;padding:.55em .9em;font-weight:bold;color:#fff;margin-top:.55em;text-align:center;line-height:1.55}
+.banner.mint{background:rgba(0,255,204,.08);border:1px solid rgba(0,255,204,.35)}
+.banner.pink{background:rgba(255,0,85,.08);border:1px solid rgba(255,0,85,.35)}
+.banner.yel{background:rgba(255,234,0,.07);border:1px solid rgba(255,234,0,.35)}
+.small{font-size:.88em;color:#aab}
+.reveal table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:.92em;margin:.2em 0;background:rgba(0,0,0,.35);border:1px solid var(--border-color);border-radius:10px;overflow:hidden}
+.reveal table.gt th,.reveal table.gt td{border:none;border-bottom:1px solid var(--border-color);padding:.42em .7em;text-align:left;vertical-align:top;line-height:1.5}
+.reveal table.gt th{background:rgba(0,255,204,.1);color:var(--main-color);font-family:'DotGothic16',sans-serif;font-weight:normal}
+.reveal table.gt tr:last-child td{border-bottom:none}
+.reveal table.gt td:first-child{white-space:nowrap;color:var(--yellow);font-weight:bold}
+.reveal table.gt td.wrap{white-space:normal}
+.tag{display:inline-block;font-family:'DotGothic16',sans-serif;background:rgba(255,234,0,.15);border:1px solid var(--yellow);color:var(--yellow);border-radius:4px;padding:0 .35em;margin-right:.35em;font-size:.95em}
+.timeline-bar{display:flex;justify-content:space-between;align-items:stretch;margin:.3em 0 .5em;background:rgba(255,255,255,.02);padding:.45em;border-radius:10px;border:1px solid var(--border-color);width:100%;box-sizing:border-box}
+.timeline-step{text-align:center;padding:.35em;border-radius:6px;background:rgba(0,0,0,.5);border:1px solid var(--border-color);flex:1;display:flex;flex-direction:column;justify-content:center}
+.step-time{font-size:.85em;color:var(--accent-color);font-weight:bold;margin-bottom:2px;font-family:'DotGothic16',sans-serif}
+.step-name{font-size:.82em;font-weight:bold;line-height:1.35}
+.timeline-arrow{color:var(--main-color);font-weight:bold;font-size:1.2em;display:flex;align-items:center;justify-content:center;padding:0 .2em}
+.prompt{font-family:'Inter',"Yu Gothic",sans-serif;background:rgba(0,0,0,.55);border:1px dashed var(--main-color);border-radius:8px;padding:.5em .8em;color:#e8fffa;margin:.25em 0 0;line-height:1.6;font-size:.92em}
+.prompt::before{content:'▶ COPY';display:block;font-family:'DotGothic16',sans-serif;font-size:.72em;color:var(--main-color);letter-spacing:.15em;margin-bottom:.15em}
+.checks{list-style:none!important;margin:.2em 0 0!important;padding:0}
+.checks li{position:relative;padding-left:1.4em!important}
+.checks li::before{content:'□';position:absolute;left:0;color:var(--main-color)}
+.checks.ng li::before{content:none}
+.steps li::marker{color:var(--main-color);font-weight:bold}
+.jump{display:inline-block;font-family:'DotGothic16',sans-serif;font-size:.72em;font-weight:normal;color:#05050a!important;background:var(--main-color);border-radius:999px;padding:.05em .7em;margin:.1em .15em;text-decoration:none!important;white-space:nowrap;box-shadow:0 0 8px rgba(0,255,204,.45);vertical-align:middle;letter-spacing:.03em}
+.jump:hover{background:#fff;box-shadow:0 0 14px rgba(0,255,204,.9)}
+.backline{margin-top:.5em!important;text-align:center}.backline .jump{background:var(--accent-color);box-shadow:0 0 8px rgba(255,0,255,.45);font-size:.85em}
+.quicknav{position:fixed;top:10px;right:14px;z-index:50;display:flex;gap:8px}
+.quicknav a{font-family:'DotGothic16',sans-serif;font-size:clamp(12px,1vw,18px);color:#fff!important;text-decoration:none;background:rgba(15,15,30,.85);border:1px solid var(--accent-color);border-radius:6px;padding:4px 10px;box-shadow:0 0 8px rgba(255,0,255,.35)}
+.quicknav a:hover{background:var(--accent-color);color:#05050a!important}
+.backbtn{position:fixed;left:14px;bottom:14px;z-index:60;font-family:'DotGothic16',sans-serif;font-size:clamp(14px,1.25vw,24px);color:#05050a;background:var(--yellow);border:none;border-radius:8px;padding:.35em .9em;cursor:pointer;box-shadow:0 0 14px rgba(255,234,0,.6);max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:backPulse 1.6s ease-in-out 2}
+.backbtn:hover{background:#fff}
+.backbtn[hidden]{display:none}
+@keyframes backPulse{50%{box-shadow:0 0 26px rgba(255,234,0,1)}}
+.slack{background:#1a1d21;border:1px solid #3a3f45;border-radius:10px;text-align:left;overflow:hidden;font-family:"Yu Gothic","Meiryo",sans-serif;width:100%;box-sizing:border-box}
+.slack-h{background:#2c2f33;color:#d1d2d3;font-weight:bold;padding:.3em .7em;font-size:.82em}
+.slack-m{padding:.4em .8em;font-size:.8em;color:#d1d2d3;line-height:1.55;border-top:1px solid #2c2f33}
+.slack-name{display:block;font-weight:bold;color:#fff;margin-bottom:.1em}
+.slack .lnk{color:#1d9bd1;text-decoration:underline}
+.reveal-viewport{max-width:100%!important;max-height:100%!important}
+.reveal .slides{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;inset:0!important;margin:0!important;transform:none!important}
+.reveal .slides section{width:100%!important;height:100%!important;max-width:100%!important;max-height:96vh!important;box-sizing:border-box!important;padding:2.2vh 3.2vw!important;min-height:100%!important;top:0!important;left:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:clamp(16px,min(2.15vw,3.9vh),46px)}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.timeline-bar{flex-wrap:wrap}.timeline-arrow{display:none}.reveal .slides section{justify-content:flex-start!important;font-size:15px}.reveal table.gt td:first-child{white-space:normal}.quicknav{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}.reveal .slides section#title{padding-top:64px!important;justify-content:flex-start!important}}
+</style>
+</head>
+<body>
+<button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
+<nav class="quicknav"><a href="#/fact">📊 直近の結果</a><a href="#/teams2d1">📋 全チーム一覧</a><a href="#/goal">🎯 今日のゴール</a><a href="#/recover-video">📥 回収</a><a href="#/yardstick">🔍 見つけ方</a><a href="#/flow">🎮 今日の流れ</a><a href="#/schedule">🗓 スケジュール</a><a href="#/skills-intro">🧰 道具の共有</a><a href="#/close">✅ 終了チェック</a></nav>
+<div class="reveal">
+<div class="slides">
+
+<section id="title">
+<p style="font-family:'DotGothic16',sans-serif;color:var(--main-color);font-size:.85em;letter-spacing:.12em;margin:0 0 .4em;width:100%;box-sizing:border-box;padding-right:min(38vw,17em);text-align:center">2026.12.18（金）　ゲーム開発（2D・3Dクラス）</p>
+<div style="max-width:46em;width:100%">
+<p style="color:#aab;margin:0 0 .2em">ゲーム開発（チーム制作）</p>
+<h1 style="margin-bottom:.25em!important">一番弱いところを、<br>今日も直す。<br><span style="font-size:.62em;color:#fff;text-shadow:0 0 12px rgba(0,255,204,.5)">全26チーム、報告と通し動画までそろえる。</span></h1>
+</div>
+<aside class="notes">今日は2Dと3D両方のゲーム開発。12月15日から続いている「画面の中で一番弱いところを直す」の続き。今日の終わりに全26チームの置き換え報告と通し動画をそろえる。</aside>
+</section>
+
+<section id="fact">
+<div class="kicker"><span class="no">01</span>直近の結果</div>
+<h2>動画は、23チーム分そろった</h2>
+<p class="lead">2Dは12/16に動画14/15、3Dは12/17に報告7・動画7・push 97コミット。（12/18朝 実測）</p>
+<div class="banner warn">動画がまだないのは3チームだけ。今日、全チーム分をそろえる。</div>
+<aside class="notes">直近の結果。2Dは12月16日の授業で通し動画14/15チーム提出、未提出は2D-11のみ。3Dは12月17日に報告7チーム、動画7チーム（12月17日フォルダ5チーム＋12月15日フォルダへ提出2チーム）、pushは8チームで97コミット。両フォルダ合算で動画があるのは23/26チーム。残りは2D-11、3D-06、3D-10の3チーム。</aside>
+</section>
+
+<section id="teams2d1">
+<div class="kicker"><span class="no">02</span>全チーム一覧</div>
+<h2>2Dクラス の現在地（1/3）</h2>
+<p class="lead">「直近の動き」は実測（報告・動画・push、12/18朝時点）。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th style="white-space:nowrap">直近の動き</th></tr><tr><td>2D-01『品詞之塔』</td><td class="wrap"><span style="white-space:nowrap">一丸</span>・<span style="white-space:nowrap">小林</span>・<span style="white-space:nowrap">西</span>・<span style="white-space:nowrap">石橋</span></td><td style="white-space:nowrap">動画・push 4</td></tr><tr><td>2D-02『ペンギンのせかい大冒険』</td><td class="wrap"><span style="white-space:nowrap">内田</span>・<span style="white-space:nowrap">髙橋</span>・<span style="white-space:nowrap">織本</span></td><td style="white-space:nowrap">動画</td></tr><tr><td>2D-03『Nade♡Me』（なでなでし隊）</td><td class="wrap"><span style="white-space:nowrap">香月</span>・<span style="white-space:nowrap">角</span>・<span style="white-space:nowrap">植田</span></td><td style="white-space:nowrap">動画</td></tr><tr><td>2D-04『貯めて解放』</td><td class="wrap"><span style="white-space:nowrap">中村</span>・<span style="white-space:nowrap">比連﨑</span>・<span style="white-space:nowrap">日笠</span>・<span style="white-space:nowrap">池永</span></td><td style="white-space:nowrap">動画</td></tr><tr><td>2D-05『見越し入道ホラー』</td><td class="wrap"><span style="white-space:nowrap">舘﨑</span>・<span style="white-space:nowrap">早川</span>・<span style="white-space:nowrap">藤澤</span></td><td style="white-space:nowrap">動画・push 1</td></tr></table>
+<aside class="notes">2Dは12月16日に動画14/15チーム提出。pushは12月17日に2D-01が4件、2D-05が1件。</aside>
+</section>
+
+<section id="teams2d2">
+<div class="kicker"><span class="no">03</span>全チーム一覧</div>
+<h2>2Dクラス の現在地（2/3）</h2>
+<p class="lead">「直近の動き」は実測（報告・動画・push、12/18朝時点）。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th style="white-space:nowrap">直近の動き</th></tr><tr><td>2D-06『Steel Waltz』</td><td class="wrap"><span style="white-space:nowrap">黒澤大輝</span>・<span style="white-space:nowrap">星野</span>・<span style="white-space:nowrap">棕澤</span></td><td style="white-space:nowrap">動画</td></tr><tr><td>2D-07『KINETIC BREAK』</td><td class="wrap"><span style="white-space:nowrap">荒巻</span>・<span style="white-space:nowrap">根本</span>・<span style="white-space:nowrap">西澤</span></td><td style="white-space:nowrap">動画</td></tr><tr><td>2D-08『ドパっとNOW』</td><td class="wrap"><span style="white-space:nowrap">中山</span>・<span style="white-space:nowrap">清水</span>・<span style="white-space:nowrap">及川</span></td><td style="white-space:nowrap">動画・push 1</td></tr><tr><td>2D-09『走れマンボウ!!!』</td><td class="wrap"><span style="white-space:nowrap">久保</span>・<span style="white-space:nowrap">黒澤大雅</span>・<span style="white-space:nowrap">森</span></td><td style="white-space:nowrap">動画</td></tr><tr><td>2D-10『ころころ障害物レース』</td><td class="wrap"><span style="white-space:nowrap">染谷</span>・<span style="white-space:nowrap">湯田</span>・<span style="white-space:nowrap">城之内</span></td><td style="white-space:nowrap">動画・push 7</td></tr></table>
+<aside class="notes">2D-08は動画提出とpush 1件で動きが戻った。2D-09も動画提出済み。2D-10はpush 7件。</aside>
+</section>
+
+<section id="teams2d3">
+<div class="kicker"><span class="no">04</span>全チーム一覧</div>
+<h2>2Dクラス の現在地（3/3）</h2>
+<p class="lead">「直近の動き」は実測（報告・動画・push、12/18朝時点）。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th style="white-space:nowrap">直近の動き</th></tr><tr><td>2D-11『深淵の錬金探査』</td><td class="wrap"><span style="white-space:nowrap">鷲見</span>・<span style="white-space:nowrap">大井</span>・<span style="white-space:nowrap">髙木</span>・<span style="white-space:nowrap">櫻井</span></td><td style="white-space:nowrap">動画まだ</td></tr><tr><td>2D-12『おぎゃあ』</td><td class="wrap"><span style="white-space:nowrap">髙橋</span>・<span style="white-space:nowrap">茂木</span>・<span style="white-space:nowrap">吉田</span></td><td style="white-space:nowrap">動画・push 7</td></tr><tr><td>2D-13『人生建国記』</td><td class="wrap"><span style="white-space:nowrap">川野</span>・<span style="white-space:nowrap">原田</span>・<span style="white-space:nowrap">宍倉</span></td><td style="white-space:nowrap">動画</td></tr><tr><td>2D-14『横スクSTG』</td><td class="wrap"><span style="white-space:nowrap">ラモス</span>・<span style="white-space:nowrap">藤井</span>・<span style="white-space:nowrap">石橋</span></td><td style="white-space:nowrap">動画</td></tr><tr><td>2D-15『PUZZLE SHIFT KNIGHT』</td><td class="wrap"><span style="white-space:nowrap">芳村</span>・<span style="white-space:nowrap">前田</span>・<span style="white-space:nowrap">菅谷</span></td><td style="white-space:nowrap">動画</td></tr></table>
+<aside class="notes">2D-11だけ動画がまだ。2D-12は12月17日夜23:43までpush 7件。</aside>
+</section>
+
+<section id="teams3d1">
+<div class="kicker"><span class="no">05</span>全チーム一覧</div>
+<h2>3Dクラス の現在地（1/3）</h2>
+<p class="lead">「直近の動き」は実測（報告・動画・push、12/18朝時点）。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th style="white-space:nowrap">直近の動き</th></tr><tr><td>3D-01『億万長者宇宙船』</td><td class="wrap"><span style="white-space:nowrap">山川</span>・<span style="white-space:nowrap">吉原</span>・<span style="white-space:nowrap">龍元</span></td><td style="white-space:nowrap">動画・報告まだ</td></tr><tr><td>3D-02『いつかの足場』</td><td class="wrap"><span style="white-space:nowrap">三沢</span>・<span style="white-space:nowrap">南</span>・<span style="white-space:nowrap">花島</span></td><td style="white-space:nowrap">報告・動画・push 24</td></tr><tr><td>3D-03『ReflectShadow』</td><td class="wrap"><span style="white-space:nowrap">菊地</span>・<span style="white-space:nowrap">大田</span>・<span style="white-space:nowrap">上田</span></td><td style="white-space:nowrap">報告・動画・push 2</td></tr><tr><td>3D-04『G「重力レース」』</td><td class="wrap"><span style="white-space:nowrap">遠藤</span>・<span style="white-space:nowrap">塙</span>・<span style="white-space:nowrap">土田</span>・<span style="white-space:nowrap">工藤</span></td><td style="white-space:nowrap">報告・push 9</td></tr></table>
+<aside class="notes">3D-01は動画を提出したが報告はなく、リポジトリは12月8日のまま。3D-02は報告・動画・push 24件。3D-04は報告とpush、動画は12月15日分のみ。</aside>
+</section>
+
+<section id="teams3d2">
+<div class="kicker"><span class="no">06</span>全チーム一覧</div>
+<h2>3Dクラス の現在地（2/3）</h2>
+<p class="lead">「直近の動き」は実測（報告・動画・push、12/18朝時点）。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th style="white-space:nowrap">直近の動き</th></tr><tr><td>3D-05『単語ノベル』</td><td class="wrap"><span style="white-space:nowrap">菅野</span>・<span style="white-space:nowrap">永野</span>・<span style="white-space:nowrap">西山</span></td><td style="white-space:nowrap">報告・動画・push 10</td></tr><tr><td>3D-06『ブラックホールゴルフ』</td><td class="wrap"><span style="white-space:nowrap">尾﨑</span>・<span style="white-space:nowrap">齋藤</span>・<span style="white-space:nowrap">松井</span></td><td style="white-space:nowrap">push 2のみ</td></tr><tr><td>3D-07『Traitor Cooking』</td><td class="wrap"><span style="white-space:nowrap">深栖</span>・<span style="white-space:nowrap">髙品</span>・<span style="white-space:nowrap">人見</span></td><td style="white-space:nowrap">報告・動画・push 10</td></tr><tr><td>3D-08『SHOGI BLINK』</td><td class="wrap"><span style="white-space:nowrap">五十嵐</span>・<span style="white-space:nowrap">飛留間</span>・<span style="white-space:nowrap">渡邉</span></td><td style="white-space:nowrap">報告4件・動画・push 31</td></tr></table>
+<aside class="notes">3D-06はpush 2件のみで報告も動画もない。3D-08は報告4件・動画・push 31件で最多。</aside>
+</section>
+
+<section id="teams3d3">
+<div class="kicker"><span class="no">07</span>全チーム一覧</div>
+<h2>3Dクラス の現在地（3/3）</h2>
+<p class="lead">「直近の動き」は実測（報告・動画・push、12/18朝時点）。</p>
+<table class="gt"><tr><th>チーム／作品</th><th>メンバー</th><th style="white-space:nowrap">直近の動き</th></tr><tr><td>3D-09『MATCH♡UNKNOWN』</td><td class="wrap"><span style="white-space:nowrap">渡部</span>・<span style="white-space:nowrap">井出</span>・<span style="white-space:nowrap">テチュンウィ</span>・<span style="white-space:nowrap">粂内</span></td><td style="white-space:nowrap">報告・動画・push 9</td></tr><tr><td>3D-10『Smashbump』</td><td class="wrap"><span style="white-space:nowrap">小堀</span>・<span style="white-space:nowrap">井澤</span>・<span style="white-space:nowrap">齊藤</span></td><td style="white-space:nowrap">動きなし</td></tr><tr><td>3D-11『REBOOT OF HUMANITY』</td><td class="wrap"><span style="white-space:nowrap">岩村</span>・<span style="white-space:nowrap">能崎</span>・<span style="white-space:nowrap">後藤</span></td><td style="white-space:nowrap">動画（12/15）・報告まだ</td></tr></table>
+<aside class="notes">3D-10は12月14日以降すべてなし。3D-11は12月15日の動画のみで報告とpushが止まっている。</aside>
+</section>
+
+<section id="goal">
+<div class="kicker"><span class="no">08</span>今日のゴール</div>
+<h2>全26チーム、報告と通し動画まで</h2>
+<p class="lead">置き換えたら報告し、最後に通し動画を提出する。</p>
+<div class="banner pink">今日の終わりに、報告26チーム・動画26チームにする。</div>
+<aside class="notes">今日のゴール。全26チームが今日の分を報告し、最新の画面で通し動画を提出する。作業の中心は一番弱いところの置き換え。</aside>
+</section>
+
+<section id="recover-video">
+<div class="kicker"><span class="no">09</span>回収 ①</div>
+<h2>動画がまだの3チームは、今日出す</h2>
+<p class="lead">提出フォルダに動画がないのは、2D-11、3D-06、3D-10。</p>
+<div class="glass-card pink"><ul><li>2D-11『深淵の錬金探査』</li><li>3D-06『ブラックホールゴルフ』</li><li>3D-10『Smashbump』</li><li>提出先：「ゲーム開発 通し動画 2026-12-18」フォルダの自チーム分</li></ul><p><a href="https://drive.google.com/drive/folders/1O5DG62zUaQtsi2LX9RQwSWDKlJ3M03XR" target="_blank" rel="noopener">提出フォルダを開く（Drive）</a></p></div>
+<aside class="notes">回収1。両フォルダ合算で動画がないのは2D-11、3D-06、3D-10の3チームだけ。今日の作業の最後に、全チームが最新の画面で撮り直して今日のフォルダへ出す。</aside>
+</section>
+
+<section id="recover-report">
+<div class="kicker"><span class="no">10</span>回収 ②</div>
+<h2>報告がまだのチームは、今日出す</h2>
+<p class="lead">直近のスレッドに報告がないのは、3D-01、06、10、11。</p>
+<div class="grid2">
+<div class="glass-card yel"><span class="t">3D-01、11</span><p>動画は出ている。置き換え1件と報告で、今日そろえる。</p></div>
+<div class="glass-card yel"><span class="t">3D-06、10</span><p>報告も動画もない。今日、置き換え1件・報告・動画まで一気にそろえる。</p></div>
+</div>
+<aside class="notes">回収2。12月17日のスレッドに報告がない3Dチームは01、06、10、11。2Dチームも今日の分を全員報告する。</aside>
+</section>
+
+<section id="recover-stopped">
+<div class="kicker"><span class="no">11</span>回収 ③</div>
+<h2>止まっている、3チーム</h2>
+<p class="lead">3D-01、3D-10、3D-11 は、今日まず動かす。</p>
+<div class="grid2">
+<div class="glass-card yel"><span class="t">3D-01『億万長者宇宙船』</span><p>動画は出たが、リポジトリは12月8日のまま。今日pushまで済ませる。</p></div>
+<div class="glass-card yel"><span class="t">3D-10『Smashbump』</span><p>12月14日以降、報告・動画・pushすべてなし。今日まず置き換え1件から。</p></div>
+<div class="glass-card yel"><span class="t">3D-11『REBOOT OF HUMANITY』</span><p>12月15日の動画以降、報告もpushもなし。今日の分を出す。</p></div>
+</div>
+<aside class="notes">回収3。リポジトリが止まっているのは3D-01（12月8日）、3D-10（12月14日）、3D-11（12月15日）。まず今の画面を撮り、一番弱いところを1つ置き換えて報告し、pushまで済ませる。</aside>
+</section>
+
+<section id="target">
+<div class="kicker"><span class="no">12</span>直す対象</div>
+<h2>仮のつもりかどうかは、関係ない</h2>
+<p class="lead">本気で作ったものでも、画面全体の中で見劣りしていれば直す対象。</p>
+<div class="banner pink">判定するのは作った人の意図ではなく、遊ぶ人の目で見た画面の印象。</div>
+<aside class="notes">直す対象の定義の再確認。仮のつもりで置いたかどうかは関係ない。本気で作ったものでも、画面全体の中で見劣りしていれば直す対象。判定するのは遊ぶ人の目で見た画面の印象。</aside>
+</section>
+
+<section id="yardstick">
+<div class="kicker"><span class="no">13</span>直す対象の物差し</div>
+<h2>一番弱いところの、見つけ方</h2>
+<p class="lead">画面を眺めて、次に当てはまる要素を探す。</p>
+<div class="glass-card mint"><ul><li>フォント・ボタン・UI枠がデフォルトのまま</li><li>背景とキャラで画風や解像度が合っていない</li><li>色が浮いていて安っぽく見える</li><li>ただの四角、単色の塗りつぶし</li><li>面積が大きいのに手が入っていない</li></ul></div>
+<aside class="notes">一番弱いところの見つけ方、物差し5点の再掲。デフォルトのままのフォント・ボタン・UI枠、画風や解像度のずれ、浮いた色、ただの四角や単色の塗りつぶし、面積が大きいのに手が入っていない部分。</aside>
+</section>
+
+<section id="order">
+<div class="kicker"><span class="no">14</span>置き換えの順番</div>
+<h2>面積の大きい順に、置き換える</h2>
+<p class="lead">画面の印象は、大きい要素で決まる。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">1</div><div class="step-name">背景</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">2</div><div class="step-name">キャラ</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">3</div><div class="step-name">UI枠と<br>ボタン</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">4</div><div class="step-name">フォント</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">5</div><div class="step-name">アイコン</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">6</div><div class="step-name">エフェクト</div></div>
+</div>
+<aside class="notes">置き換えの順番は面積の大きい順。背景、キャラ、UI枠とボタン、フォント、アイコン、エフェクト。置き換える前に今の画面を撮っておくと、報告のbeforeになる。</aside>
+</section>
+
+<section id="agent">
+<div class="kicker"><span class="no">15</span>作業の進め方</div>
+<h2>AIエージェントに、置き換えさせる</h2>
+<p class="lead">棚卸しリストを渡して、1要素ずつ指示する。</p>
+<div class="prompt">「背景の絵」を、この画像に置き換えて。他は変えないで。確認方法も教えて。</div>
+<div class="banner warn">一度に全部を頼まない。1要素 → 画面で確認 → push → 次の要素。</div>
+<aside class="notes">AIエージェントに置き換えさせる。指示は1要素ずつ、置き換え先の素材を指定し、他は変えないことと確認方法まで含める。置き換えたら実際に遊んで画面に出ているか確認し、pushしてから次へ。</aside>
+</section>
+
+<section id="flow">
+<div class="kicker"><span class="no">16</span>今日の流れ</div>
+<h2>流れは、3つ</h2>
+<p class="lead">置き換える → 報告する → 通し動画を提出する。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">①</div><div class="step-name">一番弱いところを<br>置き換える</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">②</div><div class="step-name">置き換え完了報告<br>スレッドへ報告</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">③</div><div class="step-name">最後に<br>通し動画提出</div></div>
+</div>
+<aside class="notes">今日の流れ。置き換えて、報告して、最後に通し動画を撮って提出する。動画は最新の画面で撮ること。</aside>
+</section>
+
+<section id="report">
+<div class="kicker"><span class="no">17</span>報告の形</div>
+<h2>12月18日のスレッドへ、報告する</h2>
+<p class="lead">Slack #ゲーム開発「12月18日　ゲーム開発　置き換え完了報告スレッド」</p>
+<div class="glass-card mint"><ul><li>チーム名＋ビフォーアフターのビジュアルがわかるもの</li><li>置き換えた要素と、何に置き換えたか一言</li><li>例：「3D-08『SHOGI BLINK』背景のグリッド線を消した」＋ before / after の画面</li><li>置き換えた件数が分かる形で、1件ずつ報告する。pushまで済ませてから</li></ul></div>
+<aside class="notes">報告の形。Slack #ゲーム開発の「12月18日　ゲーム開発　置き換え完了報告スレッド」へ、チーム名とビフォーアフターのビジュアルがわかるものを提出する。件数が数えられる形で1件ずつ、pushまで済ませてから報告する。</aside>
+</section>
+
+<section id="shoot">
+<div class="kicker"><span class="no">18</span>撮影と提出</div>
+<h2>最後に、通し動画を提出する</h2>
+<p class="lead">タイトルから終わりまで、音入りで。</p>
+<div class="glass-card mint"><ul><li>タイトル画面から、クリアかゲームオーバーまで通しで遊ぶ</li><li>音も入れる（ミュートで撮らない）。途中で切らない・早送りしない</li><li>撮った後に置き換えたら、撮り直す。push した版と動画の版をそろえる</li><li>提出先：「ゲーム開発 通し動画 2026-12-18」フォルダの自チーム分</li></ul><p><a href="https://drive.google.com/drive/folders/1O5DG62zUaQtsi2LX9RQwSWDKlJ3M03XR" target="_blank" rel="noopener">提出フォルダを開く（Drive）</a></p></div>
+<aside class="notes">撮影と提出。通し動画は最初から最後まで遊んだ記録。撮影後に置き換えた分は動画に写っていないので撮り直し、pushした版と動画の版をそろえる。提出先は今日のフォルダの自チーム分。</aside>
+</section>
+
+<section id="schedule">
+<div class="kicker"><span class="no">19</span>スケジュール</div>
+<h2>1月8日、相互試遊会</h2>
+<p class="lead">感想を直して、学内1次提出へ。締切まで、まだ時間がある。</p>
+<div class="timeline-bar">
+<div class="timeline-step"><div class="step-time">2027年1月8日</div><div class="step-name">相互試遊会<br>感想を直す</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">2027年2月12日</div><div class="step-name">学内1次提出</div></div><div class="timeline-arrow">→</div>
+<div class="timeline-step"><div class="step-time">2027年3月15日</div><div class="step-name">コンテスト締切<br>23:59</div></div>
+</div>
+<div class="banner pink">エントリーのとき、学校名は必ず入力する。フォーム上は任意表示だが、単位要件。</div>
+<aside class="notes">スケジュール。2027年1月8日に相互試遊会、2月12日に学内1次提出、3月15日23:59がコンテスト締切。エントリーのとき学校名は任意表示でも必ず入力すること。単位要件。</aside>
+</section>
+
+<section id="skills-intro">
+<div class="kicker"><span class="no">20</span>道具の共有</div>
+<h2>すぐ使える道具を、共有する</h2>
+<p class="lead">道具16件＋レビュー・調査8件＋レジェンドの視点78件を、みんなに共有する。</p>
+<div class="glass-card mint"><ul>
+<li>skillは、AIエージェントに専門の手順を覚えさせるファイル一式</li>
+<li>自分のAIエージェントに入れると、ドット絵作りやレビューを決まった手順でやってくれる</li>
+<li>制作ツール16件、文章・調査・レビュー8件、レジェンド視点78件</li>
+<li>今日の作業（一番弱いところを直す）に直結するものから紹介する</li>
+</ul></div>
+<aside class="notes">道具の共有。制作ツール16件、文章・調査・レビュー8件、レジェンドの視点78件を学生に共有する。受け取り方と入れ方は最後のスライドで。</aside>
+</section>
+
+<section id="skills-pixel">
+<div class="kicker"><span class="no">21</span>道具 ① 絵を作る・直す</div>
+<h2>ドット絵は、この2つ</h2>
+<p class="lead">キャラの歩行アニメと、ドットの整列。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">nb3-pixel-character-animation</span><p>キャラ画像から、4方向の歩行・待機・走りアニメーションを生成してスプライトシート化する。</p><p>頼み方：「このキャラで4方向の歩行アニメを作って」</p></div>
+<div class="glass-card mint"><span class="t">pixel-artify</span><p>AI生成の「ドット絵風」画像を、グリッドに揃った正確なドット絵に変換する。ドットの大きさがばらばらな絵を直す。</p><p>頼み方：「この画像をドット絵にして」</p></div>
+</div>
+<aside class="notes">ドット絵系2つ。nb3-pixel-character-animationはキャラの4方向アニメーション生成。pixel-artifyはドット絵風の生成画像をグリッド整列・減色して正確なドット絵にする。</aside>
+</section>
+
+<section id="skills-illust">
+<div class="kicker"><span class="no">22</span>道具 ② 絵を作る・直す</div>
+<h2>イラストの仕上げは、この4つ</h2>
+<p class="lead">塗りの統一、高画質化、汚れ修正、プロンプト逆算。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">flat-illustify</span><p>生成イラストをベタ塗りに直し、塗りを面で統一する。画風がばらつく素材を揃えるとき。</p></div>
+<div class="glass-card mint"><span class="t">illust-upscale</span><p>Real-CUGAN超解像で、ぼやけた絵のにじみを消して輪郭を作り直す。本体は公式配布から入手。</p></div>
+<div class="glass-card mint"><span class="t">artifact-fix</span><p>生成イラストに入ったシミや破片状の汚れを見つけて、個別に修正する。</p></div>
+<div class="glass-card mint"><span class="t">get-prompt-from-image</span><p>参考画像から、画像生成のプロンプトを逆算する。「この絵みたいなのを生成したい」とき。</p></div>
+</div>
+<aside class="notes">イラスト仕上げ系4つ。flat-illustifyで塗りを統一、illust-upscaleでぼやけを直す（Real-CUGAN本体は未同梱で公式配布から入手）、artifact-fixで生成絵の汚れを修正、get-prompt-from-imageで参考画像からプロンプトを逆算する。</aside>
+</section>
+
+<section id="skills-sound">
+<div class="kicker"><span class="no">23</span>道具 ③ 音を作る</div>
+<h2>効果音は、lumina-sfx</h2>
+<p class="lead">オフラインで動く効果音スタジオ。2,882種から選んで加工する。</p>
+<div class="glass-card mint"><ul>
+<li>ジャンプ、決定、キャンセル、爆発、コインなど、ゲームのSEを生成・加工して書き出せる</li>
+<li>Unity / Godot / UE との連携手順つき</li>
+<li>頼み方：「ジャンプと着地の効果音を作って。軽くて短い音で」</li>
+<li>音がない画面は、それだけで弱く見える。まず主要な操作に音を付ける</li>
+</ul></div>
+<aside class="notes">音はlumina-sfx。2,882種の編集可能な効果音から選んで加工・書き出しできる。無音のゲームは印象が弱いので、主要操作から音を付ける。ファイルが大きいので別zipで配布する。</aside>
+</section>
+
+<section id="skills-review">
+<div class="kicker"><span class="no">24</span>道具 ④ レビューさせる</div>
+<h2>ダメ出しは、レジェンドにさせる</h2>
+<p class="lead">桜井政博、宮本茂、宮崎英高など72人の視点。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">legend-perspective-review</span><p>レジェンドクリエイターの視点で作品を評価し、「まず直す1つ」まで出す標準手順。今日の「一番弱いところ」探しにそのまま使える。</p><p>頼み方：「桜井政博の視点でこのゲームをレビューして」</p></div>
+<div class="glass-card mint"><span class="t">game-creator-perspectives</span><p>72人の視点スキルを束ねるハブ。どの人の視点で見るかの選び方つき。作曲家、作家、技術・デザイン・建築の視点もある。</p><p>頼み方：「この画面、誰の視点で見ると一番効く？」</p></div>
+</div>
+<div class="banner warn">視点は公開資料から作った「考え方の物差し」。本人の見解ではない。</div>
+<aside class="notes">レビュー系。legend-perspective-reviewはレジェンド視点で評価して「まず直す1つ」まで出す手順。game-creator-perspectivesは72人のハブ。あくまで公開資料から作った考え方の物差しで、本人の見解ではない。</aside>
+</section>
+
+<section id="skills-submit">
+<div class="kicker"><span class="no">25</span>道具 ⑤ 提出形にする</div>
+<h2>実行ファイルと動画は、この2つ</h2>
+<p class="lead">コンテスト提出に直結する道具。</p>
+<div class="grid2">
+<div class="glass-card mint"><span class="t">html2exe-cli</span><p>HTMLゲームをWindowsのexeに変換する。コンテストの実行ファイル提出（Windows 11で動く.exe一式）にそのまま使える。</p><p>頼み方：「このHTMLゲームをexeにして」</p></div>
+<div class="glass-card mint"><span class="t">ffmpeg-video-editing</span><p>ffmpegだけで動画の切り出し・連結・字幕焼き込み・書き出し検証。プレイ動画やPVの編集に。</p><p>頼み方：「この録画から、いい場面だけ30秒に切り出して」</p></div>
+</div>
+<aside class="notes">提出形にする道具。html2exe-cliはHTMLゲームをWindows exe化するもので、コンテストの実行ファイル提出に直結する。ffmpeg-video-editingはプレイ動画やPVの切り出し・連結・字幕・書き出し検証。</aside>
+</section>
+
+<section id="skills-others">
+<div class="kicker"><span class="no">26</span>道具 ⑥ その他すぐ使えるもの</div>
+<h2>企画書・動き・質感にも</h2>
+<p class="lead">場面ごとに、合う道具を選ぶ。</p>
+<div class="glass-card mint"><ul>
+<li><b>humanizer-ja</b>：AIが書いた日本語のAIっぽさを消す。企画書を出す前に通す</li>
+<li><b>animation-principles-3d</b>：ディズニー12原則の数値・カーブ集。動きがロボットっぽいときに</li>
+<li><b>pbr-ify</b>：画像からPBRテクスチャ（法線・粗さ等）を自動生成。質感を付けたいときに</li>
+<li><b>lowpoly-painted-texture</b>：ローポリモデルに手描き風テクスチャを投影ベイク。小物を画風統一して量産するときに</li>
+<li><b>material-explain-illustration</b>：仕組みを説明図にするプロンプト計画。企画書の図に</li>
+</ul></div>
+<aside class="notes">その他すぐ使えるもの。humanizer-jaは企画書の文章仕上げ、animation-principles-3dは動きの固さ直し、pbr-ifyとlowpoly-painted-textureは3Dの質感と画風統一、material-explain-illustrationは企画書の説明図。</aside>
+</section>
+
+<section id="skills-howto">
+<div class="kicker"><span class="no">27</span>道具の使い方</div>
+<h2>入れて、あとは普通に頼むだけ</h2>
+<p class="lead">合うskillが自動で使われる。</p>
+<div class="glass-card mint"><ul>
+<li><b>Museへの組み込み方</b>：下のリンクからzipをダウンロードし、自分のMuseのチャットに添付して「このskillsを ~/workspace/custom-skills/ に入れて」と頼むだけ。Museが展開して置いてくれる</li>
+<li>Claude Codeの場合：zipを解凍して <b>~/.claude/skills/</b> に置く</li>
+<li>あとは普通に頼むだけ。作業に合うskillが自動で選ばれて、手順どおりに進む</li>
+<li>本体zip（道具16＋レビュー調査8＋レジェンド視点78）：<a href="https://drive.google.com/file/d/1VKwWn0dW6qrY6YHPtnVLjH4dUFrEwPCc/view?usp=sharing" target="_blank" rel="noopener">drive.google.com/file/d/1VKwWn0dW6qrY6YHPtnVLjH4dUFrEwPCc</a></li>
+<li>効果音zip（lumina-sfx、大きいので別）：<a href="https://drive.google.com/file/d/1xg2q6nk2FB_Ezs_DGF2YeBxep3QNi8Md/view?usp=sharing" target="_blank" rel="noopener">drive.google.com/file/d/1xg2q6nk2FB_Ezs_DGF2YeBxep3QNi8Md</a></li>
+</ul></div>
+<div class="prompt">「この画像をドット絵にして」「桜井政博の視点でレビューして」「ジャンプの効果音を作って」</div>
+<aside class="notes">使い方。Museへの組み込み方は、Driveリンクからzipをダウンロードして自分のMuseのチャットに添付し、「このskillsを ~/workspace/custom-skills/ に入れて」と頼むだけ。Claude Codeの場合は解凍して~/.claude/skills/に置く。あとは普通に頼むだけで合うskillが自動で使われる。</aside>
+</section>
+
+<section id="close">
+<div class="kicker"><span class="no">28</span>終了チェック</div>
+<h2>終わりに、全チームで確認</h2>
+<p class="lead">一番弱いところは、直ったか。</p>
+<div class="glass-card mint"><ul class="checks"><li>全26チームが、置き換え報告を出した</li><li>全26チームが、通し動画を提出した</li><li>報告した分は、push まで済んでいる</li><li>残りの直す対象が何件か、チームで分かっている</li></ul></div>
+<aside class="notes">終了チェック。報告26チーム、動画26チーム、pushまでの完了、残りの直す対象の把握が今日の確認ポイント。</aside>
+</section>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>14&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+const backStack=[];const backBtn=document.getElementById('backbtn');
+function slideName(sec){const k=sec&&sec.querySelector('.kicker');if(!k)return 'タイトル';const no=k.querySelector('.no');return (no?no.textContent+' ':'')+k.textContent.replace(no?no.textContent:'','').trim().split(' ─ ')[0].slice(0,18)}
+function updateBack(){if(!backStack.length){backBtn.hidden=true;return}const t=backStack[backStack.length-1];backBtn.hidden=false;backBtn.textContent='◀ 戻る（'+t.name+'）'+(backStack.length>1?' ×'+backStack.length:'')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a)return;const cur=Reveal.getCurrentSlide();if('#/'+cur.id===a.getAttribute('href'))return;backStack.push({idx:Reveal.getIndices(),name:slideName(cur)});if(backStack.length>20)backStack.shift();updateBack()},true);
+function goBack(){const t=backStack.pop();if(!t)return;Reveal.slide(t.idx.h,t.idx.v);updateBack()}
+backBtn.addEventListener('click',goBack);
+addEventListener('keydown',e=>{if(e.key==='Backspace'&&backStack.length){e.preventDefault();goBack()}});
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
+</body>
+</html>
