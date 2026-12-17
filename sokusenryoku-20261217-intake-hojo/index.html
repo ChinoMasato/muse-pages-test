@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>即戦力ゲームプログラミング 補足 ─ 判定シートの書き方とClaudeへの頼み方 2026.12.17</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--main-color:#00ffcc;--accent-color:#ff00ff;--yellow:#ffea00;--bg-color:#05050a;--card-bg:rgba(15,15,30,.7);--border-color:#22223b}
+.reveal{background-color:var(--bg-color);background-image:radial-gradient(at 0% 0%,rgba(255,0,255,.08) 0px,transparent 50%),radial-gradient(at 100% 100%,rgba(0,255,204,.08) 0px,transparent 50%);color:#f0f0f5;font-family:'Inter',"Yu Gothic","Meiryo",sans-serif}
+.reveal h1,.reveal h2,.reveal h3,.reveal h4{font-family:'DotGothic16',sans-serif;text-transform:none;letter-spacing:.05em}
+.reveal h1{color:var(--accent-color);text-shadow:0 0 20px rgba(255,0,255,.6);font-size:2.3em!important;line-height:1.25}
+.reveal h2{color:var(--main-color);text-shadow:0 0 15px rgba(0,255,204,.5);font-size:1.45em!important;margin:0 0 .35em!important;line-height:1.3}
+.reveal h3{font-size:1.02em!important;margin:0 0 .35em!important}
+.reveal p,.reveal li{line-height:1.55}
+.glass-card{background:var(--card-bg);border:2px solid var(--border-color);border-radius:12px;padding:.7em .9em!important;box-shadow:0 8px 32px 0 rgba(0,0,0,.37);margin:.25em 0;text-align:left;width:100%;box-sizing:border-box}
+.glass-card.mint{border-color:var(--main-color);background:rgba(0,255,204,.03)}
+.glass-card.pink{border-color:var(--accent-color);background:rgba(255,0,85,.03)}
+.glass-card.yel{border-color:var(--yellow);background:rgba(255,234,0,.03)}
+.glass-card .t{font-weight:bold;font-size:1.05em;display:block;margin-bottom:.2em}
+.mint .t,.hl{color:var(--main-color);font-weight:bold}
+.pink .t,.ac{color:var(--accent-color);font-weight:bold}
+.yel .t,.yl{color:var(--yellow);font-weight:bold}
+.glass-card p{margin:.2em 0 0;color:#ddd}
+.glass-card ul,.glass-card ol{margin:.2em 0 0 1.1em;color:#ddd}
+.glass-card li{margin:.12em 0}
+.kicker{font-family:'DotGothic16',sans-serif;font-size:.78em;color:var(--accent-color);letter-spacing:.12em;margin-bottom:.3em;align-self:flex-start}
+.kicker .no{display:inline-block;background:var(--accent-color);color:#05050a;padding:0 .45em;border-radius:4px;margin-right:.5em;font-weight:bold}
+.lead{font-size:1.02em;color:#ddd;margin:0 0 .55em!important;align-self:flex-start;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8em;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;width:100%}
+.banner{width:100%;box-sizing:border-box;border-radius:8px;padding:.55em .9em;font-weight:bold;color:#fff;margin-top:.55em;text-align:center;line-height:1.55}
+.banner.mint{background:rgba(0,255,204,.08);border:1px solid rgba(0,255,204,.35)}
+.banner.pink{background:rgba(255,0,85,.08);border:1px solid rgba(255,0,85,.35)}
+.banner.yel{background:rgba(255,234,0,.07);border:1px solid rgba(255,234,0,.35)}
+.small{font-size:.88em;color:#aab}
+.reveal table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:.92em;margin:.2em 0;background:rgba(0,0,0,.35);border:1px solid var(--border-color);border-radius:10px;overflow:hidden}
+.reveal table.gt th,.reveal table.gt td{border:none;border-bottom:1px solid var(--border-color);padding:.42em .7em;text-align:left;vertical-align:top;line-height:1.5}
+.reveal table.gt th{background:rgba(0,255,204,.1);color:var(--main-color);font-family:'DotGothic16',sans-serif;font-weight:normal}
+.reveal table.gt tr:last-child td{border-bottom:none}
+.reveal table.gt td:first-child{white-space:nowrap;color:var(--yellow);font-weight:bold}
+.reveal table.gt td.wrap{white-space:normal}
+.tag{display:inline-block;font-family:'DotGothic16',sans-serif;background:rgba(255,234,0,.15);border:1px solid var(--yellow);color:var(--yellow);border-radius:4px;padding:0 .35em;margin-right:.35em;font-size:.95em}
+.timeline-bar{display:flex;justify-content:space-between;align-items:stretch;margin:.3em 0 .5em;background:rgba(255,255,255,.02);padding:.45em;border-radius:10px;border:1px solid var(--border-color);width:100%;box-sizing:border-box}
+.timeline-step{text-align:center;padding:.35em;border-radius:6px;background:rgba(0,0,0,.5);border:1px solid var(--border-color);flex:1;display:flex;flex-direction:column;justify-content:center}
+.step-time{font-size:.85em;color:var(--accent-color);font-weight:bold;margin-bottom:2px;font-family:'DotGothic16',sans-serif}
+.step-name{font-size:.82em;font-weight:bold;line-height:1.35}
+.timeline-arrow{color:var(--main-color);font-weight:bold;font-size:1.2em;display:flex;align-items:center;justify-content:center;padding:0 .2em}
+.prompt{font-family:'Inter',"Yu Gothic",sans-serif;background:rgba(0,0,0,.55);border:1px dashed var(--main-color);border-radius:8px;padding:.5em .8em;color:#e8fffa;margin:.25em 0 0;line-height:1.6;font-size:.92em}
+.prompt::before{content:'▶ COPY';display:block;font-family:'DotGothic16',sans-serif;font-size:.72em;color:var(--main-color);letter-spacing:.15em;margin-bottom:.15em}
+.checks{list-style:none!important;margin:.2em 0 0!important;padding:0}
+.checks li{position:relative;padding-left:1.4em!important}
+.checks li::before{content:'□';position:absolute;left:0;color:var(--main-color)}
+.checks.ng li::before{content:none}
+.steps li::marker{color:var(--main-color);font-weight:bold}
+.jump{display:inline-block;font-family:'DotGothic16',sans-serif;font-size:.72em;font-weight:normal;color:#05050a!important;background:var(--main-color);border-radius:999px;padding:.05em .7em;margin:.1em .15em;text-decoration:none!important;white-space:nowrap;box-shadow:0 0 8px rgba(0,255,204,.45);vertical-align:middle;letter-spacing:.03em}
+.jump:hover{background:#fff;box-shadow:0 0 14px rgba(0,255,204,.9)}
+.backline{margin-top:.5em!important;text-align:center}.backline .jump{background:var(--accent-color);box-shadow:0 0 8px rgba(255,0,255,.45);font-size:.85em}
+.quicknav{position:fixed;top:10px;right:14px;z-index:50;display:flex;gap:8px}
+.quicknav a{font-family:'DotGothic16',sans-serif;font-size:clamp(12px,1vw,18px);color:#fff!important;text-decoration:none;background:rgba(15,15,30,.85);border:1px solid var(--accent-color);border-radius:6px;padding:4px 10px;box-shadow:0 0 8px rgba(255,0,255,.35)}
+.quicknav a:hover{background:var(--accent-color);color:#05050a!important}
+.backbtn{position:fixed;left:14px;bottom:14px;z-index:60;font-family:'DotGothic16',sans-serif;font-size:clamp(14px,1.25vw,24px);color:#05050a;background:var(--yellow);border:none;border-radius:8px;padding:.35em .9em;cursor:pointer;box-shadow:0 0 14px rgba(255,234,0,.6);max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:backPulse 1.6s ease-in-out 2}
+.backbtn:hover{background:#fff}
+.backbtn[hidden]{display:none}
+@keyframes backPulse{50%{box-shadow:0 0 26px rgba(255,234,0,1)}}
+.slack{background:#1a1d21;border:1px solid #3a3f45;border-radius:10px;text-align:left;overflow:hidden;font-family:"Yu Gothic","Meiryo",sans-serif;width:100%;box-sizing:border-box}
+.slack-h{background:#2c2f33;color:#d1d2d3;font-weight:bold;padding:.3em .7em;font-size:.82em}
+.slack-m{padding:.4em .8em;font-size:.8em;color:#d1d2d3;line-height:1.55;border-top:1px solid #2c2f33}
+.slack-name{display:block;font-weight:bold;color:#fff;margin-bottom:.1em}
+.slack .lnk{color:#1d9bd1;text-decoration:underline}
+.reveal-viewport{max-width:100%!important;max-height:100%!important}
+.reveal .slides{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;inset:0!important;margin:0!important;transform:none!important}
+.reveal .slides section{width:100%!important;height:100%!important;max-width:100%!important;max-height:96vh!important;box-sizing:border-box!important;padding:2.2vh 3.2vw!important;min-height:100%!important;top:0!important;left:0!important;display:flex!important;flex-direction:column!important;justify-content:safe center!important;align-items:center!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:clamp(16px,min(2.15vw,3.9vh),46px)}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.timeline-bar{flex-wrap:wrap}.timeline-arrow{display:none}.reveal .slides section{justify-content:flex-start!important;font-size:15px}.reveal table.gt td:first-child{white-space:normal}.quicknav{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}.reveal .slides section#title{padding-top:64px!important;justify-content:flex-start!important}}
+
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;width:100%;margin:.3em 0}
+.shots figure{margin:0}.shots img{width:100%;height:19vh;object-fit:cover;border-radius:10px;border:2px solid var(--border-color);display:block}
+.shots figcaption{font-size:.72em;color:#aab;margin-top:.25em;text-align:left}
+.shots.two{grid-template-columns:1fr 1fr}.shots.two img{height:24vh}
+.heroimg{width:100%;height:34vh;object-fit:cover;border-radius:12px;border:2px solid var(--main-color);display:block;box-shadow:0 0 18px rgba(0,255,204,.35)}
+.sideimg{width:100%;height:100%;max-height:52vh;object-fit:cover;border-radius:12px;border:2px solid var(--border-color);display:block}
+.charimg{height:30vh;border-radius:12px;border:2px solid var(--yellow);background:rgba(255,234,0,.05);display:block;margin:0 auto;padding:.3em}
+.flowimg{width:100%;height:30vh;object-fit:cover;border-radius:12px;border:2px solid var(--accent-color);display:block;box-shadow:0 0 18px rgba(255,0,255,.3)}
+.layer-view{position:relative;width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2px solid var(--border-color);overflow:hidden;background:#0a0f1e}
+canvas.relief-view{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2px solid var(--border-color);display:block;background:#0a0f1e}
+img.plain-art{width:100%;aspect-ratio:16/9;flex:none;border-radius:12px;border:2px solid var(--border-color);display:block;object-fit:cover}
+.layer-hero{width:46%;max-height:34vh;margin:0 auto;border-color:var(--main-color);box-shadow:0 0 18px rgba(0,255,204,.35)}
+@media (max-width:760px){.shots{grid-template-columns:1fr}.shots img,.shots.two img{height:auto}}
+</style>
+</head>
+<body>
+<button id="backbtn" class="backbtn" type="button" hidden>◀ 戻る</button>
+<nav class="quicknav"><a href="#/sheet-map">📋 シート</a><a href="#/sheet-example">✍️ 記入例</a><a href="#/ask-basic">🤖 頼み方</a><a href="#/ask-examples">💬 指示文</a><a href="#/check">✅ 提出チェック</a></nav>
+<div class="reveal">
+<div class="slides">
+<!-- 01 表紙 -->
+<section id="title"><div class="kicker"><span class="no">00</span>即戦力ゲームプログラミング 補足</div>
+<h1>判定シートの書き方と、<span class="ac">Museへの頼み方</span></h1>
+<p class="sub">今日の課題の補足資料。シートの記入例と、そのまま使える指示文つき</p>
+<p class="meta">2026.12.17（木）1限　4Dクラス・626教室　担当：千野正登（ゲームクリエイター科）</p>
+<aside class="notes">授業中の補足資料。提出シートが分かりづらい、Museへの指示の出し方が分かりづらい、という声を受けて追加した。記入例と指示文テンプレートが中心。</aside>
+</section>
+
+<!-- 01 シートの全体像 -->
+<section id="sheet-map"><div class="kicker"><span class="no">01</span>判定シート ─ 7項目で何を書くか</div>
+<h2>1項目1〜3行でいい。長文は不要。</h2>
+<table class="gt"><tr><th>項目</th><th>書くこと</th><th>書き方の例</th></tr>
+<tr><td>リンク</td><td class="wrap">見つけた投稿・記事のURLと日付</td><td class="wrap">https://…（12/17にXで発見）</td></tr>
+<tr><td>主張</td><td class="wrap">何ができると言っているか、一文で</td><td class="wrap">「○○で△△が□倍速くなる」</td></tr>
+<tr><td>出どころ</td><td class="wrap">誰の主張か。本人か紹介者か</td><td class="wrap">開発者本人の投稿／ニュース記事の紹介</td></tr>
+<tr><td>照合</td><td class="wrap">公式で裏が取れた点／取れなかった点</td><td class="wrap">料金は公式で確認。性能の数字は未確認</td></tr>
+<tr><td>安全</td><td class="wrap">課金・アカウント・公開・ライセンス</td><td class="wrap">無料、アカウント不要、MITライセンス</td></tr>
+<tr><td>実測</td><td class="wrap">小さく試した結果と数字（無理なら計画）</td><td class="wrap">サンプル実行で○○ms。または「招待待ち」</td></tr>
+<tr><td>判定</td><td class="wrap">本導入／限定試行（条件）／見送り（理由）</td><td class="wrap">限定試行：卒業制作の○○場面だけ</td></tr>
+</table>
+<div class="banner mint">分からない項目は<span class="hl">「未確認」と書く</span>。空欄や想像で埋めるより、未確認と書く方が判定として正しい。</div>
+<aside class="notes">7項目の意味と粒度を示す表。1項目1〜3行で十分で、長文は求めていないことを最初に伝える。</aside>
+</section>
+
+<!-- 02 記入例 -->
+<section id="sheet-example"><div class="kicker"><span class="no">02</span>記入例 ─ Naniteデモの場合</div>
+<h2>埋まると、こうなる。</h2>
+<div class="prompt">Xの投稿（12/16夜に発見、UE5 Naniteのブラウザ再現デモ、25秒動画）
+128ポリゴン単位のCluster分割と画面誤差LODで、描画量を大幅に抑えて見た目を保てる
+作った本人の投稿。本物との差や限界も自分で明記していた
+Naniteの仕組みとして中核の説明は正確。投稿の数字（描画約16万〜19万）は条件不明で未確認
+課金なし、アカウント不要。教材として再現する分には問題なし
+教材デモを再現。総ポリゴン数547,840→描画約29,600、削減率94.6%
+本導入（教材として公開）。理由：仕組みが実測で確認でき、見せて学べる形になった</div>
+<div class="banner mint">この粒度で十分。<span class="hl">主張・照合・実測・判定がつながっていれば</span>、短くても判定として成立する。</div>
+<aside class="notes">授業で扱ったNaniteを記入例にした。自分の題材でも同じ粒度で書けばよいことを示す。</aside>
+</section>
+
+<!-- 03 詰まり -->
+<section id="stuck"><div class="kicker"><span class="no">03</span>よくある詰まりと、抜け方</div>
+<h2>詰まった所を書くのも、提出物になる。</h2>
+<div class="grid3">
+<div class="glass-card mint"><h3>✍️ 主張が一文で書けない</h3><p>「何が」「どうなる」の2つだけ抜き出す。数字があれば数字を入れる。書けない場合は「主張が曖昧で一文にできない」と書く。それ自体が照合結果。</p></div>
+<div class="glass-card"><h3>🔍 公式が見つからない</h3><p>見つからないこと自体を「一次情報なし、未確認」と記録する。紹介記事しかない技術は、その時点で判定が保留寄りになる。</p></div>
+<div class="glass-card yel"><h3>🧪 実測できない</h3><p>課金・アカウント作成・招待制・対応OS外など、試せない理由を書いて、実測計画（何をどう測れば判定できるか）を添える。<span class="yl">計画がある保留は正規の提出</span>。</p></div>
+</div>
+<aside class="notes">演習で実際に詰まる3パターン。どれも「書けない」ではなく「詰まった理由を書く」ことで提出物になる。</aside>
+</section>
+
+<!-- 04 Museへの頼み方 基本形 -->
+<section id="ask-basic"><div class="kicker"><span class="no">04</span>Museへの頼み方 ─ 基本形</div>
+<h2>リンクと、やってほしいことを渡す。</h2>
+<div class="prompt">この技術を取り込むか判定したいです。
+リンク：https://…
+
+次の順で調べて、判定シートの形でまとめてください。
+1. 主張を一文で（数字があれば数字も）
+2. 出どころ（本人の主張か、紹介か）
+3. 公式サイトやドキュメントなど一次情報で裏が取れるか
+4. 課金・アカウント・公開・ライセンスで注意点があるか
+5. 小さく試す方法と、測るべき数字
+分からない所は「未確認」と書いて、想像で埋めないでください。</div>
+<div class="banner mint">ポイントは3つ。<span class="hl">目的（判定したい）／順番（1〜5）／禁止（想像で埋めない）</span>。この3つが入ると、返ってくるものが安定する。</div>
+<aside class="notes">Museへの指示の基本形。目的・順番・禁止の3点セットが型。リンクを渡すだけで調査が始まる形にしてある。</aside>
+</section>
+
+<!-- 05 指示文の実例 -->
+<section id="ask-examples"><div class="kicker"><span class="no">05</span>指示文の実例 ─ 場面別</div>
+<h2>困っている所だけ、切り取って頼む。</h2>
+<div class="grid3">
+<div class="glass-card mint"><h3>🔍 照合させる</h3><p>「この主張を公式サイトで裏取りして。料金とライセンスと対応OSを確認して、記載が食い違っていたら教えて」</p></div>
+<div class="glass-card"><h3>🧪 実測させる</h3><p>「この道具を小さく試したい。試すための最小の手順と、測るべき数字を教えて。課金やアカウント作成が要る場合は、そこで止まって教えて」</p></div>
+<div class="glass-card yel"><h3>⚖️ 判定の壁打ち</h3><p>「ここまでの調査結果で、本導入／限定試行／見送りのどれが妥当か、理由と反対意見の両方を出して。最終判定は自分で決める」</p></div>
+</div>
+<div class="banner mint">全部を一度に頼まなくてよい。<span class="hl">今詰まっている所だけ</span>を切り取って頼む方が、返事も速くて正確になる。</div>
+<aside class="notes">場面別の指示文。特に実測の指示には「課金やアカウント作成が要る場合は止まって」を必ず入れる。判定は壁打ちまでで、最終決定は自分。</aside>
+</section>
+
+<!-- 06 分担 -->
+<section id="border"><div class="kicker"><span class="no">06</span>分担 ─ 任せてよいこと、自分でやること</div>
+<h2>調べるのはClaude、決めるのは自分。</h2>
+<div class="grid2">
+<div class="glass-card mint"><h3>🤖 Museに任せてよい</h3><p>主張の整理、一次情報の照合、食い違いの発見、実測の手順作り、ログや数字の整理、判定の壁打ち（理由と反対意見）。</p></div>
+<div class="glass-card yel"><h3>🧑 自分でやる</h3><p>課金とアカウント作成、公開の判断、最終判定（本導入／限定試行／見送り）、シートへの署名としての提出。<span class="yl">判定の責任は自分</span>にある。</p></div>
+</div>
+<div class="banner mint">Museの返事も主張の一つ。<span class="hl">数字や断定は、一次情報か実測で裏を取ってから</span>シートに書く。</div>
+<aside class="notes">分担の線引き。Museの出力も鵜呑みにせず、一次情報か実測で裏を取る。最終判定と課金・アカウント・公開は人間。</aside>
+</section>
+
+<!-- 07 提出チェック -->
+<section id="check"><div class="kicker"><span class="no">07</span>提出チェックリスト</div>
+<h2>投稿する前に、7つ確認。</h2>
+<div class="glass-card mint"><h3>✅ チェック</h3><p>①リンクがある　②主張が一文になっている　③出どころが書いてある　④照合の結果（未確認含む）がある　⑤安全面（課金・アカウント・ライセンス）に触れている　⑥実測の数字、または実測計画がある　⑦判定と理由がある。あわせて、他の人のシートで使えそうなもの1つを挙げたか。</p></div>
+<div class="banner yel">提出先は<span class="yl">#4dプログラマの今日の課題スレッド</span>。途中で止まった人は、止まった所と切り分けまででよい。</div>
+<aside class="notes">提出前の自己チェック。7項目＋他の人のシート1つ。未提出を防ぐための最後の確認。</aside>
+</section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:true,showNotes:false,width:'100%',height:'100%',margin:0,minScale:1,maxScale:1,plugins:[RevealNotes]});
+function fitSlide(s){if(!s)return;s.style.fontSize='';let fs=parseFloat(getComputedStyle(s).fontSize);let n=0;while(s.scrollHeight>s.clientHeight+1&&fs>14&&n<40){fs*=0.96;s.style.fontSize=fs+'px';n++}}
+function fitAll(){document.querySelectorAll('.slides>section').forEach(fitSlide)}
+Reveal.on('ready',()=>{document.fonts.ready.then(fitAll)});Reveal.on('slidechanged',e=>fitSlide(e.currentSlide));
+const backStack=[];const backBtn=document.getElementById('backbtn');
+function slideName(sec){const k=sec&&sec.querySelector('.kicker');if(!k)return 'タイトル';const no=k.querySelector('.no');return (no?no.textContent+' ':'')+k.textContent.replace(no?no.textContent:'','').trim().split(' ─ ')[0].slice(0,18)}
+function updateBack(){if(!backStack.length){backBtn.hidden=true;return}const t=backStack[backStack.length-1];backBtn.hidden=false;backBtn.textContent='◀ 戻る（'+t.name+'）'+(backStack.length>1?' ×'+backStack.length:'')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a)return;const cur=Reveal.getCurrentSlide();if('#/'+cur.id===a.getAttribute('href'))return;backStack.push({idx:Reveal.getIndices(),name:slideName(cur)});if(backStack.length>20)backStack.shift();updateBack()},true);
+function goBack(){const t=backStack.pop();if(!t)return;Reveal.slide(t.idx.h,t.idx.v);updateBack()}
+backBtn.addEventListener('click',goBack);
+addEventListener('keydown',e=>{if(e.key==='Backspace'&&backStack.length){e.preventDefault();goBack()}});
+addEventListener('load',fitAll);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+</script>
+<script src="assets/relief-viewer.js?v=20261123-relief6"></script>
+</body>
+</html>
