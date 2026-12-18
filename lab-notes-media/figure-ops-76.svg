@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+<text x="60" y="100" font-family="sans-serif" font-size="40" font-weight="bold" fill="#1a1a1a">State in the engine, pixels in the model</text>
+<text x="60" y="150" font-family="sans-serif" font-size="24" fill="#555">The Roblox Reality split — what must agree, and what may differ</text>
+<rect x="60" y="210" width="500" height="300" rx="16" fill="#1f6f5c"/>
+<text x="310" y="275" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="bold" fill="#ffffff">Game Engine</text>
+<text x="310" y="330" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#ffffff">Logic, physics, multiplayer</text>
+<text x="310" y="380" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#ffffff">State every player must agree on</text>
+<text x="310" y="450" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#cfe8df">Keeping the world correct</text>
+<rect x="640" y="210" width="500" height="300" rx="16" fill="#ffffff" stroke="#1f6f5c" stroke-width="3"/>
+<text x="890" y="275" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="bold" fill="#1a1a1a">Video World Model</text>
+<text x="890" y="330" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#1a1a1a">17B parameters, one frame at a time</text>
+<text x="890" y="380" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#1a1a1a">Redraws only how each frame looks</text>
+<text x="890" y="450" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#555">The dreaming (latency warped back)</text>
+<path d="M 568 360 l 64 0 m -14 -12 l 14 12 l -14 12" stroke="#1f6f5c" stroke-width="4" fill="none"/>
+<text x="60" y="575" font-family="sans-serif" font-size="22" fill="#555">Plain frame + style reference, streamed back photorealistic. Resolution, fps, latency: unpublished.</text>
+</svg>
