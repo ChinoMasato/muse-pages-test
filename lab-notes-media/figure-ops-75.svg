@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+<text x="60" y="100" font-family="sans-serif" font-size="40" font-weight="bold" fill="#1a1a1a">状態はエンジン、絵は生成モデル</text>
+<text x="60" y="150" font-family="sans-serif" font-size="24" fill="#555">Roblox Realityの分業 — 一致すべきものと、違ってよいもの</text>
+<rect x="60" y="210" width="500" height="300" rx="16" fill="#1f6f5c"/>
+<text x="310" y="275" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="bold" fill="#ffffff">ゲームエンジン</text>
+<text x="310" y="330" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#ffffff">ロジック・物理・マルチプレイ</text>
+<text x="310" y="380" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#ffffff">全員で一致しなければならない状態</text>
+<text x="310" y="450" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#cfe8df">世界を正しく保つ仕事</text>
+<rect x="640" y="210" width="500" height="300" rx="16" fill="#ffffff" stroke="#1f6f5c" stroke-width="3"/>
+<text x="890" y="275" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="bold" fill="#1a1a1a">Video World Model</text>
+<text x="890" y="330" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#1a1a1a">170億パラメータ・1コマずつ生成</text>
+<text x="890" y="380" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#1a1a1a">各フレームの見た目だけを描き直す</text>
+<text x="890" y="450" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#555">夢を見る仕事（遅延は再投影で補正）</text>
+<path d="M 568 360 l 64 0 m -14 -12 l 14 12 l -14 12" stroke="#1f6f5c" stroke-width="4" fill="none"/>
+<text x="60" y="575" font-family="sans-serif" font-size="22" fill="#555">素の画面＋スタイル参照 → 実写風フレームを端末へストリーム。解像度・fps・遅延は公式未公表。</text>
+</svg>
