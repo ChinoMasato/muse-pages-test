@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D-11『REBOOT OF HUMANITY』ルック評価 | ゲーム開発3Dクラス 2026-12-18</title>
+<style>
+body{background:#05050a;color:#e8e8f0;font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;margin:0;padding:24px;line-height:1.8}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:30px;margin:0 0 6px}
+h2{font-size:23px;margin:34px 0 10px;color:#7dffce}
+h3{font-size:19px;margin:24px 0 8px;color:#ffd76a}
+.sub{color:#9a9ab0;font-size:14px;line-height:1.7}
+a{color:#8ab4ff}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 18px;margin:14px 0}
+.shot{position:relative;margin:14px 0 6px;border:1px solid rgba(255,255,255,.18);border-radius:10px;overflow:hidden;background:#000}
+.shot img{display:block;width:100%;height:auto}
+.pin{position:absolute;z-index:3;background:rgba(20,4,10,.88);color:#fff;border:2px solid #ff5a7a;border-radius:999px;padding:2px 10px 2px 4px;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.7)}
+.pin b{display:inline-block;background:#ff5a7a;color:#fff;border-radius:999px;min-width:20px;height:20px;line-height:20px;text-align:center;margin-right:6px;padding:0 4px}
+.cap{color:#9a9ab0;font-size:13px;margin:4px 0 10px}
+ol.ann{padding-left:0;list-style:none;counter-reset:none}
+ol.ann li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 16px;margin:10px 0}
+ol.ann .num{display:inline-block;background:#ff5a7a;color:#fff;border-radius:999px;min-width:24px;height:24px;line-height:24px;text-align:center;font-weight:700;margin-right:8px;padding:0 5px}
+ol.ann .ttl{font-weight:700;color:#ffd76a;font-size:17px}
+ol.ann p{margin:6px 0}
+.adv{color:#c9f5e3}
+.adv::before{content:'どう作るか：';font-weight:700;color:#7dffce}
+.note{color:#9a9ab0;font-size:13px}
+</style></head><body><div class='wrap'><p><a href="../">← 一覧に戻る</a></p>
+<h1>3D-11『REBOOT OF HUMANITY』ルック評価</h1>
+<div class='sub'>最新動画の確認時点：12/15提出「画面録画 2026-12-15 143840.mp4」（22.4秒、534×302）<br>実プレイ判定ではなく、動画フレームの目視判定。商品レベルの同ジャンル作品と比較して劣っている部分に印を付けた。</div>
+<div class='card'>タイトル画面の絵は密度が高い。本編との落差が11チームで最も大きい。動画の解像度も低く、細部は確認しにくい。</div>
+<h2>画面1</h2>
+<div class='shot'><img src='shot1.jpg' alt='タイトル画面（動画5%付近）'><span class='pin' style='left:50%;top:35%;transform:translate(-50%,-50%)'><b>1</b>タイトルは強い</span><span class='pin' style='left:72%;top:62%;transform:translate(-50%,-50%)'><b>2</b>ボタンが平らな矩形</span></div>
+<div class='cap'>タイトル画面（動画5%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>1</span><span class='ttl'>タイトル画面の絵とロゴは商品レベルに近い</span><p>ピンクの髪のキャラクター、都市、ロゴが揃い、世界観が伝わる。弱さはこの画面ではなく、本編にその世界がないことにある。タイトルの都市と色を本編の基準にするのが近道になる。</p><p class='adv'>タイトルの都市・紫とシアンの光・キャラクターの色を本編の色基準として書き出す。get-prompt-from-image でタイトル絵から色と質感の指定を取り、本編の背景と敵の絵作りに使う。</p></li><li><span class='num'>2</span><span class='ttl'>START等のボタンが平らな青い矩形で、タイトルの絵と合っていない</span><p>ボタンは単色の矩形に白文字で、ロゴの金属感や光と画風が違う。商品レベルではボタンも世界観の素材で作る。</p><p class='adv'>ボタンを暗い金属板にシアンの縁取りにし、選択時に光るようにする。文字はロゴに近い書体に寄せる。</p></li></ol>
+<h2>画面2</h2>
+<div class='shot'><img src='shot2.jpg' alt='本編（動画50%付近）'><span class='pin' style='left:22%;top:68%;transform:translate(-50%,-50%)'><b>3</b>地面が灰色の平面</span><span class='pin' style='left:50%;top:42%;transform:translate(-50%,-50%)'><b>4</b>敵が灰色の球</span><span class='pin' style='left:48%;top:58%;transform:translate(-50%,-50%)'><b>5</b>主人公が水色の人形</span><span class='pin' style='left:15%;top:18%;transform:translate(0%,-50%)'><b>6</b>HPバーが平らな矩形</span><span class='pin' style='left:50%;top:92%;transform:translate(-50%,-50%)'><b>7</b>操作説明が常時表示</span><span class='pin' style='left:64%;top:62%;transform:translate(-50%,-50%)'><b>8</b>影と光が弱い</span></div>
+<div class='cap'>本編（動画50%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>3</span><span class='ttl'>本編の地面が灰色の平面で、画面の大部分を占める</span><p>地面は無地の灰色、空は水色のグラデーションだけで、都市も建物もない。商品レベルの三人称アクションは、地面・壁・遠景で場所を作る。ここは面積の大きい部分がすべて無地で、いちばん弱く見える。</p><p class='adv'>地面にコンクリートの継ぎ目と汚れ、壁と柱、遠くにタイトルの都市のシルエットを置く。pbr-ify でコンクリートと金属の質感を作り、紫とシアンの照明でタイトルの色に寄せる。まず小さな闘技場を1つ作り切る。</p></li><li><span class='num'>4</span><span class='ttl'>敵が灰色の球で、何と戦っているか分からない</span><p>敵は大きな灰色の球で、顔も武器もない。商品レベルでは敵の形で攻撃の予備動作が読める。タイトルの世界観とも結びつかない。</p><p class='adv'>球に目・装甲・発光部を付け、攻撃前に光る・膨らむなどの予備動作を入れる。animation-principles-3d の予備動作とフォロースルーを参考にする。倒したときに破片と光が出るようにする。</p></li><li><span class='num'>5</span><span class='ttl'>主人公が水色の単色の人形で、タイトルのキャラクターに見えない</span><p>主人公は単色の人形で、髪も服も武器もない。商品レベルでは主人公が画面の主役として最も作り込まれる。</p><p class='adv'>髪の色をピンクにし、黒い服とシアンの発光部を付ける。武器を持たせ、走る・避ける・撃つ動きに残像を付ける。低ポリでも色分けでタイトルの人物に寄せられる。</p></li><li><span class='num'>6</span><span class='ttl'>PLAYER HPとENEMY HPのバーが平らな矩形で、数字も小さい</span><p>緑と赤の矩形が左右に置かれているだけで、減り方が伝わらない。商品レベルではHPは枠・目盛り・減少時の演出で状態を伝える。</p><p class='adv'>バーに枠と目盛りを付け、減った部分が白く残る演出にする。敵HPは敵の頭上にも出す。被弾時に画面の縁が赤く光るなど、身体で分かる表示を足す。</p></li><li><span class='num'>7</span><span class='ttl'>画面下に操作説明が常時表示される</span><p>下端の操作説明が全編出続けている。商品レベルでは操作説明は開始時とポーズ画面に置く。</p><p class='adv'>開始直後に数秒出して消し、ポーズ画面にまとめる。避ける・撃つなど、今必要な操作だけを状況に応じて出す。</p></li><li><span class='num'>8</span><span class='ttl'>影が薄く、光源の向きも分からず、物が浮いて見える</span><p>球と主人公の影は小さく薄く、地面との接地感がない。商品レベルでは影と照明で物の位置と大きさが読める。</p><p class='adv'>影を濃く大きくし、主人公の足元に丸い影を付ける。夕方か夜の照明にして、紫とシアンの光源を置くとタイトルの雰囲気に近づく。</p></li></ol><p class='note'>実プレイ判定ではなく動画フレーム目視による評価。公開しない。</p></div></body></html>

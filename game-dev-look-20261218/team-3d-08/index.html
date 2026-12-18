@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D-08『SHOGI BLINK』ルック評価 | ゲーム開発3Dクラス 2026-12-18</title>
+<style>
+body{background:#05050a;color:#e8e8f0;font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;margin:0;padding:24px;line-height:1.8}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:30px;margin:0 0 6px}
+h2{font-size:23px;margin:34px 0 10px;color:#7dffce}
+h3{font-size:19px;margin:24px 0 8px;color:#ffd76a}
+.sub{color:#9a9ab0;font-size:14px;line-height:1.7}
+a{color:#8ab4ff}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 18px;margin:14px 0}
+.shot{position:relative;margin:14px 0 6px;border:1px solid rgba(255,255,255,.18);border-radius:10px;overflow:hidden;background:#000}
+.shot img{display:block;width:100%;height:auto}
+.pin{position:absolute;z-index:3;background:rgba(20,4,10,.88);color:#fff;border:2px solid #ff5a7a;border-radius:999px;padding:2px 10px 2px 4px;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.7)}
+.pin b{display:inline-block;background:#ff5a7a;color:#fff;border-radius:999px;min-width:20px;height:20px;line-height:20px;text-align:center;margin-right:6px;padding:0 4px}
+.cap{color:#9a9ab0;font-size:13px;margin:4px 0 10px}
+ol.ann{padding-left:0;list-style:none;counter-reset:none}
+ol.ann li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 16px;margin:10px 0}
+ol.ann .num{display:inline-block;background:#ff5a7a;color:#fff;border-radius:999px;min-width:24px;height:24px;line-height:24px;text-align:center;font-weight:700;margin-right:8px;padding:0 5px}
+ol.ann .ttl{font-weight:700;color:#ffd76a;font-size:17px}
+ol.ann p{margin:6px 0}
+.adv{color:#c9f5e3}
+.adv::before{content:'どう作るか：';font-weight:700;color:#7dffce}
+.note{color:#9a9ab0;font-size:13px}
+</style></head><body><div class='wrap'><p><a href="../">← 一覧に戻る</a></p>
+<h1>3D-08『SHOGI BLINK』ルック評価</h1>
+<div class='sub'>最新動画の確認時点：12/17提出「SHOGI BLINK_プレイ動画」（278.3秒）<br>実プレイ判定ではなく、動画フレームの目視判定。商品レベルの同ジャンル作品と比較して劣っている部分に印を付けた。</div>
+<div class='card'>以前の暗い盤面から、明るい空と茶色の足場の画面に変わっている。駒の可愛さはあるが、空と足場の面積が大きい分、無地が目立つ。</div>
+<h2>画面1</h2>
+<div class='shot'><img src='shot1.jpg' alt='タイトル画面（動画2%付近）'><span class='pin' style='left:50%;top:45%;transform:translate(-50%,-50%)'><b>1</b>タイトルが黒地に文字だけ</span></div>
+<div class='cap'>タイトル画面（動画2%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>1</span><span class='ttl'>タイトル画面が黒地にロゴとボタンだけで、駒の魅力が出ていない</span><p>金の駒とロゴは意匠があるが、画面の大部分が黒い空白。商品レベルではタイトルで遊びの絵（駒が跳ぶ様子など）を見せる。本編は明るい空なのに、タイトルだけ暗く、印象がつながらない。</p><p class='adv'>背景を本編と同じ空にし、駒たちが足場を跳ぶ絵を置く。ロゴの金色は残し、ボタンは木の駒風にする。タイトルと本編の色を揃えるだけで一体感が出る。</p></li></ol>
+<h2>画面2</h2>
+<div class='shot'><img src='shot2.jpg' alt='本編（動画30%付近）'><span class='pin' style='left:50%;top:35%;transform:translate(-50%,-50%)'><b>2</b>空が無地で広い</span><span class='pin' style='left:50%;top:78%;transform:translate(-50%,-50%)'><b>3</b>足場が茶色のブロック</span><span class='pin' style='left:50%;top:18%;transform:translate(-50%,-50%)'><b>4</b>上部HUDが重なる</span><span class='pin' style='left:30%;top:55%;transform:translate(-50%,-50%)'><b>5</b>利き表示が線の束</span></div>
+<div class='cap'>本編（動画30%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>2</span><span class='ttl'>空が水色の無地で、画面の半分以上を占める</span><p>太陽と小さい雲だけで、遠くの山も街もない。商品レベルの横スクロールは背景を2〜3層に分け、動く速さの差で奥行きを作る。ここは面積の大きい空が無地で、いちばん弱く見える。</p><p class='adv'>遠景に山と将棋盤の格子を薄く置き、中景に雲と木、近景に足場を置く。flat-illustify で色数を絞った背景を数枚作り、ステージごとに色を変える（朝・昼・夕）。</p></li><li><span class='num'>3</span><span class='ttl'>足場が茶色の四角の繰り返しで、上面の緑の線だけが手がかり</span><p>地面も足場も同じ茶色のブロックで、将棋盤らしさも木の質感もない。商品レベルでは足場の上面・側面・端で形を作り、乗れる場所が絵で分かる。</p><p class='adv'>上面を木目、側面を土か石にし、端に角を付ける。将棋盤の格子を地面に薄く入れると題材が絵に出る。lowpoly-painted-texture の手描き風を2Dの足場テクスチャに転用する。</p></li><li><span class='num'>4</span><span class='ttl'>評価値バーと持ち駒パネルが雲と重なり、文字が小さい</span><p>上部の2つのパネルは黄色い地に小さい文字で、空の雲と重なって読みにくい。商品レベルではHUDの置き場所を固定し、背景と重ならない余白を取る。</p><p class='adv'>パネルを画面上端に寄せ、影を付けて浮かせる。評価値は数字を大きくし、有利不利で色を変える。持ち駒は駒の絵を大きくし、使える駒を光らせる。</p></li><li><span class='num'>5</span><span class='ttl'>駒の利き表示が細い線と矢印の束で、画面が散らかる</span><p>ピンクと緑の線が駒の周りに放射状に出て、どの駒がどこへ行けるか読みにくい。商品レベルでは移動先をマスの光で示し、線は最小限にする。</p><p class='adv'>移動先のマスを丸く光らせ、経路は点線1本にする。敵の利きは赤い半透明のマスで示す。表示の色は味方＝緑、敵＝赤で固定する。</p></li></ol>
+<h2>画面3</h2>
+<div class='shot'><img src='shot3.jpg' alt='本編・足場区間（動画70%付近）'><span class='pin' style='left:50%;top:60%;transform:translate(-50%,-50%)'><b>6</b>駒が小さい</span><span class='pin' style='left:78%;top:62%;transform:translate(-50%,-50%)'><b>7</b>敵駒との区別が弱い</span><span class='pin' style='left:50%;top:88%;transform:translate(-50%,-50%)'><b>8</b>画面下が空白</span></div>
+<div class='cap'>本編・足場区間（動画70%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>6</span><span class='ttl'>駒が小さく、漢字と表情が読みにくい</span><p>駒には足と顔があるが、小さくて漢字も表情も潰れている。商品レベルでは主人公の駒が画面で最も大きく、感情が伝わる。</p><p class='adv'>駒を1.5〜2倍にし、漢字の線を太くする。跳ぶときに伸び縮みする動きと影を付け、着地で小さく潰れる。animation-principles-3d の予備動作を2Dの跳躍にも使う。</p></li><li><span class='num'>7</span><span class='ttl'>味方と敵の駒の区別が色の濃淡だけで弱い</span><p>玉と金が並んでも、どちらが敵か一目で分かりにくい。商品レベルでは敵は色・向き・表情で区別する。</p><p class='adv'>敵は赤い輪郭と怒り顔、味方は金の輪郭と通常顔にする。敵の頭上に小さい印を付ける。瞬撃できる相手は光らせる。</p></li><li><span class='num'>8</span><span class='ttl'>足場の下が空のままで、落下の危険が絵で伝わらない</span><p>足場の下は空が続くだけで、落ちたらどうなるか分からない。商品レベルでは下に雲海や盤面外の暗さなど、危険の絵を用意する。</p><p class='adv'>下部に雲海か将棋盤の縁を置き、落ちると駒が回転して小さくなる演出を付ける。画面外へ落ちる前に矢印で警告する。</p></li></ol><p class='note'>実プレイ判定ではなく動画フレーム目視による評価。公開しない。</p></div></body></html>

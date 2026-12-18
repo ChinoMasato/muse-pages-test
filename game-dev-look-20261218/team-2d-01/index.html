@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2D-01『品詞之塔』ルック確認 | ゲーム開発 2026-12-18</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>body{background:#05050a;color:#e8e8f0;font-family:'DotGothic16',sans-serif;margin:0;padding:24px}
+.wrap{max-width:980px;margin:0 auto} h1{font-size:30px;margin:0 0 6px} h2{font-size:23px;margin:28px 0 10px;color:#7dffce}
+.sub{color:#9a9ab0;font-size:14px;line-height:1.8} a{color:#8ab4ff}
+.shot{position:relative;margin:14px 0 6px;border:1px solid rgba(255,255,255,.18);border-radius:10px;overflow:hidden;line-height:0}
+.shot img{width:100%;display:block}
+.mark{position:absolute;transform:translate(-50%,-50%);background:rgba(255,45,85,.94);color:#fff;font-size:13px;line-height:1.3;padding:3px 9px 3px 4px;border-radius:999px;border:2px solid #fff;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.55)}
+.mark b{display:inline-block;background:#fff;color:#d81b4c;border-radius:50%;width:19px;height:19px;line-height:19px;text-align:center;margin-right:5px;font-size:12px}
+.cap{color:#9a9ab0;font-size:13px;margin:4px 0 18px;line-height:1.6}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px 17px;margin:11px 0;line-height:1.85;font-size:15.5px}
+.card .no{display:inline-block;background:#ff2d55;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:13px;margin-right:8px}
+.card .ttl{color:#ffd76a;font-size:17px} .adv{color:#c9f5df} .adv::before{content:'アドバイス：';color:#7dffce}
+.note{color:#9a9ab0;font-size:13px;line-height:1.8;margin-top:26px}</style></head><body><div class="wrap">
+<p><a href="../">← 一覧に戻る</a></p>
+<h1>2D-01『品詞之塔』</h1>
+<div class="sub">最新動画の確認時点: 12/16提出「HTML版　品詞之塔 Prototype4.mp4」（6分22秒）<br>
+判定は実プレイではなく、最新通し動画のフレーム目視による「見た目」の確認です。音と操作の感触は判定していません。物差しはSteamで売れている同ジャンルの商品レベルのゲームの画面で、印は画面の中で弱いところ（面積の大きい順を意識して付けています）。</div>
+<h2>スクショと印</h2>
+<div class="shot"><img src="2D-01_03.jpg" alt="人物選択画面"><span class="mark" style="left:50%;top:88%"><b>1</b>背景が無地の余白</span><span class="mark" style="left:22%;top:38%"><b>2</b>人物が漢字だけ・説明が小さい</span></div><p class="cap">人物選択画面（最新動画のフレーム）</p><div class="shot"><img src="2D-01_35.jpg" alt="カードバトル画面"><span class="mark" style="left:30%;top:62%"><b>3</b>カードの文字が小さい・多い</span><span class="mark" style="left:50%;top:24%"><b>4</b>敵の姿が無い</span></div><p class="cap">カードバトル画面（最新動画のフレーム）</p><div class="shot"><img src="2D-01_93.jpg" alt="ボス戦「無文法の大君」"><span class="mark" style="left:45%;top:32%"><b>5</b>ボスが名前とHPバーだけ</span><span class="mark" style="left:50%;top:97%"><b>6</b>タスクバーが映っている</span></div><p class="cap">ボス戦「無文法の大君」（最新動画のフレーム）</p>
+<h2>指摘とアドバイス（印の番号に対応）</h2>
+<div class="card"><span class="no">1</span><span class="ttl">背景が無地の余白</span><br>生成り色の無地が画面の大半で、塔を登る世界観の絵が無い。商品レベルのデッキ構築ゲームは敵の姿と場所の絵で舞台を作る。<br><span class="adv">背景に塔の内壁・窓・階層表示を入れ、登るにつれて景色を変える。余白は紙の質感と装飾枠で埋める。</span></div><div class="card"><span class="no">2</span><span class="ttl">人物が漢字だけ・説明が小さい</span><br>人物の姿が無く、漢字の下に小さい説明文が詰まっている。<br><span class="adv">姿の絵を大きく出し、説明は3行まで。画風は和紙と墨に寄せ、flat-illustifyで質感を落として揃える。</span></div><div class="card"><span class="no">3</span><span class="ttl">カードの文字が小さい・多い</span><br>読まないと分からないカードになっている。商品のカードは絵と短い効果文で一目で分かる。<br><span class="adv">絵（品詞アイコン）と効果文2行までに絞り、詳細はホバーで出す。</span></div><div class="card"><span class="no">4</span><span class="ttl">敵の姿が無い</span><br>文の箱と文字だけで、戦う相手の絵が無い。<br><span class="adv">漢字が崩れた姿や墨の怪物など、題材に合った敵の絵を入れる。</span></div><div class="card"><span class="no">5</span><span class="ttl">ボスが名前とHPバーだけ</span><br>看板のボスの姿が無く、山場の絵にならない。<br><span class="adv">ボスを大きく描き、文が完成したら文字が組み上がって飛ぶ演出と効果音（lumina-sfx）を入れる。</span></div><div class="card"><span class="no">6</span><span class="ttl">タスクバーが映っている</span><br>作品の画面ではないものが常時見えている。<br><span class="adv">全画面で録画する。</span></div>
+<h2>まとめ</h2>
+<div class="card">読みやすさはあるが、絵の世界が無いことが一番の差。敵の絵を入れるのが最優先。</div>
+<p class="note">共有skills（pixel-artify / flat-illustify / illust-upscale / artifact-fix / get-prompt-from-image / lumina-sfx / html2exe-cli）は、画風の統一・素材の拡大・効果音生成などに使えます。素材を作る前に、まず「画面の中で一番弱いところ（面積の大きい部分）」から直すのが近道です。</p>
+</div></body></html>

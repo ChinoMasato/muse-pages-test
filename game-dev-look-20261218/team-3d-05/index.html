@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D-05『単語ノベル』ルック評価 | ゲーム開発3Dクラス 2026-12-18</title>
+<style>
+body{background:#05050a;color:#e8e8f0;font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;margin:0;padding:24px;line-height:1.8}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:30px;margin:0 0 6px}
+h2{font-size:23px;margin:34px 0 10px;color:#7dffce}
+h3{font-size:19px;margin:24px 0 8px;color:#ffd76a}
+.sub{color:#9a9ab0;font-size:14px;line-height:1.7}
+a{color:#8ab4ff}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 18px;margin:14px 0}
+.shot{position:relative;margin:14px 0 6px;border:1px solid rgba(255,255,255,.18);border-radius:10px;overflow:hidden;background:#000}
+.shot img{display:block;width:100%;height:auto}
+.pin{position:absolute;z-index:3;background:rgba(20,4,10,.88);color:#fff;border:2px solid #ff5a7a;border-radius:999px;padding:2px 10px 2px 4px;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.7)}
+.pin b{display:inline-block;background:#ff5a7a;color:#fff;border-radius:999px;min-width:20px;height:20px;line-height:20px;text-align:center;margin-right:6px;padding:0 4px}
+.cap{color:#9a9ab0;font-size:13px;margin:4px 0 10px}
+ol.ann{padding-left:0;list-style:none;counter-reset:none}
+ol.ann li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 16px;margin:10px 0}
+ol.ann .num{display:inline-block;background:#ff5a7a;color:#fff;border-radius:999px;min-width:24px;height:24px;line-height:24px;text-align:center;font-weight:700;margin-right:8px;padding:0 5px}
+ol.ann .ttl{font-weight:700;color:#ffd76a;font-size:17px}
+ol.ann p{margin:6px 0}
+.adv{color:#c9f5e3}
+.adv::before{content:'どう作るか：';font-weight:700;color:#7dffce}
+.note{color:#9a9ab0;font-size:13px}
+</style></head><body><div class='wrap'><p><a href="../">← 一覧に戻る</a></p>
+<h1>3D-05『単語ノベル』ルック評価</h1>
+<div class='sub'>最新動画の確認時点：12/17提出「renai_proto2_unity - Main - Windows, Mac, Linux - Unity 2022.3.47f1 _DX11_ 2026-12-17 11-13-39.mp4」（35.6秒）<br>実プレイ判定ではなく、動画フレームの目視判定。商品レベルの同ジャンル作品と比較して劣っている部分に印を付けた。</div>
+<div class='card'>動画はUnityエディタ画面のまま。単語を選んで文を作る核の画面は、この動画の範囲に映っていない。</div>
+<h2>画面1</h2>
+<div class='shot'><img src='shot1.jpg' alt='タイトル画面（動画10%付近、エディタ内）'><span class='pin' style='left:50%;top:50%;transform:translate(-50%,-50%)'><b>1</b>エディタ画面のまま</span><span class='pin' style='left:70%;top:62%;transform:translate(-50%,-50%)'><b>2</b>タイトルの文字が絵に溶ける</span><span class='pin' style='left:70%;top:80%;transform:translate(-50%,-50%)'><b>3</b>開始ボタンが小さい</span></div>
+<div class='cap'>タイトル画面（動画10%付近、エディタ内）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>1</span><span class='ttl'>動画全体がUnityエディタ画面で、ゲーム画面が右下の小さい窓だけ</span><p>立ち絵と背景画の密度は高いのに、エディタのUIが画面の半分以上を占める。商品レベルの紹介では絵の良さがそのまま伝わる形で見せる。ここは絵の格に対して見せ方が大きく損をしている。</p><p class='adv'>ビルドして全画面で録画する。タイトル→単語選択→反応→結果までを通しで撮る。核である単語選択の画面が映っていないため、まずそこを撮る。</p></li><li><span class='num'>2</span><span class='ttl'>タイトル文字が背景の夕景と重なり、読みにくい</span><p>「ことばを紡ぐ恋愛シミュレーション」の文字は装飾的だが、明るい背景の上で輪郭が弱い。商品レベルではタイトルは画面で最も強く読める文字になる。</p><p class='adv'>文字に濃い縁取りと影を付け、背後に薄い暗幕を敷く。サブタイトルは小さくし、階層をはっきりさせる。illust-upscale でタイトル絵の解像度を上げ、文字の輪郭を保つ。</p></li><li><span class='num'>3</span><span class='ttl'>「ゲームスタート」ボタンが小さく、押せる場所として弱い</span><p>ボタンは絵の下部に小さく置かれ、他の選択肢（続きから・設定等）も見えない。商品レベルでは開始ボタンが大きく、選択肢の並びも揃っている。</p><p class='adv'>ボタンを大きくし、続きから・設定・終了を同じ形で並べる。ホバーで光る、押すと音が鳴るなど、反応を付ける。</p></li></ol>
+<h2>画面2</h2>
+<div class='shot'><img src='shot2.jpg' alt='夜の街の場面（動画70%付近、エディタ内）'><span class='pin' style='left:70%;top:55%;transform:translate(-50%,-50%)'><b>4</b>立ち絵と背景が一枚絵</span><span class='pin' style='left:82%;top:62%;transform:translate(-50%,-50%)'><b>5</b>吹き出しが小さい</span><span class='pin' style='left:58%;top:82%;transform:translate(-50%,-50%)'><b>6</b>名前表示が埋もれる</span></div>
+<div class='cap'>夜の街の場面（動画70%付近、エディタ内）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>4</span><span class='ttl'>キャラクターと背景が一枚の絵になっていて、表情の変化が見えない</span><p>森や夜の街の絵は細かいが、キャラクターの表情や姿勢が場面ごとに変わる様子が動画では確認できない。商品レベルのノベルは、表情差分と立ち絵の動きで反応を伝える。</p><p class='adv'>キャラクターを背景と分けて立ち絵にし、笑顔・驚き・照れの表情差分を用意する。artifact-fix で絵の崩れを直し、flat-illustify で背景と立ち絵の色数を揃える。反応の瞬間に小さく跳ねる動きを付ける。</p></li><li><span class='num'>5</span><span class='ttl'>心の声の吹き出しが小さく、文字も小さい</span><p>右上の吹き出しは小さく、読む前に場面が進む。商品レベルでは台詞は画面下部の決まった場所に、十分な大きさで出る。</p><p class='adv'>台詞は下部の半透明の枠に大きく出し、名前タグを付ける。心の声は色を変えるなど、種類で見分けられるようにする。文字送りの速度と既読スキップも用意する。</p></li><li><span class='num'>6</span><span class='ttl'>キャラクター名の表示が絵の上に小さく置かれ、読めない</span><p>左下の名前は背景の模様と重なって読めない。商品レベルでは名前は台詞枠と一体で、常に同じ場所に出る。</p><p class='adv'>名前は台詞枠の左上にタグとして置き、キャラクターごとに色を決める。</p></li></ol>
+<h2>画面3</h2>
+<div class='shot'><img src='shot3.jpg' alt='行き先マップ（動画97%付近、エディタ内）'><span class='pin' style='left:70%;top:55%;transform:translate(-50%,-50%)'><b>7</b>マップが平らな円</span><span class='pin' style='left:70%;top:88%;transform:translate(-50%,-50%)'><b>8</b>下部の説明が極小</span></div>
+<div class='cap'>行き先マップ（動画97%付近、エディタ内）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>7</span><span class='ttl'>行き先マップが淡い色の円と四角のラベルで、絵の格差が大きい</span><p>タイトルや場面の絵は細かいのに、マップは平らな色面と濃紺のラベルだけ。商品レベルでは画面が変わっても画風と密度を揃える。ここは落差がいちばん大きい。</p><p class='adv'>マップを羊皮紙風の絵にし、各行き先に小さな風景の切り抜きを置く。ラベルは木の看板風など世界観に合わせる。get-prompt-from-image でタイトル絵から色と質感を取り、マップの絵作りの基準にする。</p></li><li><span class='num'>8</span><span class='ttl'>マップ下部の説明文が極小で読めない</span><p>行き先の説明が画面下に小さい文字で並び、選ぶための情報になっていない。商品レベルでは選んでいる行き先の説明が大きく出る。</p><p class='adv'>選択中の行き先の説明を右側のパネルに大きく出し、攻略対象の顔も添える。文字は最小サイズを決めて守る。</p></li></ol><p class='note'>実プレイ判定ではなく動画フレーム目視による評価。公開しない。</p></div></body></html>

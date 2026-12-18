@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D-04『G「重力レース」』ルック評価 | ゲーム開発3Dクラス 2026-12-18</title>
+<style>
+body{background:#05050a;color:#e8e8f0;font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;margin:0;padding:24px;line-height:1.8}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:30px;margin:0 0 6px}
+h2{font-size:23px;margin:34px 0 10px;color:#7dffce}
+h3{font-size:19px;margin:24px 0 8px;color:#ffd76a}
+.sub{color:#9a9ab0;font-size:14px;line-height:1.7}
+a{color:#8ab4ff}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 18px;margin:14px 0}
+.shot{position:relative;margin:14px 0 6px;border:1px solid rgba(255,255,255,.18);border-radius:10px;overflow:hidden;background:#000}
+.shot img{display:block;width:100%;height:auto}
+.pin{position:absolute;z-index:3;background:rgba(20,4,10,.88);color:#fff;border:2px solid #ff5a7a;border-radius:999px;padding:2px 10px 2px 4px;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.7)}
+.pin b{display:inline-block;background:#ff5a7a;color:#fff;border-radius:999px;min-width:20px;height:20px;line-height:20px;text-align:center;margin-right:6px;padding:0 4px}
+.cap{color:#9a9ab0;font-size:13px;margin:4px 0 10px}
+ol.ann{padding-left:0;list-style:none;counter-reset:none}
+ol.ann li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 16px;margin:10px 0}
+ol.ann .num{display:inline-block;background:#ff5a7a;color:#fff;border-radius:999px;min-width:24px;height:24px;line-height:24px;text-align:center;font-weight:700;margin-right:8px;padding:0 5px}
+ol.ann .ttl{font-weight:700;color:#ffd76a;font-size:17px}
+ol.ann p{margin:6px 0}
+.adv{color:#c9f5e3}
+.adv::before{content:'どう作るか：';font-weight:700;color:#7dffce}
+.note{color:#9a9ab0;font-size:13px}
+</style></head><body><div class='wrap'><p><a href="../">← 一覧に戻る</a></p>
+<h1>3D-04『G「重力レース」』ルック評価</h1>
+<div class='sub'>最新動画の確認時点：12/15提出「3D-04G「重力レース」3Dモードプレイ動画」（16.4秒）。12/17・12/18の提出フォルダに新しい動画はない<br>実プレイ判定ではなく、動画フレームの目視判定。商品レベルの同ジャンル作品と比較して劣っている部分に印を付けた。</div>
+<div class='card'>動画はUnityエディタ画面のままで、ゲーム画面は中央の小さい窓だけ。12/17にHP・ENゲージの見た目変更などの更新はあるが、動画では確認できない。</div>
+<h2>画面1</h2>
+<div class='shot'><img src='shot1.jpg' alt='スタート直後（動画10%付近）'><span class='pin' style='left:50%;top:50%;transform:translate(-50%,-50%)'><b>1</b>エディタ画面のまま</span><span class='pin' style='left:50%;top:38%;transform:translate(-50%,-50%)'><b>2</b>コースが灰色の板</span><span class='pin' style='left:36%;top:22%;transform:translate(-50%,-50%)'><b>3</b>HP・ENが平らな矩形</span><span class='pin' style='left:50%;top:32%;transform:translate(-50%,-50%)'><b>4</b>機体が後ろ姿だけ</span></div>
+<div class='cap'>スタート直後（動画10%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>1</span><span class='ttl'>動画全体がUnityエディタ画面で、ゲーム画面が中央の小さい窓だけ</span><p>商品レベルの紹介動画はゲーム画面だけを全画面で見せる。ヒエラルキーやインスペクターが映ると、遊ぶ人には「未完成の作業画面」に見え、コースや機体の良さも伝わらない。</p><p class='adv'>ビルドして全画面で録画する。撮り直しだけで印象が大きく変わる。タイトル→カウントダウン→ゴールまでを通しで撮り、16秒で終わらせない。</p></li><li><span class='num'>2</span><span class='ttl'>コースが灰色と黒の平面で、景色がない</span><p>路面も壁も無地の平面で、空も背景もない。商品レベルのレースは、コースの色分け・縁の光・遠景で速度と場所を伝える。ここは面積の大きい部分がすべて無地で、いちばん弱く見える。</p><p class='adv'>路面に中央線と縁の発光ライン、壁に矢印標識を入れる。背景に星空か都市のシルエットを置き、フォグで奥を薄くする。lowpoly-painted-texture で手描き風の路面テクスチャを作ると、単色でも質感が出る。</p></li><li><span class='num'>3</span><span class='ttl'>HPとENのバーが平らな色の矩形で、数字も枠もない</span><p>緑と黄の矩形が左上に置かれているだけで、減り方が数字でも音でも伝わらない。商品レベルではゲージは枠・目盛り・減少時の点滅で状態を伝える。</p><p class='adv'>バーに枠と目盛りを付け、減った部分が白く残ってから消える演出にする。ENは重力反転の可否と連動させ、使えないときは灰色にする。12/17のゲージ変更が動画で見えるよう撮り直す。</p></li><li><span class='num'>4</span><span class='ttl'>機体の造形はあるが、色と光が単調で小さい</span><p>機体は青い発光部を持つが、全体が暗く、コースの灰色に埋もれる。商品レベルでは自機が画面で最も目立つ存在になる。</p><p class='adv'>機体の色をコースにない色（白＋橙など）にし、輪郭に光のラインを入れる。カメラを少し近づけ、加速時に視野角を広げて速度感を作る。</p></li></ol>
+<h2>画面2</h2>
+<div class='shot'><img src='shot2.jpg' alt='壁面走行（動画50%付近）'><span class='pin' style='left:50%;top:42%;transform:translate(-50%,-50%)'><b>5</b>炎が機体を隠す</span><span class='pin' style='left:68%;top:55%;transform:translate(-50%,-50%)'><b>6</b>壁が白い平面</span></div>
+<div class='cap'>壁面走行（動画50%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>5</span><span class='ttl'>青い炎のエフェクトが大きすぎて機体と進路を隠す</span><p>炎が画面中央を大きく占め、どこを走っているか分からない。商品レベルではエフェクトは進路を邪魔しない大きさに抑え、中心は透かす。</p><p class='adv'>炎の大きさを半分にし、中心の透明度を上げる。軌跡は細い光の線にして、壁に当たったときだけ火花を散らす。lumina-sfx で加速音と壁接触音を付けると、絵を小さくしても手触りが残る。</p></li><li><span class='num'>6</span><span class='ttl'>壁面が真っ白な平面で、重力の向きが読めない</span><p>壁を走っている場面でも壁は白い板で、上下の感覚が分からない。重力反転が核のゲームでは、どちらが下かを絵で示すことが商品レベルの読みやすさになる。</p><p class='adv'>壁と天井で色を変え、重力の向きに矢印の流れ模様を入れる。反転時に画面の縁が一瞬光る演出と音を付け、GravityMode表示は大きく短く出す。</p></li></ol>
+<h2>画面3</h2>
+<div class='shot'><img src='shot3.jpg' alt='高速区間（動画90%付近）'><span class='pin' style='left:50%;top:45%;transform:translate(-50%,-50%)'><b>7</b>速度線だけが派手</span><span class='pin' style='left:70%;top:72%;transform:translate(-50%,-50%)'><b>8</b>「1/3」が素朴</span></div>
+<div class='cap'>高速区間（動画90%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>7</span><span class='ttl'>速度線と色の帯は派手だが、コース自体は無地のまま</span><p>紫と青の帯と速度線で勢いはあるが、走る場所の絵がないため、派手さが浮いている。商品レベルでは演出は場面の絵の上に重ねて初めて効く。</p><p class='adv'>先にコースと背景の絵を作り、速度線は加速時だけ薄く出す。色の帯はコースの縁の光として固定し、常時画面を横切らないようにする。</p></li><li><span class='num'>8</span><span class='ttl'>周回表示が小さい文字だけで、順位もタイムもない</span><p>右下の「1/3」だけではレースの状況が分からない。商品レベルではタイム・順位・残り距離が大きく、ゴールが近づく実感を作る。</p><p class='adv'>タイムを上部中央に大きく、順位と残り距離を右上に置く。ゴールが近づいたら表示を大きくし、フィニッシュ時は結果画面で締める。</p></li></ol><p class='note'>実プレイ判定ではなく動画フレーム目視による評価。公開しない。</p></div></body></html>

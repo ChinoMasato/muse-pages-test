@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2D-04『貯めて解放』ルック確認 | ゲーム開発 2026-12-18</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>body{background:#05050a;color:#e8e8f0;font-family:'DotGothic16',sans-serif;margin:0;padding:24px}
+.wrap{max-width:980px;margin:0 auto} h1{font-size:30px;margin:0 0 6px} h2{font-size:23px;margin:28px 0 10px;color:#7dffce}
+.sub{color:#9a9ab0;font-size:14px;line-height:1.8} a{color:#8ab4ff}
+.shot{position:relative;margin:14px 0 6px;border:1px solid rgba(255,255,255,.18);border-radius:10px;overflow:hidden;line-height:0}
+.shot img{width:100%;display:block}
+.mark{position:absolute;transform:translate(-50%,-50%);background:rgba(255,45,85,.94);color:#fff;font-size:13px;line-height:1.3;padding:3px 9px 3px 4px;border-radius:999px;border:2px solid #fff;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.55)}
+.mark b{display:inline-block;background:#fff;color:#d81b4c;border-radius:50%;width:19px;height:19px;line-height:19px;text-align:center;margin-right:5px;font-size:12px}
+.cap{color:#9a9ab0;font-size:13px;margin:4px 0 18px;line-height:1.6}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px 17px;margin:11px 0;line-height:1.85;font-size:15.5px}
+.card .no{display:inline-block;background:#ff2d55;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:13px;margin-right:8px}
+.card .ttl{color:#ffd76a;font-size:17px} .adv{color:#c9f5df} .adv::before{content:'アドバイス：';color:#7dffce}
+.note{color:#9a9ab0;font-size:13px;line-height:1.8;margin-top:26px}</style></head><body><div class="wrap">
+<p><a href="../">← 一覧に戻る</a></p>
+<h1>2D-04『貯めて解放』</h1>
+<div class="sub">最新動画の確認時点: 12/16提出「画面録画 2026-12-16 121251.mp4」（2分17秒、縦画面）<br>
+判定は実プレイではなく、最新通し動画のフレーム目視による「見た目」の確認です。音と操作の感触は判定していません。物差しはSteamで売れている同ジャンルの商品レベルのゲームの画面で、印は画面の中で弱いところ（面積の大きい順を意識して付けています）。</div>
+<h2>スクショと印</h2>
+<div class="shot"><img src="2D-04_03.jpg" alt="説明画面"><span class="mark" style="left:50%;top:34%"><b>1</b>説明が文字の壁</span></div><p class="cap">説明画面（最新動画のフレーム）</p><div class="shot"><img src="2D-04_55.jpg" alt="戦闘画面（WAVE 5）"><span class="mark" style="left:48%;top:42%"><b>2</b>敵弾とアイテムが同じ小さい点</span><span class="mark" style="left:72%;top:40%"><b>3</b>矢印アイテムが警告に見える</span><span class="mark" style="left:62%;top:88%"><b>4</b>自機が小さい</span></div><p class="cap">戦闘画面（WAVE 5）（最新動画のフレーム）</p><div class="shot"><img src="2D-04_93.jpg" alt="ボス戦（WAVE 9）"><span class="mark" style="left:26%;top:62%"><b>5</b>ピンクの丸だらけで役割不明</span><span class="mark" style="left:22%;top:93%"><b>6</b>バーの文字が極小</span></div><p class="cap">ボス戦（WAVE 9）（最新動画のフレーム）</p>
+<h2>指摘とアドバイス（印の番号に対応）</h2>
+<div class="card"><span class="no">1</span><span class="ttl">説明が文字の壁</span><br>小さい文字がカードに詰まり、遊ぶ前に読む量が多い。<br><span class="adv">3枚の絵カードに分け、1枚1メッセージで大きく見せる。</span></div><div class="card"><span class="no">2</span><span class="ttl">敵弾とアイテムが同じ小さい点</span><br>ピンクの丸・星・自弾が全部小さい点で判別しにくい。商品の弾幕は敵弾を1色1形に固定する。<br><span class="adv">敵弾＝ピンクの丸だけ、自弾＝細長いシアン、アイテム＝白い輪郭で一回り大きく。</span></div><div class="card"><span class="no">3</span><span class="ttl">矢印アイテムが警告に見える</span><br>下向き矢印が危険表示のようで、取る物か避ける物か分からない。<br><span class="adv">アイコン絵に変える。</span></div><div class="card"><span class="no">4</span><span class="ttl">自機が小さい</span><br>ボスは大きいのに自機は画面の数%で主役感が弱い。<br><span class="adv">自機を1.5倍にし、吸収中は円のエフェクトで大きく見せる。</span></div><div class="card"><span class="no">5</span><span class="ttl">ピンクの丸だらけで役割不明</span><br>画面がにぎやかなほど何に当たったか分からなくなる。<br><span class="adv">役割ごとに色と形を固定する。背景に惑星・残骸の前景層とパララックスを入れると奥行きが出る。</span></div><div class="card"><span class="no">6</span><span class="ttl">バーの文字が極小</span><br>HP等の文字が読めない大きさ。<br><span class="adv">文字を大きくし、フォントを1種類に統一する（WAVE CLEARだけドット絵フォントなのも揃える）。</span></div>
+<h2>まとめ</h2>
+<div class="card">星雲背景とボスの絵で商品に近づいている。弾とアイテムの役割分離が次の課題。</div>
+<p class="note">共有skills（pixel-artify / flat-illustify / illust-upscale / artifact-fix / get-prompt-from-image / lumina-sfx / html2exe-cli）は、画風の統一・素材の拡大・効果音生成などに使えます。素材を作る前に、まず「画面の中で一番弱いところ（面積の大きい部分）」から直すのが近道です。</p>
+</div></body></html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2D-08『ドパっとNOW』ルック確認 | ゲーム開発 2026-12-18</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>body{background:#05050a;color:#e8e8f0;font-family:'DotGothic16',sans-serif;margin:0;padding:24px}
+.wrap{max-width:980px;margin:0 auto} h1{font-size:30px;margin:0 0 6px} h2{font-size:23px;margin:28px 0 10px;color:#7dffce}
+.sub{color:#9a9ab0;font-size:14px;line-height:1.8} a{color:#8ab4ff}
+.shot{position:relative;margin:14px 0 6px;border:1px solid rgba(255,255,255,.18);border-radius:10px;overflow:hidden;line-height:0}
+.shot img{width:100%;display:block}
+.mark{position:absolute;transform:translate(-50%,-50%);background:rgba(255,45,85,.94);color:#fff;font-size:13px;line-height:1.3;padding:3px 9px 3px 4px;border-radius:999px;border:2px solid #fff;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.55)}
+.mark b{display:inline-block;background:#fff;color:#d81b4c;border-radius:50%;width:19px;height:19px;line-height:19px;text-align:center;margin-right:5px;font-size:12px}
+.cap{color:#9a9ab0;font-size:13px;margin:4px 0 18px;line-height:1.6}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px 17px;margin:11px 0;line-height:1.85;font-size:15.5px}
+.card .no{display:inline-block;background:#ff2d55;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:13px;margin-right:8px}
+.card .ttl{color:#ffd76a;font-size:17px} .adv{color:#c9f5df} .adv::before{content:'アドバイス：';color:#7dffce}
+.note{color:#9a9ab0;font-size:13px;line-height:1.8;margin-top:26px}</style></head><body><div class="wrap">
+<p><a href="../">← 一覧に戻る</a></p>
+<h1>2D-08『ドパっとNOW』</h1>
+<div class="sub">最新動画の確認時点: 12/16提出「画面録画 2026-12-16 121713.mp4」（4分55秒、縦画面）<br>
+判定は実プレイではなく、最新通し動画のフレーム目視による「見た目」の確認です。音と操作の感触は判定していません。物差しはSteamで売れている同ジャンルの商品レベルのゲームの画面で、印は画面の中で弱いところ（面積の大きい順を意識して付けています）。</div>
+<h2>スクショと印</h2>
+<div class="shot"><img src="2D-08_15.jpg" alt="本編画面"><span class="mark" style="left:50%;top:70%"><b>1</b>メダルが金色の塊で単調</span><span class="mark" style="left:72%;top:28%"><b>2</b>主人公が小さく淡い</span><span class="mark" style="left:30%;top:13%"><b>3</b>バナーと情報が密集</span></div><p class="cap">本編画面（最新動画のフレーム）</p><div class="shot"><img src="2D-08_93.jpg" alt="クリア画面"><span class="mark" style="left:84%;top:20%"><b>4</b>太陽だけ絵文字風</span><span class="mark" style="left:50%;top:36%"><b>5</b>屋根の上に立っている</span></div><p class="cap">クリア画面（最新動画のフレーム）</p>
+<h2>指摘とアドバイス（印の番号に対応）</h2>
+<div class="card"><span class="no">1</span><span class="ttl">メダルが金色の塊で単調</span><br>画面の半分を占めるのに変化が絵で読み取りにくい。<br><span class="adv">山に陰影と落下口の光を付け、当たりの瞬間に画面の色や光を変える。</span></div><div class="card"><span class="no">2</span><span class="ttl">主人公が小さく淡い</span><br>敵の姿もほとんど確認できず、シューティング側の主役が伝わらない。<br><span class="adv">主人公を1.5〜2倍にし輪郭と濃い色で分離。敵は大きく色と形で示す。</span></div><div class="card"><span class="no">3</span><span class="ttl">バナーと情報が密集</span><br>LEVEL UPやFEVERが常時重なり、どれが大事か分からない。<br><span class="adv">バナーは短く順番に出し、常時表示はHPとスコア程度に絞る。</span></div><div class="card"><span class="no">4</span><span class="ttl">太陽だけ絵文字風</span><br>他の絵と画風が合っていない。<br><span class="adv">同じ画風で描き直す。素材統一はflat-illustify、拡大はillust-upscale。</span></div><div class="card"><span class="no">5</span><span class="ttl">屋根の上に立っている</span><br>構図が不自然に見える。<br><span class="adv">地面か台の上に立たせる。ステージごとに背景小物も変える。</span></div>
+<h2>まとめ</h2>
+<div class="card">モバイルゲームとして完成した見た目で15チーム上位。メダルの変化の見せ方と主人公の大きさが次の課題。</div>
+<p class="note">共有skills（pixel-artify / flat-illustify / illust-upscale / artifact-fix / get-prompt-from-image / lumina-sfx / html2exe-cli）は、画風の統一・素材の拡大・効果音生成などに使えます。素材を作る前に、まず「画面の中で一番弱いところ（面積の大きい部分）」から直すのが近道です。</p>
+</div></body></html>

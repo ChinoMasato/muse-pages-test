@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D-01『億万長者宇宙船』ルック評価 | ゲーム開発3Dクラス 2026-12-18</title>
+<style>
+body{background:#05050a;color:#e8e8f0;font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;margin:0;padding:24px;line-height:1.8}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:30px;margin:0 0 6px}
+h2{font-size:23px;margin:34px 0 10px;color:#7dffce}
+h3{font-size:19px;margin:24px 0 8px;color:#ffd76a}
+.sub{color:#9a9ab0;font-size:14px;line-height:1.7}
+a{color:#8ab4ff}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 18px;margin:14px 0}
+.shot{position:relative;margin:14px 0 6px;border:1px solid rgba(255,255,255,.18);border-radius:10px;overflow:hidden;background:#000}
+.shot img{display:block;width:100%;height:auto}
+.pin{position:absolute;z-index:3;background:rgba(20,4,10,.88);color:#fff;border:2px solid #ff5a7a;border-radius:999px;padding:2px 10px 2px 4px;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.7)}
+.pin b{display:inline-block;background:#ff5a7a;color:#fff;border-radius:999px;min-width:20px;height:20px;line-height:20px;text-align:center;margin-right:6px;padding:0 4px}
+.cap{color:#9a9ab0;font-size:13px;margin:4px 0 10px}
+ol.ann{padding-left:0;list-style:none;counter-reset:none}
+ol.ann li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 16px;margin:10px 0}
+ol.ann .num{display:inline-block;background:#ff5a7a;color:#fff;border-radius:999px;min-width:24px;height:24px;line-height:24px;text-align:center;font-weight:700;margin-right:8px;padding:0 5px}
+ol.ann .ttl{font-weight:700;color:#ffd76a;font-size:17px}
+ol.ann p{margin:6px 0}
+.adv{color:#c9f5e3}
+.adv::before{content:'どう作るか：';font-weight:700;color:#7dffce}
+.note{color:#9a9ab0;font-size:13px}
+</style></head><body><div class='wrap'><p><a href="../">← 一覧に戻る</a></p>
+<h1>3D-01『億万長者宇宙船』ルック評価</h1>
+<div class='sub'>最新動画の確認時点：12/17提出「画面録画 2026-12-17 101914.mp4」（158.6秒）<br>実プレイ判定ではなく、動画フレームの目視判定。商品レベルの同ジャンル作品と比較して劣っている部分に印を付けた。</div>
+<div class='card'>動画の画面は高速道路を走る車の荷台から機銃とスティンガーで戦うシューターとして映る。タイトル画面は動画の範囲に映らず、作品名から想像する宇宙船の絵とは結びつかない。</div>
+<h2>画面1</h2>
+<div class='shot'><img src='shot1.jpg' alt='裏通り区間（動画30%付近）'><span class='pin' style='left:50%;top:72%;transform:translate(-50%,-50%)'><b>1</b>荷台が画面の半分</span><span class='pin' style='left:12%;top:38%;transform:translate(0%,-50%)'><b>2</b>ビルの窓が同じ模様</span><span class='pin' style='left:50%;top:50%;transform:translate(-50%,-50%)'><b>3</b>道路が白い板</span><span class='pin' style='left:8%;top:8%;transform:translate(0%,0%)'><b>4</b>左上HUDが小さい</span><span class='pin' style='left:50%;top:95%;transform:translate(-50%,-100%)'><b>5</b>操作説明が常時2行</span><span class='pin' style='left:72%;top:88%;transform:translate(-50%,-50%)'><b>6</b>文字が重なる</span></div>
+<div class='cap'>裏通り区間（動画30%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>1</span><span class='ttl'>画面下半分が単色の荷台で埋まる</span><p>商品レベルの車載シューターは、車体が画面下部にあっても計器・武器・汚れ・影で密度を作る。ここは濃緑の平面と黄色い縁だけが画面の約4割を占め、走っている実感も武器の存在感も出ていない。面積が大きい分、いちばん弱く見える。</p><p class='adv'>荷台の床に滑り止めの縞・ボルト・弾薬箱・予備タイヤを低ポリで置き、縁に反射材の白帯と汚れのデカールを貼る。テクスチャは pbr-ify で金属の粗さと汚れを作り、同じ材質を車体全体で使い回す。カメラを少し上げて荷台の占有率を3割以下に下げるだけでも前方の見通しが良くなる。</p></li><li><span class='num'>2</span><span class='ttl'>建物が灰色の箱＋同じ窓の繰り返し</span><p>左右のビルは大きさだけ変えた同じ箱で、窓の色と並びも同一。商品レベルでは建物ごとに看板・エアコン室外機・屋上の設備・色の差で街の密度を作る。遠くのビルまで同じ灰色で、空気遠近もないため奥行きが読めない。</p><p class='adv'>建物は3〜4種の型を用意し、窓テクスチャを flat-illustify でベタ塗り化して色違いを5色作る。手前だけ看板・電柱・街路樹を置き、奥はフォグで薄くする。看板の文字は「ラーメン」1枚だけでなく、色と大きさの違う看板を数枚並べると街らしくなる。</p></li><li><span class='num'>3</span><span class='ttl'>道路面に質感がなく白く飛ぶ</span><p>中央の道路が真っ白な板に見え、アスファルトの色も白線も車線も読めない。商品レベルでは路面が画面の主役として、ひび・継ぎ目・反射・タイヤ痕で速度感を作る。ここは白飛びで速度の手がかりが消えている。</p><p class='adv'>路面色を暗い灰色に落とし、白線・中央線・路肩のゼブラをテクスチャで入れる。pbr-ify でアスファルトの法線を作り、進行方向に流れる継ぎ目を一定間隔で置く。露出（トーンマッピング）を下げ、白い部分が飛ばない明るさに合わせる。</p></li><li><span class='num'>4</span><span class='ttl'>左上の数値が小さく、背景に溶ける</span><p>車の耐久・銃手の体力・スコア・金塊が左上に小さく積まれ、明るい空とビルの上では読みにくい。商品レベルでは重要な数値ほど大きく、半透明の黒地などで下地を保証する。</p><p class='adv'>耐久と体力は太いバー＋大きな数字にし、スコアは右上など場所を分ける。各表示の後ろに半透明の黒パネルを敷き、文字に縁取りを付ける。情報は「今すぐ見るもの（耐久・武器）」と「後で見るもの（スコア・金塊）」で大きさに差をつける。</p></li><li><span class='num'>5</span><span class='ttl'>画面下に操作説明が常時表示される</span><p>下端に2行の操作説明が全編出続け、しかも右端で切れている。商品レベルでは操作説明は開始時とポーズ画面に置き、プレイ中は消す。常時表示は画面の完成度を大きく下げる。</p><p class='adv'>開始直後の5秒だけ表示してフェードアウトし、ポーズ画面に同じ内容を大きく置く。今の操作に必要な1行だけ（例：修理中はH長押し）を状況に応じて出す形に変える。</p></li><li><span class='num'>6</span><span class='ttl'>状態表示と武器表示が重なって読めない</span><p>「隠れてる…H長押しで回復」と「重機関銃 ∞（Qでスティンガー）」が同じ場所で重なり、どちらも読めない。商品レベルでは表示の置き場所を固定し、同時に出ても重ならないようレイアウトを決める。</p><p class='adv'>状態表示は中央下、武器表示は右下と置き場所を分ける。長い文は短くし（「隠れている／H長押しで回復」）、アイコン＋短い言葉にする。表示が増えたときに縦に積むルールを決める。</p></li></ol>
+<h2>画面2</h2>
+<div class='shot'><img src='shot2.jpg' alt='首都高・レインボーブリッジ区間（動画70%付近）'><span class='pin' style='left:50%;top:42%;transform:translate(-50%,-50%)'><b>7</b>空が無地</span><span class='pin' style='left:82%;top:72%;transform:translate(-50%,-50%)'><b>8</b>武器がのっぺり</span></div>
+<div class='cap'>首都高・レインボーブリッジ区間（動画70%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>7</span><span class='ttl'>空と遠景が無地の水色で、敵が小さい</span><p>ヘリコプターは小さく、赤い三角マーカーだけが目立つ。空は無地で雲も太陽もなく、橋の主塔も細い線だけ。商品レベルでは空のグラデーション・雲・遠くの街並みで場面の広さを作り、敵はシルエットで分かる大きさにする。</p><p class='adv'>空は上を濃く下を白くするグラデーションにし、雲を数枚の板ポリで置く。敵には接近時に大きめの輪郭線と影を付け、マーカーは小さくする。橋は主塔とケーブルを太くし、手すりと照明灯を一定間隔で並べると速度感が出る。</p></li><li><span class='num'>8</span><span class='ttl'>スティンガーの造形と質感が素朴</span><p>右下の武器は灰色の筒で、照準器のレンズだけが光る。商品レベルでは武器が画面で最も近く大きく映るため、刻印・グリップ・汚れまで作り込む。ここは形も色も単調で、おもちゃに見える。</p><p class='adv'>筒に帯・刻印・警告色のラインを入れ、グリップと照準器を別材質にする。pbr-ify で金属と樹脂の質感差を作る。構えたときの揺れと反動は animation-principles-3d の予備動作・フォロースルーを参考に小さく入れる。</p></li></ol>
+<h2>画面3</h2>
+<div class='shot'><img src='shot3.jpg' alt='トンネル内・修理中（動画97%付近）'><span class='pin' style='left:50%;top:30%;transform:translate(-50%,-50%)'><b>9</b>トンネルの天井が青い板</span><span class='pin' style='left:42%;top:78%;transform:translate(-50%,-50%)'><b>10</b>修理の手が赤い筒</span></div>
+<div class='cap'>トンネル内・修理中（動画97%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>9</span><span class='ttl'>トンネル内が青い平面の繰り返し</span><p>天井は青い板と白い線の繰り返しで、照明の光だまりも壁の汚れもない。商品レベルではトンネルは照明の明滅で速度感を作る場面になるが、ここは明るさが一定で平坦に見える。</p><p class='adv'>天井の照明を一定間隔の発光パネルにし、路面に光の反射を入れる。壁に非常口・標識・配管を置き、入口と出口で明るさを変える（暗順応の演出）。青一色をやめ、灰色の壁＋橙色の照明にすると実物らしくなる。</p></li><li><span class='num'>10</span><span class='ttl'>修理中の手と工具が赤い筒に見える</span><p>画面下の赤い筒2本が何を表すか分からず、修理している絵になっていない。商品レベルでは手・工具・火花・部品の動きで「直している」ことが伝わる。</p><p class='adv'>工具箱・レンチ・火花のパーティクルを出し、部品がはまる動きを付ける。手は簡略化しても指の形と袖の色で人と分かるようにする。修理の進み具合は円形ゲージで武器の近くに出す。</p></li></ol><p class='note'>実プレイ判定ではなく動画フレーム目視による評価。公開しない。</p></div></body></html>

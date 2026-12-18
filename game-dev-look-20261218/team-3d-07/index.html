@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D-07『Traitor Cooking』ルック評価 | ゲーム開発3Dクラス 2026-12-18</title>
+<style>
+body{background:#05050a;color:#e8e8f0;font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;margin:0;padding:24px;line-height:1.8}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:30px;margin:0 0 6px}
+h2{font-size:23px;margin:34px 0 10px;color:#7dffce}
+h3{font-size:19px;margin:24px 0 8px;color:#ffd76a}
+.sub{color:#9a9ab0;font-size:14px;line-height:1.7}
+a{color:#8ab4ff}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 18px;margin:14px 0}
+.shot{position:relative;margin:14px 0 6px;border:1px solid rgba(255,255,255,.18);border-radius:10px;overflow:hidden;background:#000}
+.shot img{display:block;width:100%;height:auto}
+.pin{position:absolute;z-index:3;background:rgba(20,4,10,.88);color:#fff;border:2px solid #ff5a7a;border-radius:999px;padding:2px 10px 2px 4px;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.7)}
+.pin b{display:inline-block;background:#ff5a7a;color:#fff;border-radius:999px;min-width:20px;height:20px;line-height:20px;text-align:center;margin-right:6px;padding:0 4px}
+.cap{color:#9a9ab0;font-size:13px;margin:4px 0 10px}
+ol.ann{padding-left:0;list-style:none;counter-reset:none}
+ol.ann li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 16px;margin:10px 0}
+ol.ann .num{display:inline-block;background:#ff5a7a;color:#fff;border-radius:999px;min-width:24px;height:24px;line-height:24px;text-align:center;font-weight:700;margin-right:8px;padding:0 5px}
+ol.ann .ttl{font-weight:700;color:#ffd76a;font-size:17px}
+ol.ann p{margin:6px 0}
+.adv{color:#c9f5e3}
+.adv::before{content:'どう作るか：';font-weight:700;color:#7dffce}
+.note{color:#9a9ab0;font-size:13px}
+</style></head><body><div class='wrap'><p><a href="../">← 一覧に戻る</a></p>
+<h1>3D-07『Traitor Cooking』ルック評価</h1>
+<div class='sub'>最新動画の確認時点：12/15提出フォルダ内「画面録画 2026-12-17 103756.mp4」（91.8秒）<br>実プレイ判定ではなく、動画フレームの目視判定。商品レベルの同ジャンル作品と比較して劣っている部分に印を付けた。</div>
+<div class='card'>タイトルと設定画面の作り込みは高い。本編の厨房との落差が判定の中心になる。</div>
+<h2>画面1</h2>
+<div class='shot'><img src='shot1.jpg' alt='タイトル画面（動画2%付近）'><span class='pin' style='left:50%;top:30%;transform:translate(-50%,-50%)'><b>1</b>タイトルは強い</span></div>
+<div class='cap'>タイトル画面（動画2%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>1</span><span class='ttl'>タイトル画面の絵とロゴは商品レベルに近い</span><p>厨房の絵、ロゴ、木の看板ボタンが揃い、世界観が伝わる。弱さはこの画面ではなく、本編との落差にある。タイトルの色と質感を本編の基準にするのが近道になる。</p><p class='adv'>タイトルの暖色と木の質感を本編の色基準として書き出し、床・壁・調理台の色をそこに合わせる。get-prompt-from-image でタイトル絵から色と質感の指定を取り、本編素材の生成に使う。</p></li></ol>
+<h2>画面2</h2>
+<div class='shot'><img src='shot2.jpg' alt='本編・厨房（動画50%付近）'><span class='pin' style='left:24%;top:72%;transform:translate(-50%,-50%)'><b>2</b>床が市松の平面</span><span class='pin' style='left:50%;top:42%;transform:translate(-50%,-50%)'><b>3</b>調理場が色つきの立方体</span><span class='pin' style='left:52%;top:50%;transform:translate(-50%,-50%)'><b>4</b>主人公がカプセル</span><span class='pin' style='left:50%;top:22%;transform:translate(-50%,-50%)'><b>5</b>壁がレンガの繰り返し</span><span class='pin' style='left:18%;top:30%;transform:translate(-50%,-50%)'><b>6</b>左上HUDが背景に溶ける</span><span class='pin' style='left:50%;top:68%;transform:translate(-50%,-50%)'><b>7</b>リズム判定が灰色の箱</span></div>
+<div class='cap'>本編・厨房（動画50%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>2</span><span class='ttl'>床が灰色と白の市松模様で、画面の大部分を占める</span><p>床は大きな市松の平面で、汚れも影の変化もない。商品レベルの厨房は、床・調理台・棚・冷蔵庫で場所を作る。ここは面積の大きい床が無地で、いちばん弱く見える。</p><p class='adv'>床を暖色のタイルにし、目地と汚れを入れる。調理台をコの字に置き、棚・冷蔵庫・ゴミ箱を立体にする。lowpoly-painted-texture で木と金属の手描きテクスチャを作り、タイトルの暖色に合わせる。</p></li><li><span class='num'>3</span><span class='ttl'>オムレツ・カレー・ステーキ・コンロが色つきの立方体で、文字ラベルで区別している</span><p>調理場は色の違う箱で、料理も火も見えない。商品レベルではフライパン・鍋・食材の形で何をする場所か分かる。文字ラベルに頼るのは絵が足りていない証拠になる。</p><p class='adv'>コンロはバーナーと炎、調理台はまな板と食材、提供口はカウンターとベルにする。食材は球と円柱の組み合わせでも、色と形でトマト・卵・肉に寄せられる。ラベルは小さく添える程度にする。</p></li><li><span class='num'>4</span><span class='ttl'>主人公が水色のカプセルで、コックに見えない</span><p>主人公は単色のカプセルで、帽子も服もない。商品レベルでは主人公が世界観を背負う。タイトルにはコックの絵があるのに、本編にいない落差が大きい。</p><p class='adv'>カプセルにコック帽・白い服・スカーフを付け、歩くときに上下に弾む動きを入れる。animation-principles-3d のスクワッシュ＆ストレッチを小さく使う。裏切り者は帽子の色や影でほのめかすと、題材が絵に出る。</p></li><li><span class='num'>5</span><span class='ttl'>壁のレンガ模様が均一で、窓も棚もない</span><p>壁はレンガの繰り返しだけで、厨房の設備がない。商品レベルでは壁に窓・棚・注文票・時計を置いて場所を作る。</p><p class='adv'>壁に窓と棚、吊るした鍋、注文票のボードを置く。レンガの色をタイトルの暖色に寄せ、繰り返しの継ぎ目を目立たなくする。</p></li><li><span class='num'>6</span><span class='ttl'>スコアと残り時間の文字がレンガ壁の上で読みにくい</span><p>左上の文字は白いが、レンガの模様と重なって輪郭が弱い。商品レベルでは数値の後ろに下地を保証する。</p><p class='adv'>数値の後ろに半透明の黒パネルか木の看板を敷く。残り時間はバーでも示し、少なくなったら赤くする。注文は右上に料理の絵と残り時間のバーで出す。</p></li><li><span class='num'>7</span><span class='ttl'>リズム判定の表示が灰色の半透明の箱で、世界観と合っていない</span><p>中央下の判定バーは灰色の箱に小さい文字で、タイトルの木の看板と画風が違う。商品レベルでは判定表示も世界観の素材で作る。</p><p class='adv'>判定バーを木のまな板風にし、成功範囲を緑、判定文字を大きく出す。「バッチリ！」は跳ねるアニメーションと音で伝える。lumina-sfx で調理音と判定音を作ると手触りが増す。</p></li></ol>
+<h2>画面3</h2>
+<div class='shot'><img src='shot3.jpg' alt='ステージクリア（動画90%付近）'><span class='pin' style='left:50%;top:55%;transform:translate(-50%,-50%)'><b>8</b>クリア表示が素朴</span></div>
+<div class='cap'>ステージクリア（動画90%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>8</span><span class='ttl'>ステージクリアの表示が文字と星だけで、背景は本編のまま</span><p>クリア時は文字と星3つ、ボタン2つだけ。商品レベルでは結果画面でスコアの内訳と次の目標を見せ、達成感を作る。</p><p class='adv'>結果を木の看板パネルにまとめ、スコアの内訳・ベスト更新・次の目標を大きく出す。紙吹雪や湯気の演出を重ね、タイトルと同じ素材で締める。</p></li></ol><p class='note'>実プレイ判定ではなく動画フレーム目視による評価。公開しない。</p></div></body></html>

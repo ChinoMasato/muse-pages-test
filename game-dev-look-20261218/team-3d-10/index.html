@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D-10『Smashbump』ルック評価 | ゲーム開発3Dクラス 2026-12-18</title>
+<style>
+body{background:#05050a;color:#e8e8f0;font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;margin:0;padding:24px;line-height:1.8}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:30px;margin:0 0 6px}
+h2{font-size:23px;margin:34px 0 10px;color:#7dffce}
+h3{font-size:19px;margin:24px 0 8px;color:#ffd76a}
+.sub{color:#9a9ab0;font-size:14px;line-height:1.7}
+a{color:#8ab4ff}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 18px;margin:14px 0}
+.shot{position:relative;margin:14px 0 6px;border:1px solid rgba(255,255,255,.18);border-radius:10px;overflow:hidden;background:#000}
+.shot img{display:block;width:100%;height:auto}
+.pin{position:absolute;z-index:3;background:rgba(20,4,10,.88);color:#fff;border:2px solid #ff5a7a;border-radius:999px;padding:2px 10px 2px 4px;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.7)}
+.pin b{display:inline-block;background:#ff5a7a;color:#fff;border-radius:999px;min-width:20px;height:20px;line-height:20px;text-align:center;margin-right:6px;padding:0 4px}
+.cap{color:#9a9ab0;font-size:13px;margin:4px 0 10px}
+ol.ann{padding-left:0;list-style:none;counter-reset:none}
+ol.ann li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 16px;margin:10px 0}
+ol.ann .num{display:inline-block;background:#ff5a7a;color:#fff;border-radius:999px;min-width:24px;height:24px;line-height:24px;text-align:center;font-weight:700;margin-right:8px;padding:0 5px}
+ol.ann .ttl{font-weight:700;color:#ffd76a;font-size:17px}
+ol.ann p{margin:6px 0}
+.adv{color:#c9f5e3}
+.adv::before{content:'どう作るか：';font-weight:700;color:#7dffce}
+.note{color:#9a9ab0;font-size:13px}
+</style></head><body><div class='wrap'><p><a href="../">← 一覧に戻る</a></p>
+<h1>3D-10『Smashbump』ルック評価</h1>
+<div class='sub'>最新動画の確認時点：材料不足：12/15・12/17・12/18の提出フォルダに動画がない。12/04提出動画のフレーム（12/10確認分）で判定する。リポジトリの最終pushは12/14<br>実プレイ判定ではなく、動画フレームの目視判定。商品レベルの同ジャンル作品と比較して劣っている部分に印を付けた。</div>
+<div class='card'>最新状態は動画で確認できないため、以下の指摘は12/04時点の画面に基づく。12/14までの更新で直っている可能性がある。</div>
+<h2>画面1</h2>
+<div class='shot'><img src='shot1.jpg' alt='本編・狙い表示（12/04動画30%付近）'><span class='pin' style='left:28%;top:68%;transform:translate(-50%,-50%)'><b>1</b>アリーナが無地の円盤</span><span class='pin' style='left:50%;top:45%;transform:translate(-50%,-50%)'><b>2</b>敵が小さい球</span><span class='pin' style='left:42%;top:55%;transform:translate(-50%,-50%)'><b>3</b>矢印が太い赤</span><span class='pin' style='left:20%;top:20%;transform:translate(-50%,-50%)'><b>4</b>左上HUDの文字が小さい</span></div>
+<div class='cap'>本編・狙い表示（12/04動画30%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>1</span><span class='ttl'>円形アリーナが無地の白い円盤で、画面の大部分を占める</span><p>アリーナは白い円盤に薄い円の線だけ。商品レベルのアリーナバトルは、床の模様・縁の危険表示・背景の景色で場面を作る。ここは面積の大きい床が無地で、いちばん弱く見える。</p><p class='adv'>床に同心円の模様と中心のロゴ、縁に赤い危険帯を入れる。背景に浮島や観客席のシルエットを置く。lowpoly-painted-texture で床に手描き風の質感を付け、単色でも密度を作る。</p></li><li><span class='num'>2</span><span class='ttl'>敵が小さいピンクの球で、種類の違いが読めない</span><p>敵は色と大きさの違いだけで、速い敵・重い敵・分裂する敵の区別が絵で分からない。商品レベルでは敵の形と色で性質が分かる。</p><p class='adv'>敵ごとに形を変える（速い＝細長い、重い＝角ばる、分裂＝2つの球）。目や口を付けるとキャラクターになる。出現時に影と警告の輪を出す。</p></li><li><span class='num'>3</span><span class='ttl'>狙いの矢印が太い赤で、画面の中で浮いている</span><p>矢印は太く強い赤で、パステルの画面と合っていない。商品レベルでは狙い表示は世界の色に合わせ、強さで色が変わる。</p><p class='adv'>矢印を白から橙へのグラデーションにし、引く強さで長さと色を変える。着地点に薄い円を出す。点線の予測線は細くする。</p></li><li><span class='num'>4</span><span class='ttl'>左上のレベルと次の進化の文字が小さく、情報が多い</span><p>NEXT・形態・進化条件が小さい文字で積まれ、プレイ中に読めない。商品レベルでは今見る数値だけを大きくする。</p><p class='adv'>レベルとスコアを大きくし、進化条件はレベルアップ画面で見せる。FEVERの残りはバーで示す。</p></li></ol>
+<h2>画面2</h2>
+<div class='shot'><img src='shot2.jpg' alt='レベルアップ選択（12/04動画50%付近）'><span class='pin' style='left:50%;top:55%;transform:translate(-50%,-50%)'><b>5</b>強化カードが定型</span><span class='pin' style='left:50%;top:30%;transform:translate(-50%,-50%)'><b>6</b>背景が真っ暗</span></div>
+<div class='cap'>レベルアップ選択（12/04動画50%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>5</span><span class='ttl'>レベルアップの強化カードが暗い角丸カードの並びで、世界観の絵がない</span><p>カードは整っているが、アイコンが記号だけで、強化の効果が絵で伝わらない。商品レベルでは強化の絵（大きくなった球、炎など）で選ぶ楽しさを作る。</p><p class='adv'>カードに強化後の姿の絵を置き、数値の変化を大きく出す。レア度で枠の色を変える。flat-illustify でアイコンの色数を揃える。</p></li><li><span class='num'>6</span><span class='ttl'>レベルアップ画面の背景が暗く、場面が消える</span><p>選択画面ではアリーナがぼけて暗くなり、場所の感覚が消える。商品レベルでは背景を残したまま選択させ、流れを止めない。</p><p class='adv'>背景の明るさを少し残し、カードを半透明にする。選択時に音と光で反応を返す。</p></li></ol>
+<h2>画面3</h2>
+<div class='shot'><img src='shot3.jpg' alt='FEVER TIME（12/04動画90%付近）'><span class='pin' style='left:50%;top:35%;transform:translate(-50%,-50%)'><b>7</b>FEVER表示とアリーナが重なる</span><span class='pin' style='left:50%;top:68%;transform:translate(-50%,-50%)'><b>8</b>衝突の演出が小さい</span></div>
+<div class='cap'>FEVER TIME（12/04動画90%付近）。印の番号は下の指摘と対応する。</div>
+<ol class='ann'><li><span class='num'>7</span><span class='ttl'>FEVER TIMEの表示がアリーナの上端と重なり、文字が切れる</span><p>表示パネルがアリーナに重なり、左右のコンボ文字も画面端で切れている。商品レベルでは表示の置き場所を固定し、端で切れないようにする。</p><p class='adv'>FEVER表示は画面上部に固定し、コンボは中央下など重ならない場所に出す。文字には縁取りを付け、端に余白を取る。</p></li><li><span class='num'>8</span><span class='ttl'>ぶつかったときの演出が小さい四角の粒だけで、手触りが弱い</span><p>衝突の粒は小さく、吹き飛ぶ勢いが絵で伝わらない。商品レベルでは衝突の瞬間に光・輪・画面の揺れで手応えを作る。</p><p class='adv'>衝突点に光の輪と火花、短い画面の揺れ、敵が伸びる動きを付ける。animation-principles-3d のスクワッシュ＆ストレッチを球に使う。lumina-sfx で衝突音と落下音を作る。</p></li></ol><p class='note'>実プレイ判定ではなく動画フレーム目視による評価。公開しない。</p></div></body></html>

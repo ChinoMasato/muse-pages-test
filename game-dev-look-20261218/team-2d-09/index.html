@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2D-09『走れマンボウ!!!』ルック確認 | ゲーム開発 2026-12-18</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>body{background:#05050a;color:#e8e8f0;font-family:'DotGothic16',sans-serif;margin:0;padding:24px}
+.wrap{max-width:980px;margin:0 auto} h1{font-size:30px;margin:0 0 6px} h2{font-size:23px;margin:28px 0 10px;color:#7dffce}
+.sub{color:#9a9ab0;font-size:14px;line-height:1.8} a{color:#8ab4ff}
+.shot{position:relative;margin:14px 0 6px;border:1px solid rgba(255,255,255,.18);border-radius:10px;overflow:hidden;line-height:0}
+.shot img{width:100%;display:block}
+.mark{position:absolute;transform:translate(-50%,-50%);background:rgba(255,45,85,.94);color:#fff;font-size:13px;line-height:1.3;padding:3px 9px 3px 4px;border-radius:999px;border:2px solid #fff;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.55)}
+.mark b{display:inline-block;background:#fff;color:#d81b4c;border-radius:50%;width:19px;height:19px;line-height:19px;text-align:center;margin-right:5px;font-size:12px}
+.cap{color:#9a9ab0;font-size:13px;margin:4px 0 18px;line-height:1.6}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px 17px;margin:11px 0;line-height:1.85;font-size:15.5px}
+.card .no{display:inline-block;background:#ff2d55;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:13px;margin-right:8px}
+.card .ttl{color:#ffd76a;font-size:17px} .adv{color:#c9f5df} .adv::before{content:'アドバイス：';color:#7dffce}
+.note{color:#9a9ab0;font-size:13px;line-height:1.8;margin-top:26px}</style></head><body><div class="wrap">
+<p><a href="../">← 一覧に戻る</a></p>
+<h1>2D-09『走れマンボウ!!!』</h1>
+<div class="sub">最新動画の確認時点: 12/16提出「画面録画 2026-12-15 144703.mp4」（32秒、658×366の低解像度）<br>
+判定は実プレイではなく、最新通し動画のフレーム目視による「見た目」の確認です。音と操作の感触は判定していません。物差しはSteamで売れている同ジャンルの商品レベルのゲームの画面で、印は画面の中で弱いところ（面積の大きい順を意識して付けています）。</div>
+<h2>スクショと印</h2>
+<div class="shot"><img src="2D-09_03.jpg" alt="スタート画面"><span class="mark" style="left:50%;top:34%"><b>1</b>説明文の壁と素のボタン</span></div><p class="cap">スタート画面（最新動画のフレーム）</p><div class="shot"><img src="2D-09_35.jpg" alt="レース画面"><span class="mark" style="left:56%;top:54%"><b>2</b>巨大文字ラベルが画面を圧迫</span><span class="mark" style="left:24%;top:44%"><b>3</b>海藻が緑の棒の繰り返し</span><span class="mark" style="left:86%;top:86%"><b>4</b>順位表が読めない</span></div><p class="cap">レース画面（最新動画のフレーム）</p><div class="shot"><img src="2D-09_93.jpg" alt="ゴール画面"><span class="mark" style="left:68%;top:26%"><b>5</b>文字とGOALが重なる</span></div><p class="cap">ゴール画面（最新動画のフレーム）</p>
+<h2>指摘とアドバイス（印の番号に対応）</h2>
+<div class="card"><span class="no">1</span><span class="ttl">説明文の壁と素のボタン</span><br>文字が多く、ボタンは青と灰色の四角。<br><span class="adv">絵を大きく、説明は3行まで。ボタンに海の装飾を付ける。</span></div><div class="card"><span class="no">2</span><span class="ttl">巨大文字ラベルが画面を圧迫</span><br>生き物より文字が大きく、重なって読めない場面もある。<br><span class="adv">文字ラベルを無くし、姿で分かる大きさとシルエットにする。flat-illustifyかpixel-artifyで画風を揃える。</span></div><div class="card"><span class="no">3</span><span class="ttl">海藻が緑の棒の繰り返し</span><br>海と海底が単調で水の厚みが無い。<br><span class="adv">泡・粒子・魚群・遠くの岩を層で入れ、海藻に色幅と揺れを付ける。</span></div><div class="card"><span class="no">4</span><span class="ttl">順位表が読めない</span><br>右下の文字が極小。<br><span class="adv">順位は左に大きく3行まで（自分と前後）。</span></div><div class="card"><span class="no">5</span><span class="ttl">文字とGOALが重なる</span><br>暗転した上に文字が重なって出る。<br><span class="adv">順位とタイムだけを大きく出す。提出動画の解像度も上げる。</span></div>
+<h2>まとめ</h2>
+<div class="card">巨大文字ラベルと単調な海が課題。生き物を姿で分かる絵にすることが最優先。</div>
+<p class="note">共有skills（pixel-artify / flat-illustify / illust-upscale / artifact-fix / get-prompt-from-image / lumina-sfx / html2exe-cli）は、画風の統一・素材の拡大・効果音生成などに使えます。素材を作る前に、まず「画面の中で一番弱いところ（面積の大きい部分）」から直すのが近道です。</p>
+</div></body></html>
