@@ -670,7 +670,7 @@ ITパスポート　学生C、学生H、学生C</div>
   <button type="button" id="btn-notes" title="発表者ノート（N）">ノート</button>
   <button type="button" id="btn-full" title="全画面表示（F）">全画面</button>
 </div>
-<div id="hint">→ / クリックで次へ　N：ノート　F：全画面</div>
+<div id="hint">→キー / 下のボタンで次へ　N：ノート　F：全画面</div>
 <aside id="notes" hidden><div id="notes-title"></div><p id="notes-body"></p></aside>
 <style>
 #progress{position:fixed;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.18);z-index:30}
@@ -724,6 +724,7 @@ ITパスポート　学生C、学生H、学生C</div>
   }
   document.addEventListener('keydown', function(e){
     if(e.metaKey||e.ctrlKey||e.altKey) return;
+    if(e.target && e.target.closest && e.target.closest('button,video,a,input,textarea,select,[contenteditable]')) return;
     var k=e.key;
     if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){ e.preventDefault(); next(); }
     else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){ e.preventDefault(); prev(); }
@@ -732,13 +733,10 @@ ITパスポート　学生C、学生H、学生C</div>
     else if(k==='n'||k==='N'){ toggleNotes(); }
     else if(k==='f'||k==='F'){ toggleFull(); }
   });
+  // 本文クリックでは進めない（コピーボタン・動画操作の誤操作防止）。移動は下部ボタンとキー操作のみ。
   var suppressClick=false;
-  document.getElementById('stage-wrap').addEventListener('click', function(e){
-    if(suppressClick){ suppressClick=false; return; }
-    if(e.clientX < window.innerWidth*0.28){ prev(); } else { next(); }
-  });
   var touchX=null;
-  document.addEventListener('touchstart', function(e){ touchX=e.changedTouches[0].clientX; }, {passive:true});
+  document.addEventListener('touchstart', function(e){ touchX=(e.target && e.target.closest && e.target.closest('button,video,a,input,textarea,select'))?null:e.changedTouches[0].clientX; }, {passive:true});
   document.addEventListener('touchend', function(e){
     if(touchX===null) return;
     var dx=e.changedTouches[0].clientX-touchX; touchX=null;
