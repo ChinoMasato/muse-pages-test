@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="spec" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8a4229"/><stop offset="0.35" stop-color="#c98a2d"/><stop offset="0.55" stop-color="#1f6f5c"/><stop offset="1" stop-color="#42688f"/>
+</linearGradient></defs>
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+<text x="60" y="88" font-family="sans-serif" font-size="38" font-weight="bold" fill="#1a1a1a">認識の嵐 — 滅亡論から誇大広告論まで</text>
+<text x="60" y="132" font-family="sans-serif" font-size="23" fill="#555">見出しは両端に寄る。制作判断は、根拠を見て決めた自分の立ち位置に置く</text>
+<rect x="60" y="190" width="1080" height="46" rx="23" fill="url(#spec)"/>
+<line x1="600" y1="168" x2="600" y2="258" stroke="#1a1a1a" stroke-width="5"/>
+<circle cx="600" cy="213" r="14" fill="#f7f5f0" stroke="#1a1a1a" stroke-width="5"/>
+<text x="60" y="292" font-family="sans-serif" font-size="27" font-weight="bold" fill="#8a4229">滅亡論</text>
+<text x="60" y="328" font-family="sans-serif" font-size="22" fill="#444">「AIでゲームは終わる」</text>
+<text x="600" y="292" font-family="sans-serif" font-size="27" font-weight="bold" fill="#1f6f5c" text-anchor="middle">自分の立ち位置</text>
+<text x="600" y="328" font-family="sans-serif" font-size="22" fill="#444" text-anchor="middle">作って、出して、感想をもらって、直す</text>
+<text x="1140" y="292" font-family="sans-serif" font-size="27" font-weight="bold" fill="#42688f" text-anchor="end">誇大広告論</text>
+<text x="1140" y="328" font-family="sans-serif" font-size="22" fill="#444" text-anchor="end">「どうせ大したことはない」</text>
+<rect x="60" y="392" width="255" height="130" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="3"/>
+<text x="88" y="442" font-family="sans-serif" font-size="25" font-weight="bold" fill="#1a1a1a">1 用語の定義</text>
+<text x="88" y="482" font-family="sans-serif" font-size="21" fill="#444">言葉が何を指すか</text>
+<rect x="335" y="392" width="255" height="130" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="3"/>
+<text x="363" y="442" font-family="sans-serif" font-size="25" font-weight="bold" fill="#1a1a1a">2 文脈と利害</text>
+<text x="363" y="482" font-family="sans-serif" font-size="21" fill="#444">誰が、なぜ言うか</text>
+<rect x="610" y="392" width="255" height="130" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="3"/>
+<text x="638" y="442" font-family="sans-serif" font-size="25" font-weight="bold" fill="#1a1a1a">3 多様に読む</text>
+<text x="638" y="482" font-family="sans-serif" font-size="21" fill="#444">反対意見を並べる</text>
+<rect x="885" y="392" width="255" height="130" rx="14" fill="#1f6f5c"/>
+<text x="913" y="442" font-family="sans-serif" font-size="25" font-weight="bold" fill="#f7f5f0">4 立ち位置</text>
+<text x="913" y="482" font-family="sans-serif" font-size="21" fill="#f7f5f0">循環を止めない</text>
+<text x="60" y="592" font-family="sans-serif" font-size="20" fill="#888">ユーズ株式会社 lab-notes ／ ニュースは主張・根拠・反対意見・自分の判断の4欄で読む</text>
+</svg>
