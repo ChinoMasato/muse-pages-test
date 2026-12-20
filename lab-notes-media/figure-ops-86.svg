@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="spec" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8a4229"/><stop offset="0.35" stop-color="#c98a2d"/><stop offset="0.55" stop-color="#1f6f5c"/><stop offset="1" stop-color="#42688f"/>
+</linearGradient></defs>
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+<text x="60" y="88" font-family="sans-serif" font-size="38" font-weight="bold" fill="#1a1a1a">The Epistemic Storm: Doom to Hype</text>
+<text x="60" y="132" font-family="sans-serif" font-size="23" fill="#555">Headlines cluster at the extremes. Put production decisions at your own position</text>
+<rect x="60" y="190" width="1080" height="46" rx="23" fill="url(#spec)"/>
+<line x1="600" y1="168" x2="600" y2="258" stroke="#1a1a1a" stroke-width="5"/>
+<circle cx="600" cy="213" r="14" fill="#f7f5f0" stroke="#1a1a1a" stroke-width="5"/>
+<text x="60" y="292" font-family="sans-serif" font-size="27" font-weight="bold" fill="#8a4229">Doom</text>
+<text x="60" y="328" font-family="sans-serif" font-size="22" fill="#444">"AI ends game dev"</text>
+<text x="600" y="292" font-family="sans-serif" font-size="27" font-weight="bold" fill="#1f6f5c" text-anchor="middle">Your own position</text>
+<text x="600" y="328" font-family="sans-serif" font-size="22" fill="#444" text-anchor="middle">Make, ship, get feedback, fix</text>
+<text x="1140" y="292" font-family="sans-serif" font-size="27" font-weight="bold" fill="#42688f" text-anchor="end">Just hype</text>
+<text x="1140" y="328" font-family="sans-serif" font-size="22" fill="#444" text-anchor="end">"Nothing to see here"</text>
+<rect x="60" y="392" width="255" height="130" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="3"/>
+<text x="88" y="442" font-family="sans-serif" font-size="25" font-weight="bold" fill="#1a1a1a">1 Definitions</text>
+<text x="88" y="482" font-family="sans-serif" font-size="21" fill="#444">What words point to</text>
+<rect x="335" y="392" width="255" height="130" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="3"/>
+<text x="363" y="442" font-family="sans-serif" font-size="25" font-weight="bold" fill="#1a1a1a">2 Context</text>
+<text x="363" y="482" font-family="sans-serif" font-size="21" fill="#444">Who speaks, and why</text>
+<rect x="610" y="392" width="255" height="130" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="3"/>
+<text x="638" y="442" font-family="sans-serif" font-size="25" font-weight="bold" fill="#1a1a1a">3 Read widely</text>
+<text x="638" y="482" font-family="sans-serif" font-size="21" fill="#444">Opposing views</text>
+<rect x="885" y="392" width="255" height="130" rx="14" fill="#1f6f5c"/>
+<text x="913" y="442" font-family="sans-serif" font-size="25" font-weight="bold" fill="#f7f5f0">4 Your position</text>
+<text x="913" y="482" font-family="sans-serif" font-size="21" fill="#f7f5f0">Keep the loop turning</text>
+<text x="60" y="592" font-family="sans-serif" font-size="20" fill="#888">U-ZU Inc. lab-notes / Read news in four boxes: claim, evidence, opposing view, judgment</text>
+</svg>
