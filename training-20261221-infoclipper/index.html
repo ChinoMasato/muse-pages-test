@@ -107,6 +107,18 @@ section.slide.video-slide p.small{margin:12px 0 0;text-align:center}
 #job-offers .mock .btn{display:inline-block;border:2px solid #2E7D4F;color:#2E7D4F;border-radius:999px;padding:8px 26px;font-size:23px;font-weight:700;background:#eef7f1}
 #job-offers .mock .down{font-size:26px;color:var(--accent);font-weight:700;margin:8px 0}
 #job-offers .mock p{font-size:20px;color:var(--muted);margin:10px 0 0}
+
+.prompt{background:#fff;border:2px solid rgba(91,86,96,.35);border-left:10px solid var(--accent);border-radius:14px;padding:16px 20px;font-size:21px;line-height:1.55;text-align:left}
+.prompt b{color:var(--accent)}
+#gemini-steps,#gemini-prompt1,#gemini-prompt2,#ai-agent-future{justify-content:flex-start;padding:24px 56px 80px!important}
+#gemini-steps h1,#gemini-prompt1 h1,#gemini-prompt2 h1,#ai-agent-future h1{font-size:42px;margin-bottom:12px}
+#gemini-steps .step{padding:10px 18px}
+#gemini-steps .step p{font-size:23px;line-height:1.4}
+#gemini-prompt1 .card,#gemini-prompt2 .card{padding:16px 20px}
+#gemini-prompt1 .card h2,#gemini-prompt2 .card h2{font-size:26px;margin-bottom:8px}
+#ai-agent-future .card{padding:16px 20px}
+#ai-agent-future .card h2{font-size:26px;margin-bottom:8px}
+#ai-agent-future .card p{font-size:22px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -345,6 +357,56 @@ section.slide.video-slide p.small{margin:12px 0 0;text-align:center}
   </div>
   <div class="callout" style="margin-top:12px;padding:12px 22px;font-size:23px">注意は2つです。Deep Researchには回数の上限があるので、実演は1回に絞ります。貼り付けた文字が一部欠けることがあるので、<strong>氏名は出力のあとに目で確認</strong>してください。</div>
 </section>
+<section data-title="Geminiは、この順に使ってください" class="slide" id="gemini-steps">
+  <h1>Geminiは、<span class="em">この順に使ってください</span></h1>
+  <div class="steps" style="gap:10px">
+    <div class="step"><div class="n">1</div><p><strong>学校アカウントでGeminiを開く。</strong>最初は個人アカウントで開くことがあります。</p></div>
+    <div class="step"><div class="n">2</div><p><strong>アカウント表示を確認する。</strong>学校法人名・学校のアドレス・「学校」の表示が出ているか見てください。出ていなければ、学校アカウントに切り替えます。</p></div>
+    <div class="step"><div class="n">3</div><p><strong>頼み文とデータを貼る。</strong>「何を見てほしいか／何を取り出してほしいか／どんな形で返してほしいか」を先に書き、その下にデータを貼ります。ファイルは「ドライブから追加」やアップロードでも渡せます。</p></div>
+    <div class="step"><div class="n">4</div><p><strong>結果を確認する。</strong>件数と割合、氏名、記録にない事実が増えていないか、元のデータと見比べます。貼り付けた文字が一部欠けることがあります。</p></div>
+    <div class="step"><div class="n">5</div><p><strong>infoClipperへ戻す。</strong>集計は資料へ、整理した名簿は資格登録へ、整えた面談メモは指導記録へ貼り、保存後に表示を確認します。</p></div>
+  </div>
+  <div class="callout" style="margin-top:12px;padding:10px 22px;font-size:22px">研修中の練習は架空データで試します。実名の学生データは、学校アカウントでだけ扱ってください。</div>
+</section>
+<section data-title="頼み文の例：集計と広報文" class="slide" id="gemini-prompt1">
+  <h1>頼み文の例：<span class="em">集計と広報文</span></h1>
+  <div class="cards c2" style="gap:18px">
+    <div class="card act"><h2>集計する</h2>
+      <div class="prompt">次のデータを見て、<b>学科別・資格別・内定状況</b>を数えてください。結果は<b>件数と割合のある表</b>で返し、<b>数えた行数</b>も書いてください。分からない行は、推測せず「不明」と書いてください。<br>（ここにデータを貼る）</div>
+      <p class="small" style="margin-top:10px">架空データで試し、学科別・資格別・内定状況の表と、内定先一覧からの学科別内定率が出ることを確認済みです。</p>
+    </div>
+    <div class="card act"><h2>広報文の下書きを作る</h2>
+      <div class="prompt">次の<b>「広報可・本人確認済」</b>の面談記録を見て、学生紹介文の下書きを<b>200字程度</b>で作ってください。<b>本人の言葉はそのまま引用</b>し、記録にない事実は加えないでください。<br>（ここに広報可の記録だけを貼る）</div>
+      <p class="small" style="margin-top:10px">「指導用・広報不可」の記録は貼りません。下書きは、本人が確認した範囲を超えていないか見てから使います。</p>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:14px;padding:10px 22px;font-size:22px">数字は元のデータと見比べ、広報文は本人の確認範囲を超えていないか確かめてから使ってください。</div>
+</section>
+<section data-title="頼み文の例：名簿整理と面談メモ" class="slide" id="gemini-prompt2">
+  <h1>頼み文の例：<span class="em">名簿整理と面談メモ</span></h1>
+  <div class="cards c2" style="gap:18px">
+    <div class="card act"><h2>合格者名簿を整理する</h2>
+      <div class="prompt">次の合格者名簿を、<b>資格ごとの一覧</b>に整理してください。同じ人が重なっていたら<b>1件にまとめ</b>、最後に<b>表に貼れるタブ区切りの形</b>でも出してください。<br>（ここに名簿を貼る）</div>
+      <p class="small" style="margin-top:10px">書式がばらばらな名簿でも整理でき、重複が1件にまとまることを確認済みです。整理した一覧を見ながら、資格画面で学生を追加します。</p>
+    </div>
+    <div class="card act"><h2>面談メモを整える</h2>
+      <div class="prompt">次の面談メモを、<b>「広報に使える記録文」</b>と<b>「指導用記録」</b>に分けて整えてください。メモにない事実は加えず、広報用には否定的な内容を入れないでください。<br>（ここに面談メモを貼る）</div>
+      <p class="small" style="margin-top:10px">面談直後に音声でメモし、整えた文を指導記録へ貼ります。件名には「広報可・本人確認済」か「指導用・広報不可」を書きます。</p>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:14px;padding:10px 22px;font-size:22px">氏名は出力のあとに目で確認してください。貼り付けた文字が一部欠けることがあります。</div>
+</section>
+<section data-title="今後の展望：依頼するだけで入出力や集計を任せる" class="slide" id="ai-agent-future">
+  <h1>今後の展望：<span class="em">依頼するだけで任せる</span></h1>
+  <p class="lead" style="font-size:24px;margin-bottom:12px">Claude DuetやCodexのdotのような連携が使えるようになると、infoClipperへの入力・取り出し・集計も、言葉で依頼するだけで自動で行わせることが可能になります。<strong>今すぐ全員が使えるものではありません。</strong></p>
+  <div class="cards c3" style="gap:16px">
+    <div class="card act"><h2>入力を任せる</h2><p>「この面談メモを、情報ごとに分けて指導記録へ入れて」と頼むと、下書きを作り、学生ごとに分けて入力するところまで進められます。</p></div>
+    <div class="card act"><h2>未入力を探す・数える</h2><p>「今日の欠席者数を数えて」「資格・内定・面談の未入力を探して」と頼むと、画面を開いて数え、一覧にして返せます。</p></div>
+    <div class="card act"><h2>集計までつなげる</h2><p>取り出したデータをそのまま集計し、表や広報文の下書きまで作れます。貼り直しの作業がなくなります。</p></div>
+  </div>
+  <div class="callout" style="margin-top:12px;padding:10px 22px;font-size:21px">使う前に決めることがあります。学校アカウントと個人情報の扱い、保存する前の人の確認、契約でどこまで使えるかは未確認の部分です。決まるまでは、今日の手順で入力してください。</div>
+</section>
+
 <section data-title="AIに入れてよいものと、入れてはいけないものを3色に分けます" class="slide" id="ai-rules">
   <h1>AIに入れてよいものと、入れてはいけないものを<span class="em">3色</span>に分けます</h1>
   <div class="cards c3">
