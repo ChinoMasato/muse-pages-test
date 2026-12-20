@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+<text x="60" y="100" font-family="sans-serif" font-size="40" font-weight="bold" fill="#1a1a1a">Two no-account providers, measured (2026-12-20)</text>
+<text x="60" y="148" font-family="sans-serif" font-size="24" fill="#555">No key, anonymous, 3 public dummy tasks (tagging / translation / arithmetic)</text>
+
+<text x="60" y="240" font-family="sans-serif" font-size="28" font-weight="bold" fill="#1a1a1a">Kilo AI Gateway</text>
+<rect x="60" y="262" width="720" height="52" rx="10" fill="#1f6f5c"/>
+<text x="800" y="298" font-family="sans-serif" font-size="28" font-weight="bold" fill="#1f6f5c">6/6 succeeded ($0)</text>
+<text x="60" y="352" font-family="sans-serif" font-size="23" fill="#444">10-18s per call / empty replies at max_tokens=300, fine at 2000</text>
+
+<text x="60" y="432" font-family="sans-serif" font-size="28" font-weight="bold" fill="#1a1a1a">BlockRun</text>
+<rect x="60" y="454" width="144" height="52" rx="10" fill="#b0a89c"/>
+<rect x="204" y="454" width="576" height="52" rx="10" fill="#e3ded2"/>
+<text x="800" y="490" font-family="sans-serif" font-size="28" font-weight="bold" fill="#8a8172">1/5 succeeded</text>
+<text x="60" y="544" font-family="sans-serif" font-size="23" fill="#444">4x HTTP 429 "capacity exhausted" + USDC top-up pitch / substitute model answered</text>
+
+<text x="60" y="600" font-family="sans-serif" font-size="20" fill="#888">U-ZU lab-notes / send public information only to free tiers</text>
+</svg>
