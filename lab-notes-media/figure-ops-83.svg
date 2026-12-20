@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#f7f5f0"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+  <text x="60" y="78" font-family="sans-serif" font-size="38" font-weight="bold" fill="#1a1a1a">作者への印象で、コード監査の誤りが動いた</text>
+  <text x="60" y="120" font-family="sans-serif" font-size="23" fill="#555">Qwen 3.5 27B／Pythonパッチ120件／作者名トークンの内部操作</text>
+
+  <text x="60" y="190" font-family="sans-serif" font-size="27" font-weight="bold" fill="#1a1a1a">バグ入りを誤って承認</text>
+  <text x="620" y="190" font-family="sans-serif" font-size="27" font-weight="bold" fill="#1a1a1a">正しい修正を誤って却下</text>
+
+  <!-- left panel: false approval -->
+  <text x="60" y="252" font-family="sans-serif" font-size="23" fill="#333">操作なし</text>
+  <rect x="190" y="228" width="119" height="30" rx="6" fill="#9b9488"/>
+  <text x="323" y="252" font-family="sans-serif" font-size="23" font-weight="bold" fill="#333">21.7%</text>
+
+  <text x="60" y="322" font-family="sans-serif" font-size="23" fill="#333">有能</text>
+  <rect x="190" y="298" width="211" height="30" rx="6" fill="#1f6f5c"/>
+  <text x="415" y="322" font-family="sans-serif" font-size="23" font-weight="bold" fill="#1f6f5c">38.3%</text>
+
+  <text x="60" y="392" font-family="sans-serif" font-size="23" fill="#333">温かい</text>
+  <rect x="190" y="368" width="183" height="30" rx="6" fill="#d59a35"/>
+  <text x="387" y="392" font-family="sans-serif" font-size="23" font-weight="bold" fill="#9a6a18">33.3%</text>
+
+  <text x="60" y="462" font-family="sans-serif" font-size="23" fill="#333">冷たい</text>
+  <rect x="190" y="438" width="83" height="30" rx="6" fill="#5b84ae"/>
+  <text x="287" y="462" font-family="sans-serif" font-size="23" font-weight="bold" fill="#42688f">15.0%</text>
+
+  <text x="60" y="532" font-family="sans-serif" font-size="23" fill="#333">無能</text>
+  <rect x="190" y="508" width="55" height="30" rx="6" fill="#a65335"/>
+  <text x="259" y="532" font-family="sans-serif" font-size="23" font-weight="bold" fill="#8a4229">10.0%</text>
+
+  <!-- right panel: false rejection -->
+  <text x="620" y="252" font-family="sans-serif" font-size="23" fill="#333">操作なし</text>
+  <rect x="750" y="228" width="183" height="30" rx="6" fill="#9b9488"/>
+  <text x="947" y="252" font-family="sans-serif" font-size="23" font-weight="bold" fill="#333">33.3%</text>
+
+  <text x="620" y="322" font-family="sans-serif" font-size="23" fill="#333">有能</text>
+  <rect x="750" y="298" width="73" height="30" rx="6" fill="#1f6f5c"/>
+  <text x="837" y="322" font-family="sans-serif" font-size="23" font-weight="bold" fill="#1f6f5c">13.3%</text>
+
+  <text x="620" y="392" font-family="sans-serif" font-size="23" fill="#333">温かい</text>
+  <rect x="750" y="368" width="119" height="30" rx="6" fill="#d59a35"/>
+  <text x="883" y="392" font-family="sans-serif" font-size="23" font-weight="bold" fill="#9a6a18">21.7%</text>
+
+  <text x="620" y="462" font-family="sans-serif" font-size="23" fill="#333">冷たい</text>
+  <rect x="750" y="438" width="229" height="30" rx="6" fill="#5b84ae"/>
+  <text x="993" y="462" font-family="sans-serif" font-size="23" font-weight="bold" fill="#42688f">41.7%</text>
+
+  <text x="620" y="532" font-family="sans-serif" font-size="23" fill="#333">無能</text>
+  <rect x="750" y="508" width="330" height="30" rx="6" fill="#a65335"/>
+  <text x="1094" y="532" font-family="sans-serif" font-size="23" font-weight="bold" fill="#8a4229">60.0%</text>
+
+  <line x1="60" y1="590" x2="1140" y2="590" stroke="#d8d2c7" stroke-width="2"/>
+  <text x="60" y="642" font-family="sans-serif" font-size="23" fill="#444">「温かい」でもバグの見逃しが増え、「無能」では正しい修正の却下が約1.8倍になった。</text>
+  <text x="60" y="690" font-family="sans-serif" font-size="21" fill="#777">プロンプトで印象を与えた実験ではない。モデル内部を直接操作した結果。</text>
+  <text x="60" y="728" font-family="sans-serif" font-size="19" fill="#999">ユーズ株式会社 lab-notes／出典：arXiv:2612.27167</text>
+</svg>
