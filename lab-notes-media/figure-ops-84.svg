@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#f7f5f0"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+  <text x="60" y="78" font-family="sans-serif" font-size="38" font-weight="bold" fill="#1a1a1a">Impressions of the author moved code-audit errors</text>
+  <text x="60" y="120" font-family="sans-serif" font-size="23" fill="#555">Qwen 3.5 27B / 120 Python patches / internal steering of author-name tokens</text>
+
+  <text x="60" y="190" font-family="sans-serif" font-size="27" font-weight="bold" fill="#1a1a1a">Buggy patch wrongly approved</text>
+  <text x="620" y="190" font-family="sans-serif" font-size="27" font-weight="bold" fill="#1a1a1a">Correct fix wrongly rejected</text>
+
+  <!-- left panel: false approval -->
+  <text x="60" y="252" font-family="sans-serif" font-size="23" fill="#333">No steering</text>
+  <rect x="220" y="228" width="119" height="30" rx="6" fill="#9b9488"/>
+  <text x="353" y="252" font-family="sans-serif" font-size="23" font-weight="bold" fill="#333">21.7%</text>
+
+  <text x="60" y="322" font-family="sans-serif" font-size="23" fill="#333">Competent</text>
+  <rect x="220" y="298" width="211" height="30" rx="6" fill="#1f6f5c"/>
+  <text x="445" y="322" font-family="sans-serif" font-size="23" font-weight="bold" fill="#1f6f5c">38.3%</text>
+
+  <text x="60" y="392" font-family="sans-serif" font-size="23" fill="#333">Warm</text>
+  <rect x="220" y="368" width="183" height="30" rx="6" fill="#d59a35"/>
+  <text x="417" y="392" font-family="sans-serif" font-size="23" font-weight="bold" fill="#9a6a18">33.3%</text>
+
+  <text x="60" y="462" font-family="sans-serif" font-size="23" fill="#333">Cold</text>
+  <rect x="220" y="438" width="83" height="30" rx="6" fill="#5b84ae"/>
+  <text x="317" y="462" font-family="sans-serif" font-size="23" font-weight="bold" fill="#42688f">15.0%</text>
+
+  <text x="60" y="532" font-family="sans-serif" font-size="23" fill="#333">Incompetent</text>
+  <rect x="220" y="508" width="55" height="30" rx="6" fill="#a65335"/>
+  <text x="289" y="532" font-family="sans-serif" font-size="23" font-weight="bold" fill="#8a4229">10.0%</text>
+
+  <!-- right panel: false rejection -->
+  <text x="620" y="252" font-family="sans-serif" font-size="23" fill="#333">No steering</text>
+  <rect x="780" y="228" width="183" height="30" rx="6" fill="#9b9488"/>
+  <text x="977" y="252" font-family="sans-serif" font-size="23" font-weight="bold" fill="#333">33.3%</text>
+
+  <text x="620" y="322" font-family="sans-serif" font-size="23" fill="#333">Competent</text>
+  <rect x="780" y="298" width="73" height="30" rx="6" fill="#1f6f5c"/>
+  <text x="867" y="322" font-family="sans-serif" font-size="23" font-weight="bold" fill="#1f6f5c">13.3%</text>
+
+  <text x="620" y="392" font-family="sans-serif" font-size="23" fill="#333">Warm</text>
+  <rect x="780" y="368" width="119" height="30" rx="6" fill="#d59a35"/>
+  <text x="913" y="392" font-family="sans-serif" font-size="23" font-weight="bold" fill="#9a6a18">21.7%</text>
+
+  <text x="620" y="462" font-family="sans-serif" font-size="23" fill="#333">Cold</text>
+  <rect x="780" y="438" width="229" height="30" rx="6" fill="#5b84ae"/>
+  <text x="1023" y="462" font-family="sans-serif" font-size="23" font-weight="bold" fill="#42688f">41.7%</text>
+
+  <text x="620" y="532" font-family="sans-serif" font-size="23" fill="#333">Incompetent</text>
+  <rect x="780" y="508" width="330" height="30" rx="6" fill="#a65335"/>
+  <text x="1124" y="532" font-family="sans-serif" font-size="23" font-weight="bold" fill="#8a4229">60.0%</text>
+
+  <line x1="60" y1="590" x2="1140" y2="590" stroke="#d8d2c7" stroke-width="2"/>
+  <text x="60" y="642" font-family="sans-serif" font-size="23" fill="#444">“Warm” increased missed bugs; “incompetent” made false rejections about 1.8× as frequent.</text>
+  <text x="60" y="690" font-family="sans-serif" font-size="21" fill="#777">Not a prompt experiment: the model’s internal activations were steered directly.</text>
+  <text x="60" y="728" font-family="sans-serif" font-size="19" fill="#999">U-ZU Inc. lab-notes / Source: arXiv:2612.27167</text>
+</svg>
