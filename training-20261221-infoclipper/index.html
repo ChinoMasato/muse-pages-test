@@ -54,6 +54,40 @@ section.slide.closing{align-items:center;text-align:center}
 .shot img{width:100%;height:100%;display:block;object-fit:contain;background:#fff;border-radius:16px;border:2px solid rgba(91,86,96,.35);box-shadow:0 10px 28px rgba(43,36,32,.22)}
 .pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;background:var(--stop);color:#fff;font-size:20px;font-weight:700;line-height:1.2;padding:7px 14px 7px 8px;border-radius:999px;border:3px solid #fff;box-shadow:0 4px 14px rgba(43,36,32,.4);white-space:nowrap;z-index:3}
 .pin b{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--stop);display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 auto}
+
+section.slide.video-slide{justify-content:flex-start;padding:32px 64px 88px}
+section.slide.video-slide h1{font-size:44px;line-height:1.2;margin:0 0 16px}
+section.slide.video-slide video{display:block;height:458px;width:auto;max-width:100%;aspect-ratio:16/9;object-fit:contain;margin:0 auto;background:#000;border-radius:12px}
+section.slide.video-slide p.small{margin:12px 0 0;text-align:center}
+
+#goal{justify-content:flex-start;padding:36px 64px 84px}
+#goal h1{font-size:44px;margin-bottom:22px}
+#goal .step{padding:13px 20px}
+#goal .timeline{gap:8px}
+#goal .timeline .row{grid-template-columns:1fr;font-size:24px;background:var(--card);border-radius:12px;padding:10px 18px}
+#attendance{padding:24px 64px 84px!important;justify-content:flex-start}
+#attendance h1{font-size:46px}
+#attendance .card p{font-size:23px}
+#ext-menu{padding:24px 64px 84px!important;justify-content:flex-start}
+#ext-menu .step{padding:11px 18px}
+#ext-menu .step p{font-size:24px}
+#ext-menu .callout{font-size:24px;padding:14px 22px}
+#interviews{padding:32px 64px 84px;justify-content:flex-start}
+#ai-guideline-reason{padding:36px 64px 84px;justify-content:flex-start}
+#ext-topright{padding:28px 64px 84px;justify-content:flex-start}
+
+#attendance,#interviews,#ai-use,#ai-guideline-reason,#ext-topright,#ext-records,#ext-analysis,#ext-future{justify-content:flex-start;padding:24px 64px 80px!important}
+#attendance h1,#interviews h1,#ai-use h1,#ai-guideline-reason h1,#ext-topright h1,#ext-records h1,#ext-analysis h1,#ext-future h1{font-size:44px;margin-bottom:14px}
+#interviews .step,#ai-guideline-reason .step{padding:10px 18px}
+#interviews .card,#ai-use .card,#ext-records .card,#ext-analysis .card,#ext-future .card{padding:16px 22px}
+#ai-use .lead,#ai-guideline-reason .lead{font-size:26px;margin-bottom:14px}
+#attendance .big-num{font-size:38px!important}
+
+#interviews .step p{font-size:24px}
+#interviews .card p{font-size:23px}
+#interviews .card h2{font-size:27px;margin-bottom:8px}
+#ext-future .card p{font-size:23px}
+#ext-future .card h2{font-size:27px;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -181,7 +215,7 @@ section.slide.closing{align-items:center;text-align:center}
     <div class="step" style="padding:12px 20px"><div class="n">3</div><p>鉛筆アイコンで<strong>受験日・取得日・取得時期</strong>を入力し、一覧で確認（実機確認済み）。日付欄はクリックして<strong>数字8桁</strong>をキー入力</p></div>
   </div>
 </section>
-<section data-title="取得資格の入力 操作動画" class="slide"><h1>取得資格の入力 <span class="em">操作動画</span></h1><video controls preload="metadata" style="width:100%;max-height:72vh;background:#000" src="videos/shikaku.mp4"></video><p class="small">再生ボタンで操作手順を見られます。字幕付きです。</p></section>
+<section data-title="取得資格の入力 操作動画" class="slide video-slide"><h1>取得資格の入力 <span class="em">操作動画</span></h1><video controls preload="metadata" src="videos/shikaku.mp4"></video><p class="small">再生ボタンで操作手順を見られます。字幕付きです。</p></section>
 
 <section data-title="内定先は、学生カルテから登録します" class="slide" id="job-offers">
 
@@ -196,7 +230,7 @@ section.slide.closing{align-items:center;text-align:center}
   </div>
   <div class="callout" style="margin-top:8px;padding:9px 22px">カルテ左メニュー：基本情報・出欠・成績・就職進学・資格・指導記録・広報情報・分析。「就職先を登録する」は<strong>企業マスター登録</strong>で、内定登録とは別です。入力・保存・表示は実機確認済み。日付欄はクリックして<strong>数字8桁</strong>をキー入力。</div>
 </section>
-<section data-title="内定先の入力 操作動画" class="slide"><h1>内定先の入力 <span class="em">操作動画</span></h1><video controls preload="metadata" style="width:100%;max-height:72vh;background:#000" src="videos/naitei.mp4"></video><p class="small">再生ボタンで操作手順を見られます。字幕付きです。</p></section>
+<section data-title="内定先の入力 操作動画" class="slide video-slide"><h1>内定先の入力 <span class="em">操作動画</span></h1><video controls preload="metadata" src="videos/naitei.mp4"></video><p class="small">再生ボタンで操作手順を見られます。字幕付きです。</p></section>
 
 <section data-title="面談内容は、指導記録に分けて書きます" class="slide" id="interviews">
 <h1 style="font-size:46px;margin-bottom:12px">面談内容は、<span class="em">指導記録</span>に分けて書きます</h1>
@@ -211,7 +245,7 @@ section.slide.closing{align-items:center;text-align:center}
 </div>
 <p class="small" style="margin:12px 0 0">分けていないと、広報に使ってよいかどうか分かりません。架空例）学生A：「資格の勉強で、毎朝30分の復習を続けました」</p>
 </section>
-<section data-title="面談内容の入力 操作動画" class="slide"><h1>面談内容の入力 <span class="em">操作動画</span></h1><video controls preload="metadata" style="width:100%;max-height:72vh;background:#000" src="videos/mendan.mp4"></video><p class="small">再生ボタンで操作手順を見られます。字幕付きです。</p></section>
+<section data-title="面談内容の入力 操作動画" class="slide video-slide"><h1>面談内容の入力 <span class="em">操作動画</span></h1><video controls preload="metadata" src="videos/mendan.mp4"></video><p class="small">再生ボタンで操作手順を見られます。字幕付きです。</p></section>
 
 <section data-title="今から、実際に入力します" class="slide" id="work-time" style="padding-top:28px;padding-bottom:28px">
 
@@ -474,7 +508,7 @@ section.slide.closing{align-items:center;text-align:center}
 #controls{position:fixed;left:22px;bottom:18px;z-index:31;display:flex;gap:8px}
 #controls button{font:inherit;font-size:20px;line-height:1.3;color:#fff;background:rgba(23,19,16,.72);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 16px;cursor:pointer}
 #controls button:hover{background:rgba(191,123,67,.9)}
-#hint{position:fixed;left:22px;top:16px;z-index:31;color:#fff;background:rgba(23,19,16,.55);border-radius:999px;padding:6px 16px;font-size:20px;line-height:1.3;transition:opacity .6s}
+#hint{position:fixed;right:22px;top:16px;z-index:31;color:#fff;background:rgba(23,19,16,.55);border-radius:999px;padding:6px 16px;font-size:20px;line-height:1.3;transition:opacity .6s}
 #hint.faded{opacity:0;pointer-events:none}
 #notes{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:32;width:min(1080px,92vw);max-height:38vh;overflow:auto;background:rgba(255,255,255,.97);color:var(--fg);border-left:10px solid var(--accent);border-radius:16px;padding:20px 28px;box-shadow:0 16px 48px rgba(0,0,0,.4)}
 #notes-title{font-size:22px;font-weight:700;color:var(--accent);margin-bottom:8px}
