@@ -129,6 +129,16 @@ section.slide.video-slide p.small{margin:12px 0 0;text-align:center}
 .copybtn{margin-top:10px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:20px;font-weight:700;cursor:pointer}
 #gemini-dummy1 .card,#gemini-dummy2 .card{padding:12px 16px}
 #gemini-dummy1 .card h2,#gemini-dummy2 .card h2{font-size:26px;margin-bottom:8px}
+
+#ai-agent-example{justify-content:flex-start;padding:24px 56px 80px!important}
+#ai-agent-example h1{font-size:42px;white-space:nowrap;margin-bottom:12px}
+#ai-agent-example .lead{font-size:24px;margin-bottom:14px}
+#ai-agent-example .ask{background:#fff;border:2px solid rgba(91,86,96,.35);border-left:10px solid var(--accent);border-radius:14px;padding:14px 22px;font-size:27px;font-weight:700;margin-bottom:16px}
+#ai-agent-example .ask span{color:var(--accent)}
+#ai-agent-example table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:22px}
+#ai-agent-example th{background:var(--primary);color:#fff;text-align:left;padding:10px 16px;font-size:21px}
+#ai-agent-example td{padding:9px 16px;border-top:1px solid #e5d9cf}
+#ai-agent-example td.p{font-weight:700;color:var(--accent);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -458,6 +468,20 @@ ITパスポート　学生C、学生H、学生C</div>
     <button class="copybtn" onclick="navigator.clipboard.writeText(document.getElementById('dummy-mendan').innerText);this.textContent='コピーしました'">コピーする</button>
   </div>
   <div class="callout" style="margin-top:12px;padding:10px 22px;font-size:21px">広報用に「遅刻」の話が入っていないか、本人の言葉がそのまま残っているか確認してください。整えた文は、指導記録へ貼って保存後に表示を確認します。</div>
+</section>
+<section data-title="AIエージェントの実例：Antigravityで時間割を調べる" class="slide" id="ai-agent-example">
+  <h1>実例：<span class="em">Antigravityで時間割を調べる</span></h1>
+  <p class="lead">AntigravityをGoogleドライブに接続し、共有ドライブの時間割ファイルを見てもらいました。聞いたのは、日本語で一言だけです。</p>
+  <div class="ask"><span>聞いたこと：</span>「月曜日のゲームクリエイター科の授業を教えて」</div>
+  <table>
+    <tr><th>時限</th><th>クラス</th><th>科目</th><th>担当</th><th>教室</th></tr>
+    <tr><td class="p">1限</td><td>1D</td><td>プログラミング基礎</td><td>佐久間</td><td>521</td></tr>
+    <tr><td class="p">1限</td><td>2D</td><td>初級課題</td><td>千野</td><td>532</td></tr>
+    <tr><td class="p">1限</td><td>3D</td><td>就職講座Ⅰ</td><td>山中</td><td>624</td></tr>
+    <tr><td class="p">2限</td><td>2D</td><td>就職講座Ⅰ</td><td>山中</td><td>532</td></tr>
+    <tr><td class="p">2限</td><td>3D</td><td>次世代ゲーム制作手法</td><td>千野</td><td>624</td></tr>
+  </table>
+  <div class="callout" style="margin-top:14px;padding:12px 22px;font-size:22px">AIエージェントを用いると、ファイルを自分で開いて探す代わりに、日本語で聞いて調べてもらい、必要な情報だけを出してもらえます。次は、これをinfoClipperでもできるように、という話です。</div>
 </section>
 <section data-title="今後の展望：依頼するだけで入出力や集計を任せる" class="slide" id="ai-agent-future">
   <h1>今後の展望：<span class="em">依頼するだけで任せる</span></h1>
