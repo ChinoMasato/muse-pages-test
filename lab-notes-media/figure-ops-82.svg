@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+<text x="60" y="92" font-family="sans-serif" font-size="38" font-weight="bold" fill="#1a1a1a">Two statements, and the December 20 verdict</text>
+<text x="60" y="136" font-family="sans-serif" font-size="23" fill="#555">Only the all-hands remark carried a deadline (hedged with "maybe even")</text>
+<circle cx="82" cy="197" r="13" fill="#b0a89c"/>
+<text x="120" y="205" font-family="sans-serif" font-size="27" font-weight="bold" fill="#1a1a1a">2026-02-09  X post</text>
+<rect x="880" y="171" width="260" height="44" rx="22" fill="#b0a89c"/>
+<text x="1010" y="200" font-family="sans-serif" font-size="21" font-weight="bold" fill="#f7f5f0" text-anchor="middle">No deadline</text>
+<text x="120" y="245" font-family="sans-serif" font-size="23" fill="#444">Code → binary → pixel generation</text>
+<circle cx="82" cy="327" r="13" fill="#1f6f5c"/>
+<text x="120" y="335" font-family="sans-serif" font-size="27" font-weight="bold" fill="#1a1a1a">2026-02-10  xAI all-hands</text>
+<rect x="880" y="301" width="260" height="44" rx="22" fill="#1f6f5c"/>
+<text x="1010" y="330" font-family="sans-serif" font-size="21" font-weight="bold" fill="#f7f5f0" text-anchor="middle">Deadline attached</text>
+<text x="120" y="375" font-family="sans-serif" font-size="23" fill="#444">"Maybe by year-end, you don't even bother coding"</text>
+<circle cx="82" cy="457" r="13" fill="#8a4b2a"/>
+<text x="120" y="465" font-family="sans-serif" font-size="27" font-weight="bold" fill="#1a1a1a">2026-12-20  Verdict (11 days left)</text>
+<rect x="880" y="431" width="260" height="44" rx="22" fill="#8a4b2a"/>
+<text x="1010" y="460" font-family="sans-serif" font-size="21" font-weight="bold" fill="#f7f5f0" text-anchor="middle">Deadline missed</text>
+<text x="120" y="505" font-family="sans-serif" font-size="23" fill="#444">Direct binary is a working joke / Grok still writes code</text>
+<text x="60" y="600" font-family="sans-serif" font-size="20" fill="#888">U-ZU Inc. lab-notes / Quote real, deadline missed, direction partly on track</text>
+</svg>
