@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+<text x="60" y="105" font-family="sans-serif" font-size="40" font-weight="bold" fill="#1a1a1a">記憶の週次監査</text>
+<text x="60" y="155" font-family="sans-serif" font-size="24" fill="#555">矛盾／古さ／肥大化で見て、圧縮は索引として使う</text>
+<rect x="28" y="300" width="200" height="110" rx="14" fill="#1f6f5c" stroke="#1f6f5c" stroke-width="2"/>
+<text x="128" y="350" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff">対象は長期と</text>
+<text x="128" y="378" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff">直近7日に絞る</text>
+<path d="M 234 355.0 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="264" y="300" width="200" height="110" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="364" y="350" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">矛盾は倒さ</text>
+<text x="364" y="378" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">ず要判断へ</text>
+<path d="M 470 355.0 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="500" y="300" width="200" height="110" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="600" y="350" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">古さは出典つ</text>
+<text x="600" y="378" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">きで自動更新</text>
+<path d="M 706 355.0 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="736" y="300" width="200" height="110" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="836" y="364" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">肥大化は要判断へ</text>
+<path d="M 942 355.0 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="972" y="300" width="200" height="110" rx="14" fill="#1f6f5c" stroke="#1f6f5c" stroke-width="2"/>
+<text x="1072" y="350" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff">圧縮は索引、</text>
+<text x="1072" y="378" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff">判断は原本で</text>
+<text x="60" y="560" font-family="sans-serif" font-size="20" fill="#888">ユーズ株式会社 lab-notes ／ 連載「AIが作る時代にゲームはどう教えるか」</text></svg>
