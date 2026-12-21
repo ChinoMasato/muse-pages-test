@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+<text x="60" y="105" font-family="sans-serif" font-size="38" font-weight="bold" fill="#1a1a1a">A four-year curriculum for the AI era</text>
+<text x="60" y="155" font-family="sans-serif" font-size="23" fill="#555">Reproduce first; delegate to agents from year 3, win on judgement (proposal)</text>
+<rect x="28" y="300" width="200" height="110" rx="14" fill="#1f6f5c" stroke="#1f6f5c" stroke-width="2"/>
+<text x="128" y="336" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#ffffff">Year 1:</text>
+<text x="128" y="362" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#ffffff">reproduce</text>
+<text x="128" y="388" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#ffffff">selling games</text>
+<path d="M 234 355.0 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="264" y="300" width="200" height="110" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="364" y="336" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#1a1a1a">Year 2:</text>
+<text x="364" y="362" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#1a1a1a">design &amp;</text>
+<text x="364" y="388" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#1a1a1a">measure fun</text>
+<path d="M 470 355.0 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="500" y="300" width="200" height="110" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="600" y="336" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#1a1a1a">Year 3:</text>
+<text x="600" y="362" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#1a1a1a">delegate to</text>
+<text x="600" y="388" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#1a1a1a">agents, judge</text>
+<path d="M 706 355.0 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="736" y="300" width="200" height="110" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="836" y="336" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#1a1a1a">Year 4:</text>
+<text x="836" y="362" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#1a1a1a">sell, under</text>
+<text x="836" y="388" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#1a1a1a">your name</text>
+<path d="M 942 355.0 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="972" y="300" width="200" height="110" rx="14" fill="#1f6f5c" stroke="#1f6f5c" stroke-width="2"/>
+<text x="1072" y="336" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#ffffff">Watchword:</text>
+<text x="1072" y="362" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#ffffff">hypothesis</text>
+<text x="1072" y="388" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#ffffff">in one line</text>
+<text x="60" y="560" font-family="sans-serif" font-size="20" fill="#888">U-ZU Inc. lab-notes / How to teach games in the age of AI</text>
+</svg>
