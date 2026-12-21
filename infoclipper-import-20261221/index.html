@@ -219,6 +219,41 @@ td.ng{color:var(--ng);font-weight:800;white-space:nowrap}
   <p class="body" style="margin-top:30px">資格種別とランクは<strong>列ごと外す</strong>。書くと不一致エラーの原因になります。</p>
 </section>
 
+<!-- 6.5 学籍番号の取得 -->
+<section class="slide" data-chapter="学籍番号" style="--rail:#0e5fa8;background:#eef4fa"
+  data-notes="学籍番号は1人ずつ調べる必要はありません。メニュー一覧から学籍カテゴリの「クラス名簿」を開き、絞り込みの「おすすめの条件」で年度・学科を展開して、学年・組のカードで1クラスを選びます。一覧の列は学籍番号、氏名、No.、かなです。画面右の帳票パネルで、初期選択されているレイアウト「学生基本情報一覧（Excel出力用）」を選んでダウンロードするか、画面の一覧をそのままコピペします。これを入力用Excelテンプレートの「名簿」シートに貼れば、「入力」シートで氏名を選ぶだけで学籍番号が自動で引けます。ただし、ダウンロードファイルの拡張子とファイル内の列構成は未確認です。名簿は個人情報なので、共有場所には置かないでください。">
+  <h2>学籍番号は<span class="em">クラス名簿</span>から取る</h2>
+  <p class="lead" style="font-size:27px;line-height:1.5;margin:-6px 0 20px">1人ずつ調べなくてよい。クラス単位で取り出して、テンプレートに貼るだけです。</p>
+  <div class="split" style="align-items:stretch;gap:40px">
+    <div class="txt" style="display:flex;align-items:center">
+      <ol class="steps" style="gap:20px">
+        <li style="font-size:27px"><span class="n">1</span><div>「クラス名簿」を開く<small style="font-size:21px">メニュー一覧 → 学籍 →「クラス名簿」</small></div></li>
+        <li style="font-size:27px"><span class="n">2</span><div>1クラスを選ぶ<small style="font-size:21px">絞り込み「おすすめの条件」で年度・学科を展開し、学年・組のカードを選択</small></div></li>
+        <li style="font-size:27px"><span class="n">3</span><div>名簿を取り出す<small style="font-size:21px">画面右の帳票パネルで「学生基本情報一覧（Excel出力用）」（初期選択）をダウンロード。画面の一覧をコピペしてもよい</small></div></li>
+      </ol>
+    </div>
+    <div style="flex:none;width:470px;display:flex;flex-direction:column;justify-content:center">
+      <div class="card" style="padding:16px 24px">
+        <div style="font-size:21px;font-weight:800;color:var(--sub);margin-bottom:10px">一覧の列</div>
+        <div class="chips" style="gap:10px;flex-wrap:nowrap">
+          <span class="chip" style="font-size:22px;padding:7px 14px">学籍番号</span>
+          <span class="chip" style="font-size:22px;padding:7px 14px">氏名</span>
+          <span class="chip" style="font-size:22px;padding:7px 14px">No.</span>
+          <span class="chip" style="font-size:22px;padding:7px 14px">かな</span>
+        </div>
+      </div>
+      <div style="text-align:center;font-size:32px;font-weight:800;color:var(--accent);line-height:1.15">↓</div>
+      <div class="card" style="padding:18px 26px;border-color:#9fd3c9;background:#e7f4f1">
+        <div style="font-size:21px;font-weight:800;color:var(--accent);margin-bottom:8px">入力用Excelテンプレート</div>
+        <p style="font-size:26px;line-height:1.5;font-weight:800">「名簿」シートに貼る<br>→「入力」シートで氏名を選ぶ<br>→ 学籍番号が自動で引ける</p>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:20px;border:3px solid var(--warn);border-radius:14px;background:#fff;padding:14px 22px;font-size:20px;line-height:1.5;font-weight:700;color:#7d1219">
+    注意：ダウンロードファイルの拡張子と列構成は未確認。名簿は個人情報なので共有場所に置かない。
+  </div>
+</section>
+
 <!-- 7 空欄上書き -->
 <section class="slide" data-chapter="最重要の注意" style="--rail:#c2262f;background:#fdf0f0"
   data-notes="最重要の注意点です。空欄の列は、既存の値を空欄で上書きします。使わない項目は空欄の列を残さず、列そのものを削除してください。既に登録済みの実績を再インポートすると上書き更新になるため、受験日などが入っている既存データを空欄で消さないよう注意が必要です。">
