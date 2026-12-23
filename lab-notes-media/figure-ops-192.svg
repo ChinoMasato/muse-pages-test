@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="sans-serif">
+  <rect width="960" height="420" fill="#101828"/>
+  <text x="48" y="52" font-size="26" font-weight="bold" fill="#f2f4f7">平均は予算内でも、p95がカクつきを捕まえる</text>
+  <text x="48" y="84" font-size="16" fill="#98a2b3">例：90フレームが11ms、10フレームが60ms（100フレームの記録）</text>
+  <!-- plot area: x 90..900, baseline y=340, scale 4px per ms (60ms -> 240px, top y=100) -->
+  <g fill="#2e90fa">
+    <!-- 11ms bars: height 44, y=296 ; width 14, step 20 -->
+    <rect x="100" y="296" width="14" height="44"/><rect x="120" y="296" width="14" height="44"/>
+    <rect x="140" y="296" width="14" height="44"/><rect x="160" y="296" width="14" height="44"/>
+    <rect x="180" y="296" width="14" height="44"/><rect x="200" y="296" width="14" height="44"/>
+    <rect x="240" y="296" width="14" height="44"/><rect x="260" y="296" width="14" height="44"/>
+    <rect x="280" y="296" width="14" height="44"/><rect x="300" y="296" width="14" height="44"/>
+    <rect x="320" y="296" width="14" height="44"/><rect x="340" y="296" width="14" height="44"/>
+    <rect x="380" y="296" width="14" height="44"/><rect x="400" y="296" width="14" height="44"/>
+    <rect x="420" y="296" width="14" height="44"/><rect x="440" y="296" width="14" height="44"/>
+    <rect x="460" y="296" width="14" height="44"/><rect x="480" y="296" width="14" height="44"/>
+    <rect x="520" y="296" width="14" height="44"/><rect x="540" y="296" width="14" height="44"/>
+    <rect x="560" y="296" width="14" height="44"/><rect x="580" y="296" width="14" height="44"/>
+    <rect x="600" y="296" width="14" height="44"/><rect x="620" y="296" width="14" height="44"/>
+    <rect x="660" y="296" width="14" height="44"/><rect x="680" y="296" width="14" height="44"/>
+    <rect x="700" y="296" width="14" height="44"/><rect x="720" y="296" width="14" height="44"/>
+    <rect x="740" y="296" width="14" height="44"/><rect x="760" y="296" width="14" height="44"/>
+    <rect x="800" y="296" width="14" height="44"/><rect x="820" y="296" width="14" height="44"/>
+    <rect x="840" y="296" width="14" height="44"/><rect x="860" y="296" width="14" height="44"/>
+  </g>
+  <g fill="#f04438">
+    <!-- 60ms spike bars: height 240, y=100 -->
+    <rect x="220" y="100" width="14" height="240"/>
+    <rect x="360" y="100" width="14" height="240"/>
+    <rect x="500" y="100" width="14" height="240"/>
+    <rect x="640" y="100" width="14" height="240"/>
+    <rect x="780" y="100" width="14" height="240"/>
+  </g>
+  <!-- budget line 16.7ms -> y = 340-67 = 273 ; average 15.9ms -> y = 340-64 = 276 -->
+  <line x1="90" y1="273" x2="900" y2="273" stroke="#32d583" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="90" y="264" font-size="16" fill="#32d583">60fpsの予算 16.7ms</text>
+  <line x1="90" y1="340" x2="900" y2="340" stroke="#475467" stroke-width="2"/>
+  <text x="90" y="372" font-size="17" fill="#d0d5dd">平均 15.9ms（約63fps）→ 予算内に見える</text>
+  <text x="90" y="400" font-size="17" font-weight="bold" fill="#f97066">p95 = 60ms → 10フレームに1回の引っかかりが見える</text>
+</svg>
