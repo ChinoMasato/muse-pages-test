@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif">
+  <rect width="1200" height="675" fill="#101828"/>
+  <text x="60" y="72" font-size="34" font-weight="bold" fill="#ffffff">ヒットストップと画面揺れの数値</text>
+  <text x="60" y="112" font-size="20" fill="#98a2b3">数値は出発点の目安（筆者の主観／目安）</text>
+
+  <!-- timeline -->
+  <text x="60" y="178" font-size="24" font-weight="bold" fill="#fdb022">ヒットストップ：当たった瞬間だけ止める</text>
+  <line x1="80" y1="250" x2="1120" y2="250" stroke="#475467" stroke-width="4"/>
+  <rect x="430" y="228" width="150" height="44" rx="8" fill="#f79009"/>
+  <circle cx="430" cy="250" r="12" fill="#ffffff"/>
+  <text x="430" y="205" font-size="22" fill="#ffffff" text-anchor="middle">攻撃が当たる</text>
+  <text x="505" y="258" font-size="22" font-weight="bold" fill="#101828" text-anchor="middle">0.05秒</text>
+  <text x="505" y="312" font-size="20" fill="#fdb022" text-anchor="middle">動きが止まる（入力は受け付ける）</text>
+  <text x="180" y="312" font-size="20" fill="#98a2b3" text-anchor="middle">攻撃モーション</text>
+  <text x="820" y="312" font-size="20" fill="#98a2b3" text-anchor="middle">敵が吹き飛ぶ・次の攻撃へ</text>
+  <text x="505" y="348" font-size="19" fill="#98a2b3" text-anchor="middle">弱 0.03秒 ／ 通常 0.05秒 ／ 強 0.08秒（60fpsで2〜5フレーム）</text>
+
+  <!-- shake amplitude -->
+  <text x="60" y="430" font-size="24" font-weight="bold" fill="#32d583">画面揺れ：振幅と減衰時間で決まる</text>
+  <g font-size="21" fill="#ffffff">
+    <text x="80" y="492">弱攻撃</text>
+    <text x="80" y="552">通常攻撃</text>
+    <text x="80" y="612">とどめ・爆発</text>
+  </g>
+  <rect x="250" y="468" width="90" height="30" rx="6" fill="#12b76a"/>
+  <rect x="250" y="528" width="180" height="30" rx="6" fill="#32d583"/>
+  <rect x="250" y="588" width="450" height="30" rx="6" fill="#a6f4c5"/>
+  <g font-size="21" fill="#d0d5dd">
+    <text x="360" y="492">2px・0.15秒</text>
+    <text x="450" y="552">4px・0.20秒</text>
+    <text x="720" y="612">10px・0.30秒</text>
+  </g>
+  <text x="820" y="492" font-size="19" fill="#98a2b3">ずらすのはカメラ表示のみ</text>
+  <text x="820" y="524" font-size="19" fill="#98a2b3">当たり判定の座標は動かさない</text>
+  <text x="820" y="556" font-size="19" fill="#98a2b3">徐々に小さくする減衰付き</text>
+</svg>
