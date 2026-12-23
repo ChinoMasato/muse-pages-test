@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+<text x="60" y="82" font-family="sans-serif" font-size="38" font-weight="bold" fill="#1a1a1a">Headline amounts vs. reach without investors</text>
+<text x="60" y="122" font-family="sans-serif" font-size="21" fill="#555">Light bars are headline maxima (USD). Dark marks and right labels show reach without investors</text>
+<text x="60" y="193" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1a1a1a">Google</text>
+<rect x="300" y="165" width="550" height="38" rx="8" fill="#cfe3dc"/>
+<line x1="302" y1="169" x2="302" y2="199" stroke="#c0392b" stroke-width="5"/>
+<text x="836" y="192" text-anchor="end" font-family="sans-serif" font-size="20" fill="#33524a">up to 350,000</text>
+<text x="880" y="185" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1f6f5c">not reachable</text>
+<text x="880" y="211" font-family="sans-serif" font-size="16" fill="#777">small 2,000 tier is conditional</text>
+<text x="60" y="275" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1a1a1a">AWS</text>
+<rect x="300" y="247" width="314" height="38" rx="8" fill="#cfe3dc"/>
+<rect x="300" y="247" width="8" height="38" rx="8" fill="#1f6f5c"/>
+<text x="600" y="274" text-anchor="end" font-family="sans-serif" font-size="20" fill="#33524a">up to 200,000</text>
+<text x="880" y="267" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1f6f5c">1,000 to 5,000</text>
+<text x="880" y="293" font-family="sans-serif" font-size="16" fill="#777">Founders tier</text>
+<text x="60" y="357" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1a1a1a">Microsoft</text>
+<rect x="300" y="329" width="236" height="38" rx="8" fill="#cfe3dc"/>
+<rect x="300" y="329" width="8" height="38" rx="8" fill="#1f6f5c"/>
+<text x="550" y="356" font-family="sans-serif" font-size="20" fill="#555">up to 150,000</text>
+<text x="880" y="349" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1f6f5c">from 200, rising</text>
+<text x="880" y="375" font-family="sans-serif" font-size="16" fill="#777">grows with verification and use</text>
+<text x="60" y="439" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1a1a1a">OpenAI</text>
+<rect x="300" y="411" width="550" height="38" rx="8" fill="#ffffff" stroke="#bbb" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="316" y="438" font-family="sans-serif" font-size="20" fill="#777">amount undisclosed</text>
+<text x="880" y="431" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1f6f5c">not reachable</text>
+<text x="880" y="457" font-family="sans-serif" font-size="16" fill="#777">partner VC portfolio only</text>
+<text x="60" y="521" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1a1a1a">ElevenLabs</text>
+<rect x="300" y="493" width="10" height="38" rx="8" fill="#cfe3dc"/>
+<rect x="300" y="493" width="9" height="38" rx="8" fill="#1f6f5c"/>
+<text x="324" y="520" font-family="sans-serif" font-size="20" fill="#555">worth over $5,500</text>
+<text x="880" y="513" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1f6f5c">reachable if eligible</text>
+<text x="880" y="539" font-family="sans-serif" font-size="16" fill="#777">12 months of voice free</text>
+<text x="60" y="600" font-family="sans-serif" font-size="19" fill="#888">U-ZU lab-notes / Checked December 24, 2026</text>
+</svg>
