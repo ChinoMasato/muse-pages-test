@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="sans-serif">
+<rect width="960" height="560" fill="#101828"/>
+<text x="48" y="54" font-size="27" font-weight="bold" fill="#f2f4f7">無料クレジットは5つの型に分かれる（2026-12-24確認、66件）</text>
+<rect x="48" y="92" width="864" height="72" rx="14" fill="#1d2939"/>
+<text x="72" y="137" font-size="22" font-weight="bold" fill="#32d583">A 貯まる</text>
+<text x="300" y="124" font-size="18" fill="#f2f4f7">毎日もらえて残高が増える</text>
+<text x="300" y="150" font-size="16" fill="#98a2b3">PixAI / NightCafe / Civitai</text>
+<text x="900" y="137" font-size="19" font-weight="bold" fill="#fdb022" text-anchor="end">毎日回収</text>
+<rect x="48" y="178" width="864" height="72" rx="14" fill="#1d2939"/>
+<text x="72" y="223" font-size="22" font-weight="bold" fill="#32d583">B 当日失効</text>
+<text x="300" y="210" font-size="18" fill="#f2f4f7">その日使わないと消える</text>
+<text x="300" y="236" font-size="16" fill="#98a2b3">Dreamina / PixVerse / Suno</text>
+<text x="900" y="223" font-size="19" font-weight="bold" fill="#fdb022" text-anchor="end">その日に使う</text>
+<rect x="48" y="264" width="864" height="72" rx="14" fill="#1d2939"/>
+<text x="72" y="309" font-size="22" font-weight="bold" fill="#32d583">C 月次リセット</text>
+<text x="300" y="296" font-size="18" fill="#f2f4f7">月が変わると未使用分が消える</text>
+<text x="300" y="322" font-size="16" fill="#98a2b3">Tripo / Meshy / ElevenLabs</text>
+<text x="900" y="309" font-size="19" font-weight="bold" fill="#fdb022" text-anchor="end">月末に使い切る</text>
+<rect x="48" y="350" width="864" height="72" rx="14" fill="#1d2939"/>
+<text x="72" y="395" font-size="22" font-weight="bold" fill="#32d583">D 一回限り</text>
+<text x="300" y="382" font-size="18" fill="#f2f4f7">最初だけ付与、補充なし</text>
+<text x="300" y="408" font-size="16" fill="#98a2b3">Runway / Hailuo / Hi3D</text>
+<text x="900" y="395" font-size="19" font-weight="bold" fill="#fdb022" text-anchor="end">試用と割り切る</text>
+<rect x="48" y="436" width="864" height="72" rx="14" fill="#1d2939"/>
+<text x="72" y="481" font-size="22" font-weight="bold" fill="#32d583">E 回数制</text>
+<text x="300" y="468" font-size="18" fill="#f2f4f7">クレジットでなく回数・時間枠</text>
+<text x="300" y="494" font-size="16" fill="#98a2b3">Flow / Firefly / Claude無料</text>
+<text x="900" y="481" font-size="19" font-weight="bold" fill="#fdb022" text-anchor="end">回数を記録</text>
+<text x="48" y="540" font-size="16" fill="#98a2b3">ユーズ株式会社 lab-notes ／ AI生成の無料クレジット全調査 2026年12月版</text></svg>
