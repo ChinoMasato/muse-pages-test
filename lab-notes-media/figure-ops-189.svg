@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+<text x="60" y="100" font-family="sans-serif" font-size="40" font-weight="bold" fill="#1a1a1a">離脱ファネルは、段ごとの人数で見る</text>
+<text x="60" y="148" font-family="sans-serif" font-size="24" fill="#555">落差の大きい段が、直す場所。数字は説明用の例</text>
+<!-- bars: scale 1000 -> 760px -->
+<g font-family="sans-serif">
+<text x="60" y="222" font-size="22" font-weight="bold" fill="#1a1a1a">ページ表示</text>
+<rect x="250" y="196" width="760" height="38" rx="8" fill="#1f6f5c"/>
+<text x="1024" y="222" font-size="22" font-weight="bold" fill="#1a1a1a">1,000人</text>
+
+<text x="60" y="282" font-size="22" font-weight="bold" fill="#1a1a1a">ゲーム起動</text>
+<rect x="250" y="256" width="471" height="38" rx="8" fill="#2e8b74"/>
+<text x="735" y="282" font-size="22" font-weight="bold" fill="#1a1a1a">620人（62%）</text>
+<text x="880" y="282" font-size="20" fill="#c0392b">−380人</text>
+
+<text x="60" y="342" font-size="22" font-weight="bold" fill="#1a1a1a">操作開始</text>
+<rect x="250" y="316" width="365" height="38" rx="8" fill="#57a892"/>
+<text x="629" y="342" font-size="22" font-weight="bold" fill="#1a1a1a">480人（77%）</text>
+
+<text x="60" y="402" font-size="22" font-weight="bold" fill="#1a1a1a">1面クリア</text>
+<rect x="250" y="376" width="228" height="38" rx="8" fill="#e0a458"/>
+<text x="492" y="402" font-size="22" font-weight="bold" fill="#1a1a1a">300人（63%）</text>
+<text x="660" y="402" font-size="20" fill="#c0392b">−180人</text>
+
+<text x="60" y="462" font-size="22" font-weight="bold" fill="#1a1a1a">最後まで到達</text>
+<rect x="250" y="436" width="160" height="38" rx="8" fill="#c97b2d"/>
+<text x="424" y="462" font-size="22" font-weight="bold" fill="#1a1a1a">210人（70%）</text>
+</g>
+<text x="60" y="530" font-family="sans-serif" font-size="22" fill="#555">イベント5個＋版番号で計測し、上流の落差から直す</text>
+<text x="60" y="585" font-family="sans-serif" font-size="20" fill="#888">lab-notes ／ 連載「AIが作る時代にゲームはどう教えるか」</text>
+</svg>
