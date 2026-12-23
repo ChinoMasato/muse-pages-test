@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif">
+  <rect width="1200" height="675" fill="#101828"/>
+  <text x="60" y="72" font-size="34" font-weight="bold" fill="#ffffff">セーブデータの版番号と変換</text>
+  <text x="60" y="112" font-size="20" fill="#98a2b3">読み込むとき、版を見て今の形へ順に変換する</text>
+
+  <!-- v1 -->
+  <rect x="60" y="180" width="300" height="220" rx="16" fill="#1d2939" stroke="#475467" stroke-width="2"/>
+  <text x="90" y="228" font-size="26" font-weight="bold" fill="#fdb022">version: 1</text>
+  <g font-size="23" fill="#eaecf0">
+    <text x="90" y="282">gold: 1200</text>
+    <text x="90" y="328">stage: 5</text>
+  </g>
+  <text x="90" y="378" font-size="19" fill="#98a2b3">初期形</text>
+
+  <path d="M375 290 L445 290" stroke="#f79009" stroke-width="5"/>
+  <path d="M445 290 L425 276 L425 304 Z" fill="#f79009"/>
+  <text x="410" y="262" font-size="19" fill="#fdb022" text-anchor="middle">変換</text>
+
+  <!-- v2 -->
+  <rect x="460" y="180" width="300" height="220" rx="16" fill="#1d2939" stroke="#475467" stroke-width="2"/>
+  <text x="490" y="228" font-size="26" font-weight="bold" fill="#fdb022">version: 2</text>
+  <g font-size="23" fill="#eaecf0">
+    <text x="490" y="282">gold: 1200</text>
+    <text x="490" y="328">stage: 5</text>
+    <text x="490" y="374">items: []</text>
+  </g>
+  <text x="640" y="374" font-size="19" fill="#32d583">既定値で補う</text>
+
+  <path d="M775 290 L845 290" stroke="#f79009" stroke-width="5"/>
+  <path d="M845 290 L825 276 L825 304 Z" fill="#f79009"/>
+  <text x="810" y="262" font-size="19" fill="#fdb022" text-anchor="middle">変換</text>
+
+  <!-- v3 -->
+  <rect x="860" y="180" width="300" height="220" rx="16" fill="#053321" stroke="#12b76a" stroke-width="3"/>
+  <text x="890" y="228" font-size="26" font-weight="bold" fill="#32d583">version: 3（今）</text>
+  <g font-size="23" fill="#eaecf0">
+    <text x="890" y="282">gold: 1200</text>
+    <text x="890" y="328">stageId: 5</text>
+    <text x="890" y="374">items: []</text>
+  </g>
+
+  <g font-size="22" fill="#eaecf0">
+    <text x="60" y="480">・項目は消さない、意味を変えない</text>
+    <text x="60" y="526">・追加する項目には既定値を決める</text>
+    <text x="60" y="572">・知らない項目は捨てずに保持する</text>
+  </g>
+  <text x="700" y="480" font-size="22" fill="#fdb022">旧版データの実物を</text>
+  <text x="700" y="526" font-size="22" fill="#fdb022">テストとして残し、</text>
+  <text x="700" y="572" font-size="22" fill="#fdb022">更新のたびに読み込み確認</text>
+</svg>
