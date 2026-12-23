@@ -66,7 +66,7 @@ details{margin:8px 0}details summary{cursor:pointer;font-weight:700;padding:6px 
 </style></head><body><div class="wrap">
 <h1>Gogashare 超詳細分析</h1>
 <p class="meta" id="meta"></p>
-<div class="warnbox"><b>読み方（必読）</b>：試遊は3系統（<b>totals.plays</b>／作品別イベントplay／metrics plays）で一致しないため混ぜていません。到達人数（steps）と実記録件数（投稿・reviews・クイック感想・sessions）も別集計です。種まき・運営分（gogashare／MC／DP Software／yomikake系）は通常活動と分離しています。活動量スコアは運営の支援・声かけ判断用で、<b>作品の良し悪し・順位・公開評価ではありません</b>。集計日はUTC区切り（日本時間09:00に日替わり）。<b>2026-12-21は確定日、2026-12-22は途中日</b>です。<b>物差しは応援・感想が主役</b>で、試遊100万回は参考行に下げました（2026-12-22決定）。<b>応援は集計latest.jsonに項目が無く未計測</b>で、直近24時間の本番確認記録（12/22 19:44時点）で示します。再訪は開発・確認アクセス（internal）込みの参考値で、internal分離とage分類で示します。一般ユーザーの再訪率として断定しません。<b>ユーザーごとの来訪回数（ログイン・セッション）は未計測</b>で、「行動が観測できた日数」は来訪回数の代替指標です（詳細は「感想とリピート」画面）。<b>前提：サービス開始直後です</b>（集計開始2026-11-06頃から約6週間）。数字は失敗の判定ではなく、初期の伸びと「これから回す順番」を見るためのものです。</div>
+<div class="warnbox"><b>読み方（必読）</b>：試遊は3系統（<b>totals.plays</b>／作品別イベントplay／metrics plays）で一致しないため混ぜていません。到達人数（steps）と実記録件数（投稿・reviews・クイック感想・sessions）も別集計です。種まき・運営分（gogashare／MC／DP Software／yomikake系）は通常活動と分離しています。活動量スコアは運営の支援・声かけ判断用で、<b>作品の良し悪し・順位・公開評価ではありません</b>。集計日はUTC区切り（日本時間09:00に日替わり）。<b>2026-12-22は確定日、2026-12-23は途中日</b>（集計生成12/23 21:00 JST、UTC日で約12時間分）です。<b>物差しは応援・感想が主役</b>で、試遊100万回は参考行に下げました（2026-12-22決定）。<b>応援は集計latest.jsonに項目が無く未計測</b>で、直近24時間の本番確認記録（12/23 22:43時点）で示します。表に見える数字は運営含む、内部分析は運営・種まきを除外する分離方針です。再訪は開発・確認アクセス（internal）込みの参考値で、internal分離とage分類で示します。一般ユーザーの再訪率として断定しません。<b>ユーザーごとの来訪回数（ログイン・セッション）は未計測</b>で、「行動が観測できた日数」は来訪回数の代替指標です（詳細は「感想とリピート」画面）。<b>前提：サービス開始直後です</b>（集計開始2026-11-06頃から約6週間）。数字は失敗の判定ではなく、初期の伸びと「これから回す順番」を見るためのものです。</div>
 <nav class="tabs" id="tabs"></nav>
 <main id="view"></main>
 </div>
@@ -107,7 +107,7 @@ function leverHit(lever,u){
  return false}
 function goUsers(patch){Object.assign(userFilter,{q:'',lang:'',seg:'',sns:false,rev0:false,fb0:false,lever:'',next:'',band:'',obs:'',hideOp:true},patch||{});cur='users';render()}
 function goUser(id){selectedUser=id;cur='users';render();setTimeout(function(){var d=document.getElementById('udetail');if(d)d.scrollIntoView()},50)}
-$('#meta').innerHTML='スナップショット：最新集計 <b>2026-12-22 20:31 JST取得</b>（集計生成12/22 18:00、集計日UTC、12/22は途中日）＋応援の本番確認記録 <b>2026-12-22 19:44時点・直近24時間</b>（応援は集計に無く未計測）。'+'作者・作品の個別詳細は前回取得分です：集計 <b>2026-12-21 12:00 JST</b>＋本番公開API <b>2026-12-21 14:59 JST</b>（state / signals / metrics / community、build '+esc(DATA.state_build)+'）＋全作者SNS調査 2026-12-21＋プロフィール98人分 <b>2026-12-21 15:07 JST</b>＋周辺アクセス <b>2026-12-21 15:00集計</b>（直近7日確定12/14〜20 UTC）＋匿名AI検索実測 <b>2026-12-21 16:07〜16:14</b>＋Search Console <b>2026-12-21 16:14頃</b>（データは12/19まで）。掲載 <b>'+DATA.games_listed+'本・作者'+DATA.creators_listed+'人</b>は12/21時点（公開作品は12/22時点で204本）。このページは取得時点の固定スナップショットで、自動更新されません。'
+$('#meta').innerHTML='スナップショット：最新集計 <b>2026-12-23 23:24 JST取得</b>（集計生成12/23 21:00、集計日UTC、12/23は途中日）＋応援の本番確認記録 <b>2026-12-23 22:43時点</b>。作者・作品の個別詳細は12/21時点（98人分）で、時点を分けて表示しています。'+'作者・作品の個別詳細は前回取得分です：集計 <b>2026-12-21 12:00 JST</b>＋本番公開API <b>2026-12-21 14:59 JST</b>（state / signals / metrics / community、build '+esc(DATA.state_build)+'）＋全作者SNS調査 2026-12-21＋プロフィール98人分 <b>2026-12-21 15:07 JST</b>＋周辺アクセス <b>2026-12-21 15:00集計</b>（直近7日確定12/14〜20 UTC）＋匿名AI検索実測 <b>2026-12-21 16:07〜16:14</b>＋Search Console <b>2026-12-21 16:14頃</b>（データは12/19まで）。掲載 <b>'+DATA.games_listed+'本・作者'+DATA.creators_listed+'人</b>は12/21時点（公開作品は12/22時点で204本）。このページは取得時点の固定スナップショットで、自動更新されません。'
 
 function barRows(obj,opts){opts=opts||{};var entries=Object.keys(obj).map(function(k){return[k,obj[k]]}).sort(function(a,b){return b[1]-a[1]});
  if(opts.limit)entries=entries.slice(0,opts.limit);
@@ -136,7 +136,7 @@ var cur='overview', selectedUser=null;
 function renderTabs(){$('#tabs').innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(cur===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('');
  document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){cur=b.dataset.tab;render()}})}
 function vOverview(){
- var T={members:156,games:204,plays:6132,quick:412,reviews:183,likes:175,sessions:392}; // 2026-12-22 20:31取得（生成18:00）
+ var T={members:188,games:220,plays:6724,quick:448,reviews:226,likes:175,sessions:486}; // 2026-12-23 23:24取得（生成21:00）
  var last7=VS.filter(function(r){return r.day>='20261214'&&r.day<='20261220'});
  var prev7=VS.filter(function(r){return r.day>='20261207'&&r.day<='20261213'});
  function agg(days){var o={vis:0,new:0,pv:0};days.forEach(function(r){o.vis+=r.visitors;o.new+=r.new;o.pv+=r.pv});return o}
@@ -145,26 +145,28 @@ function vOverview(){
  var act7=actAgg(last7);
  var steps=sumObj(last7,'steps'),hosts=sumObj(last7,'hosts'),ai=sumObj(last7,'ai');
  var aiTotal=Object.keys(ai).reduce(function(s,k){return s+ai[k]},0);
- var remain=1000000-T.plays, need=Math.round(remain/362);
+ var remain=1000000-T.plays, need=Math.round(remain/360);
  var kpi=function(l,v,d){return '<div class="card kpi"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="d note">'+d+'</div></div>'};
- var html='<div class="card"><h2>主役は応援・感想（2026-12-22時点）</h2>'
+ var html='<div class="card"><h2>主役は応援・感想（2026-12-23時点）</h2>'
   +'<div class="statgrid">'
-  +'<div class="statbox"><div class="sl">応援：一般会員（直近24時間・本番確認記録 12/22 19:44時点）</div><div class="sv">2人・415回</div><div class="note">応援表示を見た会員は19人。集計latest.jsonに応援項目は無く、累計・日別は未計測</div></div>'
-  +'<div class="statbox"><div class="sl">応援：ゲストに届いた分（直近24時間）</div><div class="sv">10人・10回</div><div class="note">試行は171回・10人。応援表示を見たゲストは149人。表示に対して届いたのは10人で、押せる形と届く形の両方が課題</div></div>'
-  +'<div class="statbox"><div class="sl">クイック感想（累計・12/22 18:00生成）</div><div class="sv">412件</div><div class="note">12/21 12:00時点356件から+56件。12/22途中日の実記録は11件</div></div>'
-  +'<div class="statbox"><div class="sl">文章感想 reviews（累計・種まき込み）</div><div class="sv">183件</div><div class="note">12/21 12:00時点128件から+55件。12/22途中日の実記録15件は種まき中心。通常分と混ぜない</div></div>'
-  +'<div class="statbox"><div class="sl">感想画面 fb_open（12/22途中日）</div><div class="sv">46回</div><div class="note">表示207人→試遊71人（34%）に対して感想到達が薄い。12/20は76回</div></div>'
-  +'<div class="statbox"><div class="sl">感想連鎖・通常（直近7日到着分）</div><div class="sv" style="font-size:20px;padding-top:6px">到着47人→再訪21人→解錠14人</div><div class="note">種まきは到着79人→再訪23人→解錠12人（分離）。詳細は「感想連鎖・ジャム」画面</div></div>'
+  +'<div class="statbox"><div class="sl">応援：一般会員（直近24時間・本番確認記録 12/23 22:43時点）</div><div class="sv">3人・13回</div><div class="note">応援表示を見た会員は66人。前日記録（12/22 19:44）は2人・415回で、連打上限等の仕様変更後の数字とは単純比較しない。集計latest.jsonに応援項目は無く、累計・日別は未計測</div></div>'
+  +'<div class="statbox"><div class="sl">応援：ゲストに届いた分（直近24時間）</div><div class="sv">9人・64回</div><div class="note">試行は137回。応援表示を見たゲストは1,687人。表示に対して届いたのは9人で、押せる形と届く形の両方が課題</div></div>'
+  +'<div class="statbox"><div class="sl">クイック感想（累計・12/23 21:00生成）</div><div class="sv">448件</div><div class="note">12/22確定日の実記録40件、12/23途中日7件</div></div>'
+  +'<div class="statbox"><div class="sl">文章感想 reviews（累計・種まき込み）</div><div class="sv">226件</div><div class="note">12/22確定日の実記録51件、12/23途中日10件。通常分と種まき分を混ぜない</div></div>'
+  +'<div class="statbox"><div class="sl">感想画面 fb_open（12/22確定日）</div><div class="sv">84回</div><div class="note">表示366人→試遊107人（29%）、感想到達3人。12/23途中日はfb_open 9回・表示53人→試遊20人</div></div>'
+  +'<div class="statbox"><div class="sl">感想連鎖・通常（直近7日到着分）</div><div class="sv" style="font-size:20px;padding-top:6px">到着64人→再訪32人→解錠19人</div><div class="note">種まきは到着79人→再訪25人→解錠12人（分離）。直近7日に到着した感想が対象。詳細は「感想連鎖・ジャム」画面</div></div>'
   +'</div>'
   +'<p class="note">応援の集計接続は発注済み（ORD-20261222-047）で、実装候補 d10d32ab はpush済み・本番未反映です。反映されるまで応援はこの確認記録の範囲でしか見えません。感想を書いた人の個別分布（12/21時点）は下の要点と「感想とリピート」画面へ。</p>'
   +'<button class="gotobtn" data-goto="feedback">感想とリピートを詳しく見る →</button></div>';
+ html+='<div class="card" style="margin-top:12px"><h2>新機能の計測状況（2026-12-23 23:24時点）</h2>'+'<p class="note">計測できるものは実数字、できないものは未計測＋発注番号・候補状態を明記します。数字は集計・本番確認記録にある範囲だけです。表に見える数字は運営含む、内部分析は運営・種まきを除外する分離方針です。</p>'+'<div class="tbl"><table><tr><th>機能</th><th>状態</th><th>数字・備考</th></tr><tr><td>応援／声援</td><td>実測あり（確認記録）</td><td>12/23 22:43時点・直近24時間：一般会員3人13回、ゲストに届いた分9人64回（試行137回）、応援表示 会員66人／ゲスト1,687人。集計latest.jsonには項目が無く日別・累計は未計測。集計接続ORD-20261222-047、候補d10d32ab公開待ち</td></tr><tr><td>推し番長（旧・応援大将）</td><td>公開済み・人数未計測</td><td>040-S2が応援大将として公開済み、改名ORD-20261223-012。推し番長の人数・交代回数は集計に無い</td></tr><tr><td>感想チケット</td><td>公開済み・枠数未計測</td><td>2026-12-17本番。slot_metrics等の本番確認が未了で、枠の付与・消費数は未計測</td></tr><tr><td>感想連鎖</td><td>計測あり</td><td>直近7日到着分：通常 到着64人→再訪32人→解錠19人／種まき 到着79人→再訪25人→解錠12人（分離）</td></tr><tr><td>荘 Phase1</td><td>公開済み・利用数未計測</td><td>ORD-20261222-053（夜3束）で公開。入室・明かり等の利用数は集計に無い</td></tr><tr><td>交流会場チャット</td><td>本番稼働・数未計測</td><td>2026-12-23 05:53本番。接続数・発言数の集計口が無く未計測</td></tr><tr><td>鑑賞配信（会場内）</td><td>本番稼働・数未計測</td><td>配信回数・視聴数は未計測</td></tr><tr><td>クリスマス特集</td><td>単体PV未計測</td><td>特集単体のPVは集計に分離が無い</td></tr><tr><td>ニュース</td><td>計測あり</td><td>PV 12/21確定21→12/22確定134→12/23途中76。記事は123本×25言語（12/23時点の記録）。12/22は39記事に閲覧、12/23途中は30記事</td></tr><tr><td>イチオシクリエイター</td><td>公開済み・単体PV未計測</td><td>#1 Tros、#2 villanelle_studio、#3 Hardcoal Games公開。記事単体PVは分離不可（creator種別PVは12/22確定11）</td></tr><tr><td>会員カード昇格演出（052）</td><td>公開済み・回数未計測</td><td>束053で公開。昇格演出の発生回数は未計測</td></tr><tr><td>累計応援表示（051）</td><td>公開済み・表示数未計測</td><td>束053で公開。表示回数は未計測（応援表示を見た人数は応援の行）</td></tr><tr><td>ゲスト識別（ORD-20261223-010）</td><td>公開未確認</td><td>ゲスト累計デバイス数・XP永続化の実数は未計測</td></tr><tr><td>表示ホスト別（ORD-20261223-006）</td><td>計測開始直後</td><td>候補d346c248b。12/23途中日からdhostが集計に出現：gogashare.com 訪問40人・PV151・internal 4人。部分日のため比較には使えない</td></tr><tr><td>滞在時間（ORD-20261223-029）</td><td>未計測</td><td>候補ce63cded5公開待ち。ページ／セッション滞在とも現時点未計測</td></tr><tr><td>インプレッション表示・絵なし対策（ORD-20261223-030）</td><td>未計測</td><td>既存cards系列は12/22確定1,021、12/23途中316。絵なし率の計測は未接続</td></tr><tr><td>フィード作者抽選（ORD-20261223-031）</td><td>未計測</td><td>抽選の偏り・作者別露出の検証数字は未計測</td></tr><tr><td>ジャム第0回テスト回</td><td>取消決定</td><td>投票0・参加表明0。2026-12-23に取消決定、削除はmain実装済み・本番一部残存。jam PVは12/22確定25</td></tr></table></div></div>';
+ html+='<div class="card" style="margin-top:12px"><h2>gogashare.com正規化と伸びの読み</h2>'+'<p>canonicalはgogashare.com、旧gogashare.u-zu.co.jpとwwwは301で.comへ転送済みです。検索流入の伸びは移転前（12/15の段差、12/21の53人）から始まっており、伸びの主因は移転ではありません。12/22確定は訪問410人・検索82人・ニュースPV134、12/23途中は訪問184人・検索48人・ニュースPV76です。移転影響そのものは表示ホスト別集計（ORD-20261223-006）が計測開始直後で、まだ切り分けられません。滞在時間（ORD-20261223-029）も公開待ちで未計測です。</p>'+'<p class="note">直近7日（12/16〜22 UTC確定）：PV 4,435、訪問者1,591人、検索258人、AI流入61人（ChatGPT 49・Meta AI 11・Gemini 1）、実記録は投稿113本・会員114人・クイック感想154件・文章感想204件（種まき込み）。到達人数は表示1,668人→試遊597人（36%）→感想画面308回、感想到達10人。感想歩留まり（到達ベース）は10÷597＝1.7人/100人で、前週13÷236＝5.5人/100人から低下しています。入口は増えたが、感想まで進む割合は薄くなっています。</p></div>';
  html+='<div class="grid kpis">'
-  +kpi('会員（累計・12/22）',fmt(T.members),'12/21 12:00時点131人。12/22途中日の実記録+6人。作者個別詳細は12/21時点の98人分')
-  +kpi('公開作品（累計・12/22）',fmt(T.games),'うち掲載 '+DATA.games_listed+'本・作者'+DATA.creators_listed+'人は12/21時点')
+  +kpi('会員（累計・12/23）',fmt(T.members),'12/22確定日の実記録+28人、12/23途中日+10人。作者個別詳細は12/21時点の98人分')
+  +kpi('公開作品（累計・12/23）',fmt(T.games),'うち掲載 '+DATA.games_listed+'本・作者'+DATA.creators_listed+'人は12/21時点')
   +kpi('クイック感想（累計）',fmt(T.quick),'個別送信者は未計測')
   +kpi('reviews（累計）',fmt(T.reviews),'種まき込み。通常分と分けて読む')
-  +kpi('likes（累計）',fmt(T.likes),'12/21時点174から+1')
-  +kpi('sessions（累計）',fmt(T.sessions),'12/22途中日の実記録21件')
+  +kpi('likes（累計）',fmt(T.likes),'12/22時点175から横ばい')
+  +kpi('sessions（累計）',fmt(T.sessions),'12/22確定日92件、12/23途中日23件（種まき・テスト分離不可）')
   +kpi('試遊 totals.plays（参考）',fmt(T.plays),'他系統と混ぜない。100万回計画は下の参考行へ')
   +'</div>';
  
@@ -177,7 +179,7 @@ function vOverview(){
  html+='<div class="card" style="margin-top:12px"><h2>感想を書いた件数とリピート（要点・個別分布は12/21時点）</h2><div class="statgrid">'
   +'<div class="statbox"><div class="sl">感想を書いた人（文章感想・全期間・運営除く）</div><div class="sv">'+writers.length+' / '+nonOp.length+'人</div><div class="note">'+pct(writers.length,nonOp.length)+'。まだ0件が'+(nonOp.length-writers.length)+'人</div></div>'
   +'<div class="statbox"><div class="sl">書いた件数の分布</div><div class="sv" style="font-size:19px;padding-top:5px">0件 '+(DATA.feedback_given_distribution['0件']||0)+'人 ／ 1件 '+(DATA.feedback_given_distribution['1件']||0)+'人 ／ 2件 '+(DATA.feedback_given_distribution['2件']||0)+'人 ／ 3件以上 '+(DATA.feedback_given_distribution['3件以上']||0)+'人</div><div class="note">クイック感想は別集計（個別送信者は未計測）</div></div>'
-  +'<div class="statbox"><div class="sl">再訪（参考値・開発アクセス込み）12/21確定</div><div class="sv" style="font-size:20px;padding-top:6px">訪問221人／internal 58人</div><div class="note">internalを除くと163人。日をまたいだ再訪は63人（age d1-7 56＋d8-30 4＋d31+ 3）。同日内d0 70人・new 80人とは分ける。一般ユーザーの再訪率として断定しない</div></div>'
+  +'<div class="statbox"><div class="sl">再訪（参考値・開発アクセス込み）12/22確定</div><div class="sv" style="font-size:20px;padding-top:6px">訪問410人／internal 74人</div><div class="note">internalを除くと336人。日をまたいだ再訪は100人（age d1-7 86＋d8-30 8＋d31+ 6）。同日内d0 68人・new 127人とは分ける。age合計295人は訪問者410人と一致せず、未分類分がある別集計として扱う。一般ユーザーの再訪率として断定しない</div></div>'
   +'<div class="statbox"><div class="sl">複数日に行動が観えた作者（来訪の代替指標）</div><div class="sv">'+multiDay.length+' / '+nonOp.length+'人</div><div class="note">ユーザー別来訪回数は未計測。投稿・更新・ログ・コミュニティ投稿の日数で代替</div></div>'
   +'</div><button class="gotobtn" data-goto="feedback">感想とリピートを詳しく見る →</button></div>';
  // 開始直後の前提と登録週コホート
