@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#e87828"/>
+<text x="60" y="105" font-family="sans-serif" font-size="40" font-weight="bold" fill="#1a1a1a">応援のリセットは暦日とバージョン</text>
+<text x="60" y="155" font-family="sans-serif" font-size="24" fill="#555">残高の上限60、1秒に1つ回復する連打ボタン</text>
+
+<line x1="80" y1="330" x2="1120" y2="330" stroke="#e87828" stroke-width="6"/>
+<circle cx="80" cy="330" r="16" fill="#e87828"/><circle cx="600" cy="330" r="16" fill="#e87828"/><circle cx="1120" cy="330" r="16" fill="#e87828"/>
+<text x="80" y="290" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="bold" fill="#1a1a1a">0時</text>
+<text x="600" y="290" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="bold" fill="#1a1a1a">応援レース（日本時間の暦日）</text>
+<text x="1120" y="290" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="bold" fill="#1a1a1a">24時</text>
+<rect x="180" y="400" width="380" height="80" rx="14" fill="#ffffff" stroke="#e87828" stroke-width="2"/>
+<text x="370" y="450" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#1a1a1a">推し番長はバージョンごとにリセット</text>
+<rect x="640" y="400" width="380" height="80" rx="14" fill="#e87828"/>
+<text x="830" y="450" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff">歴代は残す、恒常順位は作らない</text>
+<text x="60" y="560" font-family="sans-serif" font-size="20" fill="#888">ユーズ株式会社 lab-notes ／ 連載「AIが作る時代にゲームはどう教えるか」</text>
+</svg>
