@@ -4,16 +4,19 @@
 <text x="60" y="105" font-family="sans-serif" font-size="40" font-weight="bold" fill="#1a1a1a">A Frame Is Not a Unit of Time</text>
 <text x="60" y="155" font-family="sans-serif" font-size="24" fill="#555">Keep speed per second and multiply by elapsed time</text>
 <rect x="28" y="300" width="200" height="110" rx="14" fill="#1f6f5c" stroke="#1f6f5c" stroke-width="2"/>
-<text x="128" y="364" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">Speed per second</text>
+<text x="128" y="350" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff">Speed pe</text>
+<text x="128" y="378" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff">r second</text>
 <path d="M 234 355.0 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
 <rect x="264" y="300" width="200" height="110" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
-<text x="364" y="364" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">Multiply by delta</text>
+<text x="364" y="350" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">Multiply </text>
+<text x="364" y="378" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">by delta</text>
 <path d="M 470 355.0 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
 <rect x="500" y="300" width="200" height="110" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
 <text x="600" y="364" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">Clamp the delta</text>
 <path d="M 706 355.0 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
 <rect x="736" y="300" width="200" height="110" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
-<text x="836" y="364" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">Fix the timestep</text>
+<text x="836" y="350" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">Fix the </text>
+<text x="836" y="378" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">timestep</text>
 <path d="M 942 355.0 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
 <rect x="972" y="300" width="200" height="110" rx="14" fill="#1f6f5c" stroke="#1f6f5c" stroke-width="2"/>
 <text x="1072" y="364" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">Test across fps</text>
