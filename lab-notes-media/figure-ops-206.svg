@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#205aa0"/>
+<text x="60" y="105" font-family="sans-serif" font-size="38" font-weight="bold" fill="#1a1a1a">無料の署名は二段構えで計画する</text>
+<text x="60" y="155" font-family="sans-serif" font-size="24" fill="#555">対象は道具本体。生成されたゲームのexeは対象外</text>
+<rect x="28" y="300" width="200" height="110" rx="14" fill="#205aa0" stroke="#205aa0" stroke-width="2"/>
+<text x="128" y="340.0" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff">Html2Exe</text>
+<text x="128" y="370.0" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff">v0.1.0公開</text>
+<path d="M 232 355 l 28 0 m -8 -8 l 8 8 l -8 8" stroke="#205aa0" stroke-width="3" fill="none"/>
+<rect x="264" y="300" width="200" height="110" rx="14" fill="#ffffff" stroke="#205aa0" stroke-width="2"/>
+<text x="364" y="340.0" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">Store</text>
+<text x="364" y="370.0" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">MSIX</text>
+<path d="M 468 355 l 28 0 m -8 -8 l 8 8 l -8 8" stroke="#205aa0" stroke-width="3" fill="none"/>
+<rect x="500" y="300" width="200" height="110" rx="14" fill="#ffffff" stroke="#205aa0" stroke-width="2"/>
+<text x="600" y="340.0" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">SignPath</text>
+<text x="600" y="370.0" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">無料署名</text>
+<path d="M 704 355 l 28 0 m -8 -8 l 8 8 l -8 8" stroke="#205aa0" stroke-width="3" fill="none"/>
+<rect x="736" y="300" width="200" height="110" rx="14" fill="#ffffff" stroke="#205aa0" stroke-width="2"/>
+<text x="836" y="340.0" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">来歴証明は</text>
+<text x="836" y="370.0" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a1a">次のバージョン</text>
+<path d="M 940 355 l 28 0 m -8 -8 l 8 8 l -8 8" stroke="#205aa0" stroke-width="3" fill="none"/>
+<rect x="972" y="300" width="200" height="110" rx="14" fill="#205aa0" stroke="#205aa0" stroke-width="2"/>
+<text x="1072" y="340.0" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff">生成exeは</text>
+<text x="1072" y="370.0" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff">対象外</text>
+<text x="60" y="560" font-family="sans-serif" font-size="20" fill="#888">ユーズ株式会社 lab-notes ／ 連載「AIが作る時代にゲームはどう教えるか」</text></svg>
