@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#2b5ea7"/>
+<text x="60" y="84" font-family="sans-serif" font-size="40" font-weight="bold" fill="#1a1a1a">当たり判定は先に表を書く</text>
+<text x="60" y="128" font-family="sans-serif" font-size="24" fill="#555">丸は当たる、空欄は当てない、感はセンサーで気づくだけ</text>
+<text x="670" y="173" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">味方</text>
+<text x="730" y="173" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">敵</text>
+<text x="790" y="173" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">地形</text>
+<text x="850" y="173" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">味方の弾</text>
+<text x="910" y="173" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">敵の弾</text>
+<text x="970" y="173" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">アイテム</text>
+<text x="626" y="221" text-anchor="end" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">味方</text>
+<rect x="643" y="188" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<rect x="703" y="188" width="54" height="54" rx="9" fill="#2b5ea7" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="730" y="223" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff">丸</text>
+<rect x="763" y="188" width="54" height="54" rx="9" fill="#2b5ea7" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="790" y="223" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff">丸</text>
+<rect x="823" y="188" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<rect x="883" y="188" width="54" height="54" rx="9" fill="#2b5ea7" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="910" y="223" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff">丸</text>
+<rect x="943" y="188" width="54" height="54" rx="9" fill="#f2c14e" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="970" y="223" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#1a1a1a">感</text>
+<text x="626" y="281" text-anchor="end" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">敵</text>
+<rect x="643" y="248" width="54" height="54" rx="9" fill="#2b5ea7" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="670" y="283" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff">丸</text>
+<rect x="703" y="248" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<rect x="763" y="248" width="54" height="54" rx="9" fill="#2b5ea7" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="790" y="283" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff">丸</text>
+<rect x="823" y="248" width="54" height="54" rx="9" fill="#2b5ea7" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="850" y="283" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff">丸</text>
+<rect x="883" y="248" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<rect x="943" y="248" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="626" y="341" text-anchor="end" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">地形</text>
+<rect x="643" y="308" width="54" height="54" rx="9" fill="#2b5ea7" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="670" y="343" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff">丸</text>
+<rect x="703" y="308" width="54" height="54" rx="9" fill="#2b5ea7" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="730" y="343" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff">丸</text>
+<rect x="763" y="308" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<rect x="823" y="308" width="54" height="54" rx="9" fill="#2b5ea7" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="850" y="343" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff">丸</text>
+<rect x="883" y="308" width="54" height="54" rx="9" fill="#2b5ea7" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="910" y="343" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff">丸</text>
+<rect x="943" y="308" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="626" y="401" text-anchor="end" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">味方の弾</text>
+<rect x="643" y="368" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<rect x="703" y="368" width="54" height="54" rx="9" fill="#2b5ea7" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="730" y="403" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff">丸</text>
+<rect x="763" y="368" width="54" height="54" rx="9" fill="#2b5ea7" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="790" y="403" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff">丸</text>
+<rect x="823" y="368" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<rect x="883" y="368" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<rect x="943" y="368" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="626" y="461" text-anchor="end" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">敵の弾</text>
+<rect x="643" y="428" width="54" height="54" rx="9" fill="#2b5ea7" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="670" y="463" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff">丸</text>
+<rect x="703" y="428" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<rect x="763" y="428" width="54" height="54" rx="9" fill="#2b5ea7" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="790" y="463" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff">丸</text>
+<rect x="823" y="428" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<rect x="883" y="428" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<rect x="943" y="428" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="626" y="521" text-anchor="end" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">アイテム</text>
+<rect x="643" y="488" width="54" height="54" rx="9" fill="#f2c14e" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="670" y="523" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#1a1a1a">感</text>
+<rect x="703" y="488" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<rect x="763" y="488" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<rect x="823" y="488" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<rect x="883" y="488" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<rect x="943" y="488" width="54" height="54" rx="9" fill="#ffffff" stroke="#c9c4b8" stroke-width="1.5"/>
+<text x="60" y="201" font-family="sans-serif" font-size="20" font-weight="bold" fill="#2b5ea7">味方の弾 × 味方</text>
+<text x="60" y="229" font-family="sans-serif" font-size="17" fill="#555">空欄なので事故が消える</text>
+<text x="60" y="293" font-family="sans-serif" font-size="20" font-weight="bold" fill="#2b5ea7">敵 × 敵</text>
+<text x="60" y="321" font-family="sans-serif" font-size="17" fill="#555">当てるかどうかは先に選ぶ</text>
+<text x="60" y="385" font-family="sans-serif" font-size="20" font-weight="bold" fill="#2b5ea7">アイテム × 味方</text>
+<text x="60" y="413" font-family="sans-serif" font-size="17" fill="#555">感。押し合わず、気づくだけ</text>
+<text x="60" y="600" font-family="sans-serif" font-size="20" fill="#888">ユーズ株式会社 lab-notes ／ 連載「AIが作る時代にゲームはどう教えるか」</text>
+</svg>
