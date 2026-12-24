@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+<text x="60" y="105" font-family="sans-serif" font-size="40" font-weight="bold" fill="#1a1a1a">Bingで0件、原因は移行ではなかった</text>
+<text x="60" y="155" font-family="sans-serif" font-size="24" fill="#555">日付を並べると疑う相手が変わる</text>
+<rect x="28" y="280" width="200" height="120" rx="14" fill="#1f6f5c" stroke="#1f6f5c" stroke-width="2"/>
+<text x="128" y="333" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">12月22日</text>
+<text x="128" y="363" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">0件が始まる</text>
+<path d="M 234 340 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="264" y="280" width="200" height="120" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="364" y="333" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">12月23日</text>
+<text x="364" y="363" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">ドメイン移行</text>
+<path d="M 470 340 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="500" y="280" width="200" height="120" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="600" y="333" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">両ドメイン</text>
+<text x="600" y="363" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">未登録だった</text>
+<path d="M 706 340 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="736" y="280" width="200" height="120" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="836" y="333" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">サイトマップ</text>
+<text x="836" y="363" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">11.8K URL発見</text>
+<path d="M 942 340 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#1f6f5c" stroke-width="3" fill="none"/>
+<rect x="972" y="280" width="200" height="120" rx="14" fill="#1f6f5c" stroke="#1f6f5c" stroke-width="2"/>
+<text x="1072" y="333" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">索引と課題の</text>
+<text x="1072" y="363" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">点検へ</text>
+<text x="60" y="500" font-family="sans-serif" font-size="23" fill="#333">エラー0。トップと日本語、英語は索引済み、韓国語は未クロール。</text>
+</svg>
