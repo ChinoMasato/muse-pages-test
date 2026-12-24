@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#2b4c7e"/>
+<text x="60" y="105" font-family="sans-serif" font-size="40" font-weight="bold" fill="#1a1a1a">投稿8件で約450万行</text>
+<text x="60" y="155" font-family="sans-serif" font-size="24" fill="#555">出入りのたびに表を全部読んでいた</text>
+<rect x="28" y="280" width="200" height="120" rx="14" fill="#2b4c7e" stroke="#2b4c7e" stroke-width="2"/>
+<text x="128" y="333" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">接続と切断</text>
+<text x="128" y="363" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">2,119回</text>
+<path d="M 234 340 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#2b4c7e" stroke-width="3" fill="none"/>
+<rect x="264" y="280" width="200" height="120" rx="14" fill="#ffffff" stroke="#2b4c7e" stroke-width="2"/>
+<text x="364" y="333" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">索引なしの</text>
+<text x="364" y="363" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">全走査</text>
+<path d="M 470 340 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#2b4c7e" stroke-width="3" fill="none"/>
+<rect x="500" y="280" width="200" height="120" rx="14" fill="#ffffff" stroke="#2b4c7e" stroke-width="2"/>
+<text x="600" y="333" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">約450万行</text>
+<text x="600" y="363" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">読み取り</text>
+<path d="M 706 340 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#2b4c7e" stroke-width="3" fill="none"/>
+<rect x="736" y="280" width="200" height="120" rx="14" fill="#ffffff" stroke="#2b4c7e" stroke-width="2"/>
+<text x="836" y="333" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">上限500万行</text>
+<text x="836" y="363" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#1a1a1a">の90%</text>
+<path d="M 942 340 l 24 0 m -8 -8 l 8 8 l -8 8" stroke="#2b4c7e" stroke-width="3" fill="none"/>
+<rect x="972" y="280" width="200" height="120" rx="14" fill="#2b4c7e" stroke="#2b4c7e" stroke-width="2"/>
+<text x="1072" y="333" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">索引を付けて</text>
+<text x="1072" y="363" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">必要な行だけ</text>
+<text x="60" y="500" font-family="sans-serif" font-size="23" fill="#333">2026年12月24日21時9分に警告。監視ポーリングは原因ではなかった。</text>
+</svg>
