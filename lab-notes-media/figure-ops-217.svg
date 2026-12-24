@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="sans-serif">
+  <rect width="960" height="420" fill="#101828"/>
+  <text x="48" y="52" font-size="26" font-weight="bold" fill="#f2f4f7">The Same 50% Means Less With Fewer Players</text>
+  <text x="48" y="84" font-size="16" fill="#98a2b3">95% confidence interval (rough guide). Dot: shown clear rate. Bar: plausible true rate.</text>
+  <!-- scale: x = 220 + rate*6.4  (0% -> 220, 100% -> 860) -->
+  <g stroke="#344054" stroke-width="1">
+    <line x1="220" y1="110" x2="220" y2="360"/>
+    <line x1="380" y1="110" x2="380" y2="360"/>
+    <line x1="540" y1="110" x2="540" y2="360"/>
+    <line x1="700" y1="110" x2="700" y2="360"/>
+    <line x1="860" y1="110" x2="860" y2="360"/>
+  </g>
+  <g font-size="15" fill="#98a2b3" text-anchor="middle">
+    <text x="220" y="388">0%</text><text x="380" y="388">25%</text>
+    <text x="540" y="388">50%</text><text x="700" y="388">75%</text>
+    <text x="860" y="388">100%</text>
+  </g>
+  <!-- rows: n=10 24-76, n=30 33-67, n=100 40-60, n=400 45-55 -->
+  <g font-size="18" fill="#f2f4f7">
+    <text x="48" y="148">10 players</text>
+    <text x="48" y="208">30 players</text>
+    <text x="48" y="268">100 players</text>
+    <text x="48" y="328">400 players</text>
+  </g>
+  <g stroke-linecap="round">
+    <line x1="374" y1="140" x2="706" y2="140" stroke="#f79009" stroke-width="14"/>
+    <line x1="431" y1="200" x2="649" y2="200" stroke="#f79009" stroke-width="14" opacity="0.8"/>
+    <line x1="476" y1="260" x2="604" y2="260" stroke="#32d583" stroke-width="14" opacity="0.85"/>
+    <line x1="508" y1="320" x2="572" y2="320" stroke="#32d583" stroke-width="14"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="540" cy="140" r="8"/><circle cx="540" cy="200" r="8"/>
+    <circle cx="540" cy="260" r="8"/><circle cx="540" cy="320" r="8"/>
+  </g>
+  <g font-size="16" fill="#d0d5dd">
+    <text x="720" y="146">about 24-76%</text>
+    <text x="663" y="206">about 33-67%</text>
+    <text x="618" y="266">about 40-60%</text>
+    <text x="586" y="326">about 45-55%</text>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5f0"/>
+<rect x="0" y="0" width="1200" height="10" fill="#1f6f5c"/>
+<text x="60" y="100" font-family="sans-serif" font-size="38" font-weight="bold" fill="#1a1a1a">Cutting an AI Music Video on the Beat: Three Stages</text>
+<text x="60" y="148" font-family="sans-serif" font-size="23" fill="#555">Fix the music first, hand over a blueprint, guarantee sync in editing</text>
+<rect x="60" y="210" width="320" height="150" rx="14" fill="#1f6f5c"/>
+<text x="220" y="262" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="bold" fill="#ffffff">Stage 1: Fix the music</text>
+<text x="220" y="302" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#ffffff">Measure BPM, build bar grid</text>
+<text x="220" y="334" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#ffffff">1 bar = 240 / BPM sec</text>
+<path d="M 392 285 l 36 0 m -10 -10 l 10 10 l -10 10" stroke="#1f6f5c" stroke-width="4" fill="none"/>
+<rect x="440" y="210" width="320" height="150" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="600" y="262" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1a1a1a">Stage 2: Shot list</text>
+<text x="600" y="302" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#1a1a1a">2 bars x 4 shots = 15 sec</text>
+<text x="600" y="334" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#1a1a1a">One action, one camera move</text>
+<path d="M 772 285 l 36 0 m -10 -10 l 10 10 l -10 10" stroke="#1f6f5c" stroke-width="4" fill="none"/>
+<rect x="820" y="210" width="320" height="150" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+<text x="980" y="262" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1a1a1a">Stage 3: Editing snap</text>
+<text x="980" y="302" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#1a1a1a">Recut on bar lines, rejoin</text>
+<text x="980" y="334" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#1a1a1a">Lay the song on top</text>
+<line x1="60" y1="450" x2="1140" y2="450" stroke="#1a1a1a" stroke-width="3"/>
+<line x1="60" y1="425" x2="60" y2="475" stroke="#1f6f5c" stroke-width="5"/>
+<line x1="330" y1="425" x2="330" y2="475" stroke="#1f6f5c" stroke-width="5"/>
+<line x1="600" y1="425" x2="600" y2="475" stroke="#1f6f5c" stroke-width="5"/>
+<line x1="870" y1="425" x2="870" y2="475" stroke="#1f6f5c" stroke-width="5"/>
+<line x1="1140" y1="425" x2="1140" y2="475" stroke="#1f6f5c" stroke-width="5"/>
+<text x="60" y="512" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#555">0.0s</text>
+<text x="330" y="512" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#555">3.75s</text>
+<text x="600" y="512" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#555">7.50s</text>
+<text x="870" y="512" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#555">11.25s</text>
+<text x="1140" y="512" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#555">15.0s</text>
+<text x="60" y="575" font-family="sans-serif" font-size="20" fill="#888">Measured: max cut offset 0.042s (one sample, favourable conditions) / U-ZU lab-notes</text>
+</svg>
