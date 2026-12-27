@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>面談準備シート</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#ffffff; --ink:#17202a; --sub:#55636f;
+    --line:#dde4ea; --accent:#009e6b; --accent-ink:#00734d;
+    --accent-soft:#e3f5ec; --warn:#b3261e; --warn-soft:#fdecea;
+    --field:#fbfcfd; --navy:#12263a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10161c; --card:#18222c; --ink:#eef3f7; --sub:#a7b5c1;
+      --line:#2a3947; --accent:#2fce97; --accent-ink:#5fe3b3;
+      --accent-soft:#123527; --warn:#ff9d97; --warn-soft:#3a1d1b;
+      --field:#121b24; --navy:#0b1622;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+    font-size:17px; line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  main{max-width:780px;margin:0 auto;padding:0 16px 64px}
+
+  header.hero{
+    background:var(--navy); color:#fff; margin:0 -16px 20px;
+    padding:30px 22px 26px;
+  }
+  .hero .where{font-size:15px;color:#9fd8bf;font-weight:700;letter-spacing:.04em;margin:0 0 6px}
+  .hero h1{font-size:32px;line-height:1.3;margin:0 0 14px;font-weight:800}
+  .hero .when{font-size:21px;font-weight:800;line-height:1.5;margin:0}
+  .hero .when .mins{color:#5fe3b3}
+  .hero .note{margin:12px 0 0;color:#c9d6e2;font-size:15px;line-height:1.7}
+
+  .savebar{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:var(--accent-soft);border-radius:12px;padding:10px 14px;margin-bottom:20px;
+    font-size:14px;color:var(--ink);
+  }
+  .savebar .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+  .savebar #savedAt{color:var(--sub)}
+  .savebar button{
+    margin-left:auto;min-height:40px;padding:6px 14px;border-radius:10px;
+    border:1px solid var(--line);background:var(--card);color:var(--sub);
+    font:inherit;font-size:14px;cursor:pointer;
+  }
+  .savebar button.armed{color:var(--warn);border-color:var(--warn);font-weight:700}
+
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  nav.toc a{
+    display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;
+  }
+
+  section{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px 20px;margin-bottom:18px;scroll-margin-top:16px;
+  }
+  h2{font-size:22px;line-height:1.4;margin:0 0 14px;display:flex;align-items:baseline;gap:10px}
+  h2 .num{
+    flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);
+    color:#fff;font-size:17px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;
+    transform:translateY(4px);
+  }
+  h3{font-size:18px;margin:20px 0 8px}
+  p{margin:0 0 12px}
+  .sub{color:var(--sub)}
+  strong{font-weight:800}
+  a{color:var(--accent-ink);word-break:break-all}
+
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+  .tile{background:var(--accent-soft);border-radius:12px;padding:14px}
+  .tile .label{font-size:14px;font-weight:700;color:var(--sub);margin:0 0 2px}
+  .tile .big{font-size:21px;font-weight:800;line-height:1.4;margin:0}
+  .tile .small{font-size:14px;color:var(--sub);margin:2px 0 0;line-height:1.6}
+
+  .callout{background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin:14px 0}
+  .callout p:last-child{margin-bottom:0}
+  .sources{font-size:14px;color:var(--sub);line-height:1.9}
+  .sources a{display:inline-block;padding:2px 0}
+
+  .field{margin:0 0 16px}
+  .field:last-child{margin-bottom:0}
+  label.flabel{display:block;font-weight:700;margin-bottom:2px}
+  .hint{font-size:14px;color:var(--sub);margin:0 0 6px;line-height:1.6}
+  input[type="text"],textarea{
+    width:100%;font:inherit;font-size:17px;color:var(--ink);
+    background:var(--field);border:1px solid var(--line);border-radius:10px;
+    padding:11px 13px;min-height:48px;
+  }
+  textarea{resize:vertical;line-height:1.65}
+  input[type="text"]:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  ::placeholder{color:var(--sub);opacity:.75}
+
+  .quote{
+    background:var(--field);border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;font-size:18px;line-height:1.8;margin:14px 0;
+  }
+  .counter{font-size:14px;color:var(--sub);margin-top:6px}
+  .counter b{color:var(--accent-ink)}
+
+  .work{border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin:16px 0}
+  .work h3{margin-top:0;color:var(--accent-ink)}
+
+  .qa{padding:14px 0;border-top:1px solid var(--line)}
+  .qa:first-of-type{border-top:none;padding-top:2px}
+  .qa .q{font-weight:800;font-size:18px;margin:0 0 4px}
+  .qa .tip{margin:0 0 10px;color:var(--sub);font-size:16px}
+  .qa textarea{min-height:48px}
+
+  ul.plain{margin:0;padding:0;list-style:none}
+  ul.plain li{padding:8px 0 8px 26px;position:relative}
+  ul.plain li::before{content:"";position:absolute;left:4px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  ul.dont li::before{background:var(--warn)}
+  .dontwrap{background:var(--warn-soft);border-radius:12px;padding:8px 16px;margin:12px 0}
+
+  label.check{
+    display:flex;gap:12px;align-items:flex-start;cursor:pointer;
+    padding:13px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;
+    background:var(--field);min-height:52px;
+  }
+  label.check input{width:26px;height:26px;flex:none;margin:3px 0 0;accent-color:var(--accent)}
+  label.check .txt{flex:1}
+  label.check .badge{
+    flex:none;font-size:13px;font-weight:800;color:#fff;background:var(--accent);
+    border-radius:999px;padding:2px 10px;margin-top:3px;
+  }
+  label.check.done .txt{color:var(--sub);text-decoration:line-through}
+  .progress{font-size:15px;color:var(--sub);margin:0 0 12px}
+  .progress b{color:var(--accent-ink);font-size:18px}
+
+  footer{color:var(--sub);font-size:14px;text-align:center;padding:8px 0 0;line-height:1.8}
+  @media (min-width:640px){
+    body{font-size:18px}
+    .tiles{grid-template-columns:repeat(4,1fr)}
+    header.hero{border-radius:0 0 20px 20px;padding:38px 34px 32px}
+    section{padding:28px 30px}
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <p class="where">サイバーエージェント カジュアル面談に向けて</p>
+    <h1>面談準備シート</h1>
+    <p class="when">2027年1月6日水曜<br>13:20から13:40まで <span class="mins">20分</span></p>
+    <p class="note">対象職種はまだ未確認です。20分しかないので、結論から短く答えて、相手に深掘りしてもらうのが大事です。</p>
+  </header>
+
+  <div class="savebar">
+    <span class="dot" aria-hidden="true"></span>
+    <span>書いた内容とチェックは、この端末のブラウザだけに保存されます。サーバーへは送られません。</span>
+    <span id="savedAt"></span>
+    <button type="button" id="clearBtn">全部消す</button>
+  </div>
+
+  <nav class="toc" aria-label="目次">
+    <a href="#s1">位置づけ</a>
+    <a href="#s2">まず確認</a>
+    <a href="#s3">自己紹介</a>
+    <a href="#s4">作品の説明</a>
+    <a href="#s5">想定質問</a>
+    <a href="#s6">聞く質問</a>
+    <a href="#s7">言わないこと</a>
+    <a href="#s8">当日のチェック</a>
+    <a href="#s9">終わったら</a>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="num">1</span>この面談の位置づけ</h2>
+    <p>ポートフォリオを見て声がかかったのは、作品が一度目に留まったということです。ただ、今回のオファーは内定ではありません。カジュアルと書いてあっても、実質は選考の入口です。</p>
+    <p>作品だけでなく、話し方や考え方、会社に合いそうかどうかも見られます。雑談のつもりで臨まないでください。</p>
+
+    <h3>20分の時間配分の目安</h3>
+    <div class="tiles">
+      <div class="tile"><p class="label">会社説明</p><p class="big">最大で約10分</p><p class="small">半分近く使う可能性があります</p></div>
+      <div class="tile"><p class="label">自己紹介</p><p class="big">30秒</p><p class="small">言い切って止める</p></div>
+      <div class="tile"><p class="label">作品説明</p><p class="big">1点1分以内</p><p class="small">結論と工夫を先に</p></div>
+      <div class="tile"><p class="label">相手への質問</p><p class="big">上位2つ必須</p><p class="small">優先順位は6番にあります</p></div>
+    </div>
+    <p>自分が話せる時間は短い前提で準備してください。長く話さず、結論から短く言い切って止め、相手に深掘りしてもらう方が印象に残ります。</p>
+
+    <h3>公式情報で分かっていること</h3>
+    <p>クリエイターコースは、デザイナー総合職、ゲームイラストレーター、ゲーム3DCGクリエイター、ゲームシナリオライターなどに分かれていて、職種ごとに選考が異なります。</p>
+    <p>本選考ではポートフォリオだけで決めるのではなく、ポートフォリオを見ながら本人を深掘る面接を行うと案内されています。</p>
+    <p>ゲーム事業部はCygamesを除く形なので、Cygames希望なら今回がどこの話か最初に確認してください。</p>
+    <p class="sources">出典<br>
+      <a href="https://creators.cyberagent.co.jp/information/" target="_blank" rel="noopener">https://creators.cyberagent.co.jp/information/</a><br>
+      <a href="https://creators.cyberagent.co.jp/faq/" target="_blank" rel="noopener">https://creators.cyberagent.co.jp/faq/</a>
+    </p>
+  </section>
+
+  <section id="s2">
+    <h2><span class="num">2</span>まず確認すること</h2>
+    <p>対象職種はまだ未確認です。返信のときか面談の冒頭で確かめて、ここに書き込んでください。</p>
+    <div class="field">
+      <label class="flabel" for="f-job">対象職種</label>
+      <p class="hint">どの職種として見てもらえたのか</p>
+      <input type="text" id="f-job" data-save placeholder="例 ゲーム3DCGクリエイター">
+    </div>
+    <div class="field">
+      <label class="flabel" for="f-division">配属の可能性がある事業部</label>
+      <p class="hint">ゲーム事業部なのか、それ以外も含むのか</p>
+      <input type="text" id="f-division" data-save placeholder="確認できたら書く">
+    </div>
+    <div class="field">
+      <label class="flabel" for="f-partner">面談相手と形式</label>
+      <p class="hint">人事か現場のクリエイターか。オンラインか対面か</p>
+      <input type="text" id="f-partner" data-save placeholder="確認できたら書く">
+    </div>
+    <div class="field">
+      <label class="flabel" for="f-steps">この先の選考ステップ</label>
+      <p class="hint">面接は何回か。課題やインターンはあるか。結果はいつ頃か</p>
+      <textarea id="f-steps" data-save rows="3" placeholder="面談で聞いたら書く"></textarea>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2><span class="num">3</span>自己紹介を30秒で言えるようにする</h2>
+    <p>型はこれだけです。名前と学年、今力を入れている制作、目指す職種や作りたいもの。30秒で言い切って止め、相手が次に聞きたくなる所で止める方が伝わります。</p>
+    <div class="quote">〇〇と申します。今は〇〇を中心に制作していて、特に〇〇に力を入れています。将来は〇〇のような仕事がしたいと考えています。</div>
+    <div class="field">
+      <label class="flabel" for="f-intro">自分の自己紹介</label>
+      <p class="hint">型に当てはめて書いて、声に出して読んでみてください</p>
+      <textarea id="f-intro" data-save rows="4" placeholder="ここに書く"></textarea>
+      <p class="counter" id="introCount"></p>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2><span class="num">4</span>作品の説明を用意する</h2>
+    <p>聞かれたら話したい作品を2つ選んでください。説明は1点につき1分以内です。全部を話そうとせず、結論と工夫を先に言い、詳しくは相手の質問に任せてください。</p>
+    <p>大事なのは完成度を盛ることではなく、自分の判断を言葉にできることです。チーム制作は、担当範囲と自分で決めたことを分けて話してください。</p>
+
+    <div class="work">
+      <h3>作品 1</h3>
+      <div class="field"><label class="flabel" for="w1-name">作品名</label><input type="text" id="w1-name" data-save></div>
+      <div class="field"><label class="flabel" for="w1-what">何を作ったか</label><textarea id="w1-what" data-save rows="2"></textarea></div>
+      <div class="field"><label class="flabel" for="w1-good">工夫した所</label><textarea id="w1-good" data-save rows="2"></textarea></div>
+      <div class="field"><label class="flabel" for="w1-hard">苦労した所</label><textarea id="w1-hard" data-save rows="2"></textarea></div>
+      <div class="field"><label class="flabel" for="w1-learn">学んだこと</label><textarea id="w1-learn" data-save rows="2"></textarea></div>
+      <div class="field"><label class="flabel" for="w1-next">次に直すなら</label><textarea id="w1-next" data-save rows="2"></textarea></div>
+    </div>
+
+    <div class="work">
+      <h3>作品 2</h3>
+      <div class="field"><label class="flabel" for="w2-name">作品名</label><input type="text" id="w2-name" data-save></div>
+      <div class="field"><label class="flabel" for="w2-what">何を作ったか</label><textarea id="w2-what" data-save rows="2"></textarea></div>
+      <div class="field"><label class="flabel" for="w2-good">工夫した所</label><textarea id="w2-good" data-save rows="2"></textarea></div>
+      <div class="field"><label class="flabel" for="w2-hard">苦労した所</label><textarea id="w2-hard" data-save rows="2"></textarea></div>
+      <div class="field"><label class="flabel" for="w2-learn">学んだこと</label><textarea id="w2-learn" data-save rows="2"></textarea></div>
+      <div class="field"><label class="flabel" for="w2-next">次に直すなら</label><textarea id="w2-next" data-save rows="2"></textarea></div>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2><span class="num">5</span>想定質問と答え方の注意</h2>
+    <p>答えを暗記するより、結論から短く言えるようにしておいてください。メモ欄には、話す材料を一言だけ書けば十分です。</p>
+
+    <div class="qa">
+      <p class="q">なぜクリエイターになりたいのか</p>
+      <p class="tip">きっかけになった作品や体験を一つ挙げる。立派な理由より具体的な話が残ります。</p>
+      <textarea data-save id="q1" rows="2" placeholder="メモ" aria-label="なぜクリエイターになりたいのか メモ"></textarea>
+    </div>
+    <div class="qa">
+      <p class="q">どんな会社で働きたいか</p>
+      <p class="tip">作りたいもの、働き方、成長の仕方で答える。相手に合わせた嘘は後で苦しくなります。</p>
+      <textarea data-save id="q2" rows="2" placeholder="メモ" aria-label="どんな会社で働きたいか メモ"></textarea>
+    </div>
+    <div class="qa">
+      <p class="q">就活の状況</p>
+      <p class="tip">正直に答えて大丈夫です。他社も見ているなら、そのままで構いません。</p>
+      <textarea data-save id="q3" rows="2" placeholder="メモ" aria-label="就活の状況 メモ"></textarea>
+    </div>
+    <div class="qa">
+      <p class="q">強みと弱み</p>
+      <p class="tip">強みは作品の場面で示す。弱みは、今どう直そうとしているかまで言う。</p>
+      <textarea data-save id="q4" rows="2" placeholder="メモ" aria-label="強みと弱み メモ"></textarea>
+    </div>
+    <div class="qa">
+      <p class="q">チーム制作で揉めたこと</p>
+      <p class="tip">誰が悪いかではなく、どう折り合いをつけたかを話す。</p>
+      <textarea data-save id="q5" rows="2" placeholder="メモ" aria-label="チーム制作で揉めたこと メモ"></textarea>
+    </div>
+    <div class="qa">
+      <p class="q">好きなゲームとその理由</p>
+      <p class="tip">好きな所を、画面や操作など具体的な場面で言えるようにしておく。</p>
+      <textarea data-save id="q6" rows="2" placeholder="メモ" aria-label="好きなゲームとその理由 メモ"></textarea>
+    </div>
+    <div class="qa">
+      <p class="q">入社後にやりたいこと</p>
+      <p class="tip">最初から大きな夢だけで終わらせず、1年目に身につけたいことも添える。</p>
+      <textarea data-save id="q7" rows="2" placeholder="メモ" aria-label="入社後にやりたいこと メモ"></textarea>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2><span class="num">6</span>相手へ聞く質問</h2>
+    <p>優先順位順です。上位2つは必ず聞いてください。必須1で、自分の強みが相手の目で分かります。時間が余ったときだけ、3番目以降を聞いてください。聞けたらチェックを付けてください。</p>
+    <label class="check"><input type="checkbox" data-save id="ask1"><span class="txt">ポートフォリオのどこを見て声をかけてくださったのですか</span><span class="badge">必須1</span></label>
+    <label class="check"><input type="checkbox" data-save id="ask2"><span class="txt">この先の選考ステップと時期を教えてください</span><span class="badge">必須2</span></label>
+    <label class="check"><input type="checkbox" data-save id="ask3"><span class="txt">自分の作品で、もっと伸ばした方がいい所はありますか</span></label>
+    <label class="check"><input type="checkbox" data-save id="ask4"><span class="txt">この職種で、入社までに求めるレベルはどのくらいですか</span></label>
+    <label class="check"><input type="checkbox" data-save id="ask5"><span class="txt">新卒1年目は、どんな仕事を任されますか</span></label>
+    <label class="check"><input type="checkbox" data-save id="ask6"><span class="txt">配属はどのように決まりますか</span></label>
+  </section>
+
+  <section id="s7">
+    <h2><span class="num">7</span>言わない方がいいこと</h2>
+    <div class="dontwrap">
+      <ul class="plain dont">
+        <li>本心でないのに第一志望ですと言う</li>
+        <li>できないことをできると盛る</li>
+        <li>他社の悪口や、他社の選考の愚痴</li>
+        <li>給与や休みなど、条件だけを聞く</li>
+      </ul>
+    </div>
+    <div class="callout">
+      <p>知らないことは、知りません。調べてみます、で大丈夫です。分かったふりをする方が印象を落とします。</p>
+    </div>
+  </section>
+
+  <section id="s8">
+    <h2><span class="num">8</span>当日のチェック</h2>
+    <p class="progress" id="dayProgress"></p>
+    <label class="check"><input type="checkbox" data-save id="day1"><span class="txt">1月6日13:10には入れる状態にする</span></label>
+    <label class="check"><input type="checkbox" data-save id="day2"><span class="txt">13:20開始に遅れない。終了は13:40</span></label>
+    <label class="check"><input type="checkbox" data-save id="day3"><span class="txt">通信、カメラ、マイクを先に試す</span></label>
+    <label class="check"><input type="checkbox" data-save id="day4"><span class="txt">背景に余計なものが映らないか見る</span></label>
+    <label class="check"><input type="checkbox" data-save id="day5"><span class="txt">ポートフォリオをすぐ開ける状態にする</span></label>
+    <label class="check"><input type="checkbox" data-save id="day6"><span class="txt">メモ用紙とペンを手元に置く</span></label>
+  </section>
+
+  <section id="s9">
+    <h2><span class="num">9</span>面談が終わったら、その場で書く</h2>
+    <p>終わったら、お礼の連絡をその日のうちに送ってください。感謝と、次にやることを一文添えれば十分です。</p>
+    <div class="field">
+      <label class="flabel" for="a-asked">聞かれたこと</label>
+      <textarea id="a-asked" data-save rows="4"></textarea>
+    </div>
+    <div class="field">
+      <label class="flabel" for="a-reaction">相手の反応</label>
+      <textarea id="a-reaction" data-save rows="3"></textarea>
+    </div>
+    <div class="field">
+      <label class="flabel" for="a-next">次にやること</label>
+      <textarea id="a-next" data-save rows="3"></textarea>
+    </div>
+    <div class="field">
+      <label class="flabel" for="a-deadline">期限</label>
+      <input type="text" id="a-deadline" data-save placeholder="例 1月10日まで">
+    </div>
+    <label class="check" style="margin-top:16px"><input type="checkbox" data-save id="a-thanks"><span class="txt">お礼の連絡を送った</span></label>
+  </section>
+
+  <footer>書いた内容はこの端末のブラウザだけに保存されます。<br>別の端末や別のブラウザでは見られません。</footer>
+</main>
+
+<script>
+(function(){
+  var KEY = "interview-prep-20270106-v1";
+  var fields = Array.prototype.slice.call(document.querySelectorAll("[data-save]"));
+  var savedAt = document.getElementById("savedAt");
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){ store = {}; }
+
+  fields.forEach(function(el){
+    if (el.type === "checkbox") el.checked = !!store[el.id];
+    else if (typeof store[el.id] === "string") el.value = store[el.id];
+  });
+
+  function paintChecks(){
+    fields.forEach(function(el){
+      if (el.type === "checkbox"){
+        var label = el.closest("label.check");
+        if (label) label.classList.toggle("done", el.checked);
+      }
+    });
+    var day = fields.filter(function(el){ return el.id.indexOf("day") === 0; });
+    var done = day.filter(function(el){ return el.checked; }).length;
+    document.getElementById("dayProgress").innerHTML =
+      "当日の準備 <b>" + done + " / " + day.length + "</b>" + (done === day.length ? " 全部できました。落ち着いて入ってください。" : "");
+  }
+
+  function paintIntro(){
+    var v = document.getElementById("f-intro").value.replace(/\s/g, "");
+    var el = document.getElementById("introCount");
+    if (!v.length){ el.textContent = "30秒の目安は150字くらいです。"; return; }
+    var sec = Math.round(v.length / 5);
+    el.innerHTML = "今 <b>" + v.length + "字</b>。声に出すと約" + sec + "秒の目安です。30秒の目安は150字くらいです。";
+  }
+
+  var timer = null;
+  function save(){
+    var data = {};
+    fields.forEach(function(el){
+      data[el.id] = el.type === "checkbox" ? el.checked : el.value;
+    });
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      var d = new Date();
+      var hh = ("0" + d.getHours()).slice(-2), mm = ("0" + d.getMinutes()).slice(-2);
+      savedAt.textContent = hh + ":" + mm + " に保存済み";
+    } catch(e){
+      savedAt.textContent = "このブラウザでは保存できませんでした";
+    }
+  }
+  function queueSave(){
+    paintChecks(); paintIntro();
+    clearTimeout(timer);
+    timer = setTimeout(save, 250);
+  }
+  fields.forEach(function(el){
+    el.addEventListener("input", queueSave);
+    el.addEventListener("change", queueSave);
+  });
+  paintChecks(); paintIntro();
+
+  var clearBtn = document.getElementById("clearBtn");
+  var armed = false, armTimer = null;
+  clearBtn.addEventListener("click", function(){
+    if (!armed){
+      armed = true;
+      clearBtn.textContent = "本当に全部消す";
+      clearBtn.classList.add("armed");
+      armTimer = setTimeout(function(){
+        armed = false; clearBtn.textContent = "全部消す"; clearBtn.classList.remove("armed");
+      }, 4000);
+      return;
+    }
+    clearTimeout(armTimer);
+    fields.forEach(function(el){
+      if (el.type === "checkbox") el.checked = false; else el.value = "";
+    });
+    try { localStorage.removeItem(KEY); } catch(e){}
+    savedAt.textContent = "";
+    armed = false; clearBtn.textContent = "全部消す"; clearBtn.classList.remove("armed");
+    paintChecks(); paintIntro();
+  });
+})();
+</script>
+</body>
+</html>
