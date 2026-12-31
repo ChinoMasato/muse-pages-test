@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>ほしのカゴ</title>
+<meta name="description" content="落ちてくる星をカゴで集めて、びんをいっぱいにしよう。岩はよけて。45秒の小さなゲーム。">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,sans-serif;background:#0d1430;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+  #wrap{height:100dvh;display:flex;flex-direction:column;align-items:center;padding:10px 12px;gap:6px}
+  header{width:min(480px,100%);display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:800}
+  #count{color:#ffd76a}
+  #combo{color:#8fe3ff;min-width:7em;text-align:right}
+  #jar{width:min(480px,100%);display:flex;align-items:center;gap:8px}
+  #jarLabel{font-size:14px;font-weight:800;white-space:nowrap}
+  #slots{display:flex;gap:1px;flex-wrap:nowrap;flex-wrap:wrap;flex:1}
+  .slot{width:12px;height:14px;border-radius:4px;background:rgba(255,255,255,.13);color:rgba(255,255,255,.25);font-size:10px;line-height:14px;text-align:center;transition:background .15s,color .15s,transform .15s}
+  .slot.on{background:#ffd76a;color:#7a5200;transform:scale(1.12)}
+  #timebar{width:min(480px,100%);height:10px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+  #timefill{height:100%;width:100%;background:linear-gradient(90deg,#8fe3ff,#ffd76a);border-radius:99px}
+  #stage{position:relative;flex:1;width:min(480px,100%);min-height:0;display:flex;align-items:center;justify-content:center}
+  canvas{max-width:100%;max-height:100%;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+  #banner{position:absolute;top:6%;left:0;right:0;text-align:center;font-size:clamp(26px,7vw,40px);font-weight:900;text-shadow:0 2px 14px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .25s;z-index:3}
+  #banner.show{opacity:1}
+  #phaseTag{position:absolute;top:10px;left:10px;z-index:2;font-size:14px;font-weight:900;padding:6px 12px;border-radius:999px;background:rgba(10,16,40,.62);border:2px solid rgba(255,255,255,.35);pointer-events:none;transition:background .4s,border-color .4s,color .4s}
+  #jar.pulse #slots{animation:jarPulse .9s ease}
+  @keyframes jarPulse{0%{transform:scale(1)}35%{transform:scale(1.07)}100%{transform:scale(1)}}
+  #panel .breakdown{font-size:17px;line-height:1.75;background:rgba(255,255,255,.10);border-radius:14px;padding:12px 20px}
+  #panel .breakdown b{color:#ffd76a}
+  #panel .breakdown .row{display:block;white-space:nowrap}
+  #panel .timing{font-size:19px;font-weight:900;color:#8fe3ff}
+  #panel{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(13,20,48,.66);text-align:center;padding:20px;border-radius:18px}
+  #panel h1{font-size:clamp(36px,10vw,56px);letter-spacing:.05em;text-shadow:0 3px 18px rgba(0,0,0,.5)}
+  #panel p{font-size:18px;line-height:1.65;max-width:400px}
+  #panel .big{font-size:clamp(34px,10vw,54px);font-weight:900;color:#ffd76a}
+  .legend{display:flex;gap:18px;font-size:17px;font-weight:800}
+  .legend .star{color:#ffd76a}
+  .legend .rock{color:#c9c9d6}
+  button{font:inherit;font-size:23px;font-weight:900;color:#231a00;background:#ffd76a;border:none;border-radius:999px;padding:16px 48px;min-height:62px;min-width:210px;cursor:pointer;box-shadow:0 6px 0 #d9a92e}
+  button:active{transform:translateY(4px);box-shadow:0 2px 0 #d9a92e}
+  .hidden{display:none!important}
+  footer{font-size:14px;opacity:.85;text-align:center}
+  @media (max-height:500px){
+    #wrap{padding:6px 10px;gap:3px}
+    header{font-size:15px}
+    .slot{width:12px;height:12px;font-size:10px;line-height:12px}
+    #panel{gap:8px;padding:10px}
+    #panel h1{font-size:34px}
+    #panel p{font-size:15px;line-height:1.45}
+    button{min-height:52px;padding:10px 36px;font-size:20px}
+    footer{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <div>ほしのカゴ</div>
+    <div id="count">★ 0 / 24</div>
+    <div id="combo"></div>
+  </header>
+  <div id="jar"><div id="jarLabel">びん</div><div id="slots"></div></div>
+  <div id="timebar"><div id="timefill"></div></div>
+  <div id="stage">
+    <canvas id="cv" width="420" height="720"></canvas>
+    <div id="phaseTag">★ 星をあつめよう</div>
+    <div id="banner"></div>
+    <div id="panel">
+      <h1>ほしのカゴ</h1>
+      <p>落ちてくる星をカゴで集めて、上のびんを24個でいっぱいにしよう。</p>
+      <div class="legend"><span class="star">★ あつめる</span><span class="rock">● 岩はよける</span></div>
+      <p>指やマウスを左右に動かすだけ。45秒。速く集めるほど場面も早く進むよ。</p>
+      <button id="startBtn" type="button">はじめる</button>
+    </div>
+  </div>
+  <footer id="foot">ドラッグ、または ← → キーでカゴが動きます。スペースキーでも開始と再開ができます</footer>
+</div>
+<script>
+"use strict";
+const W=420,H=720,GOAL=24,TIME=45;
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+const panel=document.getElementById("panel"),startBtn=document.getElementById("startBtn");
+const countEl=document.getElementById("count"),comboEl=document.getElementById("combo");
+const slotsEl=document.getElementById("slots"),timefill=document.getElementById("timefill");
+const banner=document.getElementById("banner");
+const phaseTag=document.getElementById("phaseTag"),jarEl=document.getElementById("jar");
+const slots=[];
+for(let i=0;i<GOAL;i++){const d=document.createElement("div");d.className="slot";d.textContent="★";slotsEl.appendChild(d);slots.push(d);}
+
+let state="ready"; // ready, playing, done
+// v2: basket is narrower (96 to 68) so sitting in the centre catches far less,
+// and it is clamped with a margin so the rim never clips off the edge.
+const EDGE=48;
+let basket={x:W/2,y:H-72,w:68,h:44,vx:0,squash:0,shake:0,glow:0};
+let targetX=W/2,keys={},keySpeed=0;
+let items=[],parts=[],pops=[],flyers=[],rings=[];
+let stars=0,combo=0,bestCombo=0,nearMiss=0,hits=0,missed=0;
+// Result accounting, kept separate so the result screen can be checked:
+// stars === collected + goldBonus - spilled - overflow at all times.
+let collected=0,goldItems=0,goldBonus=0,spilled=0,overflow=0;
+let milestonesHit=new Set();
+let timeLeft=TIME,elapsed=0,sceneT=0,spawnT=0,phase="normal",phaseIdx=-1,wind=0,flash=0,mileGlow=0;
+let phaseLog=[];
+let laneBag=[],lastLane=-1;
+let phases=[];
+let bgStars=[];
+for(let i=0;i<90;i++)bgStars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,tw:Math.random()*6.28});
+let audio=null;
+function ensureAudio(){ if(!audio){ try{audio=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } if(audio&&audio.state==="suspended")audio.resume(); }
+function tone(freq,dur,type,vol,slideTo){
+  if(!audio)return;
+  const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();
+  o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+  if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+  g.gain.setValueAtTime(vol||.16,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+dur+.02);
+}
+function catchSound(){ const scale=[523,587,659,784,880,1047,1175,1319]; tone(scale[Math.min(combo,scale.length-1)],.22,"sine",.18); tone(scale[Math.min(combo,scale.length-1)]*2,.14,"triangle",.06); }
+function goldSound(){ [784,988,1175,1568].forEach((f,i)=>setTimeout(()=>tone(f,.25,"sine",.16),i*60)); }
+function thudSound(){ tone(110,.3,"triangle",.28,55); tone(70,.35,"sine",.22,40); }
+function whooshSound(){ tone(900,.16,"sine",.05,300); }
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function makePhases(){
+  // v3: same order every run, but the pace now waves. Gentle opening,
+  // fast shower, calmer wind, tense rock rain, a recovery scene where
+  // the pace eases, then the fastest rush. The late scenes start earlier
+  // than v2, and the scene clock also advances as the jar fills, so a
+  // fast run still passes through the rock rain and the rush before it
+  // ends instead of finishing before the second half.
+  return [{name:"normal",until:8},{name:"shower",until:15},{name:"wind",until:21},
+          {name:"rocks",until:27},{name:"normal",until:33},{name:"rush",until:TIME}];
+}
+// Scene clock: real seconds, or jar progress scaled up, whichever is
+// further. Each lit slot is worth 1.85 scene seconds, so a gold star
+// (+3) can never jump clean over the 6 second rock rain.
+function sceneClock(){return Math.max(elapsed,stars*1.85);}
+const PHASE_LABEL={shower:"★ 星ふりシャワー",rocks:"● 岩あめ、よけて",wind:"≋ かぜが吹くよ",rush:"★ きんの星ラッシュ",normal:"★ 星をあつめよう"};
+// Each scene has its own sky and moon so the current scene stays readable
+// after the banner fades. The small tag in the corner says it in words too.
+const PHASE_STYLE={
+  normal:{top:"#141f4d",mid:"#1d2a63",bot:"#2a356e",moon:"#f6ecc8",moonR:26,shade:14,tag:"#ffffff",border:"rgba(255,255,255,.35)"},
+  shower:{top:"#1b2a6b",mid:"#27408c",bot:"#35509e",moon:"#fff6d8",moonR:30,shade:6,tag:"#ffe98a",border:"rgba(255,233,138,.8)"},
+  wind:{top:"#0f3040",mid:"#174a5c",bot:"#1f5f6e",moon:"#e8f4e2",moonR:24,shade:18,tag:"#8fe3ff",border:"rgba(143,227,255,.8)"},
+  rocks:{top:"#2b1830",mid:"#3d2140",bot:"#4d2a44",moon:"#e8c9b8",moonR:22,shade:20,tag:"#ff9e9e",border:"rgba(255,158,158,.8)"},
+  rush:{top:"#33230d",mid:"#4d3512",bot:"#66461a",moon:"#ffe98a",moonR:34,shade:0,tag:"#ffd76a",border:"rgba(255,215,106,.95)"}
+};
+
+function reset(){
+  items=[];parts=[];pops=[];flyers=[];rings=[];
+  stars=0;combo=0;bestCombo=0;nearMiss=0;hits=0;missed=0;
+  collected=0;goldItems=0;goldBonus=0;spilled=0;overflow=0;
+  milestonesHit=new Set();
+  timeLeft=TIME;elapsed=0;sceneT=0;spawnT=0.2;phaseIdx=-1;phase="normal";wind=0;flash=0;mileGlow=0;phaseLog=[];
+  laneBag=[];lastLane=-1;keySpeed=0;
+  basket.x=W/2;targetX=W/2;basket.squash=0;basket.shake=0;basket.glow=0;
+  phases=makePhases();
+  setPhaseTag("normal");
+  updateHud();
+}
+function setPhaseTag(name){
+  const st=PHASE_STYLE[name]||PHASE_STYLE.normal;
+  phaseTag.textContent=PHASE_LABEL[name];
+  phaseTag.style.color=st.tag;
+  phaseTag.style.borderColor=st.border;
+}
+function updateHud(){
+  countEl.textContent="★ "+stars+" / "+GOAL;
+  comboEl.textContent=combo>=2?combo+"れんぞく":"";
+  slots.forEach((s,i)=>s.classList.toggle("on",i<stars));
+  timefill.style.width=Math.max(0,timeLeft/TIME*100)+"%";
+}
+function showBanner(text){
+  banner.textContent=text;banner.classList.add("show");
+  clearTimeout(showBanner.t);showBanner.t=setTimeout(()=>banner.classList.remove("show"),1600);
+}
+function start(){
+  ensureAudio();reset();state="playing";panel.classList.add("hidden");
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+}
+function finish(cleared){
+  state="done";
+  if(cleared){ goldSound(); for(let i=0;i<90;i++)burst(Math.random()*W,120+Math.random()*260,["#ffd76a","#8fe3ff","#ff9ecb","#b6ff9e"][i%4],3); }
+  const msg=cleared?"びんがいっぱい。やったね。":
+    stars>=18?"あと少しでいっぱいだった。":
+    stars>=12?"半分以上集まった。":
+    stars>=6?"星は集まってきている。":"岩をよけながら星の下へ。";
+  // The breakdown adds up on screen: collected + gold bonus - spilled
+  // - overflow (only when the jar was already full) equals the jar count.
+  const check=collected+" + "+goldBonus+" − "+spilled+(overflow>0?" − "+overflow:"")+" = "+stars;
+  const timing=cleared?
+    Math.round(elapsed)+"秒で24個。残り"+Math.max(0,Math.round(timeLeft))+"秒。":
+    "45秒まで遊んだよ。";
+  panel.innerHTML="<div class='big'>★ "+stars+" / "+GOAL+"</div>"+
+    "<p>"+msg+"</p>"+
+    "<div class='timing'>"+timing+"</div>"+
+    "<div class='breakdown'>"+
+    "<span class='row'>集めた星 <b>"+collected+"個</b>（きんの星 "+goldItems+"個）</span>"+
+    "<span class='row'>きんの星の上乗せ <b>+"+goldBonus+"個</b></span>"+
+    "<span class='row'>岩でこぼれた分 <b>−"+spilled+"個</b></span>"+
+    (overflow>0?"<span class='row'>びんからあふれた分 <b>−"+overflow+"個</b></span>":"")+
+    "<span class='row'>検算 "+check+" 個</span>"+
+    "<span class='row'>最高 "+bestCombo+"れんぞく</span>"+
+    "<span class='row'>ギリギリよけ "+nearMiss+"回</span>"+
+    "<span class='row'>岩に当たった "+hits+"回</span></div>"+
+    "<button id='againBtn' type='button'>もう一回</button>";
+  panel.classList.remove("hidden");
+  document.getElementById("againBtn").addEventListener("click",start);
+  updateHud();
+}
+startBtn.addEventListener("click",start);
+// On touch screens there is no space key, so do not keep showing that hint.
+if(window.matchMedia&&matchMedia("(pointer:coarse)").matches){
+  document.getElementById("foot").textContent="指を左右に動かすとカゴが動きます";
+}
+
+const LANES=[30,90,150,210,270,330,390];
+function nextLaneX(){
+  // v2: items fall in seven lanes dealt from a shuffled bag, so every lane
+  // gets the same share and the centre lane is only one in seven. Sitting
+  // in the middle can no longer outscore chasing the stars.
+  if(laneBag.length===0){
+    laneBag=shuffle([0,1,2,3,4,5,6]);
+    if(laneBag[laneBag.length-1]===lastLane)[laneBag[0],laneBag[laneBag.length-1]]=[laneBag[laneBag.length-1],laneBag[0]];
+  }
+  const lane=laneBag.pop();lastLane=lane;
+  return Math.max(24,Math.min(W-24,LANES[lane]+(Math.random()*28-14)));
+}
+function spawn(){
+  // Overall fall speed rises with the scene clock; each scene also has
+  // its own pace so fast and calm stretches alternate.
+  const pace=phase==="shower"?1.10:phase==="rush"?1.16:phase==="rocks"?1.06:phase==="wind"?0.97:0.92;
+  const speedBase=(282+sceneT*5.0)*pace;
+  let kind="star";
+  const r=Math.random();
+  // v2: far fewer rocks than v1, so one scene cannot erase the jar.
+  if(phase==="rocks") kind=r<0.38?"rock":(r<0.42?"gold":"star");
+  else if(phase==="shower") kind=r<0.08?"rock":(r<0.16?"gold":"star");
+  else if(phase==="rush") kind=r<0.12?"rock":(r<0.47?"gold":"star");
+  else if(phase==="wind") kind=r<0.18?"rock":(r<0.23?"gold":"star");
+  else kind=r<0.12?"rock":(r<0.17?"gold":"star");
+  if(state==="playing"&&elapsed<3&&kind==="rock")kind="star"; // gentle opening
+  const x=nextLaneX();
+  items.push({kind,x,y:-30,vy:speedBase*(0.92+Math.random()*0.16)*(kind==="gold"?1.15:1),
+    vx:0,r:kind==="rock"?19:16,rot:Math.random()*6.28,vr:(Math.random()-.5)*3,
+    zig:kind==="gold"?Math.random()*6.28:0,passed:false});
+}
+function burst(x,y,color,n){
+  for(let i=0;i<(n||14);i++){const a=Math.random()*6.28,s=40+Math.random()*150;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,life:.55+Math.random()*.35,t:0,color,r:2+Math.random()*3});}
+}
+function pop(x,y,text,color){pops.push({x,y,text,color,t:0});}
+
+function onCatch(it){
+  const gain=it.kind==="gold"?3:1;
+  const before=stars;
+  combo++;bestCombo=Math.max(bestCombo,combo);
+  collected++;
+  if(it.kind==="gold"){goldItems++;goldBonus+=2;}
+  stars+=gain;
+  if(stars>GOAL){overflow+=stars-GOAL;stars=GOAL;}
+  basket.squash=1;basket.glow=1;
+  burst(it.x,basket.y-14,it.kind==="gold"?"#ffe98a":"#ffd76a",it.kind==="gold"?26:15);
+  pop(it.x,basket.y-52,(gain>1?"+"+gain:"★"),"#ffd76a");
+  if(combo===5||combo===10||combo===15)pop(basket.x,basket.y-92,combo+"れんぞく","#8fe3ff");
+  // a star flies up toward the jar so the goal visibly fills
+  flyers.push({x:it.x,y:basket.y-20,t:0});
+  if(it.kind==="gold")goldSound();else catchSound();
+  // Milestones at 8 and 16: a big ring and light near the centre of play,
+  // plus the jar pulsing, so progress is felt where the eyes already are.
+  for(const m of [8,16]){
+    if(before<m&&stars>=m&&!milestonesHit.has(m)){
+      milestonesHit.add(m);mileGlow=1;
+      rings.push({x:W/2,y:H/2-40,r:30,t:0});
+      burst(W/2,H/2-40,"#ffe98a",34);
+      pop(W/2,H/2-110,m+"個！あと"+(GOAL-m)+"個","#ffe98a");
+      jarEl.classList.remove("pulse");void jarEl.offsetWidth;jarEl.classList.add("pulse");
+      goldSound();
+    }
+  }
+  updateHud();
+  if(stars>=GOAL)finish(true);
+}
+function onRockHit(it){
+  hits++;combo=0;flash=1;basket.shake=1;basket.squash=-1;
+  const lost=Math.min(1,stars);stars-=lost;spilled+=lost;
+  burst(it.x,basket.y-10,"#c9c9d6",18);
+  pop(basket.x,basket.y-58,lost>0?"星が1個こぼれた":"いたい","#ff9e9e");
+  thudSound();updateHud();
+}
+
+function update(dt){
+  // basket movement: drag target + keys. v2 keys accelerate from 560 to
+  // 1020 px/s while held, so crossing the screen is quick but a tap is fine.
+  if(keys.ArrowLeft||keys.ArrowRight){
+    keySpeed=Math.min(1020,keySpeed+1600*dt);
+    if(keys.ArrowLeft)targetX-=keySpeed*dt;
+    if(keys.ArrowRight)targetX+=keySpeed*dt;
+  }else keySpeed=560;
+  targetX=Math.max(EDGE,Math.min(W-EDGE,targetX));
+  const prevX=basket.x;
+  basket.x+=(targetX-basket.x)*Math.min(1,dt*14);
+  basket.vx=(basket.x-prevX)/Math.max(dt,.001);
+  basket.squash*=Math.pow(.0018,dt); if(Math.abs(basket.squash)<.01)basket.squash=0;
+  basket.shake*=Math.pow(.0005,dt); if(basket.shake<.01)basket.shake=0;
+  basket.glow*=Math.pow(.01,dt);
+  flash*=Math.pow(.001,dt);
+  mileGlow*=Math.pow(.02,dt);
+
+  if(state==="playing"){
+    elapsed+=dt;timeLeft=Math.max(0,TIME-elapsed);
+    sceneT=Math.max(sceneT,sceneClock()); // never rewind when a rock spills a star
+    const idx=phases.findIndex(p=>sceneT<p.until);
+    if(idx!==phaseIdx&&idx>=0){
+      phaseIdx=idx;phase=phases[idx].name;
+      phaseLog.push({phase,at:+elapsed.toFixed(1),stars});
+      wind=phase==="wind"?(Math.random()<.5?-1:1)*36:0;
+      showBanner(PHASE_LABEL[phase]);
+      setPhaseTag(phase);
+      if(phase==="wind")pop(W/2,150,wind>0?"→ → →":"← ← ←","#8fe3ff");
+    }
+    spawnT-=dt;
+    // v2: fewer items overall. With seven lanes a centre basket only
+    // meets about one item in seven, and chasing has to earn the jar.
+    const interval=phase==="shower"?.62:phase==="rush"?.64:phase==="rocks"?.78:phase==="wind"?.95:1.05;
+    if(spawnT<=0){spawn();spawnT=interval*(0.75+Math.random()*0.5);}
+    if(timeLeft<=0&&state==="playing")finish(false);
+    updateHud();
+  } else if(state==="ready"){
+    // gentle preview rain behind the panel so the goal is visible before starting
+    spawnT-=dt;
+    if(spawnT<=0){spawn();spawnT=.8;}
+  }
+
+  for(const it of items){
+    it.y+=it.vy*dt;it.rot+=it.vr*dt;
+    if(it.kind==="gold"){it.zig+=dt*6;it.x+=Math.sin(it.zig)*45*dt;}
+    if(state==="playing"&&phase==="wind")it.x+=wind*dt;
+    it.x=Math.max(18,Math.min(W-18,it.x));
+    if(state==="playing"&&!it.passed&&it.y>=basket.y-16){
+      it.passed=true;
+      const dx=Math.abs(it.x-basket.x);
+      if(dx<basket.w/2+2){
+        it.dead=true;
+        if(it.kind==="rock")onRockHit(it);else onCatch(it);
+      }else if(it.kind==="rock"&&dx<basket.w/2+42){
+        nearMiss++;pop(it.x,basket.y-44,"ギリギリ","#8fe3ff");whooshSound();
+        burst(it.x,basket.y-16,"#8fe3ff",10);basket.glow=Math.max(basket.glow,.7);
+        rings.push({x:basket.x,y:basket.y-10,r:18,t:0,small:true});
+      }
+    }
+    if(it.y>H-26){
+      it.dead=true;
+      if(state==="playing"&&it.kind!=="rock"){missed++;burst(it.x,H-24,"rgba(255,215,106,.8)",6);updateHud();}
+      if(it.kind==="rock")burst(it.x,H-22,"#8a8aa0",8);
+    }
+  }
+  items=items.filter(i=>!i.dead);
+  for(const p of parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt;}
+  parts=parts.filter(p=>p.t<p.life);
+  for(const p of pops){p.t+=dt;p.y-=42*dt;}
+  pops=pops.filter(p=>p.t<.9);
+  for(const f of flyers){f.t+=dt*1.6;f.y-=430*dt;f.x+=(W/2-f.x)*dt*2.2;}
+  flyers=flyers.filter(f=>f.t<1&&f.y>10);
+  for(const r of rings){r.t+=dt;r.r+=(r.small?130:260)*dt;}
+  rings=rings.filter(r=>r.t<(r.small?.45:.9));
+}
+
+function drawStar(x,y,r,rot,color){
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.fillStyle=color;ctx.beginPath();
+  for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.48:r;
+    const px=Math.cos(a)*rr,py=Math.sin(a)*rr;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+  ctx.closePath();ctx.fill();ctx.restore();
+}
+function draw(){
+  const st=PHASE_STYLE[phase]||PHASE_STYLE.normal;
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,st.top);g.addColorStop(.7,st.mid);g.addColorStop(1,st.bot);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const now=performance.now()/1000;
+  for(const s of bgStars){ctx.globalAlpha=.35+.35*Math.sin(now*2+s.tw);ctx.fillStyle="#dfe8ff";
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.29);ctx.fill();}
+  ctx.globalAlpha=1;
+  // moon changes with the scene: fuller and golden in the rush, dim and
+  // thin in the rock rain, so the scene reads even without the tag.
+  ctx.save();
+  if(phase==="rush"||phase==="shower"){ctx.shadowColor=st.moon;ctx.shadowBlur=26;}
+  ctx.fillStyle=st.moon;ctx.beginPath();ctx.arc(W-56,58,st.moonR,0,6.29);ctx.fill();
+  ctx.restore();
+  if(st.shade>0){ctx.fillStyle=st.top;ctx.beginPath();ctx.arc(W-56-st.shade,50,st.moonR-4,0,6.29);ctx.fill();}
+  // ground
+  ctx.fillStyle="#232c5c";ctx.fillRect(0,H-24,W,24);
+  ctx.fillStyle="rgba(143,227,255,.35)";ctx.fillRect(0,H-24,W,3);
+  // wind leaves
+  if(state==="playing"&&phase==="wind"){
+    ctx.fillStyle="rgba(182,255,158,.8)";
+    for(let i=0;i<14;i++){const lx=((i*97+now*(120+wind*2))%(W+60))-30,ly=60+((i*53)%420);
+      ctx.save();ctx.translate(lx,ly);ctx.rotate(now*3+i);ctx.fillRect(-5,-2,10,4);ctx.restore();}
+  }
+  // items
+  for(const it of items){
+    if(it.kind==="rock"){
+      ctx.save();ctx.translate(it.x,it.y);ctx.rotate(it.rot);
+      ctx.fillStyle="#5b5b70";ctx.beginPath();
+      const pts=[[-16,-8],[-8,-17],[8,-15],[17,-4],[13,12],[-2,17],[-15,9]];
+      pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+      ctx.closePath();ctx.fill();
+      ctx.fillStyle="#76768e";ctx.beginPath();ctx.arc(-5,-5,5,0,6.29);ctx.fill();
+      ctx.beginPath();ctx.arc(7,5,4,0,6.29);ctx.fill();
+      ctx.restore();
+    }else{
+      const gold=it.kind==="gold";
+      ctx.save();ctx.shadowColor=gold?"#ffe98a":"#ffd76a";ctx.shadowBlur=gold?22:13;
+      drawStar(it.x,it.y,gold?19:16,it.rot,gold?"#ffe98a":"#ffd76a");
+      ctx.restore();
+    }
+  }
+  // flyers to jar
+  for(const f of flyers)drawStar(f.x,f.y,11,now*6,"#ffe98a");
+  // basket
+  const shakeX=basket.shake? (Math.random()-.5)*14*basket.shake:0;
+  const tilt=Math.max(-.22,Math.min(.22,basket.vx/2600));
+  ctx.save();ctx.translate(basket.x+shakeX,basket.y);ctx.rotate(tilt);
+  ctx.scale(1+basket.squash*.14,1-basket.squash*.16);
+  if(basket.glow>.05){ctx.shadowColor="#ffd76a";ctx.shadowBlur=34*basket.glow;}
+  if(combo>=5){ctx.shadowColor="#8fe3ff";ctx.shadowBlur=24;}
+  ctx.fillStyle="#b5763a";ctx.beginPath();
+  ctx.moveTo(-basket.w/2,-14);ctx.lineTo(basket.w/2,-14);
+  ctx.lineTo(basket.w/2-13,26);ctx.lineTo(-basket.w/2+13,26);ctx.closePath();ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.strokeStyle="rgba(90,50,16,.65)";ctx.lineWidth=3;
+  for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(i*15,-13);ctx.lineTo(i*11,25);ctx.stroke();}
+  ctx.beginPath();ctx.moveTo(-basket.w/2+4,4);ctx.lineTo(basket.w/2-4,4);ctx.stroke();
+  ctx.fillStyle="#d99a55";ctx.fillRect(-basket.w/2-4,-22,basket.w+8,12);
+  // little face so the basket reads as a character
+  ctx.fillStyle="#3a2410";
+  ctx.beginPath();ctx.arc(-13,-2,3.4,0,6.29);ctx.fill();
+  ctx.beginPath();ctx.arc(13,-2,3.4,0,6.29);ctx.fill();
+  ctx.strokeStyle="#3a2410";ctx.lineWidth=2.6;ctx.beginPath();
+  if(basket.shake>.25)ctx.arc(0,12,6,Math.PI*1.15,Math.PI*1.85);
+  else ctx.arc(0,4,7,Math.PI*.15,Math.PI*.85);
+  ctx.stroke();
+  ctx.restore();
+  // particles and pops
+  for(const p of parts){ctx.globalAlpha=1-p.t/p.life;ctx.fillStyle=p.color;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill();}
+  ctx.globalAlpha=1;
+  ctx.textAlign="center";ctx.font="900 24px system-ui,sans-serif";
+  for(const p of pops){ctx.globalAlpha=1-p.t/.9;ctx.fillStyle=p.color;
+    ctx.fillText(p.text,p.x,p.y);}
+  ctx.globalAlpha=1;
+  for(const r of rings){
+    const life=r.small?.45:.9;
+    ctx.globalAlpha=Math.max(0,1-r.t/life)*.9;
+    ctx.strokeStyle=r.small?"#8fe3ff":"#ffe98a";ctx.lineWidth=r.small?3:6;
+    ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,6.29);ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+  if(mileGlow>.03){
+    ctx.strokeStyle="rgba(255,233,138,"+(mileGlow*.85)+")";ctx.lineWidth=10;
+    ctx.strokeRect(5,5,W-10,H-10);
+  }
+  if(flash>.03){ctx.fillStyle="rgba(255,70,70,"+(flash*.22)+")";ctx.fillRect(0,0,W,H);}
+}
+
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  update(dt);draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+updateHud();
+
+function pointerToX(e){
+  const r=cv.getBoundingClientRect();
+  return (e.clientX-r.left)/r.width*W;
+}
+cv.addEventListener("pointerdown",e=>{targetX=pointerToX(e);});
+window.addEventListener("pointermove",e=>{ if(e.pointerType==="mouse"||e.buttons>0)targetX=pointerToX(e); });
+window.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){keys[e.key]=true;e.preventDefault();}
+  if((e.key===" "||e.key==="Enter")&&!e.repeat){
+    e.preventDefault();
+    if(state==="ready"||state==="done")start();
+  }
+});
+window.addEventListener("keyup",e=>{
+  keys[e.key]=false;
+  if(e.key===" ")e.preventDefault();
+});
+// Read-only snapshot so an AI playtester can see the same state a human sees
+// on screen and check the result arithmetic without guessing from pixels.
+window.HoshiNoKago={
+  version:3,
+  getState(){return {state,phase,elapsed:+elapsed.toFixed(2),timeLeft:+timeLeft.toFixed(2),
+    stars,goal:GOAL,combo,bestCombo,nearMiss,hits,missed,sceneT:+sceneT.toFixed(2),phaseLog:phaseLog.slice(),
+    collected,goldItems,goldBonus,spilled,overflow,milestones:[...milestonesHit],
+    check:collected+goldBonus-spilled-overflow,
+    basketX:Math.round(basket.x),basketW:basket.w,
+    items:items.map(i=>({kind:i.kind,x:Math.round(i.x),y:Math.round(i.y)}))};}
+};
+document.addEventListener("visibilitychange",()=>{last=performance.now();});
+</script>
+</body>
+</html>
