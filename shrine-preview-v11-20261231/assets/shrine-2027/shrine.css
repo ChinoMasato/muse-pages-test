@@ -1,0 +1,200 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Hiragino Sans","Noto Sans",sans-serif;background:#101826;color:#f7f1e3}
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 64px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+a{color:#ffd98a}.brand{font-weight:800;color:#fff;text-decoration:none;font-size:20px}
+select,button,input,textarea{font:inherit}.lang{padding:10px;border-radius:12px}
+.hero{text-align:center;padding:28px 12px 8px}.torii{margin:8px auto 4px;width:min(420px,88vw)}
+h1{font-size:clamp(34px,8vw,58px);margin:8px 0;letter-spacing:.04em}.newyear{color:#ffd98a;font-weight:800;font-size:clamp(20px,5vw,30px)}
+.lead{line-height:1.8;max-width:680px;margin:10px auto}.counts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.count{background:#1b2740;border:1px solid #46587a;border-radius:16px;padding:12px 18px;min-width:130px}.count b{display:block;font-size:26px}
+section{background:#17223a;border:1px solid #33456b;border-radius:22px;padding:22px;margin:18px 0}h2{margin-top:0;font-size:28px}
+.bigbtn{display:block;width:100%;min-height:72px;border:0;border-radius:18px;background:#c73e2e;color:#fff;font-size:22px;font-weight:800;margin:12px 0;cursor:pointer;padding:14px}
+.bigbtn:disabled{background:#3a465f;color:#aeb9cc}.bigbtn.done{background:#2e7d4f}.steps{display:grid;gap:10px}
+.sound{position:sticky;bottom:14px;z-index:5;background:#ffd98a;color:#231a08;border:0;border-radius:999px;padding:16px 22px;font-weight:800;box-shadow:0 8px 28px #0008;cursor:pointer}
+.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.amount{min-height:76px;border-radius:16px;border:2px solid #6b7fa5;background:#101a2e;color:#fff;font-size:20px;font-weight:800;cursor:pointer}
+.amount.sel{border-color:#ffd98a;background:#5a3218}.amount.main{outline:3px solid #c73e2e}
+.paper{background:linear-gradient(#fffdf4,#f3e7c8);color:#2b2114;border-radius:8px;padding:26px;text-align:center;box-shadow:0 14px 34px #0007}
+.fortune{font-size:clamp(34px,9vw,54px);font-weight:900;color:#a52a1c}.luck{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:start;margin:16px 0}
+.emaWall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:16px}
+.ema{background:linear-gradient(160deg,#e8c184,#c99a55);color:#38250f;border-radius:8px 8px 18px 18px;padding:22px 14px 16px;min-height:150px;position:relative;box-shadow:0 10px 20px #0006;overflow-wrap:anywhere}
+.ema:before{content:"";position:absolute;top:8px;left:50%;width:12px;height:12px;border-radius:50%;background:#6d4a1f;transform:translateX(-50%)}
+.ema.mine{outline:4px solid #ffd98a}.ema .name{margin-top:12px;font-size:13px;opacity:.8}.ema button{position:absolute;inset-inline-end:8px;bottom:8px;border:0;background:transparent;font-size:12px;cursor:pointer;color:#5b3a12}
+textarea,input[type=text]{width:100%;padding:14px;border-radius:14px;border:1px solid #6b7fa5;background:#0e1626;color:#fff;margin:6px 0 12px}
+.note{opacity:.85;line-height:1.7}.msg{min-height:28px;font-weight:700}.countdown{font-size:clamp(28px,8vw,46px);font-weight:900;color:#ffd98a;text-align:center}
+[hidden]{display:none!important}@media(max-width:560px){.amounts{grid-template-columns:repeat(2,1fr)}section{padding:16px}.luck{grid-template-columns:1fr}}
+.miko{width:150px;max-width:38vw;height:auto;image-rendering:pixelated;animation:floaty 3.2s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:560px){.miko{width:104px}}
+@media(prefers-reduced-motion:reduce){.miko{animation:none}}
+.prvideo{width:100%;max-height:70vh;border-radius:16px;background:#000}
+.shareRow{display:flex;flex-wrap:wrap;gap:10px}.shareBtn{flex:1 1 120px;min-height:64px;border:0;border-radius:16px;background:#ffd98a;color:#231a08;font-size:18px;font-weight:800;cursor:pointer;padding:12px}
+.mikujiStage{display:flex;justify-content:center;padding:18px 0 6px}
+.mikujiTube{position:relative;width:110px;height:190px;border-radius:14px 14px 20px 20px;background:repeating-linear-gradient(90deg,#8a5a2b 0 10px,#a06a33 10px 20px);border:4px solid #5b3a12;box-shadow:0 16px 30px #0008}
+.mikujiTube:before{content:"";position:absolute;top:-14px;left:8px;right:8px;height:22px;border-radius:50%;background:#3d2708;border:3px solid #5b3a12}
+.mikujiTube:after{content:"御神籤";position:absolute;top:64px;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;background:#fff8e6;color:#a52a1c;font-weight:900;font-size:24px;letter-spacing:.2em;padding:10px 4px;border:2px solid #c73e2e;border-radius:4px}
+.mikujiTube.shaking{animation:shakeTube .12s linear infinite}
+@keyframes shakeTube{0%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-10px)}100%{transform:rotate(-7deg) translateY(0)}}
+.stick{position:absolute;left:50%;top:-6px;width:14px;height:0;margin-left:-7px;background:linear-gradient(#f3d9a0,#d9ae62);border-radius:4px 4px 0 0;transition:height .5s ease,top .5s ease}
+.stick.out{height:110px;top:-112px}
+.paper{max-width:340px;margin:14px auto;position:relative;border:2px solid #d8c08a;background:repeating-linear-gradient(#fffdf4 0 34px,#f7ecd2 34px 35px)}
+.paper.opening{animation:unfold .7s ease both;transform-origin:top center}
+@keyframes unfold{from{transform:scaleY(.08);opacity:.2}to{transform:scaleY(1);opacity:1}}
+.paper .seal{position:absolute;top:12px;inset-inline-end:12px;width:52px;height:52px;border-radius:50%;border:3px solid #c73e2e;color:#c73e2e;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;transform:rotate(-10deg);opacity:.9}
+.paper .luck div{border-top:1px dashed #c9ab6a;padding:8px 2px}
+.paper.tied{animation:tieAway .8s ease both}
+@keyframes tieAway{to{transform:translateY(-26px) rotate(-4deg) scale(.92);opacity:.55}}
+@media(prefers-reduced-motion:reduce){.mikujiTube.shaking,.paper.opening,.paper.tied{animation:none}}
+.miko{width:190px;background:radial-gradient(circle,#fff3d6 0 58%,transparent 72%);border-radius:50%;padding:10px}
+@media(max-width:560px){.miko{width:150px}}
+.paper .fortune{padding:0 44px}
+/* game like motion v3 */
+.hero{position:relative;overflow:hidden;border-radius:24px}
+.torii{width:min(460px,92vw);image-rendering:pixelated;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),filter 1.1s;transform-origin:50% 78%}
+.hero.through .torii{transform:scale(1.55);filter:brightness(1.22) saturate(1.15)}
+.hero .sunray{position:absolute;inset:-40%;background:conic-gradient(from 200deg at 50% 38%,transparent 0 18deg,rgba(255,225,150,.5) 24deg,transparent 34deg 70deg,rgba(255,225,150,.35) 78deg,transparent 90deg);opacity:0;transition:opacity 1s;pointer-events:none}
+.hero.through .sunray{opacity:1;animation:rayturn 7s linear infinite}
+@keyframes rayturn{to{transform:rotate(24deg)}}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.snow i{position:absolute;top:-4vh;background:#fff;border-radius:50%;opacity:.85;animation:snowfall linear infinite;box-shadow:0 0 6px #fff}
+@keyframes snowfall{to{transform:translate3d(var(--drift),108vh,0) rotate(300deg)}}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#fff8d6,#ffd34d 60%,transparent 72%);pointer-events:none;z-index:60;animation:sparkfly .95s ease-out forwards}
+@keyframes sparkfly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.ripple{position:fixed;border:4px solid rgba(255,205,80,.85);border-radius:50%;pointer-events:none;z-index:60;transform:translate(-50%,-50%);animation:rippleout .8s ease-out forwards}
+@keyframes rippleout{from{width:14px;height:14px;opacity:1}to{width:230px;height:230px;opacity:0}}
+.coinfly{position:fixed;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#f5c542 58%,#b97e10);border:3px solid #8a5c06;color:#7a5200;font-weight:800;display:grid;place-items:center;z-index:70;pointer-events:none;transition:transform .85s cubic-bezier(.3,-.2,.4,1),opacity .85s}
+section{animation:sectionin .7s ease both}
+@keyframes sectionin{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.bigbtn{transition:transform .16s,box-shadow .16s}.bigbtn:active{transform:scale(.96)}
+.bigbtn.done{animation:steppop .5s ease}
+@keyframes steppop{40%{transform:scale(1.06)}}
+.mikujiTube.shaking{animation:tubeshake .16s ease-in-out 6}
+@keyframes tubeshake{25%{transform:rotate(-9deg) translateY(-5px)}75%{transform:rotate(9deg) translateY(3px)}}
+.stick.out{animation:stickout .55s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stickout{to{transform:translateY(-64px) rotate(-14deg)}}
+.paper.opening{animation:paperopen .9s cubic-bezier(.2,1.2,.3,1) both;box-shadow:0 0 44px rgba(255,205,80,.75)}
+@keyframes paperopen{from{transform:scaleY(.08) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+.paper .fortune{animation:fortuneglow 1.6s ease-in-out infinite alternate}
+@keyframes fortuneglow{from{text-shadow:0 0 2px #ffd34d}to{text-shadow:0 0 20px #ffb700}}
+.ema{transform-origin:50% 0;animation:emasway 4.5s ease-in-out infinite alternate}
+.ema.mine{animation:emahang 1.1s cubic-bezier(.2,1.4,.4,1),emasway 4.5s ease-in-out 1.1s infinite alternate}
+@keyframes emasway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes emahang{from{transform:translateY(-70px) rotate(-14deg) scale(1.15);opacity:0}to{transform:none;opacity:1}}
+.bellshake{animation:bellshake .7s ease-in-out}
+@keyframes bellshake{20%{transform:rotate(-7deg)}45%{transform:rotate(6deg)}70%{transform:rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){.snow,.spark,.ripple,.coinfly,.hero .sunray{display:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* nanobanana素材 v4 */
+.miko{background:none;border-radius:0;padding:0}
+.heroRow{display:flex;justify-content:center;align-items:flex-end;gap:6px}
+.heroArt{width:104px;max-width:24vw;height:auto;image-rendering:pixelated}
+@media(max-width:560px){.heroArt{width:72px}.miko{width:128px}}
+.sectionArt{display:block;width:min(280px,72vw);height:auto;margin:4px auto 12px;image-rendering:pixelated}
+.bellArt{transform-origin:50% 0}
+.stepIcon{width:44px;height:44px;object-fit:contain;vertical-align:middle;margin-inline-end:10px;image-rendering:pixelated}
+.mikujiTubeImg{width:min(190px,52vw);height:auto;image-rendering:pixelated;filter:drop-shadow(0 16px 24px #0009)}
+.mikujiTubeImg.shaking{animation:tubeshake .16s ease-in-out 6}
+.mikujiTubeImg.stickOut{animation:stickpop .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stickpop{40%{transform:translateY(-16px) rotate(-3deg)}}
+.paper{max-width:420px;background:url(omikuji-paper.png?v=v11-20261231-2244) center/100% 100% no-repeat;border:0;border-radius:0;padding:86px 36px 50px;box-shadow:none;filter:drop-shadow(0 16px 26px #0008)}
+.paper .fortune{padding:0}
+.paper .overall{line-height:1.9;font-size:17px}
+.paper .luck{grid-template-columns:1fr;gap:0}
+.paper .luck div{display:flex;gap:12px;border-top:1px dashed #c9ab6a;padding:9px 2px;line-height:1.7}
+.paper .luck b{flex:0 0 3.9em;color:#a52a1c}
+.paper .todayAdvice{border:2px solid #c73e2e;border-radius:10px;padding:12px;line-height:1.8;background:#fff8e6aa}
+.emaWall{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px 14px}
+.ema{background:url(ema-plaque.png?v=v11-20261231-2244) center/100% 100% no-repeat;border-radius:0;aspect-ratio:440/518;min-height:0;padding:47% 15% 11%;text-align:center;display:flex;flex-direction:column;box-shadow:none;filter:drop-shadow(0 10px 14px #0007)}
+.ema:before{display:none}
+.emaWishText{font-weight:700;line-height:1.75;overflow-wrap:anywhere}
+.ema .name{margin-top:auto;padding-bottom:8px}
+.ema button{bottom:4%;inset-inline-end:10%}
+.ema.mine{outline:none;filter:drop-shadow(0 0 18px #ffd34d)}
+.emaWrite{max-width:440px;margin:10px auto;background:url(ema-plaque.png?v=v11-20261231-2244) center/100% 100% no-repeat;aspect-ratio:440/518;padding:42% 15% 9%;display:flex;flex-direction:column;color:#38250f;filter:drop-shadow(0 14px 22px #0007)}
+.emaWrite label{font-weight:800;text-align:center}
+.emaWrite textarea,.emaWrite input[type=text]{background:#fff8e655;border:1px dashed #8a5a2b;color:#38250f;text-align:center}
+.emaWrite textarea{min-height:104px;resize:none;font-weight:700;line-height:1.7}
+.emaWriteName{margin-top:auto}
+@media(prefers-reduced-motion:reduce){.mikujiTubeImg.shaking,.mikujiTubeImg.stickOut{animation:none}}
+.paper .combo{border:2px solid #a52a1c;border-radius:10px;padding:14px;margin:14px 0;line-height:1.85;background:#fff3d6}
+.paper .combo p{margin:8px 0}
+.paper .comboCount{font-size:13px;opacity:.75}
+/* 白系統の和紙背景 v6 */
+body{background:#fffaf0;background-image:radial-gradient(circle at 50% -10%,#ffe9c4 0,#fffaf0 46%),repeating-linear-gradient(0deg,rgba(190,150,90,.045) 0 2px,transparent 2px 7px),repeating-linear-gradient(90deg,rgba(190,150,90,.035) 0 2px,transparent 2px 9px);color:#3a2a18}
+a{color:#a52a1c}.brand{color:#7a1f14}
+.hero{background:radial-gradient(circle at 50% 30%,#fff3d6 0,#ffedcb 34%,#fffaf0 72%);border:1px solid #ecd9ae;box-shadow:0 10px 30px rgba(150,100,40,.12)}
+.newyear{color:#c73e2e}.countdown{color:#c73e2e}
+.count{background:#fffdf6;border-color:#e6d3ac;box-shadow:0 6px 16px rgba(150,100,40,.10)}
+section{background:#fffdf6;border-color:#e6d3ac;box-shadow:0 10px 26px rgba(150,100,40,.10)}
+.bigbtn:disabled{background:#e9dfca;color:#8a7a5c}
+.amount{background:#fffdf6;border-color:#d9c08a;color:#3a2a18}
+.amount.sel{background:#ffe9bd;border-color:#c73e2e}
+textarea,input[type=text]{background:#fffdf6;border-color:#d9c08a;color:#3a2a18}
+.lang{background:#fffdf6;border:1px solid #d9c08a;color:#3a2a18}
+.sound{background:#c73e2e;color:#fff;box-shadow:0 8px 24px rgba(165,42,28,.35)}
+.shareBtn{background:#ffe9bd;color:#5b3a12;border:2px solid #e0b96a}
+.hero .sunray{opacity:.55;background:conic-gradient(from 200deg at 50% 38%,transparent 0 18deg,rgba(255,190,90,.45) 24deg,transparent 34deg 70deg,rgba(255,170,80,.35) 78deg,transparent 90deg)}
+.hero.through .sunray{opacity:1}
+.snow i{background:radial-gradient(circle,#fff 0 35%,#ffd9a0 70%,rgba(255,190,110,.0));box-shadow:0 0 8px rgba(255,180,90,.8)}
+.spark{background:radial-gradient(circle,#fff3c4,#ff9d2e 55%,transparent 72%)}
+.ripple{border-color:rgba(255,140,40,.8)}
+.mikujiTubeImg,.paper,.ema,.emaWrite{filter:drop-shadow(0 12px 18px rgba(150,100,40,.28))}
+.prvideo{background:#fff3d6}
+/* 新年の動画とPC表示と文字の余白 v7 */
+.videoSection{padding:18px}
+.videoFrame{max-width:880px;margin:0 auto}
+.prvideo{display:block;width:100%;aspect-ratio:16/9;max-height:none;object-fit:cover;border-radius:18px;background:#fff3d6;box-shadow:0 14px 34px rgba(150,100,40,.22)}
+.videoBar{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.videoBtn{min-height:56px;padding:12px 22px;border:2px solid #c73e2e;border-radius:999px;background:#fffdf6;color:#a52a1c;font-size:18px;font-weight:800;cursor:pointer}
+.videoBtn:active{transform:scale(.97)}
+@media(max-width:700px){.videoFrame{max-width:400px}.prvideo{aspect-ratio:9/16;max-height:72vh}.videoBtn{flex:1 1 140px}}
+/* 文字が枠へ重ならないよう枠を狭くし余白を作る */
+section{max-width:920px;margin-left:auto;margin-right:auto}
+.note{max-width:720px;line-height:1.85}
+.paper{max-width:400px;padding:104px 54px 64px}
+.paper .overall{font-size:16px;line-height:1.9}
+.paper .luck div{padding:9px 4px;line-height:1.75;font-size:15.5px}
+.paper .combo{padding:12px 14px;line-height:1.8;font-size:15.5px}
+.paper .todayAdvice{padding:12px 14px;line-height:1.8;font-size:15.5px}
+.ema{padding:49% 19% 13%}
+.emaWishText{font-size:15px;line-height:1.7}
+.emaWrite{max-width:410px;padding:44% 19% 10%}
+.emaWrite textarea{font-size:16px;line-height:1.7;min-height:92px}
+@media(max-width:560px){.paper{max-width:350px;padding:92px 46px 56px}.paper .luck div{font-size:15px}.emaWishText{font-size:14px}section{padding:18px 16px}}
+/* PC幅で中央に収めて間延びさせない */
+@media(min-width:900px){
+.wrap{max-width:1060px;padding:22px 24px 72px}
+.hero{padding:34px 24px 18px}
+.torii{width:min(520px,60vw)}
+.miko{width:210px}.heroArt{width:124px}
+.lead{max-width:760px;font-size:17px}
+.videoFrame{max-width:920px}
+.counts{gap:14px}.count{min-width:180px;padding:16px 22px}
+section{padding:28px 34px;margin-top:22px;margin-bottom:22px}
+.steps{grid-template-columns:1fr 1fr}
+.steps .bigbtn:last-child{grid-column:1/-1}
+.emaWall{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+.paper{max-width:420px}
+}
+
+/* 絵馬の文字を行数に合わせて板の真ん中へ */
+.ema{justify-content:center;padding:36% 19% 12%}
+.emaWishText{font-size:15px;line-height:1.65}
+.emaWishText.emaShort{font-size:21px;line-height:1.6}
+.emaWishText.emaMid{font-size:17px}
+.emaWishText.emaLong{font-size:13px;line-height:1.6}
+.ema .name{margin-top:10px;padding-bottom:0}
+.emaWrite{justify-content:center;padding:38% 19% 10%}
+.emaWriteName{margin-top:14px}
+@media(max-width:560px){.emaWishText.emaShort{font-size:19px}.emaWishText.emaMid{font-size:16px}.emaWishText{font-size:14px}.emaWishText.emaLong{font-size:12.5px}}
+
+/* 動画を入口の上の方で最初の画面から流す */
+.videoSection{padding:14px 18px;margin-top:10px}
+.videoSection h2{margin:2px 0 10px;font-size:20px}
+@media(max-width:700px){.videoFrame{max-width:340px}.prvideo{max-height:56vh}}
+
+.cultureNote{max-width:680px;margin:14px auto;line-height:1.8;background:#fff;border:1px solid #ecd9ae;border-radius:14px;padding:12px 16px}
+.entryBtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:680px;margin:16px auto 4px}
+.entryBtn{min-height:84px;font-size:24px}
+.entryWait{text-align:center;font-weight:700;color:#c73e2e}
+@media(max-width:560px){.entryBtn{min-height:68px;font-size:20px;padding:10px 6px}.cultureNote{font-size:14px;line-height:1.65;padding:10px 12px}}
+
+.entrySection{padding:14px 16px 6px}
+.entrySection .cultureNote{margin-top:0}
