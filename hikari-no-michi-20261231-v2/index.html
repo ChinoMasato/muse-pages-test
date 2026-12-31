@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ひかりのみち</title>
+<meta name="description" content="指で線を描いて、転がる光の玉を灯籠へ導く小さいゲーム。8つの灯りをともそう。">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#141a33;color:#fff;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;overflow:hidden}
+  #wrap{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column}
+  #hud{padding:10px 14px 4px;display:flex;align-items:center;gap:10px}
+  #lanterns{display:flex;gap:5px;flex:1}
+  .lant{width:26px;height:30px;border-radius:7px;background:#2a3358;border:2px solid #46538a;position:relative;transition:all .4s}
+  .lant.on{background:radial-gradient(circle at 50% 45%,#fff3b0,#ffb340 70%);border-color:#ffd97a;box-shadow:0 0 14px #ffb340}
+  #goalLabel{font-size:15px;font-weight:700;white-space:nowrap}
+  #phase{padding:2px 14px 6px;font-size:15px;min-height:24px;color:#cfe0ff}
+  #stage{flex:1;position:relative;margin:0 8px}
+  canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:16px}
+  #inkWrap{padding:8px 14px 12px}
+  #inkLabel{font-size:13px;color:#cfe0ff;margin-bottom:4px}
+  #inkBar{height:12px;background:#2a3358;border-radius:6px;overflow:hidden}
+  #inkFill{height:100%;width:100%;background:linear-gradient(90deg,#7ee0ff,#ffd97a);border-radius:6px;transition:width .1s}
+  .overlay{position:fixed;inset:0;background:rgba(10,14,34,.72);display:flex;align-items:center;justify-content:center;z-index:5;padding:20px}
+  .overlay[hidden]{display:none}
+  .card{background:#1d2547;border:3px solid #ffd97a;border-radius:24px;padding:26px 24px;text-align:center;max-width:360px;width:100%}
+  .card h1{margin:0 0 10px;font-size:34px;letter-spacing:.06em}
+  .card p{margin:8px 0;font-size:17px;line-height:1.65}
+  .big{font-size:44px;margin:6px 0}
+  button{font:inherit;font-size:22px;font-weight:800;color:#3a2400;background:linear-gradient(180deg,#ffe9a3,#ffb340);border:none;border-radius:999px;padding:16px 44px;min-height:64px;cursor:pointer;box-shadow:0 6px 0 #b97a1e}
+  button:active{transform:translateY(4px);box-shadow:0 2px 0 #b97a1e}
+  .stats{font-size:18px;line-height:1.9}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="hud"><div id="lanterns"></div><div id="goalLabel">灯り 0 / 8</div></div>
+  <div id="phase">指で線を描いて、光の玉を灯籠へ導こう</div>
+  <div id="stage"><canvas id="cv"></canvas></div>
+  <div id="inkWrap"><div id="inkLabel">描ける線の長さ</div><div id="inkBar"><div id="inkFill"></div></div></div>
+</div>
+
+<div class="overlay" id="startOverlay">
+  <div class="card">
+    <div class="big">✦</div>
+    <h1>ひかりのみち</h1>
+    <p>指で線を描くと、光の玉がその上を転がります。</p>
+    <p>右の灯籠へ玉を導いて、<b>8つの灯り</b>をともそう。</p>
+    <p>玉が出る前に、まず線を描いてみてね。</p>
+    <button id="startBtn">はじめる</button>
+  </div>
+</div>
+
+<div class="overlay" id="resultOverlay" hidden>
+  <div class="card">
+    <div class="big" id="resultIcon">✦</div>
+    <h1 id="resultTitle">あさがきた</h1>
+    <p class="stats" id="resultStats"></p>
+    <button id="retryBtn">もういちど</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+// ひかりのみち v2 — 指で線を描いて転がる光の玉を灯籠へ導く。全部自作、外部素材なし。
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const W = 390, H = 560; // 論理座標
+let scale = 1, ox = 0, oy = 0;
+function resize(){
+  const r = cv.parentElement.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = r.width * dpr; cv.height = r.height * dpr;
+  scale = Math.min(r.width / W, r.height / H);
+  ox = (r.width - W * scale) / 2; oy = (r.height - H * scale) / 2;
+  cv._dpr = dpr; cv._cssW = r.width; cv._cssH = r.height;
+}
+window.addEventListener("resize", resize);
+
+// 区間: 序盤慣れる → 速い → 緩み → 山場（ペースの波）
+const SECTIONS = [
+  {name:"まずは ゆっくり", speed:55,  hold:2200, goalR:34, move:0,  rock:0},
+  {name:"もういちど ゆっくり", speed:70, hold:2100, goalR:32, move:0, rock:0},
+  {name:"はやくなるよ", speed:130, hold:1900, goalR:30, move:0, rock:1},
+  {name:"もっと はやい", speed:155, hold:1800, goalR:28, move:0, rock:1},
+  {name:"ひとやすみ 大きな灯籠", speed:75, hold:2100, goalR:44, move:0, rock:0},
+  {name:"山場 灯籠が動く", speed:150, hold:1900, goalR:32, move:26, rock:1},
+  {name:"山場 もっと動く", speed:170, hold:1800, goalR:30, move:32, rock:2},
+  {name:"さいごの山場", speed:190, hold:1800, goalR:30, move:38, rock:2},
+];
+const INK_MAX = 640;
+let state = "title"; // title | hold | roll | celebrate | miss | result
+let round = 0, lit = 0, streak = 0, bestStreak = 0, misses = 0;
+let orb = null, goal = {x:330,y:400,r:32,baseY:400}, rocks = [];
+let lines = [], drawing = null, inkLeft = INK_MAX;
+let stateT = 0, particles = [], stars = [];
+for (let i=0;i<70;i++) stars.push({x:Math.random()*W,y:Math.random()*H*0.8,r:Math.random()*1.6+0.4,p:Math.random()*6.28});
+
+const lanternsEl = document.getElementById("lanterns");
+for (let i=0;i<8;i++){ const d=document.createElement("div"); d.className="lant"; lanternsEl.appendChild(d); }
+function refreshHud(){
+  [...lanternsEl.children].forEach((el,i)=>el.classList.toggle("on", i<lit));
+  document.getElementById("goalLabel").textContent = "灯り " + lit + " / 8";
+  const fill=document.getElementById("inkFill"); fill.style.width = Math.max(0, inkLeft/INK_MAX*100) + "%";
+  fill.style.background = inkLeft < INK_MAX*0.25 ? "linear-gradient(90deg,#ff7a6b,#ffb340)" : "";
+  document.getElementById("inkLabel").textContent = inkLeft <= 0 ? "線はもう描けないよ" : inkLeft < INK_MAX*0.25 ? "描ける線が少なくなってきた" : "描ける線の長さ";
+}
+function setPhase(t){ document.getElementById("phase").textContent = t; }
+
+// 音（自作の発振器）
+let AC = null;
+function tone(f, t0, dur, type, vol){
+  if (!AC) return;
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type || "sine"; o.frequency.value = f;
+  g.gain.setValueAtTime(vol || 0.16, AC.currentTime + t0);
+  g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + t0 + dur);
+  o.connect(g).connect(AC.destination); o.start(AC.currentTime + t0); o.stop(AC.currentTime + t0 + dur + 0.05);
+}
+function sndDraw(){ tone(520 + Math.random()*120, 0, 0.08, "triangle", 0.05); }
+function sndRoll(){ tone(300 + Math.random()*80, 0, 0.06, "triangle", 0.04); }
+function sndGood(){ const base = 523 * Math.pow(1.059, Math.min(streak,7)); [0,4,7,12].forEach((s,i)=>tone(base*Math.pow(2,s/12), i*0.09, 0.35, "sine", 0.18)); }
+function sndMiss(){ tone(220,0,0.25,"sine",0.14); tone(165,0.16,0.35,"sine",0.14); }
+
+function setupRound(){
+  const s = SECTIONS[round];
+  goal = { x: 328, baseY: 300 + ((round * 67) % 170), y: 0, r: s.goalR };
+  goal.y = goal.baseY;
+  rocks = [];
+  const rockSpots = [{x:195,y:250,r:26},{x:255,y:150,r:22}];
+  for (let i=0;i<s.rock;i++) rocks.push(rockSpots[i]);
+  orb = { x: 52, y: 86, vx: 0, vy: 0, r: 15, spin: 0 };
+  lines = []; drawing = null; inkLeft = INK_MAX;
+  state = "hold"; stateT = 0;
+  setPhase((round+1) + "つ目「" + s.name + "」線を描いて待とう");
+  refreshHud();
+}
+function startGame(){
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
+  if (AC && AC.state === "suspended") AC.resume();
+  round = 0; lit = 0; streak = 0; bestStreak = 0; misses = 0;
+  document.getElementById("startOverlay").hidden = true;
+  document.getElementById("resultOverlay").hidden = true;
+  setupRound();
+}
+document.getElementById("startBtn").addEventListener("click", startGame);
+document.getElementById("retryBtn").addEventListener("click", startGame);
+
+// 描く操作
+function toLogical(e){
+  const r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left - ox) / scale, y: (e.clientY - r.top - oy) / scale };
+}
+cv.addEventListener("pointerdown", (e)=>{
+  if (state !== "hold" && state !== "roll") return;
+  const p = toLogical(e);
+  drawing = [p]; cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener("pointermove", (e)=>{
+  if (!drawing) return;
+  const p = toLogical(e), last = drawing[drawing.length-1];
+  const d = Math.hypot(p.x-last.x, p.y-last.y);
+  if (d < 7) return;
+  if (inkLeft <= 0) return;
+  const use = Math.min(d, inkLeft);
+  const q = { x: last.x + (p.x-last.x)/d*use, y: last.y + (p.y-last.y)/d*use };
+  drawing.push(q); inkLeft -= use;
+  if (drawing.length % 6 === 0) sndDraw();
+  refreshHud();
+});
+function endDraw(){
+  if (drawing && drawing.length > 1) lines.push(drawing);
+  drawing = null;
+}
+cv.addEventListener("pointerup", endDraw);
+cv.addEventListener("pointercancel", endDraw);
+
+function burst(x,y,color,n){
+  for (let i=0;i<(n||26);i++){
+    const a = Math.random()*6.28, sp = 40 + Math.random()*150;
+    particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-60,life:0.9,color});
+  }
+}
+
+function collideSegment(o, a, b){
+  const abx = b.x-a.x, aby = b.y-a.y;
+  const len2 = abx*abx + aby*aby || 1;
+  let t = ((o.x-a.x)*abx + (o.y-a.y)*aby) / len2;
+  t = Math.max(0, Math.min(1, t));
+  const cx = a.x + abx*t, cy = a.y + aby*t;
+  let dx = o.x-cx, dy = o.y-cy;
+  const dist = Math.hypot(dx,dy), min = o.r + 4;
+  if (dist >= min || dist === 0) return false;
+  dx/=dist; dy/=dist;
+  o.x = cx + dx*min; o.y = cy + dy*min;
+  const vn = o.vx*dx + o.vy*dy;
+  if (vn < 0){
+    o.vx -= (1.28)*vn*dx; o.vy -= (1.28)*vn*dy;
+    o.vx *= 0.99; o.vy *= 0.99;
+    if (Math.abs(vn) > 90) sndRoll();
+  }
+  // 坂に沿って転がる加速
+  const tx = -dy, ty = dx;
+  const slope = 900 * ty;
+  o.vx += tx * slope * 0.016; o.vy += ty * slope * 0.016;
+  return true;
+}
+function collideCircle(o, c){
+  let dx = o.x-c.x, dy = o.y-c.y;
+  const dist = Math.hypot(dx,dy), min = o.r + c.r;
+  if (dist >= min || dist === 0) return;
+  dx/=dist; dy/=dist;
+  o.x = c.x + dx*min; o.y = c.y + dy*min;
+  const vn = o.vx*dx + o.vy*dy;
+  if (vn < 0){ o.vx -= 1.5*vn*dx; o.vy -= 1.5*vn*dy; tone(180,0,0.12,"triangle",0.1); }
+}
+
+let lastTs = 0, elapsed = 0;
+function step(ts){
+  requestAnimationFrame(step);
+  const dt = Math.min(0.033, (ts - lastTs)/1000 || 0.016); lastTs = ts;
+  elapsed += dt; stateT += dt;
+  const s = SECTIONS[Math.min(round,7)];
+
+  if (state === "hold" && drawing) stateT = Math.min(stateT, s.hold/1000 - 0.45); // 描いている間は玉が待つ
+  if (state === "hold" && stateT*1000 >= s.hold){
+    state = "roll"; stateT = 0;
+    orb.vx = s.speed; orb.vy = 0;
+    setPhase("転がるよ。線を足してもいいよ");
+  }
+  if (s.move && (state==="hold"||state==="roll")) goal.y = goal.baseY + Math.sin(elapsed*1.7)*s.move;
+
+  if (state === "roll" && orb){
+    const sub = 3, sdt = dt/sub;
+    for (let k=0;k<sub;k++){
+      orb.vy += 900*sdt;
+      orb.x += orb.vx*sdt; orb.y += orb.vy*sdt;
+      orb.spin += orb.vx*sdt*0.05;
+      const all = drawing ? lines.concat([drawing]) : lines;
+      for (const line of all) for (let i=0;i<line.length-1;i++) collideSegment(orb, line[i], line[i+1]);
+      for (const r of rocks) collideCircle(orb, r);
+      if (orb.x < orb.r){ orb.x = orb.r; orb.vx = Math.abs(orb.vx)*0.6; }
+      if (orb.x > W-orb.r){ orb.x = W-orb.r; orb.vx = -Math.abs(orb.vx)*0.6; }
+    }
+    const gd = Math.hypot(orb.x-goal.x, orb.y-goal.y);
+    if (gd < 78 && gd > 1){ orb.vx += (goal.x-orb.x)/gd*260*dt; orb.vy += (goal.y-orb.y)/gd*260*dt; } // 灯籠の吸い寄せ
+    if (gd < goal.r + 12){
+      lit++; streak++; bestStreak = Math.max(bestStreak, streak);
+      state = "celebrate"; stateT = 0;
+      burst(goal.x, goal.y, "#ffd97a", 34); sndGood();
+      setPhase("ともった。灯り " + lit + " / 8");
+      refreshHud();
+    } else if (orb.y > H + 30 || stateT > 10){
+      misses++; streak = 0;
+      state = "miss"; stateT = 0;
+      burst(Math.max(20,Math.min(W-20,orb.x)), H-24, "#7ee0ff", 18); sndMiss();
+      setPhase("落ちちゃった。つぎへ");
+    }
+  }
+  if ((state === "celebrate" && stateT > 1.15) || (state === "miss" && stateT > 1.0)){
+    round++;
+    if (round >= 8) showResult(); else setupRound();
+  }
+  particles = particles.filter(p=>{ p.life-=dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=260*dt; return p.life>0; });
+  draw();
+}
+function showResult(){
+  state = "result";
+  document.getElementById("resultTitle").textContent = lit >= 8 ? "ぜんぶ ともった" : lit >= 5 ? "あさが きた" : "よるは つづく";
+  document.getElementById("resultIcon").textContent = lit >= 5 ? "☀" : "✦";
+  document.getElementById("resultStats").innerHTML =
+    "灯り <b>" + lit + " / 8</b><br>さいこうれんぞく <b>" + bestStreak + "</b><br>落ちた玉 <b>" + misses + "</b>";
+  document.getElementById("resultOverlay").hidden = false;
+  setPhase("おしまい。もういちど遊べるよ");
+}
+
+function draw(){
+  const dpr = cv._dpr || 1;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  // 空: 灯りが増えるほど朝へ
+  const t = lit/8;
+  const top = [20+t*70, 26+t*80, 51+t*90], bot = [38+t*150, 44+t*110, 86+t*60];
+  const g = ctx.createLinearGradient(0,0,0,cv._cssH||H);
+  g.addColorStop(0, `rgb(${top[0]|0},${top[1]|0},${top[2]|0})`);
+  g.addColorStop(1, `rgb(${bot[0]|0},${bot[1]|0},${bot[2]|0})`);
+  ctx.fillStyle = g; ctx.fillRect(0,0,cv._cssW||W,cv._cssH||H);
+  ctx.translate(ox, oy); ctx.scale(scale, scale);
+
+  // 星
+  for (const st of stars){
+    ctx.globalAlpha = (1-t*0.8) * (0.45 + 0.4*Math.sin(elapsed*2+st.p));
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.29); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // 丘
+  ctx.fillStyle = `rgb(${30+t*40|0},${52+t*60|0},${44+t*30|0})`;
+  ctx.beginPath(); ctx.moveTo(0,H); ctx.quadraticCurveTo(W*0.3,H-46,W*0.55,H-18);
+  ctx.quadraticCurveTo(W*0.8,H+6,W,H-30); ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
+
+  // 岩
+  for (const r of rocks){
+    ctx.fillStyle = "#5a6486"; ctx.beginPath(); ctx.arc(r.x,r.y,r.r,0,6.29); ctx.fill();
+    ctx.fillStyle = "#79839f"; ctx.beginPath(); ctx.arc(r.x-r.r*0.3,r.y-r.r*0.35,r.r*0.45,0,6.29); ctx.fill();
+  }
+  // 描いた線（光のみち）
+  const all = drawing ? lines.concat([drawing]) : lines;
+  for (const line of all){
+    if (line.length < 2) continue;
+    ctx.strokeStyle = "rgba(255,217,122,0.35)"; ctx.lineWidth = 13; ctx.lineCap="round"; ctx.lineJoin="round";
+    ctx.beginPath(); line.forEach((p,i)=> i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); ctx.stroke();
+    ctx.strokeStyle = "#ffe9a3"; ctx.lineWidth = 6;
+    ctx.beginPath(); line.forEach((p,i)=> i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); ctx.stroke();
+  }
+  // 玉の出る筒
+  ctx.fillStyle = "#46538a"; ctx.fillRect(28, 30, 48, 34);
+  ctx.fillStyle = "#2a3358"; ctx.fillRect(28, 56, 48, 8);
+  // 灯籠が動く範囲の印
+  const sec = SECTIONS[Math.min(round,7)];
+  if (sec.move){
+    ctx.fillStyle = "rgba(255,233,163,0.55)";
+    for (let yy = goal.baseY - sec.move; yy <= goal.baseY + sec.move; yy += 13){
+      ctx.beginPath(); ctx.arc(goal.x + goal.r + 16, yy, 2.6, 0, 6.29); ctx.fill();
+    }
+  }
+  // 灯籠（目的地）
+  const pulse = 1 + Math.sin(elapsed*3)*0.06;
+  ctx.save(); ctx.translate(goal.x, goal.y);
+  ctx.fillStyle = "rgba(255,179,64,0.25)";
+  ctx.beginPath(); ctx.arc(0,0,goal.r*1.5*pulse,0,6.29); ctx.fill();
+  ctx.fillStyle = "#3a2c14"; ctx.fillRect(-4, goal.r*0.55, 8, 60);
+  ctx.fillStyle = "#ffb340"; ctx.strokeStyle = "#ffe9a3"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(0,0,goal.r*0.72,0,6.29); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#fff3b0"; ctx.beginPath(); ctx.arc(0,0,goal.r*0.4,0,6.29); ctx.fill();
+  ctx.fillStyle = "#3a2c14";
+  ctx.beginPath(); ctx.moveTo(-goal.r*0.85,-goal.r*0.55); ctx.lineTo(0,-goal.r*1.05); ctx.lineTo(goal.r*0.85,-goal.r*0.55); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  // 玉
+  if (orb && state !== "result"){
+    const og = ctx.createRadialGradient(orb.x-5,orb.y-6,2,orb.x,orb.y,orb.r+8);
+    og.addColorStop(0,"#ffffff"); og.addColorStop(0.45,"#ffe9a3"); og.addColorStop(1,"rgba(255,179,64,0)");
+    ctx.fillStyle = og; ctx.beginPath(); ctx.arc(orb.x,orb.y,orb.r+8,0,6.29); ctx.fill();
+    ctx.fillStyle = "#fff8dd"; ctx.beginPath(); ctx.arc(orb.x,orb.y,orb.r*0.62,0,6.29); ctx.fill();
+    // 顔
+    ctx.fillStyle = "#7a4d00";
+    ctx.beginPath(); ctx.arc(orb.x-4.5,orb.y-2,1.9,0,6.29); ctx.arc(orb.x+4.5,orb.y-2,1.9,0,6.29); ctx.fill();
+    ctx.strokeStyle = "#7a4d00"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(orb.x,orb.y+2.5,4.5,0.25,2.89); ctx.stroke();
+    if (state === "hold"){
+      ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.font = "bold 15px sans-serif"; ctx.textAlign="center";
+      ctx.fillText("まもなく転がる", orb.x+44, orb.y-30);
+      const remain = Math.max(0, 1 - stateT*1000/sec.hold);
+      ctx.strokeStyle = "#7ee0ff"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(orb.x, orb.y, orb.r+13, -Math.PI/2, -Math.PI/2 + remain*6.29); ctx.stroke();
+    }
+  }
+  // 粒子
+  for (const p of particles){
+    ctx.globalAlpha = Math.max(0,p.life); ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x,p.y,3.4,0,6.29); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+resize(); refreshHud();
+requestAnimationFrame(step);
+// 自動試遊が画面状態を読むための最小の窓（操作は通常のポインタ入力のみ）
+window.__game = () => ({ state, round, lit, streak, misses,
+  orb: orb ? {x:Math.round(orb.x),y:Math.round(orb.y)} : null,
+  goal: {x:goal.x,y:Math.round(goal.y),r:goal.r}, inkLeft: Math.round(inkLeft),
+  phase: document.getElementById("phase").textContent });
+</script>
+</body>
+</html>
