@@ -47,7 +47,7 @@ window.__previewApi=async function(a,body){
  if(a==='report')return{ok:true};
  return{ok:true};};
 const bar=document.createElement('div');bar.style.cssText='position:sticky;top:0;z-index:99;background:#3b2a12;color:#fff;padding:10px;text-align:center;font-weight:700';
-bar.innerHTML='検証用プレビュー 第11版 2026年12月31日 22時44分日本時間更新。公開URLではありません。開場後の形です。 <a style="color:#ffd34d" href="?state=waiting">待機画面</a> ／ <a style="color:#ffd34d" href="?state=open">開場後</a> ／ <a style="color:#ffd34d" href="#" id="pvReset">おみくじと絵馬と参拝の記録を消して最初に戻す</a>';
+bar.innerHTML='検証用プレビュー 第11版 2026年12月31日 22時44分日本時間更新。検索に出ない検証用URLです。開場後の形です。 <a style="color:#ffd34d" href="?state=waiting">待機画面</a> ／ <a style="color:#ffd34d" href="?state=open">開場後</a> ／ <a style="color:#ffd34d" href="#" id="pvReset">おみくじと絵馬と参拝の記録を消して最初に戻す</a>';
 document.body.prepend(bar);
 document.getElementById('pvReset').onclick=e=>{e.preventDefault();localStorage.removeItem('shrinePreviewOmikuji');localStorage.removeItem('shrinePreviewEma');localStorage.removeItem('shrinePreviewVisitors');location.reload();};
 if(q.get('demo')==='1'){const wait=ms=>new Promise(r=>setTimeout(r,ms));(async()=>{await wait(700);
